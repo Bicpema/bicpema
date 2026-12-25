@@ -85,7 +85,10 @@ function drawBackground(p: p5) {
  */
 export function drawSimulation(p: p5) {
   p.background(255);
-  if (state.clickedCount) state.count += 1;
+  if (state.clickedCount) {
+    state.leftPendulum!.step();
+    state.rightPendulum!.step();
+  }
   updateDisplayScale(p);
   drawBackground(p);
 

@@ -8,6 +8,7 @@ import { state } from "./state.js";
 import { elCreate, initValue } from "./init.js";
 import { drawSimulation } from "./logic.js";
 import { BALL_RADIUS_DIVISOR } from "./constants.js";
+import { loadRapier2D } from "../../../ts/physics/rapier.js";
 
 /** おもりの画像URL */
 const WEIGHT_IMAGE_URL =
@@ -52,4 +53,8 @@ const sketch = (p: p5) => {
   };
 };
 
-new p5(sketch);
+// rapierのWASM初期化が完了してからスケッチを開始する
+loadRapier2D().then((rapier) => {
+  state.rapier = rapier;
+  new p5(sketch);
+});

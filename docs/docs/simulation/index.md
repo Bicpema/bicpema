@@ -443,6 +443,16 @@ vite/simulations/{name}/
 - アイコンは装飾扱い（`aria-hidden="true"`）のため、アイコンのみのボタンにはボタン側に `aria-label` を付与してください
 - ナビバー・ローディングスピナー・設定ボタン（`.settings-modal-open` / `.btn-settings-modal-open`）・設定モーダル（`.modal-panel` / `.modal-close`）を手書きしている場合、Bootstrap IconsのSVG（`class="bi bi-..."`）をべた書きしている場合、`npm run check:template-compliance` がエラーにします。データ登録用など設定以外の目的のモーダルを手書きする場合は、`scripts/template-compliance-allowlist.js` の `NON_SETTINGS_MODAL_SLUGS` に追加してください
 
+## 物理エンジン rapier の利用
+
+衝突・拘束（ジョイント）を伴う運動は、物理エンジン [rapier](https://rapier.rs/) で計算できます。`@dimforge/rapier2d-compat`（2D）と `@dimforge/rapier3d-compat`（3D）を依存に含めています。WASMを埋め込んだ `-compat` 版のため、Viteの追加設定なしでバンドルできます。
+
+- 読み込みは [`vite/ts/physics/rapier.ts`](https://github.com/Bicpema/bicpema/blob/main/vite/ts/physics/rapier.ts) の `loadRapier2D()` / `loadRapier3D()` を使います。動的importで必要なシミュレーションにだけ読み込まれ、初期化は一度だけ行われます。
+- 初期化は非同期のため、`loadRapier2D().then(...)` の完了後に `new p5(sketch)` を呼びます（実装例: `vite/simulations/pendulum/ts/index.ts`）。
+- 物理計算は、p5.jsの描画から独立したクラスにまとめます（実装例: `vite/simulations/pendulum/ts/rapier-pendulum.ts`）。単体テストで解析解と比較できます。
+- 折り返し点で速度が0付近になる運動では、剛体がスリープして止まらないよう `setCanSleep(false)` を指定します。
+- バンドルが大きい（2D版で約3.4 MB、gzip後約1.3 MB）ため、解析解で十分に表現できる運動には使いません。
+
 ## パフォーマンス方針
 
 [Issue #406](https://github.com/Bicpema/bicpema/issues/406) の調査で、`frameRate`・`pixelDensity`の扱いがシミュレーションごとにバラバラで、不要な描画・計算負荷につながっていることが分かりました。新規実装・既存実装の改善では以下の方針に従ってください。
