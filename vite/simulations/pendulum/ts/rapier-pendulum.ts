@@ -66,17 +66,37 @@ export class RapierPendulum {
    * @param theta - 鉛直下向きからの角度(ラジアン)。右向きが正
    */
   setAngle(theta: number) {
-    this.ball.setTranslation(
-      { x: this.lengthM * Math.sin(theta), y: this.lengthM * Math.cos(theta) },
-      true
+    this.setPosition(
+      this.lengthM * Math.sin(theta),
+      this.lengthM * Math.cos(theta)
     );
-    this.ball.setLinvel({ x: 0, y: 0 }, true);
-    this.ball.setAngvel(0, true);
   }
 
   /** TIME_STEP 分だけ物理演算を進める。 */
   step() {
     for (let i = 0; i < SUBSTEPS; i++) this.world.step();
+  }
+
+  /**
+   * おもりの中心の位置を返す。
+   * @returns 支点を原点とする座標(m)。x軸は右向き、y軸は下向きが正
+   */
+  get position() {
+    return this.ball.translation();
+  }
+
+  /**
+   * おもりを指定した位置へ移動し、速度を0にする。
+   * 支点からの距離が紐の長さを超える場合は、紐が張る位置へ補正する。紐の長さ未満ならたるむ。
+   * @param x - 支点を原点とするx座標(m)
+   * @param y - 支点を原点とするy座標(m)
+   */
+  setPosition(x: number, y: number) {
+    const distance = Math.hypot(x, y);
+    const k = distance > this.lengthM ? this.lengthM / distance : 1;
+    this.ball.setTranslation({ x: x * k, y: y * k }, true);
+    this.ball.setLinvel({ x: 0, y: 0 }, true);
+    this.ball.setAngvel(0, true);
   }
 
   /**

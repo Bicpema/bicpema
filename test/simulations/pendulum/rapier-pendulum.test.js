@@ -46,6 +46,35 @@ describe("RapierPendulum", () => {
     pendulum.dispose();
   });
 
+  it("setPositionで紐の長さ未満の位置へ移動すると、紐がたるんだまま位置が保たれる", () => {
+    const pendulum = new RapierPendulum(rapier, LENGTH_M, 0.2, GRAVITY);
+    pendulum.setPosition(0.02, 0.03);
+    const { x, y } = pendulum.position;
+    expect(x).toBeCloseTo(0.02, 6);
+    expect(y).toBeCloseTo(0.03, 6);
+    pendulum.dispose();
+  });
+
+  it("たるんだ状態から離すと自由落下し、紐が張ったあとは紐の長さを超えない", () => {
+    const pendulum = new RapierPendulum(rapier, LENGTH_M, 0.2, GRAVITY);
+    pendulum.setPosition(0, -0.05);
+    for (let i = 0; i < 120; i++) {
+      pendulum.step();
+      const { x, y } = pendulum.position;
+      expect(Math.hypot(x, y)).toBeLessThan(LENGTH_M * 1.02);
+    }
+    pendulum.dispose();
+  });
+
+  it("setPositionは紐の長さを超える位置を、紐が張る位置へ補正する", () => {
+    const pendulum = new RapierPendulum(rapier, LENGTH_M, 0.2, GRAVITY);
+    pendulum.setPosition(0.3, 0.4);
+    const { x, y } = pendulum.position;
+    expect(Math.hypot(x, y)).toBeCloseTo(LENGTH_M, 6);
+    expect(pendulum.angle).toBeCloseTo(Math.atan2(0.3, 0.4), 6);
+    pendulum.dispose();
+  });
+
   it("振れ角が負でも左右対称に振れる", () => {
     const theta0 = (10 * Math.PI) / 180;
     const right = new RapierPendulum(rapier, LENGTH_M, theta0, GRAVITY);
