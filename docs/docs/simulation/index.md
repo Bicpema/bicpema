@@ -146,8 +146,8 @@ const canvasController = new BicpemaCanvasController({
 - **描画状態の規約**: 部品は描画の前後で`stroke`・`strokeWeight`・`fill`・`textSize`・`textAlign`などの描画状態を呼び出し側へ残さないよう、内部で`push()`/`pop()`により閉じます。呼び出し側は、部品の描画後に前の描画状態へ依存せず、必要な`stroke`/`fill`を自分で設定してください（例: 矢印の後にテキストを描く場合は`fill`を明示する）。
 - **関数とクラスの選び方**: 関数は、引数だけで描画が決まり、フレームをまたいで保持すべき状態がない場合に使います。クラスは、座標や色などを保持して更新・再描画する場合に使います。どちらの場合も上記の描画状態の規約に従います。
 - **既存シミュレーションの移行**: 一括移行はせず、修正するタイミングで段階的に移行します。移行済み: `force-decomposition` / `slope-force-decomposition` / `force-composition` / `archimedes-principle` / `three-force-equilibrium` / `velocity-composition` / `tate-yoko-wave`（矢印）。
-- **Storybook**: UI部品の確認用のStorybookは、別リポジトリの[Bicpema/bicpema-components](https://github.com/Bicpema/bicpema-components)で管理しています。起動方法とstoryの追加方法は同リポジトリのREADMEを参照してください。
-    - 部品の公開名やパスを変更する場合は、本リポジトリとbicpema-componentsの両方で追従してください。
+- **Storybook**: UI部品の確認用のStorybookは、部品と同じ[Bicpema/bicpema-lib](https://github.com/Bicpema/bicpema-lib)で管理しています（[公開ページ](https://bicpema.github.io/bicpema-lib/)）。起動方法とstoryの追加方法は同リポジトリのREADMEを参照してください。
+    - 部品の公開名やパスを変更する場合は、bicpema-libのstoryと本リポジトリの両方で追従してください。
 
 #### 重複している部品の候補一覧
 
@@ -195,7 +195,7 @@ const canvasController = new BicpemaCanvasController({
 判断は**共通化しない**（現状維持）とします。理由は以下のとおりです。
 
 - 配置・個数・ID・色・ラベルの差異が大きく、タグ化するには属性やスロットが多くなる。差異を属性で吸収すると、手書きのTailwindクラスより読みにくくなる
-- 挙動の共通化は`bicpema-controls-controller.ts`（`bindToggleControls` / `bindStartStopControls`）で済んでおり、bicpema-componentsの`stories/play-controls.stories.js`もこれを使って確認できている。マークアップ側はセレクタで差異を吸収できている
+- 挙動の共通化は`bicpema-controls-controller.ts`（`bindToggleControls` / `bindStartStopControls`）で済んでおり、bicpema-libの`stories/play-controls.stories.js`もこれを使って確認できている。マークアップ側はセレクタで差異を吸収できている
 - 見た目を統一する目的なら、タグ化よりも`@bicpema/lib/tailwind.css`の`@layer components`にボタンのクラス（例: `.btn-play`・`.btn-reset`）を追加するほうが、既存の手書きのIDや配置を保てて移行の影響範囲も小さい
 - 手書きの検出（`npm run check:template-compliance`）は、配置・IDが多様なため誤検出が多くなり、現状では費用に見合わない
 
@@ -514,15 +514,15 @@ npm run new:component
 ### 4. testとstoryの置き場所
 
 - 単体テストは `test/components/<name>.test.js` に置きます（命名は本体と同じケバブケース）。
-- storyは[Bicpema/bicpema-components](https://github.com/Bicpema/bicpema-components)の `stories/<name>.stories.js` に追加します。部品のタグを作成した後、参照するバージョンを更新して作成してください。
+- storyは[Bicpema/bicpema-lib](https://github.com/Bicpema/bicpema-lib)の `stories/<name>.stories.js` に、部品と同じPRで追加します。
 
 ### 5. 必須チェックリスト
 
-新しい部品には、test と story を必須とします（storyはタグの作成後にbicpema-componentsへ追加します）。PRを出す前に確認してください。
+新しい部品には、test と story を必須とします。PRを出す前に確認してください。
 
 - [ ] `src/components/<name>.ts` に本体があり、公開する関数・クラス・メソッドにTSDocがある
 - [ ] `test/components/<name>.test.js` がある（描画の呼び出し・オプションの既定値・境界値を検証している。クラスは `update()` と `draw()` の分離、`draw()` が状態を変更しないことも検証している）
-- [ ] bicpema-componentsにstoryを追加するPR（またはIssue）がある
+- [ ] `stories/<name>.stories.js` がある
 - [ ] 本体で重複していたシミュレーションのうち、1件以上を共通部品へ移行するIssueがある（または移行しない理由をPRに書いた）
 - [ ] 本体の[重複している部品の候補一覧](#重複している部品の候補一覧)の「状態」を更新した
 - [ ] `npm run lint` / `npm run typecheck` / `npm test` / `npm run format:check` が通る
