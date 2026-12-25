@@ -48,7 +48,6 @@ describe("validateComponentName", () => {
     createComponent({
       rootDir,
       name: "grid",
-      title: "グリッド",
       kind: "class"
     });
     expect(validateComponentName("grid", rootDir)).toMatch(/既に存在/);
@@ -68,35 +67,30 @@ describe("validateKind", () => {
 });
 
 describe("createComponent", () => {
-  it("function: 描画関数・test・storyを生成する", () => {
+  it("function: 描画関数・testを生成する", () => {
     const created = createComponent({
       rootDir,
       name: "grid-lines",
-      title: "グリッド線",
       kind: "function"
     });
     expect(created).toEqual(getComponentPaths(rootDir, "grid-lines"));
 
-    const [component, test, story] = created.map((path) =>
+    const [component, test] = created.map((path) =>
       readFileSync(path, "utf-8")
     );
     expect(component).toContain("export function drawGridLines(");
     expect(test).toContain('from "../../vite/ts/components/grid-lines.js"');
-    expect(story).toContain('title: "描画部品/グリッド線"');
-    expect(story).toContain("drawGridLines(");
   });
 
-  it("class: update/drawを持つクラス・test・storyを生成する", () => {
-    const [component, test, story] = createComponent({
+  it("class: update/drawを持つクラス・testを生成する", () => {
+    const [component, test] = createComponent({
       rootDir,
       name: "grid-lines",
-      title: "グリッド線",
       kind: "class"
     }).map((path) => readFileSync(path, "utf-8"));
     expect(component).toContain("export class GridLines");
     expect(component).toContain("update(): void");
     expect(component).toContain("draw(p: p5): void");
     expect(test).toContain("new GridLines(");
-    expect(story).toContain("component.update();");
   });
 });
