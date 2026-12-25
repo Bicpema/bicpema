@@ -2,6 +2,7 @@
 
 import p5 from "p5";
 import { state } from "./state.js";
+import { onStartClick } from "./element-function.js";
 import type { Ball } from "./class.js";
 import { GRAB_RADIUS_RATIO, LENGTH_TO_METER_DIVISOR } from "./constants.js";
 
@@ -54,8 +55,10 @@ export function dragBall(p: p5) {
   return true;
 }
 
-/** つかんでいるおもりを離す。 */
+/** つかんでいるおもりを離す。停止中でも、離した時点から運動を開始する。 */
 export function releaseBall() {
-  if (grabbed) grabbed.ball.held = false;
+  if (!grabbed) return;
+  grabbed.ball.held = false;
   grabbed = null;
+  onStartClick();
 }
