@@ -51,6 +51,8 @@
     "yaml": "^2.9.1"
   },
   "dependencies": {
+    "@dimforge/rapier2d-compat": "0.21.0",
+    "@dimforge/rapier3d-compat": "0.21.0",
     "chart.js": "^4.6.1",
     "mathjs": "^15.1.1",
     "modern-screenshot": "^4.7.0",

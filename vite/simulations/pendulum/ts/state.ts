@@ -1,6 +1,7 @@
 // state.ts はシミュレーションの共有可変状態を管理するファイルです。
 
 import { GRAVITY } from "./constants.js";
+import type RAPIER from "@dimforge/rapier2d-compat";
 import type { Ball } from "./class.js";
 
 export const state: {
@@ -14,8 +15,8 @@ export const state: {
   gridIs: boolean;
   /** 重力加速度 (m/s^2) */
   gravity: number;
-  /** 経過フレーム数（累積カウンタ） */
-  count: number;
+  /** 初期化済みのrapier2dモジュール */
+  rapier: typeof RAPIER | null;
   /** 支点のY座標(px) */
   pivotY: number;
   /** 内部の長さ単位を表示ピクセルへ変換する倍率 */
@@ -47,7 +48,7 @@ export const state: {
   clickedCount: false,
   gridIs: false,
   gravity: GRAVITY,
-  count: 0,
+  rapier: null,
   pivotY: 0,
   displayScale: 1,
   leftPendulum: null,

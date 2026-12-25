@@ -68,8 +68,9 @@ export function initValue(p: p5) {
   state.clickedCount = false;
   state.gridIs = false;
   state.gravity = GRAVITY;
-  state.count = 0;
   state.weightImage!.resize(p.width / WEIGHT_IMAGE_WIDTH_DIVISOR, 0);
+  state.leftPendulum?.dispose();
+  state.rightPendulum?.dispose();
   state.leftPendulum = new Ball(INITIAL_STRING_LENGTH, INITIAL_LEFT_ANGLE_DEG);
   state.rightPendulum = new Ball(
     INITIAL_STRING_LENGTH,

@@ -48,7 +48,7 @@ function readNumber(input: p5.Element) {
 
 /**
  * 振れ角度・紐の長さの入力が変更されたときの処理。
- * 経過時間を引き継いだまま周期や振幅を変えるとおもりが瞬間移動するため、
+ * 運動の途中で周期や振幅を変えるとおもりが瞬間移動するため、
  * 条件を変更したら両方の振り子を初期位置に戻して停止する。
  * 入力途中の空欄・0以下の長さなど無効な値は反映しない。
  */
@@ -65,6 +65,7 @@ export function onInputChange() {
       pendulum.stringLength = length * LENGTH_INPUT_SCALE;
     }
   }
-  state.count = 0;
+  state.leftPendulum!.reset();
+  state.rightPendulum!.reset();
   state.clickedCount = false;
 }
