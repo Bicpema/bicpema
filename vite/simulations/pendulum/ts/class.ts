@@ -15,6 +15,8 @@ export class Ball {
   theta0: number;
   theta: number;
   private body: RapierPendulum;
+  /** ポインタでつかまれている間はtrue（物理演算を進めない） */
+  held = false;
 
   /**
    * @param stringLength - 振り子の長さ（表示ピクセル単位）
@@ -52,6 +54,16 @@ export class Ball {
   /** 物理演算用のメモリを解放する。 */
   dispose() {
     this.body.dispose();
+  }
+
+  /**
+   * おもりを指定した振れ角の位置へ移動する。移動後の角度を新しい振れ幅（初期角度）とする。
+   * @param theta - 鉛直下向きからの角度(ラジアン)。右向きが正
+   */
+  setAngle(theta: number) {
+    this.body.setAngle(theta);
+    this.theta = theta;
+    this.theta0 = (theta * 180) / Math.PI;
   }
 
   /** 物理演算を1ステップ（1/60秒）進めて振れ角を更新する。 */

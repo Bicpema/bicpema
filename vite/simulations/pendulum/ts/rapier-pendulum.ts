@@ -20,6 +20,7 @@ const BALL_COLLIDER_RADIUS = 0.005;
 export class RapierPendulum {
   private world: RAPIER.World;
   private ball: RAPIER.RigidBody;
+  private lengthM: number;
 
   /**
    * @param rapier - 初期化済みのrapier2dモジュール
@@ -33,6 +34,7 @@ export class RapierPendulum {
     theta0Rad: number,
     gravity: number
   ) {
+    this.lengthM = lengthM;
     this.world = new rapier.World({ x: 0, y: gravity });
     this.world.timestep = TIME_STEP / SUBSTEPS;
 
@@ -57,6 +59,19 @@ export class RapierPendulum {
       this.ball,
       true
     );
+  }
+
+  /**
+   * おもりを指定した振れ角の位置へ移動し、速度を0にする。
+   * @param theta - 鉛直下向きからの角度(ラジアン)。右向きが正
+   */
+  setAngle(theta: number) {
+    this.ball.setTranslation(
+      { x: this.lengthM * Math.sin(theta), y: this.lengthM * Math.cos(theta) },
+      true
+    );
+    this.ball.setLinvel({ x: 0, y: 0 }, true);
+    this.ball.setAngvel(0, true);
   }
 
   /** TIME_STEP 分だけ物理演算を進める。 */

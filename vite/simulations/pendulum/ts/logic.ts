@@ -86,8 +86,9 @@ function drawBackground(p: p5) {
 export function drawSimulation(p: p5) {
   p.background(255);
   if (state.clickedCount) {
-    state.leftPendulum!.step();
-    state.rightPendulum!.step();
+    for (const pendulum of [state.leftPendulum!, state.rightPendulum!]) {
+      if (!pendulum.held) pendulum.step();
+    }
   }
   updateDisplayScale(p);
   drawBackground(p);

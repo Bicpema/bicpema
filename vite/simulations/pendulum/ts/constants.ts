@@ -38,3 +38,5 @@ export const BACKGROUND_STROKE_ALPHA = 100;
 export const PANEL_BORDER_STROKE_WEIGHT = 5;
 /** 残像表示の透明度 */
 export const AFTERIMAGE_ALPHA = 150;
+/** おもりをつかめる範囲 = おもりの表示半径 × この値 */
+export const GRAB_RADIUS_RATIO = 1.5;

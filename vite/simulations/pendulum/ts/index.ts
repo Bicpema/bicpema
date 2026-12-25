@@ -8,6 +8,7 @@ import { state } from "./state.js";
 import { elCreate, initValue } from "./init.js";
 import { drawSimulation } from "./logic.js";
 import { BALL_RADIUS_DIVISOR } from "./constants.js";
+import { grabBall, dragBall, releaseBall } from "./drag.js";
 import { loadRapier2D } from "../../../ts/physics/rapier.js";
 
 /** おもりの画像URL */
@@ -44,6 +45,23 @@ const sketch = (p: p5) => {
     }
 
     drawSimulation(p);
+  };
+
+  /**
+   * おもりをつかむ。おもりの上でなければ何もしない。
+   * @returns おもりをつかんだ場合はfalse（ブラウザ既定の動作を抑止する）
+   */
+  p.mousePressed = () => (grabBall(p) ? false : undefined);
+
+  /**
+   * つかんでいるおもりをポインタの向きへ動かす。
+   * @returns おもりをつかんでいる場合はfalse（スクロールなどを抑止する）
+   */
+  p.mouseDragged = () => (dragBall(p) ? false : undefined);
+
+  /** おもりを離す。 */
+  p.mouseReleased = () => {
+    releaseBall();
   };
 
   /** ウィンドウサイズの変更に合わせてキャンバスとおもりの半径を再設定する。 */

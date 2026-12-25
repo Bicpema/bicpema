@@ -34,6 +34,18 @@ describe("RapierPendulum", () => {
     pendulum.dispose();
   });
 
+  it("setAngleで指定した角度へ移動し、速度が0になって静止状態から振れ始める", () => {
+    const pendulum = new RapierPendulum(rapier, LENGTH_M, 0.2, GRAVITY);
+    for (let i = 0; i < 20; i++) pendulum.step();
+    const target = -0.3;
+    pendulum.setAngle(target);
+    expect(pendulum.angle).toBeCloseTo(target, 6);
+    pendulum.step();
+    // 静止状態から重力で鉛直方向（角度0）へ向かう
+    expect(pendulum.angle).toBeGreaterThan(target);
+    pendulum.dispose();
+  });
+
   it("振れ角が負でも左右対称に振れる", () => {
     const theta0 = (10 * Math.PI) / 180;
     const right = new RapierPendulum(rapier, LENGTH_M, theta0, GRAVITY);
