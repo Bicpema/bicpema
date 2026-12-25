@@ -1,5 +1,5 @@
 import p5 from "p5";
-import { hideLoadingSpinner } from "../../../ts/bicpema-loading-spinner.js";
+import { hideLoadingSpinner } from "@bicpema/lib/bicpema-loading-spinner.js";
 import "../../../css/tailwind.css";
 import { initSimulation, windowResized } from "./init.js";
 import { drawSimulation } from "./logic.js";

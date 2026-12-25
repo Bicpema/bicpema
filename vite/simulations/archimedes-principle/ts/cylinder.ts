@@ -1,6 +1,6 @@
 import type p5 from "p5";
 import { state } from "./state.js";
-import { WATER_DENSITY_G_PER_CM3 } from "../../../ts/physics/constants.js";
+import { WATER_DENSITY_G_PER_CM3 } from "@bicpema/lib/physics/constants.js";
 
 /** 水の密度 (g/cm³) */
 const WATER_DENSITY = WATER_DENSITY_G_PER_CM3;

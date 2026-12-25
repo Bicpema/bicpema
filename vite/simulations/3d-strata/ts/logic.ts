@@ -4,7 +4,7 @@ import type p5 from "p5";
 import { state, STRATA_COLORS, ALL_SET_DATA } from "./state.js";
 import { computeCoordinateBounds } from "./physics.js";
 import { requireElementById } from "./element-function.js";
-import { drawWebglText } from "../../../ts/webgl-text.js";
+import { drawWebglText } from "@bicpema/lib/webgl-text.js";
 import {
   WORLD_MIN,
   WORLD_MAX,

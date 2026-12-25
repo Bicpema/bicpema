@@ -3,7 +3,7 @@ import { MAX_TIME } from "./constants.js";
 import {
   ChartLine,
   type ChartLineAxis
-} from "../../../ts/components/chart-line.js";
+} from "@bicpema/lib/components/chart-line.js";
 
 /** 位置データの表示色 */
 const POSITION_COLOR = "rgb(60, 150, 255)";

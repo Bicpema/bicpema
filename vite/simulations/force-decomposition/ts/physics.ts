@@ -1,4 +1,4 @@
-import { decomposeForce as sharedDecomposeForce } from "../../../ts/physics/mechanics.js";
+import { decomposeForce as sharedDecomposeForce } from "@bicpema/lib/physics/mechanics.js";
 
 /**
  * 力ベクトルを水平・垂直成分に分解する（力の分解）。

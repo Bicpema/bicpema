@@ -1,5 +1,5 @@
 import type p5 from "p5";
-import { drawArrow as drawSharedArrow } from "../../../ts/components/arrow.js";
+import { drawArrow as drawSharedArrow } from "@bicpema/lib/components/arrow.js";
 import { state } from "./state.js";
 import { BASE_W, BASE_H, TANK_BOTTOM_Y } from "./init.js";
 import type { Cylinder } from "./cylinder.js";

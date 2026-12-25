@@ -3,9 +3,9 @@ import {
   computeEquilibriumTemperature,
   computeTemperatureAtTime
 } from "./physics.js";
-import { getCheckedRadioValue } from "../../../ts/bicpema-dom.js";
-import { CoordinateSystem } from "../../../ts/components/coordinate-system.js";
-import { drawPolyline } from "../../../ts/components/plot-area.js";
+import { getCheckedRadioValue } from "@bicpema/lib/bicpema-dom.js";
+import { CoordinateSystem } from "@bicpema/lib/components/coordinate-system.js";
+import { drawPolyline } from "@bicpema/lib/components/plot-area.js";
 
 /** 冷却の緩和係数の係数 G（k_eff = G / C_hot） */
 const COOLING_RATE_CONSTANT = 1.8;

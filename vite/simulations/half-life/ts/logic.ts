@@ -1,6 +1,6 @@
 import type p5 from "p5";
-import { drawAxes } from "../../../ts/components/axes.js";
-import { CoordinateSystem } from "../../../ts/components/coordinate-system.js";
+import { drawAxes } from "@bicpema/lib/components/axes.js";
+import { CoordinateSystem } from "@bicpema/lib/components/coordinate-system.js";
 import { state } from "./state.js";
 import { computeDecayFraction, computeRemainingCount } from "./physics.js";
 import {

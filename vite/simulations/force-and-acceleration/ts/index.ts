@@ -1,7 +1,7 @@
 import p5 from "p5";
-import { hideLoadingSpinner } from "../../../ts/bicpema-loading-spinner.js";
+import { hideLoadingSpinner } from "@bicpema/lib/bicpema-loading-spinner.js";
 import "../../../css/tailwind.css";
-import { BicpemaCanvasController } from "../../../ts/bicpema-canvas-controller.js";
+import { BicpemaCanvasController } from "@bicpema/lib/bicpema-canvas-controller.js";
 import { state } from "./state.js";
 import {
   FPS,
@@ -21,7 +21,7 @@ import {
   FORCE_ARROW_COLOR,
   DRAG_HINT_COLOR
 } from "./constants.js";
-import { drawInfoPanel as drawInfoPanelComponent } from "../../../ts/components/info-panel.js";
+import { drawInfoPanel as drawInfoPanelComponent } from "@bicpema/lib/components/info-panel.js";
 
 /** キャンバスの論理幅 */
 const W = CANVAS_WIDTH;

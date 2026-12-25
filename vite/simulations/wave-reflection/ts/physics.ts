@@ -1,7 +1,7 @@
 import {
   computeSineWave,
   computeWaveFrontDistance
-} from "../../../ts/physics/waves.js";
+} from "@bicpema/lib/physics/waves.js";
 
 /**
  * 入射波の変位を計算する。 y = A sin(kx - ωt)

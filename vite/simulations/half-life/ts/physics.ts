@@ -1,4 +1,4 @@
 export {
   computeDecayFraction,
   computeRemainingCount
-} from "../../../ts/physics/nuclear.js";
+} from "@bicpema/lib/physics/nuclear.js";

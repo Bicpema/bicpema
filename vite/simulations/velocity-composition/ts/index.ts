@@ -1,8 +1,8 @@
 import p5 from "p5";
-import { hideLoadingSpinner } from "../../../ts/bicpema-loading-spinner.js";
+import { hideLoadingSpinner } from "@bicpema/lib/bicpema-loading-spinner.js";
 import "../../../css/tailwind.css";
 import { state } from "./state.js";
-import { BicpemaCanvasController } from "../../../ts/bicpema-canvas-controller.js";
+import { BicpemaCanvasController } from "@bicpema/lib/bicpema-canvas-controller.js";
 import { elCreate, initValue } from "./init.js";
 import { drawScene, drawInfoPanel } from "./logic.js";
 import { FPS, V_W } from "./constants.js";

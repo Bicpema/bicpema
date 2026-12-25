@@ -1,4 +1,4 @@
-import { drawWebglText } from "../../../ts/webgl-text.js";
+import { drawWebglText } from "@bicpema/lib/webgl-text.js";
 import {
   GRAVITY,
   DEFAULT_INITIAL_HEIGHT,

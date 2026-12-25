@@ -4,9 +4,9 @@ import { state } from "./state.js";
 import { Cart } from "./class.js";
 import { onMassChange, onReset, onClearMax } from "./element-function.js";
 import { INITIAL_CART_X } from "./constants.js";
-import { initModal } from "../../../ts/bicpema-modal-controller.js";
-import { bindResetControl } from "../../../ts/bicpema-controls-controller.js";
-import type { BicpemaCanvasController } from "../../../ts/bicpema-canvas-controller.js";
+import { initModal } from "@bicpema/lib/bicpema-modal-controller.js";
+import { bindResetControl } from "@bicpema/lib/bicpema-controls-controller.js";
+import type { BicpemaCanvasController } from "@bicpema/lib/bicpema-canvas-controller.js";
 
 export const FPS = 60;
 

@@ -1,1 +1,1 @@
-export { computeDragFreeFall } from "../../../ts/physics/mechanics.js";
+export { computeDragFreeFall } from "@bicpema/lib/physics/mechanics.js";

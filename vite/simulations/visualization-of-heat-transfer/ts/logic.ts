@@ -9,9 +9,9 @@ import {
   MOLECULE_JITTER_SCALE,
   MOLECULE_JITTER_MAX
 } from "./constants.js";
-import { CoordinateSystem } from "../../../ts/components/coordinate-system.js";
-import { drawPolyline } from "../../../ts/components/plot-area.js";
-import { getCheckedRadioValue } from "../../../ts/bicpema-dom.js";
+import { CoordinateSystem } from "@bicpema/lib/components/coordinate-system.js";
+import { drawPolyline } from "@bicpema/lib/components/plot-area.js";
+import { getCheckedRadioValue } from "@bicpema/lib/bicpema-dom.js";
 
 // 仮想キャンバス寸法: p.scale(p.width / 1000) 適用後の 1000×562 論理ピクセル空間
 // 左側ブロック (接触前)

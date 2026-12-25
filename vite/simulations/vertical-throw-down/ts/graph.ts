@@ -2,7 +2,7 @@ import { state } from "./state.js";
 import {
   ChartLine,
   type ChartLineAxis
-} from "../../../ts/components/chart-line.js";
+} from "@bicpema/lib/components/chart-line.js";
 
 /** 速度データの表示色 */
 const VELOCITY_COLOR = "rgb(220, 60, 60)";

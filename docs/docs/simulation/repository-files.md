@@ -67,7 +67,7 @@ Vite のビルド設定と Vitest の設定（`test` キー）をまとめたフ
 - ルートディレクトリ: `./vite`
 - 出力先: `static/vite`
 - ベースパス: `/vite`
-- `vite/simulations/` と `vite/ts/` は静的ファイルとしてコピーされます
+- 共通部品は `@bicpema/lib` パッケージ（[bicpema-lib](https://github.com/Bicpema/bicpema-lib)）から読み込みます
 - Vitest の基準ディレクトリ（`test.root`）はリポジトリ直下で、`test/**/*.{test,spec}.{js,mjs}` を対象とし `test/e2e/` を除外します
 
 ### `config/_default/hugo.toml`

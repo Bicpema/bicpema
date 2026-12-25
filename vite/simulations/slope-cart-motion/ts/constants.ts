@@ -1,6 +1,6 @@
 // constants.js はマジックナンバーを排除するための名前付き定数を管理するファイルです。
 
-import { GRAVITY_ACCELERATION } from "../../../ts/physics/constants.js";
+import { GRAVITY_ACCELERATION } from "@bicpema/lib/physics/constants.js";
 
 /** 重力加速度 (m/s²) */
 export const GRAVITY = GRAVITY_ACCELERATION;

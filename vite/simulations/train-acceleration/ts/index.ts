@@ -2,8 +2,8 @@
 
 import p5 from "p5";
 import "../../../css/tailwind.css";
-import { BicpemaCanvasController } from "../../../ts/bicpema-canvas-controller.js";
-import { hideLoadingSpinner } from "../../../ts/bicpema-loading-spinner.js";
+import { BicpemaCanvasController } from "@bicpema/lib/bicpema-canvas-controller.js";
+import { hideLoadingSpinner } from "@bicpema/lib/bicpema-loading-spinner.js";
 import { settingInit, elementSelectInit } from "./init.js";
 import { state } from "./state.js";
 import { updateGraph } from "./graph.js";

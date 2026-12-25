@@ -12,14 +12,14 @@ import { join } from "node:path";
 //   （<bicpema-*>タグ）を使わずに手書きでコピーしていないか（#621・#747の再発防止）
 // - Bootstrap IconsのSVGアイコンを<bicpema-icon>を使わずにべた書きしていないか（#748の再発防止）
 // - BicpemaCanvasControllerを利用している場合、シミュレーション固有の
-//   複製ファイルではなく共通の vite/ts/bicpema-canvas-controller.js を
+//   複製ファイルではなく共通の @bicpema/lib/bicpema-canvas-controller.js を
 //   参照しているか（#79の再発防止）
 // Bootstrap IconsのSVGは class="bi bi-<name>" を持つ
 const INLINE_ICON_PATTERN = /<svg\b[^>]*\bclass="(?:[^"]*\s)?bi(?:\s[^"]*)?"/;
 const CANVAS_CONTROLLER_IMPORT_PATTERN =
   /from\s+(["'])([^"']*bicpema-canvas-controller\.js)\1/;
 const CANONICAL_CANVAS_CONTROLLER_IMPORT_PATH =
-  "../../../ts/bicpema-canvas-controller.js";
+  "@bicpema/lib/bicpema-canvas-controller.js";
 // 設定ボタンのフック用クラス（.settings-modal-open）・見た目用クラス（.btn-settings-modal-open）
 const INLINE_SETTINGS_BUTTON_PATTERN =
   /class="(?:[^"]*\s)?(?:btn-)?settings-modal-open(?:\s[^"]*)?"/;

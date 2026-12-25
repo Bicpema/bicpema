@@ -10,7 +10,7 @@ import {
 import {
   ChartLine,
   type ChartLineAxis
-} from "../../../ts/components/chart-line.js";
+} from "@bicpema/lib/components/chart-line.js";
 
 const timeAxis: ChartLineAxis = {
   id: "x",

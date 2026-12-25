@@ -12,7 +12,7 @@
   >
     <!--
       <bicpema-*> タグはビルド時に共通UIパーツのマークアップへ展開されます
-      （vite/_build/bicpemaComponents.js）。DOM構造やスタイルを直接書かず、タグを利用してください。
+      （@bicpema/lib のViteプラグイン）。DOM構造やスタイルを直接書かず、タグを利用してください。
     -->
     <bicpema-nav-bar></bicpema-nav-bar>
 
@@ -28,7 +28,7 @@
 
       <!--
         左下の再生操作エリア（必要に応じてコメントアウトを外して利用してください）。
-        ts/init.tsで vite/ts/bicpema-controls-controller.js の
+        ts/init.tsで @bicpema/lib/bicpema-controls-controller.js の
         bindToggleControls()（開始/一時停止トグル）または
         bindStartStopControls()（開始・停止ボタンが別々のパターン）を使って
         イベント登録とaria-labelの付与を行ってください。

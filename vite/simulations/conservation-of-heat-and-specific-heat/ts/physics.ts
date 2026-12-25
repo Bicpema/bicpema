@@ -1,4 +1,4 @@
-import { computeEquilibriumTemperature as computeSharedEquilibriumTemperature } from "../../../ts/physics/thermodynamics.js";
+import { computeEquilibriumTemperature as computeSharedEquilibriumTemperature } from "@bicpema/lib/physics/thermodynamics.js";
 
 /**
  * 高温物体と低温物体を接触させたときの熱平衡温度を、熱量の保存から計算する。

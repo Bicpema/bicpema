@@ -1,12 +1,12 @@
 import {
   drawInfoPanel as drawInfoPanelComponent,
   INFO_PANEL_STYLE
-} from "../../../ts/components/info-panel.js";
-import { drawDashedLine } from "../../../ts/components/dashed-line.js";
-import { drawArrowWithLabel } from "../../../ts/components/arrow.js";
-import { drawAxes } from "../../../ts/components/axes.js";
-import { drawGrid } from "../../../ts/components/grid.js";
-import { CoordinateSystem } from "../../../ts/components/coordinate-system.js";
+} from "@bicpema/lib/components/info-panel.js";
+import { drawDashedLine } from "@bicpema/lib/components/dashed-line.js";
+import { drawArrowWithLabel } from "@bicpema/lib/components/arrow.js";
+import { drawAxes } from "@bicpema/lib/components/axes.js";
+import { drawGrid } from "@bicpema/lib/components/grid.js";
+import { CoordinateSystem } from "@bicpema/lib/components/coordinate-system.js";
 import { state } from "./state.js";
 import {
   V_W,

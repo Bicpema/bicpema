@@ -32,6 +32,8 @@ export function updateVelocity(p, state) {
 
 設計の考え方の詳細は [p5js-simulation-testing スキル](https://github.com/Bicpema/bicpema/blob/main/.claude/skills/p5js-simulation-testing/SKILL.md) を参照してください。
 
+共通部品（`@bicpema/lib`）のテストは [bicpema-lib](https://github.com/Bicpema/bicpema-lib) で管理します。
+
 ## テストの実行
 
 ```bash

@@ -1,6 +1,6 @@
 import { state } from "./state.js";
 import { WAVE_ORIGIN_X } from "./constants.js";
-import { bindToggleControls } from "../../../ts/bicpema-controls-controller.js";
+import { bindToggleControls } from "@bicpema/lib/bicpema-controls-controller.js";
 
 /**
  * 波長から波数を設定する。

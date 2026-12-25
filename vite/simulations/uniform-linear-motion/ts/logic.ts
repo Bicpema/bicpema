@@ -12,8 +12,8 @@ import {
   YELLOW_CAR_COLOR,
   RED_CAR_COLOR
 } from "./constants.js";
-import { createLazyImporter } from "../../../ts/bicpema-lazy-import.js";
-import { getCanvasElement } from "../../../ts/bicpema-dom.js";
+import { createLazyImporter } from "@bicpema/lib/bicpema-lazy-import.js";
+import { getCanvasElement } from "@bicpema/lib/bicpema-dom.js";
 
 const loadChart = createLazyImporter(() =>
   import("chart.js/auto").then((module) => module.default)

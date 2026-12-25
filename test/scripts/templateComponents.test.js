@@ -9,9 +9,9 @@ const indexTs = readFileSync(
 
 describe("シミュレーションのひな形（ts/index.ts）", () => {
   it.each([
-    "../../../ts/components/arrow.js",
-    "../../../ts/components/dashed-line.js",
-    "../../../ts/components/component-group.js"
+    "@bicpema/lib/components/arrow.js",
+    "@bicpema/lib/components/dashed-line.js",
+    "@bicpema/lib/components/component-group.js"
   ])("共通コンポーネント（%s）をimportしている", (path) => {
     expect(indexTs).toContain(`from "${path}"`);
   });

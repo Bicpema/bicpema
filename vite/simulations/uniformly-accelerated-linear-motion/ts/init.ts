@@ -3,8 +3,8 @@ import { Car } from "./car.js";
 import { MotionGraph } from "./graph.js";
 import { FPS, DEFAULT_TEXT_SIZE } from "./constants.js";
 import { onReset, onPlayPause } from "./element-function.js";
-import { initModal } from "../../../ts/bicpema-modal-controller.js";
-import { bindToggleControls } from "../../../ts/bicpema-controls-controller.js";
+import { initModal } from "@bicpema/lib/bicpema-modal-controller.js";
+import { bindToggleControls } from "@bicpema/lib/bicpema-controls-controller.js";
 
 /**
  * DOM要素をstateに格納し、イベントリスナーを設定する

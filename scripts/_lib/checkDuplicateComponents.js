@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
-// 共通コンポーネント（vite/ts/components/）と同種の関数名。
+// 共通コンポーネント（@bicpema/lib の components/）と同種の関数名。
 // シミュレーション内でこれらの名前の関数を独自に定義していれば重複とみなす。
 export const COMPONENT_FUNCTION_NAMES = [
   "drawArrow",

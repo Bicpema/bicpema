@@ -18,7 +18,7 @@ import {
   GRAVITY_MAX
 } from "./state.js";
 import { Material } from "./class.js";
-import { bindStartStopControls } from "../../../ts/bicpema-controls-controller.js";
+import { bindStartStopControls } from "@bicpema/lib/bicpema-controls-controller.js";
 
 /**
  * 操作パネルの高さを求める。

@@ -4,8 +4,8 @@ import { state } from "./state.js";
 import { CART_START_X } from "./logic.js";
 import { FPS } from "./constants.js";
 import { onReset, onPlayPause } from "./element-function.js";
-import { initModal } from "../../../ts/bicpema-modal-controller.js";
-import { bindToggleControls } from "../../../ts/bicpema-controls-controller.js";
+import { initModal } from "@bicpema/lib/bicpema-modal-controller.js";
+import { bindToggleControls } from "@bicpema/lib/bicpema-controls-controller.js";
 
 /**
  * UI要素の生成とイベントリスナーの設定を担当する関数。

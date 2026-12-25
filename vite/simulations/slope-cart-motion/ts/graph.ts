@@ -11,7 +11,7 @@ import {
   ChartLine,
   type ChartLineAxis,
   type ChartPoint
-} from "../../../ts/components/chart-line.js";
+} from "@bicpema/lib/components/chart-line.js";
 
 /** 理論直線の色 */
 const THEORETICAL_COLOR = "rgba(100, 160, 255, 0.6)";

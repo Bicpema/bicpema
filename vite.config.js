@@ -3,7 +3,8 @@ import { globSync } from "tinyglobby";
 import { configDefaults, defineConfig } from "vitest/config";
 import tailwindcss from "@tailwindcss/vite";
 import { getHtmlInputsRecursively } from "./vite/_build/getHtmlInputsRecursively.js";
-import { bicpemaComponentsPlugin } from "./vite/_build/bicpemaComponents.js";
+import { bicpemaComponentsPlugin } from "@bicpema/lib/vite-plugin";
+import { resolveNavBackHref } from "./vite/_build/resolveNavBackHref.js";
 
 const root = resolve(import.meta.dirname, "vite");
 const outDir = resolve(import.meta.dirname, "static/vite");
@@ -32,7 +33,7 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
     // index.htmlの<bicpema-*>タグを共通UIパーツのマークアップに展開する
-    bicpemaComponentsPlugin(),
+    bicpemaComponentsPlugin({ resolveBackHref: resolveNavBackHref }),
     // vite-ignoreをしているファイルに差分があった際も再ビルドする
     // https://stackoverflow.com/questions/63373804/rollup-watch-include-directory/63548394
     {

@@ -3,9 +3,9 @@
 import { state } from "./state.js";
 import { Molecule } from "./class.js";
 import { onResetButtonClick, onQRadioChange } from "./element-function.js";
-import { initModal } from "../../../ts/bicpema-modal-controller.js";
-import { bindResetControl } from "../../../ts/bicpema-controls-controller.js";
-import { setCheckedRadioByValue } from "../../../ts/bicpema-dom.js";
+import { initModal } from "@bicpema/lib/bicpema-modal-controller.js";
+import { bindResetControl } from "@bicpema/lib/bicpema-controls-controller.js";
+import { setCheckedRadioByValue } from "@bicpema/lib/bicpema-dom.js";
 import {
   PISTON_INIT_X,
   CYL_LEFT,

@@ -1,7 +1,7 @@
 // init.jsは初期処理専用のファイルです。
 
 import { state } from "./state.js";
-import { GRAVITY_ACCELERATION } from "../../../ts/physics/constants.js";
+import { GRAVITY_ACCELERATION } from "@bicpema/lib/physics/constants.js";
 
 /** ヘッダーの高さ[px] */
 export const NAV_HEIGHT = 60;
