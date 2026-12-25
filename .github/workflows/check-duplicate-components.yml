@@ -5,7 +5,7 @@ name: 共通コンポーネントの重複定義チェック
   pull_request:
     paths:
       - "vite/simulations/**"
-      - "vite/ts/components/**"
+      - "package-lock.json"
       - "scripts/check-duplicate-components.js"
       - "scripts/duplicate-components-allowlist.json"
       - "scripts/_lib/checkDuplicateComponents.js"
@@ -16,7 +16,7 @@ name: 共通コンポーネントの重複定義チェック
       - main
     paths:
       - "vite/simulations/**"
-      - "vite/ts/components/**"
+      - "package-lock.json"
       - "scripts/check-duplicate-components.js"
       - "scripts/duplicate-components-allowlist.json"
       - "scripts/_lib/checkDuplicateComponents.js"

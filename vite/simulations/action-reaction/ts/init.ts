@@ -1,8 +1,8 @@
 // init.ts は初期処理専用のファイルです。
 
 import type p5 from "p5";
-import { initModal } from "../../../ts/bicpema-modal-controller.js";
-import { bindToggleControls } from "../../../ts/bicpema-controls-controller.js";
+import { initModal } from "@bicpema/lib/bicpema-modal-controller.js";
+import { bindToggleControls } from "@bicpema/lib/bicpema-controls-controller.js";
 import { BALANCE_COLOR, FPS, REACTION_COLOR } from "./constants.js";
 import {
   onDisplayChange,

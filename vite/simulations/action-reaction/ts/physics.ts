@@ -1,6 +1,6 @@
 // physics.ts は力の計算を描画から分離した純関数群です（p5.js・DOMに依存しません）。
 
-import { GRAVITY_ACCELERATION } from "../../../ts/physics/constants.js";
+import { GRAVITY_ACCELERATION } from "@bicpema/lib/physics/constants.js";
 
 /** 積める本の最大冊数 */
 export const MAX_BOOKS = 5;

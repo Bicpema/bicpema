@@ -1,4 +1,4 @@
-import { computeSineWave } from "../../../ts/physics/waves.js";
+import { computeSineWave } from "@bicpema/lib/physics/waves.js";
 
 /**
  * 右向きに進む正弦波の変位を計算する。 y = A sin(kx - ωt)

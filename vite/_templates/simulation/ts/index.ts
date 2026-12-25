@@ -2,11 +2,11 @@
 
 import p5 from "p5";
 import "../../../css/tailwind.css";
-import { BicpemaCanvasController } from "../../../ts/bicpema-canvas-controller.js";
-import { hideLoadingSpinner } from "../../../ts/bicpema-loading-spinner.js";
-import { Arrow, drawArrowWithLabel } from "../../../ts/components/arrow.js";
-import { ComponentGroup } from "../../../ts/components/component-group.js";
-import { drawDashedLine } from "../../../ts/components/dashed-line.js";
+import { BicpemaCanvasController } from "@bicpema/lib/bicpema-canvas-controller.js";
+import { hideLoadingSpinner } from "@bicpema/lib/bicpema-loading-spinner.js";
+import { Arrow, drawArrowWithLabel } from "@bicpema/lib/components/arrow.js";
+import { ComponentGroup } from "@bicpema/lib/components/component-group.js";
+import { drawDashedLine } from "@bicpema/lib/components/dashed-line.js";
 import {
   settingInit,
   elementSelectInit,
@@ -22,7 +22,7 @@ const sketch = (p: p5) => {
   const canvasController = new BicpemaCanvasController();
   let isFirstDraw = true;
 
-  // 共通コンポーネント（vite/ts/components/）の使用例です。
+  // 共通コンポーネント（@bicpema/lib の components/）の使用例です。
   // 実装時にはこのサンプル（demoArrow と draw() 内の「共通コンポーネントの使用例」ブロック）を削除してください。
   const demoArrow = new Arrow();
   // 複数の部品は ComponentGroup にまとめる。引数は「一時停止中か」を返す関数で、

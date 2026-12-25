@@ -1,7 +1,7 @@
 import { state } from "./state.js";
 import { FPS, LABEL_FONT_SIZE } from "./constants.js";
 import { onSlopeAngleChange, onMassChange } from "./element-function.js";
-import { initModal } from "../../../ts/bicpema-modal-controller.js";
+import { initModal } from "@bicpema/lib/bicpema-modal-controller.js";
 
 /**
  * DOM要素を選択してstateに格納し、イベントリスナーを設定する。

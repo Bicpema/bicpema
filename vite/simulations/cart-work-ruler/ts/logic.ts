@@ -1,7 +1,7 @@
 // logic.jsはシミュレーションの描画処理と物理更新専用のファイルです。
 
 import type p5 from "p5";
-import { drawArrow as drawSharedArrow } from "../../../ts/components/arrow.js";
+import { drawArrow as drawSharedArrow } from "@bicpema/lib/components/arrow.js";
 import { state } from "./state.js";
 import {
   FPS,

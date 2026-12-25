@@ -2,7 +2,7 @@
 
 import { state } from "./state.js";
 import type { SlopeCart } from "./slope-cart.js";
-import { drawInfoPanel as drawInfoPanelComponent } from "../../../ts/components/info-panel.js";
+import { drawInfoPanel as drawInfoPanelComponent } from "@bicpema/lib/components/info-panel.js";
 
 // ============================================================
 // レイアウト定数（仮想座標系: 1000×562）

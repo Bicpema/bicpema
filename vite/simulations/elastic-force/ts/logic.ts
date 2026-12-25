@@ -15,8 +15,8 @@ import {
   GRAPH_X_RANGE
 } from "./state.js";
 import { HOOKE_LINE_COLOR } from "./constants.js";
-import { CoordinateSystem } from "../../../ts/components/coordinate-system.js";
-import { drawPlotArea } from "../../../ts/components/plot-area.js";
+import { CoordinateSystem } from "@bicpema/lib/components/coordinate-system.js";
+import { drawPlotArea } from "@bicpema/lib/components/plot-area.js";
 
 /**
  * 壁（地面画像を90°回転）を描画する

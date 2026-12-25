@@ -1,9 +1,9 @@
 // index.ts はメインのメソッドを呼び出すためのエントリーポイントです。
 
 import p5 from "p5";
-import { hideLoadingSpinner } from "../../../ts/bicpema-loading-spinner.js";
+import { hideLoadingSpinner } from "@bicpema/lib/bicpema-loading-spinner.js";
 import "../../../css/tailwind.css";
-import { BicpemaCanvasController } from "../../../ts/bicpema-canvas-controller.js";
+import { BicpemaCanvasController } from "@bicpema/lib/bicpema-canvas-controller.js";
 import { state } from "./state.js";
 import { settingInit, elementSelectInit, valueInit } from "./init.js";
 import { drawSimulation } from "./logic.js";

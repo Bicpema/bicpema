@@ -5,7 +5,7 @@ import {
   initModal,
   initOffcanvas,
   initTabs
-} from "../../../ts/bicpema-modal-controller.js";
+} from "@bicpema/lib/bicpema-modal-controller.js";
 import { state } from "./state.js";
 import {
   onScreenshotClick,

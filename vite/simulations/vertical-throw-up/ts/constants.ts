@@ -1,4 +1,4 @@
-import { GRAVITY_ACCELERATION } from "../../../ts/physics/constants.js";
+import { GRAVITY_ACCELERATION } from "@bicpema/lib/physics/constants.js";
 
 /** 重力加速度 (m/s^2) */
 export const GRAVITY = GRAVITY_ACCELERATION;

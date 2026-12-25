@@ -10,7 +10,7 @@ import {
   MARKER_SPACING,
   COLOR
 } from "./constants.js";
-import { drawInfoPanel as drawInfoPanelComponent } from "../../../ts/components/info-panel.js";
+import { drawInfoPanel as drawInfoPanelComponent } from "@bicpema/lib/components/info-panel.js";
 
 /** 地面の高さに依存する、使い回すグラデーション */
 const cache: { vh: number; ground: CanvasGradient | null } = {

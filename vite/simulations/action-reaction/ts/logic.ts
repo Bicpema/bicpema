@@ -1,8 +1,8 @@
 // logic.ts はシミュレーションの描画とアニメーション更新を定義するファイルです。力の計算は physics.ts にあります。
 
 import type p5 from "p5";
-import { drawArrow } from "../../../ts/components/arrow.js";
-import { drawDashedLine } from "../../../ts/components/dashed-line.js";
+import { drawArrow } from "@bicpema/lib/components/arrow.js";
+import { drawDashedLine } from "@bicpema/lib/components/dashed-line.js";
 import {
   ANIMATION_EPSILON,
   ANIMATION_TIME_CONSTANT,

@@ -1,7 +1,7 @@
 import {
   computeParallelSpringConstant,
   computeSeriesSpringConstant
-} from "../../../ts/physics/mechanics.js";
+} from "@bicpema/lib/physics/mechanics.js";
 
 /**
  * ばねの組み合わせ方（直列・並列）に応じた合成ばね定数を計算する。

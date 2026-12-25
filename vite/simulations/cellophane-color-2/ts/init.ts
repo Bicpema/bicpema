@@ -1,6 +1,6 @@
 // init.jsは初期処理専用のファイルです。
 
-import { initModal } from "../../../ts/bicpema-modal-controller.js";
+import { initModal } from "@bicpema/lib/bicpema-modal-controller.js";
 import { state, type RadioElement } from "./state.js";
 import {
   cellophaneAddButtonFunction,

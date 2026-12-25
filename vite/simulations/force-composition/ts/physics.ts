@@ -1,4 +1,4 @@
-import { composeForces as sharedComposeForces } from "../../../ts/physics/mechanics.js";
+import { composeForces as sharedComposeForces } from "@bicpema/lib/physics/mechanics.js";
 
 /**
  * 2つの力ベクトルの合力を計算する（力の合成）。

@@ -1,6 +1,6 @@
 // constants.ts は本シミュレーション内で共有する定数を管理するファイルです。
 
-import { GRAVITY_ACCELERATION } from "../../../ts/physics/constants.js";
+import { GRAVITY_ACCELERATION } from "@bicpema/lib/physics/constants.js";
 
 /** 振り子（おもり）の個数 */
 export const BALL_COUNT = 100;

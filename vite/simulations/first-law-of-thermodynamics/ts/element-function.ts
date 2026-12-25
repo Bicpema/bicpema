@@ -6,7 +6,7 @@ import { PISTON_INIT_X, DT_UNIT, DV_UNIT } from "./constants.js";
 import {
   getCheckedRadioValue,
   setCheckedRadioByValue
-} from "../../../ts/bicpema-dom.js";
+} from "@bicpema/lib/bicpema-dom.js";
 
 /**
  * リセットボタンがクリックされたときの処理。

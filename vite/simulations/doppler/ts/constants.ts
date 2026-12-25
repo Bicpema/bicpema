@@ -1,5 +1,5 @@
 // constants.ts は本シミュレーション内で共有する定数を管理するファイルです。
-import { SOUND_SPEED_IN_AIR } from "../../../ts/physics/constants.js";
+import { SOUND_SPEED_IN_AIR } from "@bicpema/lib/physics/constants.js";
 
 /** フレームレート */
 export const FPS = 60;

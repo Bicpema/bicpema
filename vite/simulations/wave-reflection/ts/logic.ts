@@ -1,5 +1,5 @@
-import { drawGrid } from "../../../ts/components/grid.js";
-import { CoordinateSystem } from "../../../ts/components/coordinate-system.js";
+import { drawGrid } from "@bicpema/lib/components/grid.js";
+import { CoordinateSystem } from "@bicpema/lib/components/coordinate-system.js";
 import { state } from "./state.js";
 import {
   computeIncidentDisplacement,

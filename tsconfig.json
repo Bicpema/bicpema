@@ -14,7 +14,6 @@
   "include": [
     "vite/types/**/*.ts",
     "vite/_build/**/*.js",
-    "vite/ts/**/*.ts",
     "vite/simulations/**/*.ts",
     "vite/_templates/**/*.ts",
     "test/**/*.js",

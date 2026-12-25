@@ -3,8 +3,8 @@
 import type { ChartConfiguration, ChartOptions } from "chart.js";
 import { state } from "./state.js";
 import { computePhaseRetardation } from "./physics.js";
-import { createLazyImporter } from "../../../ts/bicpema-lazy-import.js";
-import { getCanvasElement } from "../../../ts/bicpema-dom.js";
+import { createLazyImporter } from "@bicpema/lib/bicpema-lazy-import.js";
+import { getCanvasElement } from "@bicpema/lib/bicpema-dom.js";
 import {
   FPS,
   WAVELENGTH_MIN,

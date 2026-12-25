@@ -5,8 +5,8 @@ import {
   onMassAChange,
   onMassBChange
 } from "./element-function.js";
-import { initModal } from "../../../ts/bicpema-modal-controller.js";
-import type { BicpemaCanvasController } from "../../../ts/bicpema-canvas-controller.js";
+import { initModal } from "@bicpema/lib/bicpema-modal-controller.js";
+import type { BicpemaCanvasController } from "@bicpema/lib/bicpema-canvas-controller.js";
 
 export const FPS = 60;
 

@@ -1,6 +1,6 @@
-import { drawArrow } from "../../../ts/components/arrow.js";
-import { drawAxes } from "../../../ts/components/axes.js";
-import { CoordinateSystem } from "../../../ts/components/coordinate-system.js";
+import { drawArrow } from "@bicpema/lib/components/arrow.js";
+import { drawAxes } from "@bicpema/lib/components/axes.js";
+import { CoordinateSystem } from "@bicpema/lib/components/coordinate-system.js";
 import { state } from "./state.js";
 import { computeWaveDisplacement, computeArrivalTime } from "./physics.js";
 import {

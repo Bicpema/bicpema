@@ -2,8 +2,8 @@
 
 import p5 from "p5";
 import { state, FPS } from "./state.js";
-import { createLazyImporter } from "../../../ts/bicpema-lazy-import.js";
-import { getCanvasElement } from "../../../ts/bicpema-dom.js";
+import { createLazyImporter } from "@bicpema/lib/bicpema-lazy-import.js";
+import { getCanvasElement } from "@bicpema/lib/bicpema-dom.js";
 
 const loadChart = createLazyImporter(() =>
   import("chart.js/auto").then((module) => module.default)

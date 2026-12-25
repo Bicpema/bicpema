@@ -4,7 +4,7 @@ import {
   SPECIFIC_HEAT_IRON,
   SPECIFIC_HEAT_SILVER,
   SPECIFIC_HEAT_WATER
-} from "../../../ts/physics/constants.js";
+} from "@bicpema/lib/physics/constants.js";
 
 export const state = {
   // 初期温度 [K]

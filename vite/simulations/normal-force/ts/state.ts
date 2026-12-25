@@ -1,7 +1,7 @@
 // state.js はシミュレーションの共有可変状態を管理するファイルです。
 
 import type { Material } from "./class.js";
-import { GRAVITY_ACCELERATION } from "../../../ts/physics/constants.js";
+import { GRAVITY_ACCELERATION } from "@bicpema/lib/physics/constants.js";
 
 /** ナビゲーションバーの高さ(px) */
 export const NAV_HEIGHT = 60;

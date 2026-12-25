@@ -1,4 +1,4 @@
-// vite/simulations/ 配下で、共通コンポーネント（vite/ts/components/）と同種の
+// vite/simulations/ 配下で、共通コンポーネント（@bicpema/lib の components/）と同種の
 // 関数（drawArrow / drawDashedLine など）が独自に定義されていないかを検査する。
 // 未移行の既存分は scripts/duplicate-components-allowlist.json で管理する。
 //
@@ -35,7 +35,9 @@ if (result.violations.length > 0) {
   for (const entry of result.violations) {
     console.error(`  ${entry}`);
   }
-  console.error("vite/ts/components/ の共通コンポーネントを利用してください。");
+  console.error(
+    "@bicpema/lib の components/ の共通コンポーネントを利用してください。"
+  );
 }
 
 if (result.staleAllowlist.length > 0) {

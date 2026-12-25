@@ -2,7 +2,7 @@
 
 import { state } from "./state.js";
 import { Cellophane } from "./class.js";
-import { createLazyImporter } from "../../../ts/bicpema-lazy-import.js";
+import { createLazyImporter } from "@bicpema/lib/bicpema-lazy-import.js";
 
 const loadScreenshot = createLazyImporter(() => import("modern-screenshot"));
 

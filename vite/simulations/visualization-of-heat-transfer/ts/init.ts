@@ -1,5 +1,5 @@
 import { state } from "./state.js";
-import { BicpemaCanvasController } from "../../../ts/bicpema-canvas-controller.js";
+import { BicpemaCanvasController } from "@bicpema/lib/bicpema-canvas-controller.js";
 
 export const canvasController = new BicpemaCanvasController();
 

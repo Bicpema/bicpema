@@ -7,11 +7,10 @@
 ```text
 vite/
 ├── _build/
-│   └── getHtmlInputsRecursively.js  # ビルド用ユーティリティ
+│   ├── getHtmlInputsRecursively.js  # ビルド用ユーティリティ
+│   └── resolveNavBackHref.js        # 戻るボタンの遷移先の決定
 ├── css/
-│   └── (共通 CSS ファイル)
-├── ts/
-│   └── (共通 TypeScript モジュール。bicpema-canvas-controller.ts など)
+│   └── tailwind.css                 # @bicpema/lib の共通スタイルを読み込む
 ├── types/
 │   └── assets.d.ts                  # アセット読み込み用の型定義
 └── simulations/
@@ -29,9 +28,15 @@ vite/
 
 ## 共通ファイルの説明
 
+共通の描画部品・UI部品・物理計算・Viteプラグインは、[bicpema-lib](https://github.com/Bicpema/bicpema-lib)（パッケージ名 `@bicpema/lib`）で管理しています。
+
 ### `vite/_build/getHtmlInputsRecursively.js`
 
 `vite/simulations/` 以下の `index.html` を再帰的に収集し、Vite の `rollupOptions.input` に渡すユーティリティ関数です。
+
+### `vite/_build/resolveNavBackHref.js`
+
+シミュレーションへリンクしている解説記事から、ナビバーの戻るボタンの遷移先を決める関数です。`@bicpema/lib` のViteプラグインに渡します。
 
 ## シミュレーション内のファイル説明
 
@@ -101,7 +106,7 @@ export const state = {
 Bootstrap コンポーネント（スライダー・ボタン等）のイベントハンドラーを定義します。  
 `setup()` 内で `initElements(p)` を呼び出して登録します。
 
-### `vite/ts/bicpema-canvas-controller.ts`
+### `@bicpema/lib/bicpema-canvas-controller.js`
 
 キャンバスのサイズ制御を担当するクラスです。
 
@@ -110,7 +115,7 @@ Bootstrap コンポーネント（スライダー・ボタン等）のイベン�
 - オプションの一覧は[シミュレーションの実装方法](./index.md#実装パターン)を参照
 
 ```js title="BicpemaCanvasController の使い方"
-import { BicpemaCanvasController } from "../../../ts/bicpema-canvas-controller.js";
+import { BicpemaCanvasController } from "@bicpema/lib/bicpema-canvas-controller.js";
 
 const controller = new BicpemaCanvasController({ fixedAspectRatio: true });
 

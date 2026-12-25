@@ -1,7 +1,7 @@
 // index.jsはメインのメソッドを呼び出すためのエントリーポイントです。
 
 import p5 from "p5";
-import { hideLoadingSpinner } from "../../../ts/bicpema-loading-spinner.js";
+import { hideLoadingSpinner } from "@bicpema/lib/bicpema-loading-spinner.js";
 import "../../../css/tailwind.css";
 import { state } from "./state.js";
 import {
@@ -17,7 +17,7 @@ import {
   onResetButtonClick
 } from "./element-function.js";
 import { resetSimulationState, updateLayout, drawSimulation } from "./logic.js";
-import { bindStartStopControls } from "../../../ts/bicpema-controls-controller.js";
+import { bindStartStopControls } from "@bicpema/lib/bicpema-controls-controller.js";
 
 /**
  * シミュレーションのスケッチを定義する。

@@ -1,6 +1,6 @@
 // logic.js はシミュレーションの描画ロジックと物理計算を管理するファイルです。
 
-import { drawArrow } from "../../../ts/components/arrow.js";
+import { drawArrow } from "@bicpema/lib/components/arrow.js";
 import {
   state,
   V_W,

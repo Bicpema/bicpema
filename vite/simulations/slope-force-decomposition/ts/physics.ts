@@ -1,4 +1,4 @@
-import { computeSlopeGravityComponents } from "../../../ts/physics/mechanics.js";
+import { computeSlopeGravityComponents } from "@bicpema/lib/physics/mechanics.js";
 
 /**
  * 斜面上の物体にはたらく重力を、斜面方向・斜面垂直方向に分解する。

@@ -1,9 +1,9 @@
 import p5 from "p5";
-import { hideLoadingSpinner } from "../../../ts/bicpema-loading-spinner.js";
+import { hideLoadingSpinner } from "@bicpema/lib/bicpema-loading-spinner.js";
 import "../../../css/tailwind.css";
 import { state } from "./state.js";
-import { BicpemaCanvasController } from "../../../ts/bicpema-canvas-controller.js";
-import { initModal } from "../../../ts/bicpema-modal-controller.js";
+import { BicpemaCanvasController } from "@bicpema/lib/bicpema-canvas-controller.js";
+import { initModal } from "@bicpema/lib/bicpema-modal-controller.js";
 import { elCreate, initValue } from "./init.js";
 import { drawScene } from "./logic.js";
 import { V_W, ORIGIN_X, ORIGIN_Y, GRID_STEP } from "./constants.js";

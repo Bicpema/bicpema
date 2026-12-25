@@ -12,7 +12,6 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "new:simulation": "node scripts/new-simulation.js",
-    "new:component": "node scripts/new-component.js",
     "verify:runtime": "node scripts/verify-simulation-runtime.js",
     "pretest:e2e": "npm run build",
     "test:e2e": "playwright test",
@@ -47,6 +46,7 @@
     "yaml": "^2.9.1"
   },
   "dependencies": {
+    "@bicpema/lib": "github:Bicpema/bicpema-lib#v0.1.0",
     "chart.js": "^4.6.1",
     "mathjs": "^15.1.1",
     "modern-screenshot": "^4.7.0",

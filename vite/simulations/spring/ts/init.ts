@@ -5,8 +5,8 @@ import { state, FPS } from "./state.js";
 import { Spring } from "./class.js";
 import { initCharts } from "./logic.js";
 import { moveButtonAction, resetButtonAction } from "./element-function.js";
-import { initModal } from "../../../ts/bicpema-modal-controller.js";
-import { bindStartStopControls } from "../../../ts/bicpema-controls-controller.js";
+import { initModal } from "@bicpema/lib/bicpema-modal-controller.js";
+import { bindStartStopControls } from "@bicpema/lib/bicpema-controls-controller.js";
 
 /** ナビゲーションバーの高さ（px）。グラフDOM要素の位置決めに使用する。 */
 const NAV_HEIGHT = 60;

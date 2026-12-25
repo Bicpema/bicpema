@@ -1,4 +1,4 @@
-import { GRAVITY_ACCELERATION } from "../../../ts/physics/constants.js";
+import { GRAVITY_ACCELERATION } from "@bicpema/lib/physics/constants.js";
 
 /** 仮想キャンバス幅 */
 export const V_W = 1000;

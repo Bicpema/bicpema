@@ -1,8 +1,8 @@
-import { drawArrow } from "../../../ts/components/arrow.js";
+import { drawArrow } from "@bicpema/lib/components/arrow.js";
 import {
   drawInfoPanel as drawInfoPanelComponent,
   INFO_PANEL_STYLE
-} from "../../../ts/components/info-panel.js";
+} from "@bicpema/lib/components/info-panel.js";
 import { state } from "./state.js";
 import {
   V_W,

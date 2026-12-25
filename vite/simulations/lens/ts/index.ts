@@ -1,7 +1,7 @@
 import p5 from "p5";
-import { drawDashedLine } from "../../../ts/components/dashed-line.js";
-import { hideLoadingSpinner } from "../../../ts/bicpema-loading-spinner.js";
-import { BicpemaCanvasController } from "../../../ts/bicpema-canvas-controller.js";
+import { drawDashedLine } from "@bicpema/lib/components/dashed-line.js";
+import { hideLoadingSpinner } from "@bicpema/lib/bicpema-loading-spinner.js";
+import { BicpemaCanvasController } from "@bicpema/lib/bicpema-canvas-controller.js";
 import "../../../css/tailwind.css";
 import {
   computeConvexLensImageDistance,
