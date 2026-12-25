@@ -14,7 +14,7 @@ const BALL_MASS = 1;
 const BALL_COLLIDER_RADIUS = 0.005;
 
 /**
- * rapier2dのリボリュートジョイントで支点に固定した単振り子。
+ * rapier2dのロープジョイントで支点につないだ単振り子（紐は伸びず、たるみは許す）。
  * 座標系はy軸下向きで、支点を原点とする（長さの単位はメートル）。
  */
 export class RapierPendulum {
@@ -50,12 +50,9 @@ export class RapierPendulum {
       rapier.ColliderDesc.ball(BALL_COLLIDER_RADIUS).setMass(BALL_MASS),
       this.ball
     );
-    // おもりの局所座標で、支点の方向（振れ角の逆向き）へ長さ分だけ戻した点を接続点にする
+    // ロープジョイント: 支点とおもりの中心の距離を紐の長さ以下に保つ（たるみを許す）
     this.world.createImpulseJoint(
-      rapier.JointData.revolute(
-        { x: 0, y: 0 },
-        { x: -lengthM * Math.sin(theta0Rad), y: -lengthM * Math.cos(theta0Rad) }
-      ),
+      rapier.JointData.rope(lengthM, { x: 0, y: 0 }, { x: 0, y: 0 }),
       pivot,
       this.ball,
       true
