@@ -588,7 +588,7 @@ tags:
 1. 本リポジトリで参照するタグを更新し、`package.json` と `package-lock.json` をPRにします。
 
     ```bash
-    npm install github:Bicpema/bicpema-lib#vX.Y.Z
+    npm install --save-dev github:Bicpema/bicpema-lib#vX.Y.Z
     ```
 
 タグを作成する前に本リポジトリで動作を確認するには、bicpema-libを同じ階層にcloneして `npm install ../bicpema-lib --no-save` を実行します。
