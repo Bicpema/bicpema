@@ -1,5 +1,5 @@
-// 共通コンポーネントのひな形（vite/ts/components/<name>.ts・test/components/<name>.test.js・
-// stories/<name>.stories.js）を生成する。
+// 共通コンポーネントのひな形（vite/ts/components/<name>.ts・
+// test/components/<name>.test.js）を生成する。
 //
 // 使い方:
 //   npm run new:component
@@ -48,16 +48,12 @@ try {
     "コンポーネント名を半角英小文字・数字およびハイフン（-）区切りで入力してください（例: grid-lines）：",
     (value) => validateComponentName(value, rootDir)
   );
-  const title = await ask(
-    "Storybookに表示する日本語名を入力してください（例: グリッド線）：",
-    (value) => (value === "" ? "日本語名を入力してください。" : null)
-  );
   const kind = await ask(
     `種類を入力してください（${COMPONENT_KINDS.join(" / ")}。状態を持たない描画はfunction、毎フレーム更新する部品はclass）：`,
     validateKind
   );
 
-  const created = createComponent({ rootDir, name, title, kind });
+  const created = createComponent({ rootDir, name, kind });
   console.log("\n以下のファイルを生成しました。");
   for (const path of created) {
     console.log(`  ${relative(rootDir, path)}`);

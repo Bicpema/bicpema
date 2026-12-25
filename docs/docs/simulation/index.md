@@ -146,12 +146,8 @@ const canvasController = new BicpemaCanvasController({
 - **描画状態の規約**: 部品は描画の前後で`stroke`・`strokeWeight`・`fill`・`textSize`・`textAlign`などの描画状態を呼び出し側へ残さないよう、内部で`push()`/`pop()`により閉じます。呼び出し側は、部品の描画後に前の描画状態へ依存せず、必要な`stroke`/`fill`を自分で設定してください（例: 矢印の後にテキストを描く場合は`fill`を明示する）。
 - **関数とクラスの選び方**: 関数は、引数だけで描画が決まり、フレームをまたいで保持すべき状態がない場合に使います。クラスは、座標や色などを保持して更新・再描画する場合に使います。どちらの場合も上記の描画状態の規約に従います。
 - **既存シミュレーションの移行**: 一括移行はせず、修正するタイミングで段階的に移行します。移行済み: `force-decomposition` / `slope-force-decomposition` / `force-composition` / `archimedes-principle` / `three-force-equilibrium` / `velocity-composition` / `tate-yoko-wave`（矢印）。
-- **Storybook**: UI部品の確認用に導入しています（`@storybook/html-vite`）。`npm run storybook` で起動し（`http://localhost:6006`）、`npm run build:storybook` で静的ビルドします。設定は `.storybook/`、storiesはシミュレーションのビルド対象（`vite/`）に混ざらないよう、リポジトリ直下の `stories/` に `*.stories.js` として置きます。
-    - `.storybook/preview.js` で `vite/css/tailwind.css` を読み込み、本番と同じ見た目で確認できます。
-    - `.storybook/main.js` の `viteFinal` で、Viteのroot（`./vite`）をリポジトリ直下に戻し、Tailwindのプラグインを追加しています。
-    - storiesから `?bicpema` 付きでimportしたHTML（例: `import html from "./settings-modal.html?bicpema"`）は、`<bicpema-*>` タグがシミュレーションのビルドと同じ処理で展開されます。
-    - 現在のstoriesは再生・リセットボタン、設定ボタン・設定モーダル、ナビバー、ローディングスピナー、フォーム部品、矢印（`Arrow`）、点線、グリッド、グラフ枠（`drawPlotArea`）です。追加手順は[コンポーネント追加手順](#コンポーネント追加手順)を参照してください。p5を使うstoryは `stories/p5-decorator.js` の `createP5Story()` で作成してください。storyの切り替え（要素の取り外し）時に `p.remove()` で後始末されます。
-    - CIは `.github/workflows/storybook.yml` でパスフィルター付きのビルド検査を行います。
+- **Storybook**: UI部品の確認用のStorybookは、別リポジトリの[Bicpema/bicpema-components](https://github.com/Bicpema/bicpema-components)で管理しています。本リポジトリをgit submoduleとして参照するため、起動方法とstoryの追加方法は同リポジトリのREADMEを参照してください。
+    - 本リポジトリのCIはstoryの破損を検知しません。storiesがimportしている部品（`vite/ts/`・`vite/css/`・`vite/_build/`）の公開名やパスを変更する場合は、bicpema-components側の追従も行ってください。
 
 #### 重複している部品の候補一覧
 
@@ -199,7 +195,7 @@ const canvasController = new BicpemaCanvasController({
 判断は**共通化しない**（現状維持）とします。理由は以下のとおりです。
 
 - 配置・個数・ID・色・ラベルの差異が大きく、タグ化するには属性やスロットが多くなる。差異を属性で吸収すると、手書きのTailwindクラスより読みにくくなる
-- 挙動の共通化は`bicpema-controls-controller.ts`（`bindToggleControls` / `bindStartStopControls`）で済んでおり、`stories/play-controls.stories.js`もこれを使って確認できている。マークアップ側はセレクタで差異を吸収できている
+- 挙動の共通化は`bicpema-controls-controller.ts`（`bindToggleControls` / `bindStartStopControls`）で済んでおり、bicpema-componentsの`stories/play-controls.stories.js`もこれを使って確認できている。マークアップ側はセレクタで差異を吸収できている
 - 見た目を統一する目的なら、タグ化よりも`vite/css/tailwind.css`の`@layer components`にボタンのクラス（例: `.btn-play`・`.btn-reset`）を追加するほうが、既存の手書きのIDや配置を保てて移行の影響範囲も小さい
 - 手書きの検出（`npm run check:template-compliance`）は、配置・IDが多様なため誤検出が多くなり、現状では費用に見合わない
 
@@ -506,33 +502,31 @@ npm run benchmark:performance -- --filter=free-fall,projectile-motion
 npm run new:component
 ```
 
-コンポーネント名（ケバブケース）・Storybookの日本語名・種類（`function` / `class`）を入力すると、以下の3ファイルが生成されます。既存の名前と重複する場合はエラーになります。
+コンポーネント名（ケバブケース）・種類（`function` / `class`）を入力すると、以下の2ファイルが生成されます。既存の名前と重複する場合はエラーになります。
 
-| ファイル                         | 内容                                                                        |
-| -------------------------------- | --------------------------------------------------------------------------- |
-| `vite/ts/components/<name>.ts`   | コンポーネント本体（関数またはクラス）                                      |
-| `test/components/<name>.test.js` | Vitestの単体テスト。p5はモック（`vi.fn()`）で差し替える                     |
-| `stories/<name>.stories.js`      | Storybookのstory。`stories/p5-decorator.js` の `createP5Story()` で描画する |
+| ファイル                         | 内容                                                    |
+| -------------------------------- | ------------------------------------------------------- |
+| `vite/ts/components/<name>.ts`   | コンポーネント本体（関数またはクラス）                  |
+| `test/components/<name>.test.js` | Vitestの単体テスト。p5はモック（`vi.fn()`）で差し替える |
 
-生成された内容は仮実装です。コンポーネント本体を実装し、test・storyを内容に合わせて書き換えてください。
+生成された内容は仮実装です。コンポーネント本体を実装し、testを内容に合わせて書き換えてください。
 
-### 4. test・storyの置き場所
+### 4. testとstoryの置き場所
 
 - 単体テストは `test/components/<name>.test.js` に置きます（命名は本体と同じケバブケース）。
-- storyは `stories/<name>.stories.js` に置きます。`<bicpema-*>` タグを使うUI部品のstoryは、`stories/<name>.html` を `?bicpema` 付きでimportします（例: `stories/settings-modal.stories.js`）。
-- 既存のstories: 再生・リセットボタン / 設定ボタンと設定モーダル / ナビバー / ローディングスピナー / フォーム部品（`.form-label`・`.form-control`）/ 矢印 / 点線 / グリッド / グラフ枠 / 情報パネル。
+- storyは[Bicpema/bicpema-components](https://github.com/Bicpema/bicpema-components)の `stories/<name>.stories.js` に追加します。部品を本リポジトリにマージした後、submoduleの参照先を更新して作成してください。
 
 ### 5. 必須チェックリスト
 
-新しい部品には、test と story を必須とします。PRを出す前に確認してください。
+新しい部品には、test と story を必須とします（storyは本リポジトリへのマージ後にbicpema-componentsへ追加します）。PRを出す前に確認してください。
 
 - [ ] `vite/ts/components/<name>.ts` に本体があり、公開する関数・クラス・メソッドにTSDocがある
 - [ ] `test/components/<name>.test.js` がある（描画の呼び出し・オプションの既定値・境界値を検証している。クラスは `update()` と `draw()` の分離、`draw()` が状態を変更しないことも検証している）
-- [ ] `stories/<name>.stories.js` がある（コントロールでオプションを変更でき、`npm run storybook` で見た目を確認した）
+- [ ] bicpema-componentsにstoryを追加するPR（またはIssue）がある
 - [ ] 重複していたシミュレーションのうち、1件以上を共通部品へ移行した（または移行しない理由をPRに書いた）
 - [ ] [重複している部品の候補一覧](#重複している部品の候補一覧)の「状態」を更新した
 - [ ] `npm run lint` / `npm run typecheck` / `npm test` / `npm run format:check` が通る
-- [ ] `npm run lint:md`（docsを変更した場合）と `npm run build:storybook` が通る
+- [ ] `npm run lint:md`（docsを変更した場合）が通る
 
 ## 記事の追加
 

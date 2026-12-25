@@ -25,13 +25,10 @@
     "lint": "oxlint",
     "lint:md": "markdownlint-cli2 \"**/*.md\"",
     "lint:spell": "cspell \"**\" --no-progress",
-    "lint:yaml": "yamllint --strict .",
-    "storybook": "storybook dev -p 6006",
-    "build:storybook": "storybook build -o storybook-static"
+    "lint:yaml": "yamllint --strict ."
   },
   "devDependencies": {
     "@playwright/test": "^1.64.1",
-    "@storybook/html-vite": "^10.6.5",
     "@tailwindcss/vite": "^4.3.4",
     "@types/node": "^26.6.6",
     "@types/p5": "^1.7.7",
@@ -43,7 +40,6 @@
     "oxlint": "^1.90.0",
     "playwright": "^1.63.0",
     "prettier": "3.9.10",
-    "storybook": "^10.6.2",
     "tailwindcss": "^4.3.4",
     "typescript": "^7.0.2",
     "vite": "^8.3.5",

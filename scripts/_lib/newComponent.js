@@ -41,16 +41,15 @@ export function validateKind(kind) {
 }
 
 /**
- * コンポーネント・test・storyの生成先パスを返す。
+ * コンポーネント・testの生成先パスを返す。
  * @param {string} rootDir リポジトリのルート
  * @param {string} name ケバブケースのコンポーネント名
- * @returns {[string, string, string]} [コンポーネント, test, story]
+ * @returns {[string, string]} [コンポーネント, test]
  */
 export function getComponentPaths(rootDir, name) {
   return [
     join(rootDir, "vite", "ts", "components", `${name}.ts`),
-    join(rootDir, "test", "components", `${name}.test.js`),
-    join(rootDir, "stories", `${name}.stories.js`)
+    join(rootDir, "test", "components", `${name}.test.js`)
   ];
 }
 
@@ -224,67 +223,13 @@ describe("draw${cls}", () => {
 }
 
 /**
- * storyのソースを返す。
- * @param {string} name
- * @param {string} title 日本語の表示名
- * @param {string} kind
- * @returns {string}
- */
-function renderStory(name, title, kind) {
-  const cls = toPascalCase(name);
-  const isClass = kind === "class";
-  const importName = isClass ? cls : `draw${cls}`;
-  const setup = isClass
-    ? `      const component = new ${cls}(p.width / 2 - 50, p.height / 2);
-      p.setup = () => {
-        p.createCanvas(400, 300);
-      };
-      p.draw = () => {
-        p.background(255);
-        p.stroke(p.color(100));
-        p.strokeWeight(weight);
-        component.update();
-        component.draw(p);
-      };`
-    : `      p.setup = () => {
-        p.createCanvas(400, 300);
-      };
-      p.draw = () => {
-        p.background(255);
-        const col = p.color(100);
-        const style = { weight };
-        draw${cls}(p, p.width / 2, p.height / 2, col, style);
-      };`;
-  return `import { ${importName} } from "../vite/ts/components/${name}.ts";
-import { createP5Story } from "./p5-decorator.js";
-
-export default {
-  title: "描画部品/${title}",
-  parameters: { layout: "centered" },
-  argTypes: {
-    weight: { control: { type: "range", min: 1, max: 10, step: 0.5 } }
-  },
-  args: { weight: 2 }
-};
-
-/** コントロールで見た目を変更できる${title}。 */
-export const Default = {
-  render: ({ weight }) =>
-    createP5Story((p) => {
-${setup}
-    })
-};
-`;
-}
-
-/**
- * コンポーネント・test・storyのひな形を生成する。
- * @param {{ rootDir: string, name: string, title: string, kind: string }} options
- *   title: storyの表示名（日本語）。kind: "function" または "class"
+ * コンポーネント・testのひな形を生成する。
+ * @param {{ rootDir: string, name: string, kind: string }} options
+ *   kind: "function" または "class"
  * @returns {string[]} 生成したファイルのパス
  */
-export function createComponent({ rootDir, name, title, kind }) {
-  const [componentPath, testPath, storyPath] = getComponentPaths(rootDir, name);
+export function createComponent({ rootDir, name, kind }) {
+  const [componentPath, testPath] = getComponentPaths(rootDir, name);
   const files = [
     [
       componentPath,
@@ -292,8 +237,7 @@ export function createComponent({ rootDir, name, title, kind }) {
         ? renderClassComponent(name)
         : renderFunctionComponent(name)
     ],
-    [testPath, renderTest(name, kind)],
-    [storyPath, renderStory(name, title, kind)]
+    [testPath, renderTest(name, kind)]
   ];
   for (const [path, content] of files) {
     mkdirSync(dirname(path), { recursive: true });
