@@ -19,6 +19,8 @@ import {
   drawRecordingTape,
   drawInfoPanel
 } from "./function.js";
+import { SIMPLE_TROLLEY_IMAGE_URL } from "@bicpema/lib/components/cart.js";
+import { GROUND_IMAGE_URL } from "@bicpema/lib/components/ground.js";
 
 /**
  * シミュレーションのスケッチを定義する。
@@ -30,7 +32,7 @@ const sketch = (p: p5) => {
   /** 台車・地面の画像を読み込む。 */
   p.preload = () => {
     state.cartImage = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/simpleTrolley.png?alt=media&token=f614f2c8-188e-4d34-807c-d48ffd21d95c",
+      SIMPLE_TROLLEY_IMAGE_URL,
       () => {},
       (err: Event) => {
         // 失敗をユーザーへ通知するUIがないため、原因調査用にログのみ出力する。
@@ -39,7 +41,7 @@ const sketch = (p: p5) => {
       }
     );
     state.groundImage = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fcommon%2Fground.png?alt=media&token=b86c838e-5bb3-4ff5-9e1a-befd7f8c5810",
+      GROUND_IMAGE_URL,
       () => {},
       (err: Event) => {
         // 失敗をユーザーへ通知するUIがないため、原因調査用にログのみ出力する。

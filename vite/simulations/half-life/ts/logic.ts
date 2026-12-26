@@ -8,6 +8,7 @@ import {
   HALF_LIFE_CARBON_14,
   HALF_LIFE_CESIUM_137
 } from "./constants.js";
+import { drawAtomDiagram } from "@bicpema/lib/components/atom-diagram.js";
 
 /**
  * 原子配列を初期化する（各原子に 0〜1 のランダムしきい値を設定）。
@@ -207,7 +208,8 @@ function drawAtomGrid(
     const imgX = -310;
     const imgY = 45;
     p.noStroke();
-    p.image(
+    drawAtomDiagram(
+      p,
       state.img,
       imgX,
       imgY,

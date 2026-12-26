@@ -5,6 +5,8 @@ import { state } from "./state.js";
 import { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.js";
 import { elCreate, initValue } from "./init.js";
 import { V_W, FPS } from "./constants.js";
+import { YELLOW_CAR_IMAGE_URL } from "@bicpema/lib/components/car.js";
+import { GROUND_IMAGE_URL } from "@bicpema/lib/components/ground.js";
 
 /**
  * シミュレーションのスケッチを定義する。
@@ -15,12 +17,8 @@ const sketch = (p: p5) => {
 
   /** 車・地面の画像を読み込む。 */
   p.preload = () => {
-    state.carImage = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fcommon%2FyellowCar.png?alt=media&token=1fb005bb-7540-4b23-8c1c-330973d4d243"
-    );
-    state.groundImage = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fcommon%2Fground.png?alt=media&token=b86c838e-5bb3-4ff5-9e1a-befd7f8c5810"
-    );
+    state.carImage = p.loadImage(YELLOW_CAR_IMAGE_URL);
+    state.groundImage = p.loadImage(GROUND_IMAGE_URL);
   };
 
   /** キャンバスを生成し、初期設定を行う。 */

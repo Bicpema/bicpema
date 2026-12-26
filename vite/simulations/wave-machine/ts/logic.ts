@@ -8,6 +8,8 @@ import {
 } from "./state.js";
 import { IncidentWave } from "./incident-wave.js";
 import { ReflectedWave } from "./reflected-wave.js";
+import { drawRedButton } from "@bicpema/lib/components/red-button.js";
+import { drawWaveMachineStand } from "@bicpema/lib/components/wave-machine-stand.js";
 
 /**
  * シミュレーションを描画する。
@@ -138,11 +140,21 @@ function imageFunction(p: p5) {
   ) {
     p.tint(255, 200, 200, 200);
   }
-  p.image(
+  drawRedButton(
+    p,
     state.button,
     CONTENT_X_OFFSET - state.button.width / 2,
-    p.height / 2 + state.button.height / 2
+    p.height / 2 + state.button.height / 2,
+    state.button.width,
+    state.button.height
   );
   p.tint(255);
-  p.image(state.stopper, state.stopperX, state.stopperY);
+  drawWaveMachineStand(
+    p,
+    state.stopper,
+    state.stopperX,
+    state.stopperY,
+    state.stopper.width,
+    state.stopper.height
+  );
 }

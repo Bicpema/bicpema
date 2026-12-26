@@ -22,6 +22,11 @@ import {
   DRAG_HINT_COLOR
 } from "./constants.js";
 import { drawInfoPanel as drawInfoPanelComponent } from "@bicpema/lib/components/info-panel.js";
+import { SIMPLE_TROLLEY_IMAGE_URL } from "@bicpema/lib/components/cart.js";
+import {
+  GROUND_IMAGE_URL,
+  drawGround
+} from "@bicpema/lib/components/ground.js";
 
 /** キャンバスの論理幅 */
 const W = CANVAS_WIDTH;
@@ -39,12 +44,8 @@ const sketch = (p: p5) => {
 
   /** 地面と台車の画像を読み込む。 */
   p.preload = () => {
-    state.groundImg = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fcommon%2Fground.png?alt=media&token=b86c838e-5bb3-4ff5-9e1a-befd7f8c5810"
-    );
-    state.cartImg = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/simpleTrolley.png?alt=media&token=f614f2c8-188e-4d34-807c-d48ffd21d95c"
-    );
+    state.groundImg = p.loadImage(GROUND_IMAGE_URL);
+    state.cartImg = p.loadImage(SIMPLE_TROLLEY_IMAGE_URL);
   };
 
   /** キャンバスを生成して初期設定を行う。 */
@@ -157,7 +158,7 @@ const sketch = (p: p5) => {
  * @param p - p5インスタンス
  */
 function drawTrack(p: p5) {
-  p.image(state.groundImg!, 0, GROUND_Y, W, H - GROUND_Y);
+  drawGround(p, state.groundImg!, 0, GROUND_Y, W, H - GROUND_Y);
 }
 
 /**

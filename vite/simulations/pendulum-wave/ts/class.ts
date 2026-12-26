@@ -4,6 +4,7 @@ import p5 from "p5";
 import { state } from "./state.js";
 import { computePendulumWaveAngle } from "./physics.js";
 import { PIVOT_Y } from "./constants.js";
+import { drawMetalBall } from "@bicpema/lib/components/metal-ball.js";
 
 /**
  * 振り子の波を構成する1つのおもりを表すクラス。
@@ -49,10 +50,12 @@ export class Ball {
   display(p: p5) {
     p.line(p.width / 2, PIVOT_Y, this.posx, this.posy);
     if (!state.weightImage) return;
-    p.image(
+    drawMetalBall(
+      p,
       state.weightImage,
-      this.posx - state.weightImage.width / 2,
-      this.posy - state.weightImage.height / 2
+      this.posx,
+      this.posy,
+      state.weightImage.width
     );
   }
 }

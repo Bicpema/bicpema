@@ -18,6 +18,9 @@ import {
   ARROW_LENGTH_VELOCITY_SCALE,
   ARROW_MAX_LENGTH
 } from "./constants.js";
+import { drawBrownBall } from "@bicpema/lib/components/brown-ball.js";
+import { drawGround } from "@bicpema/lib/components/ground.js";
+import { drawBuilding } from "@bicpema/lib/components/building.js";
 
 /**
  * Ballクラス
@@ -106,8 +109,8 @@ export class Ball {
       const buildingX = BUILDING_CENTER_X - buildingWidth / 2;
       const buildingY = canvasHeight - GROUND_HEIGHT - BUILDING_HEIGHT;
 
-      p.imageMode(p.CORNER);
-      p.image(
+      drawBuilding(
+        p,
         state.tallBuildingImage,
         buildingX,
         buildingY,
@@ -141,14 +144,7 @@ export class Ball {
       const ballX = BUILDING_CENTER_X + buildingWidth;
 
       if (state.ballImage) {
-        p.imageMode(p.CENTER);
-        p.image(
-          state.ballImage,
-          ballX,
-          ballY,
-          this.radius * 2,
-          this.radius * 2
-        );
+        drawBrownBall(p, state.ballImage, ballX, ballY, this.radius * 2);
       } else {
         p.fill(255, 100, 100);
         p.noStroke();
@@ -186,8 +182,8 @@ export class Ball {
     }
 
     if (state.groundImage) {
-      p.imageMode(p.CORNER);
-      p.image(
+      drawGround(
+        p,
         state.groundImage,
         0,
         canvasHeight - GROUND_HEIGHT - 10,

@@ -6,6 +6,7 @@ import { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.j
 import { elCreate, initValue } from "./init.js";
 import { drawSlopeScene } from "./logic.js";
 import { V_W } from "./constants.js";
+import { GROUND_IMAGE_URL } from "@bicpema/lib/components/ground.js";
 
 /**
  * シミュレーションのスケッチを定義する。
@@ -17,7 +18,7 @@ const sketch = (p: p5) => {
   /** 地面の画像を読み込む（読み込みに失敗した場合は使用しない）。 */
   p.preload = () => {
     state.groundImg = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fcommon%2Fground.png?alt=media&token=b86c838e-5bb3-4ff5-9e1a-befd7f8c5810",
+      GROUND_IMAGE_URL,
       () => {},
       () => {
         state.groundImg = null;

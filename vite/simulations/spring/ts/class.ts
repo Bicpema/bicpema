@@ -6,6 +6,8 @@ import {
   computeEffectiveSpringConstant,
   computeSpringPosition
 } from "./physics.js";
+import { drawSpring } from "@bicpema/lib/components/spring.js";
+import { drawMetalBall } from "@bicpema/lib/components/metal-ball.js";
 
 /** 天井・ばね・玉の間の取り付け線の長さ */
 const MOUNT_LINE_LENGTH = 10;
@@ -80,9 +82,10 @@ export class Spring {
     }
     if (this.combination === 1) {
       p.line(p.width / 4 / 2, d, p.width / 4 / 2, MOUNT_LINE_LENGTH + d);
-      p.image(
+      drawSpring(
+        p,
         springImage,
-        p.width / 4 / 2 - springImage.width / 2,
+        p.width / 4 / 2,
         MOUNT_LINE_LENGTH + d,
         springImage.width,
         this.posy - SINGLE_MOUNT_GAP - ballImage.height / 2
@@ -114,16 +117,18 @@ export class Spring {
         (3 * (p.width / 4)) / 4,
         BRACKET_ATTACH_OFFSET + d
       );
-      p.image(
+      drawSpring(
+        p,
         springImage,
-        p.width / 4 / 4 - springImage.width / 2,
+        p.width / 4 / 4,
         BRACKET_ATTACH_OFFSET + d,
         springImage.width,
         this.posy - PARALLEL_MOUNT_GAP - ballImage.height / 2
       );
-      p.image(
+      drawSpring(
+        p,
         springImage,
-        (3 * (p.width / 4)) / 4 - springImage.width / 2,
+        (3 * (p.width / 4)) / 4,
         BRACKET_ATTACH_OFFSET + d,
         springImage.width,
         this.posy - PARALLEL_MOUNT_GAP - ballImage.height / 2
@@ -155,9 +160,10 @@ export class Spring {
     }
     if (this.combination === 3) {
       p.line(p.width / 4 / 2, d, p.width / 4 / 2, MOUNT_LINE_LENGTH + d);
-      p.image(
+      drawSpring(
+        p,
         springImage,
-        p.width / 4 / 2 - springImage.width / 2,
+        p.width / 4 / 2,
         MOUNT_LINE_LENGTH + d,
         springImage.width,
         (this.posy - PARALLEL_MOUNT_GAP - ballImage.height / 2) / 2
@@ -172,9 +178,10 @@ export class Spring {
           SINGLE_MOUNT_GAP +
           d
       );
-      p.image(
+      drawSpring(
+        p,
         springImage,
-        p.width / 4 / 2 - springImage.width / 2,
+        p.width / 4 / 2,
         (this.posy - PARALLEL_MOUNT_GAP - ballImage.height / 2) / 2 +
           SINGLE_MOUNT_GAP +
           d,
@@ -188,10 +195,12 @@ export class Spring {
         this.posy - ballImage.height / 2 + d
       );
     }
-    p.image(
+    drawMetalBall(
+      p,
       ballImage,
-      p.width / 4 / 2 - ballImage.width / 2,
-      this.posy - ballImage.height / 2 + d
+      p.width / 4 / 2,
+      this.posy + d,
+      ballImage.width
     );
     p.noFill();
     p.ellipse(
@@ -206,10 +215,12 @@ export class Spring {
       p.width / 4 + p.width / 4 / 2 + this.posx,
       this.posy + d
     );
-    p.image(
+    drawMetalBall(
+      p,
       ballImage,
-      p.width / 4 + p.width / 4 / 2 - ballImage.width / 2 + this.posx,
-      this.posy - ballImage.height / 2 + d
+      p.width / 4 + p.width / 4 / 2 + this.posx,
+      this.posy + d,
+      ballImage.width
     );
     p.stroke(0, 100);
   }

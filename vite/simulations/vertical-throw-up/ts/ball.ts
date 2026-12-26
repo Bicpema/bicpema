@@ -12,6 +12,8 @@ import {
   MAX_HEIGHT_LINE_DASH,
   ZERO_LINE_DASH
 } from "./constants.js";
+import { drawBrownBall } from "@bicpema/lib/components/brown-ball.js";
+import { drawGround } from "@bicpema/lib/components/ground.js";
 
 /**
  * Ballクラス
@@ -104,8 +106,7 @@ export class Ball {
 
     // ボール
     if (state.ballImage) {
-      p.imageMode(p.CENTER);
-      p.image(state.ballImage, BALL_X, ballY, this.radius * 2, this.radius * 2);
+      drawBrownBall(p, state.ballImage, BALL_X, ballY, this.radius * 2);
     } else {
       p.fill(255, 100, 100);
       p.noStroke();
@@ -125,8 +126,8 @@ export class Ball {
 
     // 地面（左エリアのみ）
     if (state.groundImage) {
-      p.imageMode(p.CORNER);
-      p.image(
+      drawGround(
+        p,
         state.groundImage,
         0,
         canvasHeight - GROUND_HEIGHT - 5,

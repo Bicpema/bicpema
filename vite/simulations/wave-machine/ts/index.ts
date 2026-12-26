@@ -7,6 +7,8 @@ import { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.j
 import { state } from "./state.js";
 import { settingInit, elementSelectInit, valueInit } from "./init.js";
 import { drawSimulation } from "./logic.js";
+import { RED_BUTTON_IMAGE_URL } from "@bicpema/lib/components/red-button.js";
+import { WAVE_MACHINE_STAND_IMAGE_URL } from "@bicpema/lib/components/wave-machine-stand.js";
 
 /**
  * シミュレーションのスケッチを定義する。
@@ -19,12 +21,8 @@ const sketch = (p: p5) => {
 
   /** ストッパーとボタンの画像を読み込む。 */
   p.preload = () => {
-    state.stopper = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fcommon%2Fstopper.png?alt=media&token=c0470026-cb1a-42c5-b814-539ea0961917"
-    );
-    state.button = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fcommon%2FredButton.png?alt=media&token=519d5552-ac04-4fc2-8863-b8bc5e2fd174"
-    );
+    state.stopper = p.loadImage(WAVE_MACHINE_STAND_IMAGE_URL);
+    state.button = p.loadImage(RED_BUTTON_IMAGE_URL);
   };
 
   /** キャンバスを生成し、初期設定を行う。 */

@@ -6,6 +6,7 @@ import {
 import { getCheckedRadioValue } from "@bicpema/lib/utils/dom.js";
 import { CoordinateSystem } from "@bicpema/lib/components/coordinate-system.js";
 import { drawPolyline } from "@bicpema/lib/components/plot-area.js";
+import { drawCalorimeter } from "@bicpema/lib/components/calorimeter.js";
 
 /** 冷却の緩和係数の係数 G（k_eff = G / C_hot） */
 const COOLING_RATE_CONSTANT = 1.8;
@@ -164,10 +165,24 @@ function drawContainer(p: p5) {
   p.push();
   p.scale(1.7);
   if (contactState === 1) {
-    p.image(state.boxImg!, 390, 53);
+    drawCalorimeter(
+      p,
+      state.boxImg!,
+      390,
+      53,
+      state.boxImg!.width,
+      state.boxImg!.height
+    );
     ballDraw(p); // ballDraw pops this push internally
   } else {
-    p.image(state.boxImg!, 186, 53);
+    drawCalorimeter(
+      p,
+      state.boxImg!,
+      186,
+      53,
+      state.boxImg!.width,
+      state.boxImg!.height
+    );
     ballDraw(p);
   }
 }

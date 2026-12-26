@@ -8,13 +8,10 @@ import { state } from "./state.js";
 import { settingInit, valueInit } from "./init.js";
 import { drawSimulation } from "./logic.js";
 import { onMousePressed } from "./element-function.js";
-
-/** 光源回転リモコンの画像URL */
-const ROTATE_REMOCON_URL =
-  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Frefraction%2FrotateRemocon.png?alt=media&token=d23133ee-6729-4f07-829f-64cbf5eefec5";
-/** 屈折率操作リモコンの画像URL */
-const N_REMOCON_URL =
-  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Frefraction%2FnRemocon.png?alt=media&token=5777700a-453e-4416-a110-bad723a98401";
+import {
+  REFRACTIVE_INDEX_REMOTE_IMAGE_URL,
+  ROTATION_ANGLE_REMOTE_IMAGE_URL
+} from "@bicpema/lib/components/remote-control.js";
 
 /**
  * シミュレーションのスケッチを定義する。
@@ -28,8 +25,8 @@ const sketch = (p: p5) => {
 
   /** 光源回転リモコンと屈折率操作リモコンの画像を読み込む。 */
   p.preload = () => {
-    state.rotateRemocon = p.loadImage(ROTATE_REMOCON_URL);
-    state.nRemocon = p.loadImage(N_REMOCON_URL);
+    state.rotateRemocon = p.loadImage(ROTATION_ANGLE_REMOTE_IMAGE_URL);
+    state.nRemocon = p.loadImage(REFRACTIVE_INDEX_REMOTE_IMAGE_URL);
   };
 
   /** キャンバスを生成し、初期設定を行う。 */

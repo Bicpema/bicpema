@@ -10,6 +10,8 @@ import {
   handleMousePressed,
   handleMouseReleased
 } from "./logic.js";
+import { BUOYANT_CYLINDER_IMAGE_URL } from "@bicpema/lib/components/buoyant-cylinder.js";
+import { TANK_IMAGE_URL } from "@bicpema/lib/components/tank.js";
 
 /**
  * シミュレーションのスケッチを定義する。
@@ -20,12 +22,8 @@ const sketch = (p: p5) => {
 
   /** 水槽と物体の画像を読み込む。 */
   p.preload = () => {
-    state.tankImage = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/waterTank.png?alt=media&token=54c843b3-9823-47b0-9a66-0ad3f947afd3"
-    );
-    state.cylinderImage = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/buoyantObject.png?alt=media&token=102dab30-459c-4e10-a002-748b7d3598ce"
-    );
+    state.tankImage = p.loadImage(TANK_IMAGE_URL);
+    state.cylinderImage = p.loadImage(BUOYANT_CYLINDER_IMAGE_URL);
   };
 
   /** キャンバスとDOM要素を生成し、フレームレートや設定モーダルなどの初期設定を行う。 */

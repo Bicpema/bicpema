@@ -5,6 +5,7 @@ import {
   CART_BOX_WIDTH,
   CART_BOX_HEIGHT
 } from "./constants.js";
+import { drawCart } from "@bicpema/lib/components/cart.js";
 
 /**
  * Cartクラス
@@ -116,7 +117,7 @@ export class Cart {
     const imgX = this.x - imgW / 2;
     // 地面から少し下に描画して "浮いている" 印象を軽減する
     const imgY = groundY - imgH + this.groundOffset;
-    p.image(cartImg, imgX, imgY, imgW, imgH);
+    drawCart(p, cartImg, imgX, imgY, imgW, imgH);
   }
 
   /**

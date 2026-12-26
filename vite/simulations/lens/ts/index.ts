@@ -24,6 +24,21 @@ import {
   TINT_ALPHA_DIM,
   HEAD_TILT_ANGLE_RAD
 } from "./constants.js";
+import {
+  CONCAVE_LENS_IMAGE_URL,
+  CONVEX_LENS_IMAGE_URL,
+  drawLens
+} from "@bicpema/lib/components/lens.js";
+import {
+  CANDLE_IMAGE_URL,
+  LED_IMAGE_URL,
+  LETTER_F_IMAGE_URL,
+  drawLensObject
+} from "@bicpema/lib/components/lens-object.js";
+import {
+  OBSERVER_HEAD_IMAGE_URL,
+  drawObserverHead
+} from "@bicpema/lib/components/observer-head.js";
 
 const state: {
   headImg: p5.Image | null;
@@ -79,24 +94,12 @@ const sketch = (p: p5) => {
 
   /** 頭部・凸レンズ・凹レンズ・ろうそく・F字・LEDの画像を読み込む。 */
   p.preload = () => {
-    state.headImg = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fcommon%2FheadImg.png?alt=media&token=60e35b0a-2592-4864-9576-b93f584fadf3"
-    );
-    state.convexLensImg = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fcommon%2FconvexLensImg.png?alt=media&token=f1ead4c8-c3d6-48e5-9ce0-9d58472ddc4e"
-    );
-    state.concaveLensImg = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fcommon%2FconcaveLensImg.png?alt=media&token=532033e6-c0c0-42bd-9233-299598280f91"
-    );
-    state.candleImg = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fcommon%2FcandleImg.png?alt=media&token=bd84d70f-cd4a-4982-ad30-14aa8fc3d623"
-    );
-    state.fImg = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fcommon%2FfImg.png?alt=media&token=11fe7f35-31c9-4c5e-900f-a5f36ecfd2bc"
-    );
-    state.ledImg = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fcommon%2FledImg.png?alt=media&token=b8959687-c7c6-4734-907b-7aedd30bee0f"
-    );
+    state.headImg = p.loadImage(OBSERVER_HEAD_IMAGE_URL);
+    state.convexLensImg = p.loadImage(CONVEX_LENS_IMAGE_URL);
+    state.concaveLensImg = p.loadImage(CONCAVE_LENS_IMAGE_URL);
+    state.candleImg = p.loadImage(CANDLE_IMAGE_URL);
+    state.fImg = p.loadImage(LETTER_F_IMAGE_URL);
+    state.ledImg = p.loadImage(LED_IMAGE_URL);
   };
 
   /** キャンバスを生成し、ボタンの作成と初期設定を行う。 */
@@ -355,28 +358,40 @@ function gridDraw(p: p5) {
  */
 function lensDraw(p: p5) {
   if (lensSelect.value() === "凸レンズ") {
-    p.image(
+    drawLens(
+      p,
       state.convexLensImg!,
       p.width / 2 - lensWidth / 2,
-      p.height / 2 - lensHeight / 2
+      p.height / 2 - lensHeight / 2,
+      state.convexLensImg!.width,
+      state.convexLensImg!.height
     );
   } else if (lensSelect.value() === "凹レンズ") {
-    p.image(
+    drawLens(
+      p,
       state.concaveLensImg!,
       p.width / 2 - lensWidth / 2,
-      p.height / 2 - lensHeight / 2
+      p.height / 2 - lensHeight / 2,
+      state.concaveLensImg!.width,
+      state.concaveLensImg!.height
     );
   } else if (lensSelect.value() === "半分の凸レンズ") {
-    p.image(
+    drawLens(
+      p,
       state.convexLensImg!,
       p.width / 2 - lensWidth / 2,
-      p.height / 2 - lensHeight / 2
+      p.height / 2 - lensHeight / 2,
+      state.convexLensImg!.width,
+      state.convexLensImg!.height
     );
   } else if (lensSelect.value() === "縞々のスリットの凸レンズ") {
-    p.image(
+    drawLens(
+      p,
       state.convexLensImg!,
       p.width / 2 - lensWidth / 2,
-      p.height / 2 - lensHeight / 2
+      p.height / 2 - lensHeight / 2,
+      state.convexLensImg!.width,
+      state.convexLensImg!.height
     );
   }
 }
@@ -886,7 +901,14 @@ function objectAndVirtualImageDisplay(p: p5, img: p5.Image) {
 
   //物体の描画
   p.noFill();
-  p.image(img, objectXSlider.value() - img.width / 2 + p.width / 10, objectY);
+  drawLensObject(
+    p,
+    img,
+    objectXSlider.value() - img.width / 2 + p.width / 10,
+    objectY,
+    img.width,
+    img.height
+  );
   p.stroke(...OBJECT_COLOR);
   p.rect(
     objectXSlider.value() - img.width / 2 + p.width / 10,
@@ -921,7 +943,8 @@ function objectAndVirtualImageDisplay(p: p5, img: p5.Image) {
         (4 * p.width) / 10 - focusLengthSlider.value()
       );
       m = computeMagnification(b, a);
-      p.image(
+      drawLensObject(
+        p,
         img,
         p.width / 2 - b - (img.width * m) / 2,
         p.height / 2 - img.height * m,
@@ -949,7 +972,7 @@ function objectAndVirtualImageDisplay(p: p5, img: p5.Image) {
             )
       );
       p.rotate(HEAD_TILT_ANGLE_RAD);
-      p.image(headImg, 0, 0);
+      drawObserverHead(p, headImg, 0, 0, headImg.width, headImg.height);
       p.pop();
     }
   }
@@ -961,7 +984,8 @@ function objectAndVirtualImageDisplay(p: p5, img: p5.Image) {
       (4 * p.width) / 10 - focusLengthSlider.value()
     );
     m = computeMagnification(b, a);
-    p.image(
+    drawLensObject(
+      p,
       img,
       p.width / 2 - b - (img.width * m) / 2,
       p.height / 2 - img.height * m,
@@ -989,7 +1013,7 @@ function objectAndVirtualImageDisplay(p: p5, img: p5.Image) {
         img.height
     );
     p.rotate(-HEAD_TILT_ANGLE_RAD);
-    p.image(headImg, 0, 0);
+    drawObserverHead(p, headImg, 0, 0, headImg.width, headImg.height);
     p.pop();
   }
 
@@ -1000,7 +1024,8 @@ function objectAndVirtualImageDisplay(p: p5, img: p5.Image) {
         (a * ((4 * p.width) / 10 - focusLengthSlider.value())) /
         ((4 * p.width) / 10 - focusLengthSlider.value() - a);
       m = b / a;
-      p.image(
+      drawLensObject(
+        p,
         img,
         p.width / 2 - b - (img.width * m) / 2,
         p.height / 2 - img.height * m,
@@ -1028,7 +1053,7 @@ function objectAndVirtualImageDisplay(p: p5, img: p5.Image) {
             )
       );
       p.rotate(HEAD_TILT_ANGLE_RAD);
-      p.image(headImg, 0, 0);
+      drawObserverHead(p, headImg, 0, 0, headImg.width, headImg.height);
       p.pop();
     }
   }
@@ -1040,7 +1065,8 @@ function objectAndVirtualImageDisplay(p: p5, img: p5.Image) {
         (a * ((4 * p.width) / 10 - focusLengthSlider.value())) /
         ((4 * p.width) / 10 - focusLengthSlider.value() - a);
       m = b / a;
-      p.image(
+      drawLensObject(
+        p,
         img,
         p.width / 2 - b - (img.width * m) / 2,
         p.height / 2 - img.height * m,
@@ -1068,7 +1094,7 @@ function objectAndVirtualImageDisplay(p: p5, img: p5.Image) {
             )
       );
       p.rotate(HEAD_TILT_ANGLE_RAD);
-      p.image(headImg, 0, 0);
+      drawObserverHead(p, headImg, 0, 0, headImg.width, headImg.height);
       p.pop();
     }
   }
@@ -1132,7 +1158,8 @@ function screenDisplay(p: p5, img: p5.Image) {
           pg.tint(255, TINT_ALPHA_NORMAL);
         }
       }
-      pg.image(
+      drawLensObject(
+        pg,
         img,
         -img.width * m,
         -img.height * m,

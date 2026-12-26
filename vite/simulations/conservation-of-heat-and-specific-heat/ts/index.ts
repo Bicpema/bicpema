@@ -10,6 +10,7 @@ import {
   valueInit
 } from "./init.js";
 import { drawSimulation } from "./logic.js";
+import { CALORIMETER_IMAGE_URL } from "@bicpema/lib/components/calorimeter.js";
 
 /**
  * シミュレーションのスケッチを定義する。
@@ -20,9 +21,7 @@ const sketch = (p: p5) => {
 
   /** 攪拌容器の画像を読み込む。 */
   p.preload = () => {
-    state.boxImg = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/stirringVessel.png?alt=media&token=665a56ef-4ff2-487c-bc9d-3089b1609699"
-    );
+    state.boxImg = p.loadImage(CALORIMETER_IMAGE_URL);
   };
 
   /** キャンバスを生成し、初期設定を行う。 */

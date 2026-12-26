@@ -5,6 +5,9 @@ import {
   PISTON_Y_MIN,
   STAGE_DURATION_FRAMES
 } from "./constants.js";
+import { drawFlame } from "@bicpema/lib/components/flame.js";
+import { drawIce } from "@bicpema/lib/components/ice.js";
+import { drawWeight } from "@bicpema/lib/components/weight.js";
 
 /**
  * 加熱・冷却のアイコン、シリンダー内の気体・ピストン・おもり、現在の段階の説明文を描画する。
@@ -22,9 +25,9 @@ export function drawChamber(p: p5) {
   const heatIconX = cylinderCenterX - heatIconW / 2;
   const heatIconY = gy + gh + 10;
   if (state.stage === 0 || state.stage === 1) {
-    p.image(state.img_flame, heatIconX, heatIconY, heatIconW, heatIconH);
+    drawFlame(p, state.img_flame, heatIconX, heatIconY, heatIconW, heatIconH);
   } else {
-    p.image(state.img_ice, heatIconX, heatIconY, heatIconW, heatIconH);
+    drawIce(p, state.img_ice, heatIconX, heatIconY, heatIconW, heatIconH);
   }
 
   p.stroke(0);
@@ -85,7 +88,8 @@ export function drawChamber(p: p5) {
   if (state.weightOn) {
     const weightW = 64;
     const weightH = 76;
-    p.image(
+    drawWeight(
+      p,
       state.img_weight,
       gx + pw * 0.37,
       state.pistonY - 97,

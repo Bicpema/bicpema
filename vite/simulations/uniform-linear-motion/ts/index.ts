@@ -13,6 +13,10 @@ import {
   ROAD_HEIGHT,
   TICK_LABEL_FONT_SIZE
 } from "./constants.js";
+import {
+  RED_MODEL_CAR_IMAGE_URL,
+  YELLOW_MODEL_CAR_IMAGE_URL
+} from "@bicpema/lib/components/car.js";
 
 /**
  * シミュレーションのスケッチを定義する。
@@ -23,12 +27,8 @@ const sketch = (p: p5) => {
 
   /** 黄色と赤色の車の画像を読み込む。 */
   p.preload = () => {
-    state.YELLOW_CAR_IMG = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fcommon%2FyCar.png?alt=media&token=fa3ee043-5471-41d7-bb7f-93ac1eca46f1"
-    );
-    state.RED_CAR_IMAGE = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fcommon%2FrCar.png?alt=media&token=7caf11af-6f62-4437-89b8-d5787c7accb8"
-    );
+    state.YELLOW_CAR_IMG = p.loadImage(YELLOW_MODEL_CAR_IMAGE_URL);
+    state.RED_CAR_IMAGE = p.loadImage(RED_MODEL_CAR_IMAGE_URL);
   };
 
   /** キャンバスを生成し、DOM要素・画像・初期値・描画設定を行う。 */

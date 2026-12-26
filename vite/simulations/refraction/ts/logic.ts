@@ -33,6 +33,7 @@ import {
   ANGLE_LABEL_Y_OFFSET_NUMERATOR,
   ANGLE_LABEL_OFFSET_DENOMINATOR
 } from "./constants.js";
+import { drawRemoteControl } from "@bicpema/lib/components/remote-control.js";
 
 /**
  * シミュレーションの描画と物理更新を行う。
@@ -299,10 +300,13 @@ function animationOperation(p: p5) {
   }
   p.fill(255);
   p.noStroke();
-  p.image(
+  drawRemoteControl(
+    p,
     rotateRemocon,
     p.width - rotateRemocon.width,
-    p.height - rotateRemocon.height
+    p.height - rotateRemocon.height,
+    rotateRemocon.width,
+    rotateRemocon.height
   );
   p.text(
     p.nf(p.abs(state.lightRotateTheta), 1, 1) + "'",
@@ -316,7 +320,14 @@ function animationOperation(p: p5) {
     rotateRemocon.width / REMOCON_LABEL_WIDTH_DIVISOR,
     rotateRemocon.height / REMOCON_LABEL_HEIGHT_DIVISOR
   );
-  p.image(nRemocon, 0, p.height / 2 - nRemocon.height);
+  drawRemoteControl(
+    p,
+    nRemocon,
+    0,
+    p.height / 2 - nRemocon.height,
+    nRemocon.width,
+    nRemocon.height
+  );
   p.text(
     p.nf(state.n2, 1, 1) + "'",
     (REMOCON_LABEL_OFFSET_NUMERATOR * nRemocon.width) /
@@ -327,7 +338,14 @@ function animationOperation(p: p5) {
     nRemocon.width / REMOCON_LABEL_WIDTH_DIVISOR,
     nRemocon.height / REMOCON_LABEL_HEIGHT_DIVISOR
   );
-  p.image(nRemocon, 0, p.height / 2);
+  drawRemoteControl(
+    p,
+    nRemocon,
+    0,
+    p.height / 2,
+    nRemocon.width,
+    nRemocon.height
+  );
   p.text(
     p.nf(state.n1, 1, 1) + "'",
     (REMOCON_LABEL_OFFSET_NUMERATOR * nRemocon.width) /
@@ -805,10 +823,13 @@ function lineOperation(p: p5) {
   }
   p.fill(255);
   p.noStroke();
-  p.image(
+  drawRemoteControl(
+    p,
     rotateRemocon,
     p.width - rotateRemocon.width,
-    p.height - rotateRemocon.height
+    p.height - rotateRemocon.height,
+    rotateRemocon.width,
+    rotateRemocon.height
   );
   p.text(
     p.nf(p.abs(state.lightRotateTheta), 1, 1) + "'",
@@ -822,7 +843,14 @@ function lineOperation(p: p5) {
     rotateRemocon.width / REMOCON_LABEL_WIDTH_DIVISOR,
     rotateRemocon.height / REMOCON_LABEL_HEIGHT_DIVISOR
   );
-  p.image(nRemocon, 0, p.height / 2 - nRemocon.height);
+  drawRemoteControl(
+    p,
+    nRemocon,
+    0,
+    p.height / 2 - nRemocon.height,
+    nRemocon.width,
+    nRemocon.height
+  );
   p.text(
     p.nf(state.n2, 1, 1) + "'",
     (REMOCON_LABEL_OFFSET_NUMERATOR * nRemocon.width) /
@@ -833,7 +861,14 @@ function lineOperation(p: p5) {
     nRemocon.width / REMOCON_LABEL_WIDTH_DIVISOR,
     nRemocon.height / REMOCON_LABEL_HEIGHT_DIVISOR
   );
-  p.image(nRemocon, 0, p.height / 2);
+  drawRemoteControl(
+    p,
+    nRemocon,
+    0,
+    p.height / 2,
+    nRemocon.width,
+    nRemocon.height
+  );
   p.text(
     p.nf(state.n1, 1, 1) + "'",
     (REMOCON_LABEL_OFFSET_NUMERATOR * nRemocon.width) /
@@ -1224,10 +1259,13 @@ function animationMaxOperation(p: p5) {
     state.count = 0;
   }
   p.fill(255);
-  p.image(
+  drawRemoteControl(
+    p,
     rotateRemocon,
     p.width - rotateRemocon.width,
-    p.height - rotateRemocon.height
+    p.height - rotateRemocon.height,
+    rotateRemocon.width,
+    rotateRemocon.height
   );
   p.noStroke();
   p.text(
@@ -1242,7 +1280,14 @@ function animationMaxOperation(p: p5) {
     rotateRemocon.width / REMOCON_LABEL_WIDTH_DIVISOR,
     rotateRemocon.height / REMOCON_LABEL_HEIGHT_DIVISOR
   );
-  p.image(nRemocon, 0, p.height / 2 - nRemocon.height);
+  drawRemoteControl(
+    p,
+    nRemocon,
+    0,
+    p.height / 2 - nRemocon.height,
+    nRemocon.width,
+    nRemocon.height
+  );
   p.text(
     p.nf(state.n2, 1, 1) + "'",
     (REMOCON_LABEL_OFFSET_NUMERATOR * nRemocon.width) /
@@ -1253,7 +1298,14 @@ function animationMaxOperation(p: p5) {
     nRemocon.width / REMOCON_LABEL_WIDTH_DIVISOR,
     nRemocon.height / REMOCON_LABEL_HEIGHT_DIVISOR
   );
-  p.image(nRemocon, 0, p.height / 2);
+  drawRemoteControl(
+    p,
+    nRemocon,
+    0,
+    p.height / 2,
+    nRemocon.width,
+    nRemocon.height
+  );
   p.text(
     p.nf(state.n1, 1, 1) + "'",
     (REMOCON_LABEL_OFFSET_NUMERATOR * nRemocon.width) /
@@ -1718,10 +1770,13 @@ function lineMaxOperation(p: p5) {
   }
   p.fill(255);
   p.noStroke();
-  p.image(
+  drawRemoteControl(
+    p,
     rotateRemocon,
     p.width - rotateRemocon.width,
-    p.height - rotateRemocon.height
+    p.height - rotateRemocon.height,
+    rotateRemocon.width,
+    rotateRemocon.height
   );
   p.text(
     p.nf(p.abs(state.lightRotateTheta), 1, 1) + "'",
@@ -1735,7 +1790,14 @@ function lineMaxOperation(p: p5) {
     rotateRemocon.width / REMOCON_LABEL_WIDTH_DIVISOR,
     rotateRemocon.height / REMOCON_LABEL_HEIGHT_DIVISOR
   );
-  p.image(nRemocon, 0, p.height / 2 - nRemocon.height);
+  drawRemoteControl(
+    p,
+    nRemocon,
+    0,
+    p.height / 2 - nRemocon.height,
+    nRemocon.width,
+    nRemocon.height
+  );
   p.text(
     p.nf(state.n2, 1, 1) + "'",
     (REMOCON_LABEL_OFFSET_NUMERATOR * nRemocon.width) /
@@ -1746,7 +1808,14 @@ function lineMaxOperation(p: p5) {
     nRemocon.width / REMOCON_LABEL_WIDTH_DIVISOR,
     nRemocon.height / REMOCON_LABEL_HEIGHT_DIVISOR
   );
-  p.image(nRemocon, 0, p.height / 2);
+  drawRemoteControl(
+    p,
+    nRemocon,
+    0,
+    p.height / 2,
+    nRemocon.width,
+    nRemocon.height
+  );
   p.text(
     p.nf(state.n1, 1, 1) + "'",
     (REMOCON_LABEL_OFFSET_NUMERATOR * nRemocon.width) /

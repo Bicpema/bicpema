@@ -14,6 +14,8 @@ import {
   SCALE_LINE_DASH,
   LINE_STROKE_WEIGHT
 } from "./constants.js";
+import { drawBrownBall } from "@bicpema/lib/components/brown-ball.js";
+import { drawGround } from "@bicpema/lib/components/ground.js";
 
 /**
  * Ballクラス
@@ -133,8 +135,7 @@ export class Ball {
 
     // ボール
     if (ballImage) {
-      p.imageMode(p.CENTER);
-      p.image(ballImage, ballX, ballY, this.radius * 2, this.radius * 2);
+      drawBrownBall(p, ballImage, ballX, ballY, this.radius * 2);
     } else {
       p.fill(255, 100, 100);
       p.noStroke();
@@ -150,8 +151,8 @@ export class Ball {
 
     // 地面
     if (groundImage) {
-      p.imageMode(p.CORNER);
-      p.image(
+      drawGround(
+        p,
         groundImage,
         0,
         canvasHeight - GROUND_HEIGHT - 10,

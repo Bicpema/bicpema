@@ -10,6 +10,7 @@ import {
   valueInit
 } from "./init.js";
 import { drawSimulation } from "./logic.js";
+import { ATOM_DIAGRAM_IMAGE_URL } from "@bicpema/lib/components/atom-diagram.js";
 
 /**
  * シミュレーションのスケッチを定義する。
@@ -20,9 +21,7 @@ const sketch = (p: p5) => {
 
   /** 原子の画像を読み込む。 */
   p.preload = () => {
-    state.img = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fhalf-life%2FatomImage.png?alt=media&token=9583f019-b011-419b-a27e-8e769e435788"
-    );
+    state.img = p.loadImage(ATOM_DIAGRAM_IMAGE_URL);
   };
 
   /** キャンバスを生成し、初期設定を行う。 */

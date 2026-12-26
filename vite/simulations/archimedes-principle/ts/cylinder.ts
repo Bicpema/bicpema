@@ -1,6 +1,7 @@
 import type p5 from "p5";
 import { state } from "./state.js";
 import { WATER_DENSITY_G_PER_CM3 } from "@bicpema/lib/physics/constants.js";
+import { drawBuoyantCylinder } from "@bicpema/lib/components/buoyant-cylinder.js";
 
 /** 水の密度 (g/cm³) */
 const WATER_DENSITY = WATER_DENSITY_G_PER_CM3;
@@ -122,10 +123,7 @@ export class Cylinder {
     const cylTopY = cylBottomY - h;
     const ew = r * 2;
 
-    p.push();
-    p.imageMode(p.CORNER);
-    p.image(state.cylinderImage, cylCx - r, cylTopY, ew, h);
-    p.pop();
+    drawBuoyantCylinder(p, state.cylinderImage!, cylCx - r, cylTopY, ew, h);
   }
 
   /**
