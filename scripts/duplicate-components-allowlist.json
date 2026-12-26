@@ -1,7 +1,10 @@
 [
+  "action-reaction:drawBook",
   "cellophane-color-2:drawGraph",
   "cellophane-color-2d-animation:drawGraph",
   "conservation-of-heat-and-specific-heat:drawGraph",
   "elastic-force:drawGraph",
+  "three-force-equilibrium:drawAngleArc",
+  "three-force-equilibrium:drawWeight",
   "visualization-of-heat-transfer:drawGraph"
 ]

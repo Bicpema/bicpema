@@ -13,6 +13,7 @@ import {
   CYL_DEPTH,
   DT_UNIT
 } from "./constants.js";
+import { drawFlame } from "@bicpema/lib/components/flame.js";
 
 /**
  * シミュレーションを描画する。
@@ -43,7 +44,7 @@ export function drawSimulation(p: p5) {
 
   drawArrows(p);
   drawFormula(p);
-  drawFlame(p);
+  drawHeatSource(p);
 
   p.pop();
 }
@@ -170,8 +171,15 @@ function drawFormula(p: p5) {
  * 炎の画像を描画する（`Q > 0` のとき）。
  * @param p - p5 インスタンス
  */
-function drawFlame(p: p5) {
+function drawHeatSource(p: p5) {
   if (state.step > 0 && state.img_flame) {
-    p.image(state.img_flame, 207, 329);
+    drawFlame(
+      p,
+      state.img_flame,
+      207,
+      329,
+      state.img_flame.width,
+      state.img_flame.height
+    );
   }
 }

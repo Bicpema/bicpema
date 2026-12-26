@@ -1,6 +1,7 @@
 import { state } from "./state.js";
 import { SPECIFIC_HEAT, SPECIFIC_HEAT_LABELS, MASS_VALUES } from "./init.js";
 import { computeTemperatureChange } from "./physics.js";
+import { drawGasBurner } from "@bicpema/lib/components/gas-burner.js";
 
 /**
  * 仮想キャンバス幅（オリジナルcanvas幅と同一）
@@ -47,7 +48,7 @@ export function drawSimulation(p: p5) {
 
   p.background(255);
 
-  drawBurner(p, VH);
+  drawBurners(p, VH);
   drawGraphBackground(p, VH);
   drawObjectLabels(p, VH);
   drawHooksAndBalls(p, VH);
@@ -62,10 +63,24 @@ export function drawSimulation(p: p5) {
  * @param p -
  * @param VH - 仮想キャンバス高さ
  */
-function drawBurner(p: p5, VH: number) {
+function drawBurners(p: p5, VH: number) {
   if (!state.burnerImg) return;
-  p.image(state.burnerImg, VW / 8, VH / 3);
-  p.image(state.burnerImg, VW / 4.13, VH / 3);
+  drawGasBurner(
+    p,
+    state.burnerImg,
+    VW / 8,
+    VH / 3,
+    state.burnerImg.width,
+    state.burnerImg.height
+  );
+  drawGasBurner(
+    p,
+    state.burnerImg,
+    VW / 4.13,
+    VH / 3,
+    state.burnerImg.width,
+    state.burnerImg.height
+  );
 }
 
 /**

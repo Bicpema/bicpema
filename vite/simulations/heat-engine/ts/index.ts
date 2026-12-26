@@ -5,6 +5,9 @@ import { state } from "./state.js";
 import { elementPositionInit } from "./init.js";
 import { drawChamber, animateCycle } from "./logic.js";
 import "../../../css/tailwind.css";
+import { FLAME_IMAGE_URL } from "@bicpema/lib/components/flame.js";
+import { ICE_IMAGE_URL } from "@bicpema/lib/components/ice.js";
+import { WEIGHT_IMAGE_URL } from "@bicpema/lib/components/weight.js";
 
 const canvasController = new BicpemaCanvasController();
 
@@ -15,15 +18,9 @@ const canvasController = new BicpemaCanvasController();
 const sketch = (p: p5) => {
   /** 炎・おもり・氷の画像を読み込む。 */
   p.preload = () => {
-    state.img_flame = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/flame.png?alt=media&token=1e8a3133-f779-47fd-9236-489515c0cbb6"
-    );
-    state.img_weight = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/weight.png?alt=media&token=89d6b90d-9d1e-4bf1-ae06-cb7a7b1d9b49"
-    );
-    state.img_ice = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/ice.png?alt=media&token=df309c39-ef41-4c38-8dd4-c1fa27e0541d"
-    );
+    state.img_flame = p.loadImage(FLAME_IMAGE_URL);
+    state.img_weight = p.loadImage(WEIGHT_IMAGE_URL);
+    state.img_ice = p.loadImage(ICE_IMAGE_URL);
   };
 
   /** キャンバスを生成し、初期設定を行う。 */

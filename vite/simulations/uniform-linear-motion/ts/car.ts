@@ -4,6 +4,7 @@ import {
   PX_PER_DISTANCE_UNIT,
   FRAME_RATE
 } from "./constants.js";
+import { drawCar } from "@bicpema/lib/components/car.js";
 
 /**
  * 車オブジェクト
@@ -63,11 +64,14 @@ export class CAR {
         (this.xarr[i]["y"] - this.xarr[0]["y"]) * PX_PER_DISTANCE_UNIT <
         this.posx
       ) {
-        p.image(
+        drawCar(
+          p,
           this.img,
           (this.xarr[i]["y"] - this.xarr[0]["y"]) * PX_PER_DISTANCE_UNIT -
             this.img.width / 2,
-          this.posy
+          this.posy,
+          this.img.width,
+          this.img.height
         );
         p.line(
           (this.xarr[i]["y"] - this.xarr[0]["y"]) * PX_PER_DISTANCE_UNIT,
@@ -85,6 +89,13 @@ export class CAR {
    */
   drawCar(p: p5) {
     p.tint(255);
-    p.image(this.img, this.posx - this.img.width / 2, this.posy);
+    drawCar(
+      p,
+      this.img,
+      this.posx - this.img.width / 2,
+      this.posy,
+      this.img.width,
+      this.img.height
+    );
   }
 }

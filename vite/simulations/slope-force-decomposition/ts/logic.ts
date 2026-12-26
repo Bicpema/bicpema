@@ -17,6 +17,8 @@ import {
   BLOCK_HEIGHT
 } from "./constants.js";
 import { decomposeGravityOnSlope } from "./physics.js";
+import { drawGround } from "@bicpema/lib/components/ground.js";
+import { drawAngleArc } from "@bicpema/lib/components/angle-arc.js";
 
 // ── 共通ユーティリティ ──────────────────────────────────────────────
 
@@ -82,7 +84,7 @@ function drawSlopeSurface(p: p5, ox: number, oy: number, theta: number) {
   p.rotate(-theta);
   const bandH = 40;
   if (state.groundImg && state.groundImg.width > 0) {
-    p.image(state.groundImg, -len, 0, len * 2, bandH);
+    drawGround(p, state.groundImg, -len, 0, len * 2, bandH);
   } else {
     p.noStroke();
     p.fill(200, 185, 155);
@@ -100,10 +102,10 @@ function drawSlopeSurface(p: p5, ox: number, oy: number, theta: number) {
   p.strokeWeight(1.5);
   p.line(arcCX, arcCY + 5, arcCX + arcR + 24, arcCY + 5);
   // 弧（斜面方向 = -θ から 水平 = 0 へ）
-  p.noFill();
-  p.stroke(60, 60, 60, 210);
-  p.strokeWeight(1.5);
-  p.arc(arcCX, arcCY + 5, arcR * 2, arcR * 2, -theta, 0);
+  drawAngleArc(p, arcCX, arcCY + 5, theta, arcR, {
+    color: p.color(60, 60, 60, 210),
+    label: ""
+  });
   drawLabel(
     p,
     `θ=${state.slopeAngle}°`,

@@ -7,9 +7,7 @@ import { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.j
 import { state, V_W } from "./state.js";
 import { elCreate, initValue } from "./init.js";
 import { drawSimulation } from "./logic.js";
-
-const GROUND_IMG_URL =
-  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fcommon%2Fground.png?alt=media&token=b86c838e-5bb3-4ff5-9e1a-befd7f8c5810";
+import { GROUND_IMAGE_URL } from "@bicpema/lib/components/ground.js";
 
 /**
  * シミュレーションのスケッチを定義する。
@@ -20,7 +18,7 @@ const sketch = (p: p5) => {
 
   /** 壁（地面）の画像を読み込む。 */
   p.preload = () => {
-    state.wallImg = p.loadImage(GROUND_IMG_URL);
+    state.wallImg = p.loadImage(GROUND_IMAGE_URL);
   };
 
   /** キャンバスを生成し、初期設定を行う。 */

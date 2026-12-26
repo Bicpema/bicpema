@@ -14,6 +14,7 @@ import {
 } from "./logic.js";
 import { cellophaneRemoveButtonFunction } from "./element-function.js";
 import { FPS, CAMERA_DISTANCE } from "./constants.js";
+import { HORSE_IMAGE_URL } from "@bicpema/lib/components/horse.js";
 
 // FPSはdraw()から毎フレーム呼び出されるprenormal()内からsetup()側へ移設し、
 // 一度だけ設定するようにしている。
@@ -64,9 +65,7 @@ const sketch = (p: p5) => {
     state.img = p.loadImage(
       "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2F2025%3DDGI%3Dcellophane-color2_ELK%2Fwhite.png?alt=media&token=038ee120-ec5e-4440-8130-3b764f11d25e"
     );
-    state.img2 = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2F2025%3DDGI%3Dcellophane-color2_ELK%2FR.jpg?alt=media&token=9e82b742-fe5b-4332-af54-5796f92bd9ba"
-    );
+    state.img2 = p.loadImage(HORSE_IMAGE_URL);
   };
 
   /** キャンバスを生成し、初期設定・カメラ設定・UIの生成と色計算の初期化を行う。 */

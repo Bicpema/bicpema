@@ -5,6 +5,7 @@ import { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.j
 import { state } from "./state.js";
 import { settingInit, elCreate, initValue } from "./init.js";
 import { drawSimulation } from "./logic.js";
+import { GAS_BURNER_IMAGE_URL } from "@bicpema/lib/components/gas-burner.js";
 
 /**
  * シミュレーションのスケッチを定義する。
@@ -15,9 +16,7 @@ const sketch = (p: p5) => {
 
   /** ガスバーナーの画像を読み込む。 */
   p.preload = () => {
-    state.burnerImg = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/gasBurner.png?alt=media&token=20f7ca3b-dc1d-4459-8bd9-01bd6b5d3b94"
-    );
+    state.burnerImg = p.loadImage(GAS_BURNER_IMAGE_URL);
   };
 
   /** キャンバスを生成し、初期設定を行う。 */

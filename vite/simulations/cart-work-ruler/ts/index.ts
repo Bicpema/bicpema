@@ -7,6 +7,9 @@ import { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.j
 import { elCreate, initValue } from "./init.js";
 import { drawSimulation } from "./logic.js";
 import { state } from "./state.js";
+import { BOOK_IMAGE_URL } from "@bicpema/lib/components/book.js";
+import { REAL_TROLLEY_IMAGE_URL } from "@bicpema/lib/components/cart.js";
+import { GROUND_IMAGE_URL } from "@bicpema/lib/components/ground.js";
 
 /**
  * シミュレーションのスケッチを定義する。
@@ -17,15 +20,9 @@ const sketch = (p: p5) => {
 
   /** 本・台車・地面の画像を読み込む。 */
   p.preload = () => {
-    state.bookImage = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/book2.png?alt=media&token=5a1cd40b-af41-424e-90a3-7372fe30957b"
-    );
-    state.cartImage = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/realTrolley.png?alt=media&token=dd68620c-22aa-43e7-9963-dc953989662e"
-    );
-    state.groundImage = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fcommon%2Fground.png?alt=media&token=b86c838e-5bb3-4ff5-9e1a-befd7f8c5810"
-    );
+    state.bookImage = p.loadImage(BOOK_IMAGE_URL);
+    state.cartImage = p.loadImage(REAL_TROLLEY_IMAGE_URL);
+    state.groundImage = p.loadImage(GROUND_IMAGE_URL);
   };
 
   /** キャンバスを生成し、DOM要素と初期値を設定する。 */

@@ -5,6 +5,8 @@ import { state } from "./state.js";
 import { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.js";
 import { elCreate, initValue, FPS } from "./init.js";
 import { CANVAS_VIRTUAL_WIDTH } from "./constants.js";
+import { BROWN_BALL_IMAGE_URL } from "@bicpema/lib/components/brown-ball.js";
+import { GROUND_IMAGE_URL } from "@bicpema/lib/components/ground.js";
 
 /**
  * シミュレーションのスケッチを定義する。
@@ -15,12 +17,8 @@ const sketch = (p: p5) => {
 
   /** 地面・ボールの画像を読み込む。 */
   p.preload = () => {
-    state.groundImage = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fcommon%2Fground.png?alt=media&token=b86c838e-5bb3-4ff5-9e1a-befd7f8c5810"
-    );
-    state.ballImage = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fcommon%2FbrownBall.png?alt=media&token=573180c7-0aff-40cd-b31c-51b5e83dda2e"
-    );
+    state.groundImage = p.loadImage(GROUND_IMAGE_URL);
+    state.ballImage = p.loadImage(BROWN_BALL_IMAGE_URL);
   };
 
   /** キャンバスを生成し、DOM要素と初期値を設定する。 */

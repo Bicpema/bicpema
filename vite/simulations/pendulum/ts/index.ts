@@ -8,10 +8,7 @@ import { state } from "./state.js";
 import { elCreate, initValue } from "./init.js";
 import { drawSimulation } from "./logic.js";
 import { BALL_RADIUS_DIVISOR } from "./constants.js";
-
-/** おもりの画像URL */
-const WEIGHT_IMAGE_URL =
-  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fcommon%2FmetalBallImg.png?alt=media&token=97e75efc-9412-406f-af82-8c6c753a3d2a";
+import { METAL_BALL_IMAGE_URL } from "@bicpema/lib/components/metal-ball.js";
 
 /**
  * シミュレーションのスケッチを定義する。
@@ -25,7 +22,7 @@ const sketch = (p: p5) => {
 
   /** おもりの画像を読み込む。 */
   p.preload = () => {
-    state.weightImage = p.loadImage(WEIGHT_IMAGE_URL);
+    state.weightImage = p.loadImage(METAL_BALL_IMAGE_URL);
   };
 
   /** キャンバスを生成し、初期設定を行う。 */

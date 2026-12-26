@@ -16,6 +16,8 @@ import {
   WAVEFORM_COLOR,
   WAVEFORM_STROKE_WEIGHT
 } from "./constants.js";
+import { drawTransformerCore } from "@bicpema/lib/components/transformer-core.js";
+import { drawCoil } from "@bicpema/lib/components/coil.js";
 
 /**
  * シミュレーション全体を描画する関数。
@@ -43,7 +45,7 @@ export function drawSimulation(p: p5) {
   // 変圧器本体（コア画像・磁力線・一次/二次コイル）
   p.push();
   p.translate(308, 0);
-  p.image(state.img1!, 0, 50, 396, 376);
+  drawTransformerCore(p, state.img1!, 0, 50, 396, 376);
   magline(p);
   coil1(p);
   coil2(p);
@@ -141,24 +143,24 @@ function coil1(p: p5) {
   const d = p.sin(-state.angle) * w2;
 
   // 最上端と最下端の接続端線を描画
-  p.image(state.img2!, x - 77, y - h - d, 78, h);
-  p.image(state.img2!, x - 77, y + state.count1 * h, w + 77, h);
+  drawCoil(p, state.img2!, x - 77, y - h - d, 78, h);
+  drawCoil(p, state.img2!, x - 77, y + state.count1 * h, w + 77, h);
 
   // 最下端の曲がり部を描画
   p.push();
   p.translate(x2, y + state.count1 * h);
   p.rotate(state.angle);
-  p.image(state.img3!, 0, 0, w2, h);
+  drawCoil(p, state.img3!, 0, 0, w2, h);
   p.pop();
 
   // 各巻き線（横線＋曲がり部）をループで描画
   for (let i = 0; i < state.count1; i++) {
     state.topY1 = y + i * h;
-    p.image(state.img2!, x, state.topY1, w, h);
+    drawCoil(p, state.img2!, x, state.topY1, w, h);
     p.push();
     p.translate(x2, state.topY1);
     p.rotate(state.angle);
-    p.image(state.img3!, 0, 0, w2, h);
+    drawCoil(p, state.img3!, 0, 0, w2, h);
     p.pop();
   }
 
@@ -193,24 +195,24 @@ function coil2(p: p5) {
   // 各巻き線（横線＋曲がり部）をループで描画
   for (let i = 0; i < state.count2; i++) {
     state.topY2 = y + i * h;
-    p.image(state.img2!, x, state.topY2, w, h);
+    drawCoil(p, state.img2!, x, state.topY2, w, h);
     p.push();
     p.translate(x2, state.topY2);
     p.rotate(state.angle);
-    p.image(state.img3!, 0, 0, w2, h);
+    drawCoil(p, state.img3!, 0, 0, w2, h);
     p.pop();
   }
 
   // 同位相：端線を最下端から引き出して上端に接続
   if (state.phase) {
-    p.image(state.img2!, x, y + state.count2 * h, w, h);
+    drawCoil(p, state.img2!, x, y + state.count2 * h, w, h);
     p.push();
     p.translate(x2, y + state.count2 * h);
     p.rotate(state.angle);
-    p.image(state.img3!, 0, 0, w2, h);
+    drawCoil(p, state.img3!, 0, 0, w2, h);
     p.pop();
-    p.image(state.img3!, x + w, y + state.count2 * h, w + 30, h);
-    p.image(state.img3!, x + 135, y - h - d, w * 2 - 135 + 30, h);
+    drawCoil(p, state.img3!, x + w, y + state.count2 * h, w + 30, h);
+    drawCoil(p, state.img3!, x + 135, y - h - d, w * 2 - 135 + 30, h);
     // 二次電流矢印とラベルを最上端に描画
     p.push();
     p.translate(x2 + 82, y - h - d);
@@ -225,14 +227,21 @@ function coil2(p: p5) {
 
   // 逆位相：端線を最上端から引き出して下端に接続
   if (!state.phase) {
-    p.image(state.img2!, x, y - h, w, h);
+    drawCoil(p, state.img2!, x, y - h, w, h);
     p.push();
     p.translate(x2, y - h);
     p.rotate(state.angle);
-    p.image(state.img3!, 0, 0, w2, h);
+    drawCoil(p, state.img3!, 0, 0, w2, h);
     p.pop();
-    p.image(state.img3!, x + 135, y + state.count2 * h, w * 2 - 135 + 30, h);
-    p.image(state.img3!, x + w, y - h, w + 30, h);
+    drawCoil(
+      p,
+      state.img3!,
+      x + 135,
+      y + state.count2 * h,
+      w * 2 - 135 + 30,
+      h
+    );
+    drawCoil(p, state.img3!, x + w, y - h, w + 30, h);
     // 二次電流矢印とラベルを最上端に描画
     p.push();
     p.translate(x2 + 82, y - h);

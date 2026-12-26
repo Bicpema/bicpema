@@ -13,6 +13,8 @@ import {
   MARKER_TEXT_SIZE,
   INFO_TEXT_SIZE
 } from "./constants.js";
+import { drawGround } from "@bicpema/lib/components/ground.js";
+import { drawCar } from "@bicpema/lib/components/car.js";
 
 /**
  * 等加速度直線運動をする車オブジェクト
@@ -122,8 +124,7 @@ export class Car {
 
     // 地面
     if (groundImage) {
-      p.imageMode(p.CORNER);
-      p.image(groundImage, 0, groundY, V_W, vH - groundY + 10);
+      drawGround(p, groundImage, 0, groundY, V_W, vH - groundY + 10);
     } else {
       p.fill(80, 60, 40);
       p.noStroke();
@@ -151,11 +152,11 @@ export class Car {
 
     // 車
     if (carImage) {
-      p.imageMode(p.CENTER);
-      p.image(
+      drawCar(
+        p,
         carImage,
-        carPixelX,
-        groundY - carHeight * CAR_IMAGE_CENTER_HEIGHT_RATIO,
+        carPixelX - carWidth / 2,
+        groundY - carHeight * CAR_IMAGE_CENTER_HEIGHT_RATIO - carHeight / 2,
         carWidth,
         carHeight
       );

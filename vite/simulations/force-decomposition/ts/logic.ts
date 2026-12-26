@@ -20,6 +20,7 @@ import {
   AXIS_LABEL_FONT_SIZE
 } from "./constants.js";
 import { decomposeForce } from "./physics.js";
+import { drawAngleArc } from "@bicpema/lib/components/angle-arc.js";
 
 /** 軸の原点を表す座標系 */
 const COORDINATE_SYSTEM = new CoordinateSystem({
@@ -131,29 +132,6 @@ export function drawXYScene(p: p5) {
   drawXYLabels(p, Fx, Fy, tipX, tipY, (state.forceAngle * Math.PI) / 180);
   drawXYInfoPanel(p, Fx, Fy);
   drawInteractionHint(p, tipX, tipY);
-}
-
-/**
- * 角度弧を描画する。
- * @param p -
- * @param ox -
- * @param oy -
- * @param theta - ラジアン
- * @param r - 半径
- */
-function drawAngleArc(p: p5, ox: number, oy: number, theta: number, r: number) {
-  if (Math.abs(theta) < 0.02) return;
-  p.noFill();
-  p.stroke(80, 80, 80, 200);
-  p.strokeWeight(1.5);
-  // p5の arc は時計回り正。物理角（反時計回り正）→ p5では -θ
-  p.arc(ox, oy, r * 2, r * 2, -theta, 0);
-
-  // θラベル
-  const midAngle = -theta / 2;
-  const lx = ox + (r + 14) * Math.cos(midAngle);
-  const ly = oy + (r + 14) * Math.sin(midAngle);
-  drawLabel(p, "θ", lx, ly, p.color(60, 60, 60), 14);
 }
 
 /**

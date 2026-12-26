@@ -9,6 +9,9 @@ import {
   FORCE_COLOR,
   PENETRATION_COLOR
 } from "./constants.js";
+import { drawGround } from "@bicpema/lib/components/ground.js";
+import { drawCart } from "@bicpema/lib/components/cart.js";
+import { drawBook } from "@bicpema/lib/components/book.js";
 
 // ============================================================
 // レイアウト定数（仮想座標系: 1000×562）
@@ -71,10 +74,9 @@ const CART_CONTACT_X = RULER_INIT_LEFT - CART_W;
  * 地面を描画する
  * @param p - p5インスタンス
  */
-function drawGround(p: p5) {
-  p.imageMode(p.CORNER);
+function drawGroundArea(p: p5) {
   // preload()でロード済みのため呼び出し時点でnullになりえない
-  p.image(state.groundImage!, 0, GROUND_Y, V_W, V_H - GROUND_Y);
+  drawGround(p, state.groundImage!, 0, GROUND_Y, V_W, V_H - GROUND_Y);
 }
 
 /**
@@ -82,10 +84,16 @@ function drawGround(p: p5) {
  * @param p - p5インスタンス
  * @param cartLeftX - 台車の左端x座標（仮想座標）
  */
-function drawCart(p: p5, cartLeftX: number) {
-  p.imageMode(p.CORNER);
+function drawTrolley(p: p5, cartLeftX: number) {
   // preload()でロード済みのため呼び出し時点でnullになりえない
-  p.image(state.cartImage!, cartLeftX, GROUND_Y - CART_H + 3, CART_W, CART_H);
+  drawCart(
+    p,
+    state.cartImage!,
+    cartLeftX,
+    GROUND_Y - CART_H + 3,
+    CART_W,
+    CART_H
+  );
 }
 
 /**
@@ -133,10 +141,9 @@ function drawRuler(p: p5, leftX: number) {
  * 本を描画する
  * @param p - p5インスタンス
  */
-function drawBook(p: p5) {
+function drawCartBook(p: p5) {
   if (state.bookImage && state.bookImage.width > 0) {
-    p.imageMode(p.CORNER);
-    p.image(state.bookImage, BOOK_LEFT_X, BOOK_TOP_Y, BOOK_W, BOOK_H);
+    drawBook(p, state.bookImage, BOOK_LEFT_X, BOOK_TOP_Y, BOOK_W, BOOK_H);
   } else {
     p.fill(165, 115, 55);
     p.stroke(115, 78, 30);
@@ -337,10 +344,10 @@ function drawScene(p: p5) {
 
   const rulerLeftX = RULER_INIT_LEFT + state.penetration_m * PM;
 
-  drawGround(p);
-  drawBook(p);
+  drawGroundArea(p);
+  drawCartBook(p);
   drawRuler(p, rulerLeftX);
-  drawCart(p, cartLeftX);
+  drawTrolley(p, cartLeftX);
 
   if (state.phase === "approach" || state.phase === "contact") {
     drawVelocityArrow(p, cartLeftX, state.velocity_ms);

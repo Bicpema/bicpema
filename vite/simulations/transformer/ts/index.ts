@@ -5,6 +5,11 @@ import { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.j
 import { state } from "./state.js";
 import { elCreate, initValue, FPS } from "./init.js";
 import { drawSimulation } from "./logic.js";
+import {
+  COIL1_IMAGE_URL,
+  COIL2_IMAGE_URL
+} from "@bicpema/lib/components/coil.js";
+import { TRANSFORMER_CORE_IMAGE_URL } from "@bicpema/lib/components/transformer-core.js";
 
 /** 仮想キャンバス幅。p.scale() でこの幅に合わせてスケーリングする。 */
 const V_W = 1000;
@@ -20,15 +25,9 @@ const sketch = (p: p5) => {
   /** 変圧器のコアとコイルの画像を読み込む。 */
   p.preload = () => {
     // 変圧器コア・コイル画像を事前ロード
-    state.img1 = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Ftrans%2FTransformer.png?alt=media&token=70310a44-504b-4e40-8180-c0806ca6a925"
-    );
-    state.img2 = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Ftrans%2Fcoil1.png?alt=media&token=c72113f3-d995-496a-bc88-5b80653b68bd"
-    );
-    state.img3 = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Ftrans%2Fcoil2.png?alt=media&token=23ef07d6-1a31-4a06-9b3b-aae6f433866a"
-    );
+    state.img1 = p.loadImage(TRANSFORMER_CORE_IMAGE_URL);
+    state.img2 = p.loadImage(COIL1_IMAGE_URL);
+    state.img3 = p.loadImage(COIL2_IMAGE_URL);
   };
 
   /** キャンバスを生成し、初期設定を行う。 */

@@ -7,6 +7,7 @@ import { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.j
 import { state } from "./state.js";
 import { initValue, elCreate } from "./init.js";
 import { drawSimulation } from "./logic.js";
+import { FLAME_IMAGE_URL } from "@bicpema/lib/components/flame.js";
 
 /**
  * シミュレーションのスケッチを定義する。
@@ -17,9 +18,7 @@ const sketch = (p: p5) => {
 
   /** 炎の画像を読み込む。 */
   p.preload = () => {
-    state.img_flame = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/flame.png?alt=media&token=1e8a3133-f779-47fd-9236-489515c0cbb6"
-    );
+    state.img_flame = p.loadImage(FLAME_IMAGE_URL);
   };
 
   /** キャンバスを生成し、初期設定を行う。 */

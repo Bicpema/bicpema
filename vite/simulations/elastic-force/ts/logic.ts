@@ -17,6 +17,7 @@ import {
 import { HOOKE_LINE_COLOR } from "./constants.js";
 import { CoordinateSystem } from "@bicpema/lib/components/coordinate-system.js";
 import { drawPlotArea } from "@bicpema/lib/components/plot-area.js";
+import { drawGround } from "@bicpema/lib/components/ground.js";
 
 /**
  * 壁（地面画像を90°回転）を描画する
@@ -31,12 +32,11 @@ function drawWall(p: p5) {
   const cy = WALL_TOP + wallH / 2;
 
   p.push();
-  p.imageMode(p.CENTER);
   p.translate(cx, cy);
   // 地面画像（横向き）を -90° 回転して縦向きの壁にする
   p.rotate(p.HALF_PI);
   // 回転後: 元画像の幅→壁の高さ方向, 元画像の高さ→壁の幅方向
-  p.image(state.wallImg, 0, 0, wallH, wallW);
+  drawGround(p, state.wallImg, -wallH / 2, -wallW / 2, wallH, wallW);
   p.pop();
 }
 

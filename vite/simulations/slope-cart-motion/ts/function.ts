@@ -3,6 +3,8 @@
 import { state } from "./state.js";
 import type { SlopeCart } from "./slope-cart.js";
 import { drawInfoPanel as drawInfoPanelComponent } from "@bicpema/lib/components/info-panel.js";
+import { drawGround } from "@bicpema/lib/components/ground.js";
+import { drawCart } from "@bicpema/lib/components/cart.js";
 
 // ============================================================
 // レイアウト定数（仮想座標系: 1000×562）
@@ -95,7 +97,7 @@ export function drawSlope(p: p5, angleDeg: number) {
   drawStopper(p, right.x, right.y, angleDeg);
 
   // 地面画像
-  drawGround(p, left.x - 80, right.x + 150);
+  drawGroundTiles(p, left.x - 80, right.x + 150);
 
   // 方向矢印（右端）
   drawDirectionArrow(p, right.x, right.y, angleDeg);
@@ -107,7 +109,7 @@ export function drawSlope(p: p5, angleDeg: number) {
  * @param xStart - 開始x座標
  * @param xEnd - 終了x座標
  */
-function drawGround(p: p5, xStart: number, xEnd: number) {
+function drawGroundTiles(p: p5, xStart: number, xEnd: number) {
   if (!state.groundImage) {
     // フォールバック: 単純なライン
     p.stroke(110);
@@ -117,12 +119,10 @@ function drawGround(p: p5, xStart: number, xEnd: number) {
   }
   const tileH = 45;
   const tileW = state.groundImage.width > 0 ? state.groundImage.width : 64;
-  p.imageMode(p.CORNER);
   for (let x = xStart; x < xEnd; x += tileW) {
     const w = Math.min(tileW, xEnd - x);
-    p.image(state.groundImage, x, GROUND_Y, w, tileH);
+    drawGround(p, state.groundImage, x, GROUND_Y, w, tileH);
   }
-  p.imageMode(p.CENTER);
 }
 
 /**
@@ -216,10 +216,16 @@ export function drawCartOnSlope(p: p5, cart: SlopeCart, angleDeg: number) {
   const bodyTop = bodyBottom - cart.CART_H;
   const bodyCenterY = bodyTop + cart.CART_H / 2;
 
-  p.imageMode(p.CENTER);
   if (state.cartImage) {
     p.noStroke();
-    p.image(state.cartImage, 0, bodyCenterY + 18, cart.CART_W, cart.CART_H);
+    drawCart(
+      p,
+      state.cartImage,
+      0 - cart.CART_W / 2,
+      bodyCenterY + 18 - cart.CART_H / 2,
+      cart.CART_W,
+      cart.CART_H
+    );
   } else {
     // フォールバック: 単純な矩形
     p.rectMode(p.CENTER);

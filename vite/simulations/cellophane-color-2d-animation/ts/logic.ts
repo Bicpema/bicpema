@@ -26,6 +26,7 @@ import {
   GRAPH_TITLE_FONT_SIZE,
   GRAPH_TICK_FONT_SIZE
 } from "./constants.js";
+import { drawHorse } from "@bicpema/lib/components/horse.js";
 
 // Chart.js・mathjsの動的importをモジュール読み込み時に開始する。p5のpreload()による
 // CSV/画像の取得と並行して読み込まれるため、setup()到達時には解決済みになる想定。
@@ -221,7 +222,7 @@ export function prefilledimage(p: p5) {
   p.background(BLANK_IMAGE_GRAY_LEVEL);
   p.push();
   p.translate(-STAGE_HALF_SIZE, -STAGE_HALF_SIZE);
-  p.image(state.img2!, 0, 0, STAGE_SIZE, STAGE_SIZE); // 画質を良くするために200,200のサイズ宣言は必要.
+  drawHorse(p, state.img2!, 0, 0, STAGE_SIZE, STAGE_SIZE); // 画質を良くするために200,200のサイズ宣言は必要.
   p.pop();
   //img2.loadPixels();
 

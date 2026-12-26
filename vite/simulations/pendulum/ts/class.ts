@@ -3,6 +3,7 @@
 import p5 from "p5";
 import { state } from "./state.js";
 import { computePendulumAngle } from "./physics.js";
+import { drawMetalBall } from "@bicpema/lib/components/metal-ball.js";
 
 /**
  * 振り子のおもりを表すクラス。
@@ -55,12 +56,6 @@ export class Ball {
    */
   display(p: p5, n: number) {
     p.line(this.posx, this.posy, n + p.width / 6, state.pivotY);
-    p.image(
-      state.weightImage!,
-      this.posx - state.radi,
-      this.posy - state.radi,
-      state.radi * 2,
-      state.radi * 2
-    );
+    drawMetalBall(p, state.weightImage!, this.posx, this.posy, state.radi * 2);
   }
 }
