@@ -48,7 +48,7 @@
   },
   "dependencies": {
     "chart.js": "^4.6.1",
-    "mathjs": "^15.1.1",
+    "mathjs": "^15.3.0",
     "modern-screenshot": "^4.7.0",
     "p5": "^1.11.13"
   }
