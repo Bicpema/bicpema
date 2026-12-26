@@ -1,6 +1,6 @@
 // init.jsは初期処理専用のファイルです。
 
-import { initModal } from "@bicpema/lib/bicpema-modal-controller.js";
+import { initModal } from "@bicpema/lib/ui/modal.js";
 import { state, type RadioElement } from "./state.js";
 import {
   cellophaneAddButtonFunction,
@@ -46,9 +46,9 @@ export function elInit(p: p5) {
   // oxlint-disable-next-line unicorn/prefer-add-event-listener -- 呼び出しのたびに再実行されるため、代入で単一ハンドラのみを保つ
   document.getElementById("screenshotButton")!.onclick = onScreenshotClick;
   initModal({
-    openSelectors: ".settings-modal-open",
+    openSelectors: ".js-settings-modal-open",
     modalSelector: "#simulationSettingModal",
-    closeSelectors: ".modal-close"
+    closeSelectors: ".js-modal-close"
   });
 }
 

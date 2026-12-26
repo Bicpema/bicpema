@@ -1,11 +1,11 @@
 // index.jsはメインのメソッドを呼び出すためのエントリーポイントです。
 
 import p5 from "p5";
-import { hideLoadingSpinner } from "@bicpema/lib/bicpema-loading-spinner.js";
+import { hideLoadingSpinner } from "@bicpema/lib/ui/loading-spinner.js";
 import "../../../css/tailwind.css";
 import { state } from "./state.js";
 import {
-  fullScreen,
+  createCanvas,
   elementSelectInit,
   elementPositionInit,
   updateUsableHeight,
@@ -17,7 +17,7 @@ import {
   onResetButtonClick
 } from "./element-function.js";
 import { resetSimulationState, updateLayout, drawSimulation } from "./logic.js";
-import { bindStartStopControls } from "@bicpema/lib/bicpema-controls-controller.js";
+import { bindStartStopControls } from "@bicpema/lib/ui/play-controls.js";
 
 /**
  * シミュレーションのスケッチを定義する。
@@ -28,7 +28,7 @@ const sketch = (p: p5) => {
 
   /** キャンバスとDOM要素を生成し、状態の初期化と開始・停止・リセットボタンの設定を行う。 */
   p.setup = () => {
-    fullScreen(p);
+    createCanvas(p);
     elementSelectInit(p);
     resetSimulationState(p);
     elementPositionInit(p);

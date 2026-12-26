@@ -2,8 +2,8 @@
 
 import type { ChartConfiguration, ChartOptions } from "chart.js";
 import { state } from "./state.js";
-import { createLazyImporter } from "@bicpema/lib/bicpema-lazy-import.js";
-import { getCanvasElement } from "@bicpema/lib/bicpema-dom.js";
+import { createLazyImporter } from "@bicpema/lib/utils/lazy-import.js";
+import { getCanvasElement } from "@bicpema/lib/utils/dom.js";
 import {
   WAVELENGTH_MIN,
   WAVELENGTH_MAX,

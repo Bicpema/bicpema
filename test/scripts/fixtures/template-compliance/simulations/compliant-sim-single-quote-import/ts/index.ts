@@ -1,3 +1,3 @@
-import { BicpemaCanvasController } from "@bicpema/lib/bicpema-canvas-controller.js";
+import { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.js";
 
 const canvasController = new BicpemaCanvasController();

@@ -12,21 +12,21 @@ import { join } from "node:path";
 //   （<bicpema-*>タグ）を使わずに手書きでコピーしていないか（#621・#747の再発防止）
 // - Bootstrap IconsのSVGアイコンを<bicpema-icon>を使わずにべた書きしていないか（#748の再発防止）
 // - BicpemaCanvasControllerを利用している場合、シミュレーション固有の
-//   複製ファイルではなく共通の @bicpema/lib/bicpema-canvas-controller.js を
+//   複製ファイルではなく共通の @bicpema/lib/canvas/canvas-controller.js を
 //   参照しているか（#79の再発防止）
 // Bootstrap IconsのSVGは class="bi bi-<name>" を持つ
 const INLINE_ICON_PATTERN = /<svg\b[^>]*\bclass="(?:[^"]*\s)?bi(?:\s[^"]*)?"/;
 const CANVAS_CONTROLLER_IMPORT_PATTERN =
-  /from\s+(["'])([^"']*bicpema-canvas-controller\.js)\1/;
+  /from\s+(["'])([^"']*canvas-controller\.js)\1/;
 const CANONICAL_CANVAS_CONTROLLER_IMPORT_PATH =
-  "@bicpema/lib/bicpema-canvas-controller.js";
-// 設定ボタンのフック用クラス（.settings-modal-open）・見た目用クラス（.btn-settings-modal-open）
+  "@bicpema/lib/canvas/canvas-controller.js";
+// 設定ボタンのフック用クラス（.js-settings-modal-open）・見た目用クラス（.btn-settings-modal-open）
 const INLINE_SETTINGS_BUTTON_PATTERN =
-  /class="(?:[^"]*\s)?(?:btn-)?settings-modal-open(?:\s[^"]*)?"/;
+  /class="(?:[^"]*\s)?(?:btn-)?js-settings-modal-open(?:\s[^"]*)?"/;
 // 設定モーダルの外枠（暗色パネル・閉じるボタン）のクラス。
 // csv-example-modal-close のような別名クラスは対象外とする
 const INLINE_SETTINGS_MODAL_PATTERN =
-  /class="(?:[^"]*\s)?(?:modal-panel|modal-close)(?:\s[^"]*)?"/;
+  /class="(?:[^"]*\s)?(?:modal-panel|js-modal-close)(?:\s[^"]*)?"/;
 const ENTRY_SCRIPT_CANDIDATES = ["ts/index.ts"];
 const JS_FILE_EXTENSIONS = [".js", ".ts"];
 
@@ -117,7 +117,7 @@ export function findSimulationTemplateIssues(simulationDir) {
   );
   if (usesCanvasController) {
     const hasLocalCopy = jsFiles.some((file) =>
-      file.endsWith("bicpema-canvas-controller.js")
+      file.endsWith("canvas-controller.js")
     );
     const hasNonCanonicalImport = [...fileContents.values()].some((content) => {
       const match = content.match(CANVAS_CONTROLLER_IMPORT_PATTERN);

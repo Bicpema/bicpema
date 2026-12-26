@@ -1,10 +1,10 @@
 // init.tsは初期処理専用のファイルです。
 
 import type p5 from "p5";
-import { initModal } from "@bicpema/lib/bicpema-modal-controller.js";
+import { initModal } from "@bicpema/lib/ui/modal.js";
 // 再生・一時停止・リセットボタンを使う場合は、以下から必要な関数をimportして
 // elementSelectInit()内でイベント登録・aria-labelの付与を行ってください。
-// import { bindToggleControls, bindStartStopControls } from "@bicpema/lib/bicpema-controls-controller.js";
+// import { bindToggleControls, bindStartStopControls } from "@bicpema/lib/ui/play-controls.js";
 
 /** シミュレーションのフレームレートを設定します。*/
 export const FPS = 30;
@@ -26,9 +26,9 @@ export function settingInit(p: p5): void {
  */
 export function elementSelectInit(p: p5): void {
   initModal({
-    openSelectors: ".settings-modal-open",
+    openSelectors: ".js-settings-modal-open",
     modalSelector: "#simulationSettingModal",
-    closeSelectors: ".modal-close"
+    closeSelectors: ".js-modal-close"
   });
 }
 

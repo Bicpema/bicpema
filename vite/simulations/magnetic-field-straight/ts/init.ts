@@ -1,7 +1,7 @@
 import type p5 from "p5";
 import { state } from "./state.js";
-import { initModal } from "@bicpema/lib/bicpema-modal-controller.js";
-import { bindToggleControls } from "@bicpema/lib/bicpema-controls-controller.js";
+import { initModal } from "@bicpema/lib/ui/modal.js";
+import { bindToggleControls } from "@bicpema/lib/ui/play-controls.js";
 
 /** 電流の強さの初期値（A） */
 const INITIAL_CURRENT = 1;
@@ -78,6 +78,6 @@ export function valueInit(p: p5) {
   initModal({
     openSelectors: "#toggleModal",
     modalSelector: "#settingsModal",
-    closeSelectors: "#settingsModal .modal-close"
+    closeSelectors: "#settingsModal .js-modal-close"
   });
 }

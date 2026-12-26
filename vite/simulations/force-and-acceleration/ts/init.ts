@@ -4,9 +4,9 @@ import { state } from "./state.js";
 import { Cart } from "./class.js";
 import { onMassChange, onReset, onClearMax } from "./element-function.js";
 import { INITIAL_CART_X } from "./constants.js";
-import { initModal } from "@bicpema/lib/bicpema-modal-controller.js";
-import { bindResetControl } from "@bicpema/lib/bicpema-controls-controller.js";
-import type { BicpemaCanvasController } from "@bicpema/lib/bicpema-canvas-controller.js";
+import { initModal } from "@bicpema/lib/ui/modal.js";
+import { bindResetControl } from "@bicpema/lib/ui/play-controls.js";
+import type { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.js";
 
 export const FPS = 60;
 
@@ -16,7 +16,7 @@ export const FPS = 60;
  * @param canvasController - BicpemaCanvasControllerインスタンス
  */
 export function settingInit(p: p5, canvasController: BicpemaCanvasController) {
-  canvasController.fullScreen(p);
+  canvasController.createCanvas(p);
   p.frameRate(FPS);
   p.textAlign(p.CENTER, p.CENTER);
   p.textSize(16);
@@ -45,7 +45,7 @@ export function elementPositionInit(p: p5) {
   initModal({
     openSelectors: "#toggleModal",
     modalSelector: "#settingsModal",
-    closeSelectors: "#settingsModal .modal-close"
+    closeSelectors: "#settingsModal .js-modal-close"
   });
 }
 

@@ -1,7 +1,7 @@
 import p5 from "p5";
-import { hideLoadingSpinner } from "@bicpema/lib/bicpema-loading-spinner.js";
+import { hideLoadingSpinner } from "@bicpema/lib/ui/loading-spinner.js";
 import "../../../css/tailwind.css";
-import { BicpemaCanvasController } from "@bicpema/lib/bicpema-canvas-controller.js";
+import { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.js";
 import { state } from "./state.js";
 import { elementPositionInit, setupControls } from "./init.js";
 import { drawWave, drawUIContext, drawFormula } from "./logic.js";
@@ -15,7 +15,7 @@ const canvasController = new BicpemaCanvasController();
 const sketch = (p: p5) => {
   /** キャンバスを生成し、DOM要素の配置と操作パネルの設定を行う。 */
   p.setup = () => {
-    canvasController.fullScreen(p);
+    canvasController.createCanvas(p);
     elementPositionInit(p);
     setupControls(p);
   };
@@ -39,7 +39,7 @@ const sketch = (p: p5) => {
 
   /** ウィンドウサイズの変更に合わせてキャンバスとDOMの位置を再設定する。 */
   p.windowResized = () => {
-    canvasController.resizeScreen(p);
+    canvasController.resizeCanvas(p);
     elementPositionInit(p);
   };
 };

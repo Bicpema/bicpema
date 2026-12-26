@@ -1,6 +1,6 @@
 // init.jsは初期処理専用のファイルです。
 
-import { initModal } from "@bicpema/lib/bicpema-modal-controller.js";
+import { initModal } from "@bicpema/lib/ui/modal.js";
 import { state } from "./state.js";
 import {
   onScreenshotClick,
@@ -29,9 +29,9 @@ export function elInit(p: p5) {
     cellophaneRemoveButtonFunction(p)
   );
   initModal({
-    openSelectors: ".settings-modal-open",
+    openSelectors: ".js-settings-modal-open",
     modalSelector: "#simulationSettingModal",
-    closeSelectors: ".modal-close"
+    closeSelectors: ".js-modal-close"
   });
 }
 

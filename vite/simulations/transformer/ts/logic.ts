@@ -4,7 +4,7 @@ import {
   computeSecondaryVoltage,
   computeSecondaryCurrentAmplitude
 } from "./physics.js";
-import { getCheckedRadioValue } from "@bicpema/lib/bicpema-dom.js";
+import { getCheckedRadioValue } from "@bicpema/lib/utils/dom.js";
 import {
   LABEL_FONT_SIZE,
   CURRENT_COLOR,

@@ -1,6 +1,6 @@
 import p5 from "p5";
 import { state } from "./state.js";
-import { bindStartStopControls } from "@bicpema/lib/bicpema-controls-controller.js";
+import { bindStartStopControls } from "@bicpema/lib/ui/play-controls.js";
 
 export const FPS = 30;
 

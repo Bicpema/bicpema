@@ -2,8 +2,8 @@
 
 import "../../../css/tailwind.css";
 import p5 from "p5";
-import { hideLoadingSpinner } from "@bicpema/lib/bicpema-loading-spinner.js";
-import { BicpemaCanvasController } from "@bicpema/lib/bicpema-canvas-controller.js";
+import { hideLoadingSpinner } from "@bicpema/lib/ui/loading-spinner.js";
+import { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.js";
 import { elCreate, elInit, initValue, uiInit } from "./init.js";
 import { drawSimulation } from "./logic.js";
 import {
@@ -40,7 +40,7 @@ const sketch = (p: p5) => {
 
   /** キャンバスとDOM要素を生成し、初期値・UIを設定する。 */
   p.setup = () => {
-    canvasController.fullScreen(p);
+    canvasController.createCanvas(p);
     elCreate(p);
     elInit(p);
     initValue(p);
@@ -61,7 +61,7 @@ const sketch = (p: p5) => {
 
   /** ウィンドウサイズの変更に合わせてキャンバスサイズを再設定する。 */
   p.windowResized = () => {
-    canvasController.resizeScreen(p);
+    canvasController.resizeCanvas(p);
   };
 };
 

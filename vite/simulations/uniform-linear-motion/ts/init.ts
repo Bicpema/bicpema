@@ -11,8 +11,8 @@ import {
   CAR_TRAJECTORY_DISTANCE_THRESHOLD
 } from "./constants.js";
 import { graphButtonFunction, onPlayPause } from "./element-function.js";
-import { initModal } from "@bicpema/lib/bicpema-modal-controller.js";
-import { bindToggleControls } from "@bicpema/lib/bicpema-controls-controller.js";
+import { initModal } from "@bicpema/lib/ui/modal.js";
+import { bindToggleControls } from "@bicpema/lib/ui/play-controls.js";
 
 /**
  * 画像の初期化を行う。
@@ -38,9 +38,9 @@ function onReset(p: p5) {
  */
 export function elCreate(p: p5) {
   initModal({
-    openSelectors: ".settings-modal-open",
+    openSelectors: ".js-settings-modal-open",
     modalSelector: "#simulationSettingModal",
-    closeSelectors: ".modal-close"
+    closeSelectors: ".js-modal-close"
   });
 
   p.select("#graphButton")!.mousePressed(() => graphButtonFunction());

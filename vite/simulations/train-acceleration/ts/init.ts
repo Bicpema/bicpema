@@ -1,8 +1,8 @@
 // init.ts は初期処理専用のファイルです。
 
 import type p5 from "p5";
-import { initModal } from "@bicpema/lib/bicpema-modal-controller.js";
-import { bindToggleControls } from "@bicpema/lib/bicpema-controls-controller.js";
+import { initModal } from "@bicpema/lib/ui/modal.js";
+import { bindToggleControls } from "@bicpema/lib/ui/play-controls.js";
 import { FPS } from "./constants.js";
 import {
   onPlayPause,
@@ -33,7 +33,7 @@ export function elementSelectInit(p: p5): void {
   initModal({
     openSelectors: "#toggleModal",
     modalSelector: "#settingsModal",
-    closeSelectors: "#settingsModal .modal-close"
+    closeSelectors: "#settingsModal .js-modal-close"
   });
   p.select("#accelerationInput")?.input(onAccelerationInput);
 }

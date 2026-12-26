@@ -30,10 +30,10 @@ test("設定パネルの開閉ができる", async ({ page }) => {
   const modal = page.locator("#simulationSettingModal");
   await expect(modal).toBeHidden();
 
-  await page.locator(".settings-modal-open").click();
+  await page.locator(".js-settings-modal-open").click();
   await expect(modal).toBeVisible();
 
-  await page.locator(".modal-close").first().click();
+  await page.locator(".js-modal-close").first().click();
   await expect(modal).toBeHidden();
 });
 
@@ -43,9 +43,9 @@ test("ばね定数の変更とリセット操作でシミュレーションの�
   const canvas = page.locator(CANVAS);
   const before = await canvas.screenshot();
 
-  await page.locator(".settings-modal-open").click();
+  await page.locator(".js-settings-modal-open").click();
   await page.locator("#konstantButton1").fill("10");
-  await page.locator(".modal-close").first().click();
+  await page.locator(".js-modal-close").first().click();
   await page.locator("#resetButton").click();
 
   const after = await canvas.screenshot();

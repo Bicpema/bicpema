@@ -1,7 +1,7 @@
 import { state } from "./state.js";
 import { FPS, LABEL_FONT_SIZE } from "./constants.js";
 import { onSlopeAngleChange, onMassChange } from "./element-function.js";
-import { initModal } from "@bicpema/lib/bicpema-modal-controller.js";
+import { initModal } from "@bicpema/lib/ui/modal.js";
 
 /**
  * DOM要素を選択してstateに格納し、イベントリスナーを設定する。
@@ -16,7 +16,7 @@ export function elCreate(p: p5) {
   initModal({
     openSelectors: "#toggleModal",
     modalSelector: "#settingsModal",
-    closeSelectors: "#settingsModal .modal-close"
+    closeSelectors: "#settingsModal .js-modal-close"
   });
   if (state.slopeAngleInput) {
     state.slopeAngleInput.input(() => onSlopeAngleChange());

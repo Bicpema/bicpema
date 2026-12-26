@@ -1,8 +1,8 @@
 import type p5 from "p5";
 import { state } from "./state.js";
 import { TURNS_MIN, TURNS_MAX, TURNS_STEP } from "./constants.js";
-import { initModal } from "@bicpema/lib/bicpema-modal-controller.js";
-import { bindToggleControls } from "@bicpema/lib/bicpema-controls-controller.js";
+import { initModal } from "@bicpema/lib/ui/modal.js";
+import { bindToggleControls } from "@bicpema/lib/ui/play-controls.js";
 
 /** フレームレート */
 export const FPS = 60;
@@ -96,7 +96,7 @@ export function elCreate(p: p5) {
   initModal({
     openSelectors: "#toggleModal",
     modalSelector: "#settingsModal",
-    closeSelectors: "#settingsModal .modal-close"
+    closeSelectors: "#settingsModal .js-modal-close"
   });
 }
 

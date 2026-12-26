@@ -2,8 +2,8 @@
 
 import { state } from "./state.js";
 import { createRays } from "./class.js";
-import { initModal } from "@bicpema/lib/bicpema-modal-controller.js";
-import { bindToggleControls } from "@bicpema/lib/bicpema-controls-controller.js";
+import { initModal } from "@bicpema/lib/ui/modal.js";
+import { bindToggleControls } from "@bicpema/lib/ui/play-controls.js";
 import { FPS } from "./constants.js";
 import {
   waveRepresentationFunction,
@@ -51,9 +51,9 @@ export function elCreate(p: p5) {
  */
 export function uiInit() {
   initModal({
-    openSelectors: ".settings-modal-open",
+    openSelectors: ".js-settings-modal-open",
     modalSelector: "#simulationSettingModal",
-    closeSelectors: ".modal-close"
+    closeSelectors: ".js-modal-close"
   });
 }
 

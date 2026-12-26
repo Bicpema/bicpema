@@ -73,8 +73,8 @@ vite/simulations/{name}/
 ```ts
 import p5 from "p5";
 import "../../../css/tailwind.css";
-import { BicpemaCanvasController } from "@bicpema/lib/bicpema-canvas-controller.js";
-import { hideLoadingSpinner } from "@bicpema/lib/bicpema-loading-spinner.js";
+import { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.js";
+import { hideLoadingSpinner } from "@bicpema/lib/ui/loading-spinner.js";
 import {
     settingInit,
     elementSelectInit,
@@ -87,7 +87,7 @@ const sketch = (p: p5) => {
     let isFirstDraw = true;
 
     p.setup = () => {
-        canvasController.fullScreen(p);
+        canvasController.createCanvas(p);
         settingInit(p);
         elementSelectInit(p);
         elementPositionInit(p);
@@ -104,7 +104,7 @@ const sketch = (p: p5) => {
     };
 
     p.windowResized = () => {
-        canvasController.resizeScreen(p);
+        canvasController.resizeCanvas(p);
         elementPositionInit(p);
     };
 };
@@ -142,7 +142,7 @@ const canvasController = new BicpemaCanvasController({
 - **部品のまとめ管理**: `components/component-group.ts` の `ComponentGroup` が複数の `SimComponent` を束ね、`update()` / `draw(p)` / `reset()` / `dispose()` を一括で呼びます。コンストラクターに「一時停止中か」を返す関数を渡すと、一時停止中は `update()` をスキップして `draw(p)` のみ実行します（`new ComponentGroup(() => !isPlaying)` のように使います）。
 - **設定値の反映**: 設定パネルの値は、呼び出し側（`onChange` 等のハンドラー）が部品のプロパティへ直接代入します（例: `arrow.color = ...`）。イベントバスやリアクティブ化は行いません。
 - **配置場所**: 1ファイル1コンポーネント（ケバブケース）で bicpema-lib の `src/components/` に置きます。シミュレーション固有の部品は従来どおり各シミュレーションの `ts/class.ts` に置きます。
-- **提供済みの部品**: 矢印（`arrow.ts`）・点線（`dashed-line.ts`）・情報パネル（`info-panel.ts`、[情報パネルの使い方](#情報パネルの使い方)）・座標系（`coordinate-system.ts`、p5非依存の物理座標とピクセルの変換）・Chart.jsのグラフ（`chart-line.ts`、[ChartLineの使い方](#chartlineの使い方)）。使用例は`npm run new:simulation`が生成するひな形の`ts/index.ts`にあります。再生・停止ボタンのバインディングは従来どおり `bicpema-controls-controller.ts` が担います。
+- **提供済みの部品**: 矢印（`arrow.ts`）・点線（`dashed-line.ts`）・情報パネル（`info-panel.ts`、[情報パネルの使い方](#情報パネルの使い方)）・座標系（`coordinate-system.ts`、p5非依存の物理座標とピクセルの変換）・Chart.jsのグラフ（`chart-line.ts`、[ChartLineの使い方](#chartlineの使い方)）。使用例は`npm run new:simulation`が生成するひな形の`ts/index.ts`にあります。再生・停止ボタンのバインディングは従来どおり `ui/play-controls.ts` が担います。
 - **描画状態の規約**: 部品は描画の前後で`stroke`・`strokeWeight`・`fill`・`textSize`・`textAlign`などの描画状態を呼び出し側へ残さないよう、内部で`push()`/`pop()`により閉じます。呼び出し側は、部品の描画後に前の描画状態へ依存せず、必要な`stroke`/`fill`を自分で設定してください（例: 矢印の後にテキストを描く場合は`fill`を明示する）。
 - **関数とクラスの選び方**: 関数は、引数だけで描画が決まり、フレームをまたいで保持すべき状態がない場合に使います。クラスは、座標や色などを保持して更新・再描画する場合に使います。どちらの場合も上記の描画状態の規約に従います。
 - **既存シミュレーションの移行**: 一括移行はせず、修正するタイミングで段階的に移行します。移行済み: `force-decomposition` / `slope-force-decomposition` / `force-composition` / `archimedes-principle` / `three-force-equilibrium` / `velocity-composition` / `tate-yoko-wave`（矢印）。
@@ -162,7 +162,7 @@ const canvasController = new BicpemaCanvasController({
 | 情報パネル                   | 各シミュレーションが`drawInfoPanel`・`drawXYInfoPanel`・`drawSlopeInfoPanel`やDOMの`#infoPanel`を個別に実装していた（文字サイズが11〜39で混在）                                                                                                                               | `components/info-panel.ts`（p5版）と`@bicpema/lib/tailwind.css`の`.info-panel*`（DOM版）  | 提供済み。p5版7件・DOM版2件を移行済み                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | 座標軸・グリッド             | `drawGrid`・`drawAxes`（いずれも移行済み。独自定義は`check:duplicate-components`で検出）                                                                                                                                                                                      | `components/coordinate-system.ts`（座標変換）→ `components/grid.ts`・`components/axes.ts` | `CoordinateSystem`（原点・スケール・Y軸反転・原点基準のグリッド値）と、それを使う`drawGrid`（`grid.ts`）を提供済み。`wave-reflection`・`standing-wave`・`force-composition`・`oscilloscope`・`force-decomposition`の`drawGrid`も移行済み。`axes.ts`（`drawAxes`）も提供済みで、`force-decomposition`・`force-composition`・`half-life`・`tate-yoko-wave`は軸を移行済み                                                                                                             |
 | 点線                         | `drawDashed`: `force-decomposition` / `slope-force-decomposition`（同一実装）。同様の処理: `force-composition` / `lens` / `normal-force`                                                                                                                                      | `components/dashed-line.ts`                                                               | 提供済み。`force-decomposition`・`slope-force-decomposition`・`force-composition`・`lens`は移行済み。`normal-force`は一点鎖線（`[10, 5, 2, 5]`）で、`drawDashedLine`の等間隔の点線では表現できないため残す                                                                                                                                                                                                                                                                         |
-| 再生・停止・リセットボタン   | 全件が`bindToggleControls` / `bindStartStopControls`を利用済み（リセットボタンのみのシミュレーションは`bindResetControl`）                                                                                                                                                    | 既存の`bicpema-controls-controller.ts`を継続（クラス化は不要）                            | 移行済み                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| 再生・停止・リセットボタン   | 全件が`bindToggleControls` / `bindStartStopControls`を利用済み（リセットボタンのみのシミュレーションは`bindResetControl`）                                                                                                                                                    | 既存の`ui/play-controls.ts`を継続（クラス化は不要）                                       | 移行済み                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | ボタンのマークアップ         | 再生・リセットボタンのHTML（Tailwindクラス）が各`index.html`にコピーされている                                                                                                                                                                                                | `<bicpema-*>`タグ（`@bicpema/lib/vite-plugin`）として共通化する案                         | 調査済み。共通化しない（[判断](#再生リセットボタンのマークアップの共通化判断)を参照）                                                                                                                                                                                                                                                                                                                                                                                              |
 | 初期化・イベントハンドラー群 | `drawSimulation`（30件）、`elCreate`（29件）、`initValue`（27件）、`settingInit`（15件）、`onReset`（13件）、`onPlayPause`（11件）などが同名で各シミュレーションに存在する                                                                                                    | 中身はシミュレーション固有のため、共通化の対象外（ひな形の構成で揃っている）              | 対象外                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 
@@ -190,12 +190,12 @@ const canvasController = new BicpemaCanvasController({
 | 配置   | 左下の`absolute bottom-5 left-5 z-[1000] flex flex-wrap gap-2.5`（約15件）が最多。ほかに`bottom-0 start-0 m-3`系、`bottom-0 end-0`（`pendulum`は右下）、`m-1`、コンテナなし（`heat-engine` / `uniform-linear-motion`など約10件は設定パネル内などに配置）がある |
 | クラス | 色（`neutral` / `green` / `blue` / `red`）・余白（`m-1` / `mr-2`）・サイズ（`px-3 py-2`と`px-5 py-2.5`など）が異なり、ボタンのクラス文字列だけでリセット6種・再生5種以上ある。ラベルも「リセット」以外が混在する                                               |
 
-`bicpemaComponents.js`の`<bicpema-*>`タグは、ナビバー・スピナー・設定ボタンなど、全シミュレーションでほぼ同一の構造と配置を持つ部品を、ビルド時に展開する仕組みです。属性で変えられるのは`variant`・`panel-class`などごく一部で、中身（設定項目）はタグの子要素として渡します。
+`ui-tags.js`の`<bicpema-*>`タグは、ナビバー・スピナー・設定ボタンなど、全シミュレーションでほぼ同一の構造と配置を持つ部品を、ビルド時に展開する仕組みです。属性で変えられるのは`variant`・`panel-class`などごく一部で、中身（設定項目）はタグの子要素として渡します。
 
 判断は**共通化しない**（現状維持）とします。理由は以下のとおりです。
 
 - 配置・個数・ID・色・ラベルの差異が大きく、タグ化するには属性やスロットが多くなる。差異を属性で吸収すると、手書きのTailwindクラスより読みにくくなる
-- 挙動の共通化は`bicpema-controls-controller.ts`（`bindToggleControls` / `bindStartStopControls`）で済んでおり、bicpema-libの`stories/play-controls.stories.js`もこれを使って確認できている。マークアップ側はセレクタで差異を吸収できている
+- 挙動の共通化は`ui/play-controls.ts`（`bindToggleControls` / `bindStartStopControls`）で済んでおり、bicpema-libの`stories/play-controls.stories.js`もこれを使って確認できている。マークアップ側はセレクタで差異を吸収できている
 - 見た目を統一する目的なら、タグ化よりも`@bicpema/lib/tailwind.css`の`@layer components`にボタンのクラス（例: `.btn-play`・`.btn-reset`）を追加するほうが、既存の手書きのIDや配置を保てて移行の影響範囲も小さい
 - 手書きの検出（`npm run check:template-compliance`）は、配置・IDが多様なため誤検出が多くなり、現状では費用に見合わない
 
@@ -398,7 +398,7 @@ vite/simulations/{name}/
 - 設定表示ボタンは右上に配置する
 - 重いファイル（画像等）は [Firebase Storage](https://console.firebase.google.com/project/bicpema/storage) にアップロードし、URL で参照する
 - 既存シミュレーションのフォルダー名（URL）を変更する場合は、`firebase.json` に旧URLからのリダイレクトを必ず追加する（[掲載URLの維持とリダイレクト](../development-flow.md#掲載urlの維持とリダイレクト)）
-- フォントは個別に読み込まず、ブラウザ・OSのデフォルトフォントを使う（`loadFont()` / `textFont()` は呼ばない）。WEBGLモードの `p.text()` はp5.js 1.xでは読み込み済みフォントがないと描画されないため、`@bicpema/lib/webgl-text.js` の `drawWebglText()` を使う
+- フォントは個別に読み込まず、ブラウザ・OSのデフォルトフォントを使う（`loadFont()` / `textFont()` は呼ばない）。WEBGLモードの `p.text()` はp5.js 1.xでは読み込み済みフォントがないと描画されないため、`@bicpema/lib/components/webgl-text.js` の `drawWebglText()` を使う
 - `.ts` ファイルのドキュメントコメントは [TSDoc](https://tsdoc.org/) 記法で書く。`npm run lint` の `tsdoc/syntax` ルールで検査される
     - 型はTypeScriptの型注釈で表すため、`@param {number} x` のような `{型}` は書かず、`@param x - 説明` の形式にする
     - 戻り値は `@returns 説明` と書く（`{型}` は書かない）。`@type` / `@constructor` などJSDoc固有のタグは使わない
@@ -419,25 +419,25 @@ vite/simulations/{name}/
 | ----------------------------------------------------- | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | `<bicpema-nav-bar></bicpema-nav-bar>`                 | ページ上部のナビバー（`#navBar`）                                                             | `title`: 表示するタイトル（省略時は `<title>` の内容）                                                                  |
 | `<bicpema-loading-spinner></bicpema-loading-spinner>` | ローディングスピナー（`#loadingSpinner`）                                                     | なし                                                                                                                    |
-| `<bicpema-settings-button></bicpema-settings-button>` | 設定モーダルを開くボタン（`.settings-modal-open`）                                            | `id`: ボタンのid、`class`: ラッパーの配置クラス（省略時は右上）                                                         |
+| `<bicpema-settings-button></bicpema-settings-button>` | 設定モーダルを開くボタン（`.js-settings-modal-open`）                                         | `id`: ボタンのid、`class`: ラッパーの配置クラス（省略時は右上）                                                         |
 | `<bicpema-settings-modal>…</bicpema-settings-modal>`  | 設定モーダルの外枠（見出し・閉じるボタン）。タグの中身を設定項目として差し込む                | `id`（既定: `simulationSettingModal`）、`title`（既定: `シミュレーションの設定`）、`variant`、`panel-class`（下記参照） |
 | `<bicpema-icon name="camera"></bicpema-icon>`         | [Bootstrap Icons](https://icons.getbootstrap.com/) のSVGアイコン（`aria-hidden="true"` 付き） | `name`: アイコン名（必須）、`size`: 幅・高さのpx（既定: `16`）、`class`: 追加するクラス                                 |
 
 - 閉じタグは省略できません。未知のタグ名や展開できないタグがあるとビルドエラーになります
 - HTMLコメント内のタグは展開されません（コメントアウトした利用例をそのまま残せます）
-- 開閉などの振る舞いは従来どおり `initModal()`（`bicpema-modal-controller.ts`）・`hideLoadingSpinner()`（`bicpema-loading-spinner.ts`）が担います
+- 開閉などの振る舞いは従来どおり `initModal()`（`ui/modal.ts`）・`hideLoadingSpinner()`（`ui/loading-spinner.ts`）が担います
 - 実行時にJSで挿入せずビルド時に展開するのは、ローディングスピナーをJSバンドル読み込み前から表示し、`#navBar` の高さを `BicpemaCanvasController` の初期化前に確定させるためです
 - 戻るボタンの遷移先（解説記事との対応付け）は本リポジトリの `vite/_build/resolveNavBackHref.js` が決め、プラグインの `resolveBackHref` オプションで渡しています
 - `<bicpema-settings-modal>` の `variant` は `light`（既定。背景を暗くした白いモーダル）と `dark`（`.modal-panel` の暗色パネル。背景を暗くせず、設定を変えながらシミュレーションを見られる）から選びます
 - `<bicpema-settings-modal>` の `panel-class` にはパネルの幅を指定します。`light` では既定の `w-full max-w-lg` を置き換え、`dark` では `.modal-panel` の幅を上書きします（例: `panel-class="w-[340px] max-[576px]:w-[290px]"`）
-- 閉じるボタンは `id` を持たないため、`initModal()` の `closeSelectors` には `#<モーダルのid> .modal-close` を指定します
+- 閉じるボタンは `id` を持たないため、`initModal()` の `closeSelectors` には `#<モーダルのid> .js-modal-close` を指定します
 - ナビバーの左端には解説ページへ戻るボタン（`#navBackButton`）が表示されます。戻り先はビルド時に `content/post/*/index.md` 内の `/vite/simulations/<名前>/` へのリンクから決まり、リンクしている記事がない場合はトップページになります
     - 直前のページが戻り先の解説ページの場合は履歴を1つ戻り（記事のスクロール位置を保つ）、教科書のQRコード等から直接開いた場合は戻り先へ遷移します
     - 記事のリンクを追加・変更した場合は、`npm run build` で再ビルドすると戻り先に反映されます
 - アイコンは `<svg>` をべた書きせず `<bicpema-icon>` で記述します（例: `<bicpema-icon name="camera" size="20" class="pb-1"></bicpema-icon>`）。アイコン名は [Bootstrap Icons](https://icons.getbootstrap.com/) の一覧で確認でき、存在しない名前を指定するとビルドエラーになります。SVGはビルド時に `bootstrap-icons` パッケージ（`devDependencies`）から読み込みます
 - `<bicpema-settings-modal>` の中身など、他の `<bicpema-*>` タグの内側に書いた `<bicpema-icon>` も展開されます
 - アイコンは装飾扱い（`aria-hidden="true"`）のため、アイコンのみのボタンにはボタン側に `aria-label` を付与してください
-- ナビバー・ローディングスピナー・設定ボタン（`.settings-modal-open` / `.btn-settings-modal-open`）・設定モーダル（`.modal-panel` / `.modal-close`）を手書きしている場合、Bootstrap IconsのSVG（`class="bi bi-..."`）をべた書きしている場合、`npm run check:template-compliance` がエラーにします。データ登録用など設定以外の目的のモーダルを手書きする場合は、`scripts/template-compliance-allowlist.js` の `NON_SETTINGS_MODAL_SLUGS` に追加してください
+- ナビバー・ローディングスピナー・設定ボタン（`.js-settings-modal-open` / `.btn-settings-modal-open`）・設定モーダル（`.modal-panel` / `.js-modal-close`）を手書きしている場合、Bootstrap IconsのSVG（`class="bi bi-..."`）をべた書きしている場合、`npm run check:template-compliance` がエラーにします。データ登録用など設定以外の目的のモーダルを手書きする場合は、`scripts/template-compliance-allowlist.js` の `NON_SETTINGS_MODAL_SLUGS` に追加してください
 
 ## パフォーマンス方針
 
@@ -453,7 +453,7 @@ vite/simulations/{name}/
 ### pixelDensity
 
 - 高DPI環境（`displayDensity()`が3以上の端末等）でそのまま追従すると、キャンバスの実ピクセル数が過大になり描画負荷が急増します。
-- `BicpemaCanvasController.fullScreen(p)`を使うシミュレーション（標準構成）では、内部で自動的に`p.pixelDensity(Math.min(p.displayDensity(), 2))`が適用されるため、個別対応は不要です。
+- `BicpemaCanvasController.createCanvas(p)`を使うシミュレーション（標準構成）では、内部で自動的に`p.pixelDensity(Math.min(p.displayDensity(), 2))`が適用されるため、個別対応は不要です。
 - `BicpemaCanvasController`を使わず独自に`p.createCanvas(...)`するシミュレーション（レガシー実装等）では、同様の上限を自前で設定してください。
 
 ### 一時停止・アイドル時の負荷削減

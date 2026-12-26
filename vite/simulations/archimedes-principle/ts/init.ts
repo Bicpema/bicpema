@@ -3,7 +3,7 @@ import { Tank } from "./tank.js";
 import { Cylinder } from "./cylinder.js";
 import { state } from "./state.js";
 import { updateDensityLabel } from "./element-function.js";
-import { bindResetControl } from "@bicpema/lib/bicpema-controls-controller.js";
+import { bindResetControl } from "@bicpema/lib/ui/play-controls.js";
 
 export const FPS = 60;
 

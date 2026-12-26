@@ -5,8 +5,8 @@ import {
   onMassAChange,
   onMassBChange
 } from "./element-function.js";
-import { initModal } from "@bicpema/lib/bicpema-modal-controller.js";
-import type { BicpemaCanvasController } from "@bicpema/lib/bicpema-canvas-controller.js";
+import { initModal } from "@bicpema/lib/ui/modal.js";
+import type { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.js";
 
 export const FPS = 60;
 
@@ -33,7 +33,7 @@ export const MASS_VALUES = [0.3, 0.1];
  * @param canvasController - BicpemaCanvasControllerインスタンス
  */
 export function settingInit(p: p5, canvasController: BicpemaCanvasController) {
-  canvasController.fullScreen(p);
+  canvasController.createCanvas(p);
   p.frameRate(FPS);
   p.textAlign(p.CENTER, p.CENTER);
 }
@@ -56,7 +56,7 @@ export function elCreate(p: p5) {
   initModal({
     openSelectors: "#toggleModal",
     modalSelector: "#settingsModal",
-    closeSelectors: "#settingsModal .modal-close"
+    closeSelectors: "#settingsModal .js-modal-close"
   });
 }
 

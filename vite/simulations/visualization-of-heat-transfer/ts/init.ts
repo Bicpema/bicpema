@@ -1,5 +1,5 @@
 import { state } from "./state.js";
-import { BicpemaCanvasController } from "@bicpema/lib/bicpema-canvas-controller.js";
+import { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.js";
 
 export const canvasController = new BicpemaCanvasController();
 
@@ -11,7 +11,7 @@ const FPS = 20;
  * @param p - p5インスタンス
  */
 export function initSimulation(p: p5) {
-  canvasController.fullScreen(p);
+  canvasController.createCanvas(p);
   p.frameRate(FPS);
   resetState();
 }
@@ -33,5 +33,5 @@ export function resetState() {
  * @param p - p5インスタンス
  */
 export function windowResized(p: p5) {
-  canvasController.resizeScreen(p);
+  canvasController.resizeCanvas(p);
 }

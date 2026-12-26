@@ -4,8 +4,8 @@ import { state } from "./state.js";
 import { CART_START_X } from "./logic.js";
 import { FPS } from "./constants.js";
 import { onReset, onPlayPause } from "./element-function.js";
-import { initModal } from "@bicpema/lib/bicpema-modal-controller.js";
-import { bindToggleControls } from "@bicpema/lib/bicpema-controls-controller.js";
+import { initModal } from "@bicpema/lib/ui/modal.js";
+import { bindToggleControls } from "@bicpema/lib/ui/play-controls.js";
 
 /**
  * UI要素の生成とイベントリスナーの設定を担当する関数。
@@ -29,7 +29,7 @@ export function elCreate(p: p5) {
   initModal({
     openSelectors: "#toggleModal",
     modalSelector: "#settingsModal",
-    closeSelectors: "#settingsModal .modal-close"
+    closeSelectors: "#settingsModal .js-modal-close"
   });
 
   // 情報パネルの DOM 要素参照

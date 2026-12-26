@@ -18,7 +18,7 @@ import {
   GRAVITY_MAX
 } from "./state.js";
 import { Material } from "./class.js";
-import { bindStartStopControls } from "@bicpema/lib/bicpema-controls-controller.js";
+import { bindStartStopControls } from "@bicpema/lib/ui/play-controls.js";
 
 /**
  * 操作パネルの高さを求める。
@@ -48,7 +48,7 @@ export function canvasHeight(p: p5) {
  * canvasを生成し、#p5Canvasに配置する。
  * @param p - p5インスタンス
  */
-export function fullScreen(p: p5) {
+export function createCanvas(p: p5) {
   p.pixelDensity(Math.min(p.displayDensity(), MAX_PIXEL_DENSITY));
   const p5Canvas = document.getElementById("p5Canvas");
   const canvas = p.createCanvas(p.windowWidth, canvasHeight(p));
@@ -59,7 +59,7 @@ export function fullScreen(p: p5) {
  * canvasを現在のウィンドウサイズに合わせて再生成する。
  * @param p - p5インスタンス
  */
-export function resizeScreen(p: p5) {
+export function resizeCanvas(p: p5) {
   p.resizeCanvas(p.windowWidth, canvasHeight(p));
 }
 

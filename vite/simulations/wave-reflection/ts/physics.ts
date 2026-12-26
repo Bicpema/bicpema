@@ -1,5 +1,5 @@
 import {
-  computeSineWave,
+  computeSineWaveByAngular,
   computeWaveFrontDistance
 } from "@bicpema/lib/physics/waves.js";
 
@@ -19,7 +19,7 @@ export function computeIncidentDisplacement(
   omega: number,
   t: number
 ) {
-  return computeSineWave(amplitude, k, x, omega, t);
+  return computeSineWaveByAngular(amplitude, k, x, omega, t);
 }
 
 /**

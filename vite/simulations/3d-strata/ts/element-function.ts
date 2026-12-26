@@ -3,8 +3,8 @@
 import type p5 from "p5";
 import { state, STRATA_KINDS } from "./state.js";
 import { DOM } from "./class.js";
-import { createLazyImporter } from "@bicpema/lib/bicpema-lazy-import.js";
-import { getSelectElement } from "@bicpema/lib/bicpema-dom.js";
+import { createLazyImporter } from "@bicpema/lib/utils/lazy-import.js";
+import { getSelectElement } from "@bicpema/lib/utils/dom.js";
 
 const loadScreenshot = createLazyImporter(() => import("modern-screenshot"));
 

@@ -30,15 +30,15 @@ const ISSUE_DESCRIPTIONS = {
   "inline-loading-spinner":
     'ローディングスピナー（id="loadingSpinner"）が手書きされています。<bicpema-loading-spinner>を利用してください',
   "inline-settings-button":
-    "設定ボタン（.settings-modal-open）が手書きされています。<bicpema-settings-button>を利用してください",
+    "設定ボタン（.js-settings-modal-open）が手書きされています。<bicpema-settings-button>を利用してください",
   "inline-settings-modal":
-    "設定モーダル（.modal-panel / .modal-close）が手書きされています。<bicpema-settings-modal>を利用してください",
+    "設定モーダル（.modal-panel / .js-modal-close）が手書きされています。<bicpema-settings-modal>を利用してください",
   "inline-icon":
     'SVGアイコン（class="bi bi-..."）がべた書きされています。<bicpema-icon>を利用してください',
   "missing-p5-container": 'id="p5Container"を持つ要素がありません',
   "missing-p5-canvas": 'id="p5Canvas"を持つ要素がありません',
   "non-canonical-canvas-controller":
-    "BicpemaCanvasControllerが共通ファイル（@bicpema/lib/bicpema-canvas-controller.js）以外から読み込まれています"
+    "BicpemaCanvasControllerが共通ファイル（@bicpema/lib/canvas/canvas-controller.js）以外から読み込まれています"
 };
 
 const result = checkSimulationTemplateCompliance({

@@ -4,9 +4,9 @@ import { state } from "./state.js";
 import { SlopeCart } from "./slope-cart.js";
 import { SLOPE_LENGTH_M } from "./function.js";
 import { onReset, onPlayPause, applySettings } from "./element-function.js";
-import { initModal } from "@bicpema/lib/bicpema-modal-controller.js";
-import { bindToggleControls } from "@bicpema/lib/bicpema-controls-controller.js";
-import type { BicpemaCanvasController } from "@bicpema/lib/bicpema-canvas-controller.js";
+import { initModal } from "@bicpema/lib/ui/modal.js";
+import { bindToggleControls } from "@bicpema/lib/ui/play-controls.js";
+import type { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.js";
 
 /** フレームレート */
 export const FPS = 30;
@@ -17,7 +17,7 @@ export const FPS = 30;
  * @param canvasController - BicpemaCanvasControllerインスタンス
  */
 export function settingInit(p: p5, canvasController: BicpemaCanvasController) {
-  canvasController.fullScreen(p);
+  canvasController.createCanvas(p);
   p.frameRate(FPS);
   p.textAlign(p.CENTER, p.CENTER);
   p.textSize(15);
@@ -45,7 +45,7 @@ export function elementSelectInit(p: p5) {
   initModal({
     openSelectors: "#toggleModal",
     modalSelector: "#settingsModal",
-    closeSelectors: "#settingsModal .modal-close",
+    closeSelectors: "#settingsModal .js-modal-close",
     onClose: applySettings
   });
 }

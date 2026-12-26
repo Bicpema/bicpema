@@ -57,7 +57,7 @@ export function updateUsableHeight(p: p5) {
  * フルスクリーンのcanvasを生成する（初回セットアップ専用）。
  * @param p - p5インスタンス
  */
-export function fullScreen(p: p5) {
+export function createCanvas(p: p5) {
   p.pixelDensity(Math.min(p.displayDensity(), MAX_PIXEL_DENSITY));
   updateUsableHeight(p);
   const p5Canvas = p.select("#p5Canvas");

@@ -1,4 +1,4 @@
-import { computeSineWave } from "@bicpema/lib/physics/waves.js";
+import { computeSineWaveByAngular } from "@bicpema/lib/physics/waves.js";
 
 /**
  * 右向きに進む正弦波の変位を計算する。 y = A sin(kx - ωt)
@@ -16,7 +16,7 @@ export function computeRightWaveDisplacement(
   omega: number,
   t: number
 ) {
-  return computeSineWave(amplitude, k, x, omega, t, 1);
+  return computeSineWaveByAngular(amplitude, k, x, omega, t, 1);
 }
 
 /**
@@ -40,7 +40,7 @@ export function computeLeftWaveDisplacement(
   t: number,
   innerW: number
 ) {
-  return computeSineWave(amplitude, k, x - 2 * innerW, omega, t, -1);
+  return computeSineWaveByAngular(amplitude, k, x - 2 * innerW, omega, t, -1);
 }
 
 /**

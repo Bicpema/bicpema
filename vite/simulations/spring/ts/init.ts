@@ -5,8 +5,8 @@ import { state, FPS } from "./state.js";
 import { Spring } from "./class.js";
 import { initCharts } from "./logic.js";
 import { moveButtonAction, resetButtonAction } from "./element-function.js";
-import { initModal } from "@bicpema/lib/bicpema-modal-controller.js";
-import { bindStartStopControls } from "@bicpema/lib/bicpema-controls-controller.js";
+import { initModal } from "@bicpema/lib/ui/modal.js";
+import { bindStartStopControls } from "@bicpema/lib/ui/play-controls.js";
 
 /** ナビゲーションバーの高さ（px）。グラフDOM要素の位置決めに使用する。 */
 const NAV_HEIGHT = 60;
@@ -26,9 +26,9 @@ export function elCreate(p: p5) {
     onReset: () => resetButtonAction(p)
   });
   initModal({
-    openSelectors: ".settings-modal-open",
+    openSelectors: ".js-settings-modal-open",
     modalSelector: "#simulationSettingModal",
-    closeSelectors: ".modal-close"
+    closeSelectors: ".js-modal-close"
   });
 
   state.konstantInput1 = p.select("#konstantButton1");
