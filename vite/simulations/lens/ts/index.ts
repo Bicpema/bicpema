@@ -1,7 +1,7 @@
 import p5 from "p5";
 import { drawDashedLine } from "@bicpema/lib/components/dashed-line.js";
-import { hideLoadingSpinner } from "@bicpema/lib/bicpema-loading-spinner.js";
-import { BicpemaCanvasController } from "@bicpema/lib/bicpema-canvas-controller.js";
+import { hideLoadingSpinner } from "@bicpema/lib/ui/loading-spinner.js";
+import { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.js";
 import "../../../css/tailwind.css";
 import {
   computeConvexLensImageDistance,
@@ -101,7 +101,7 @@ const sketch = (p: p5) => {
 
   /** キャンバスを生成し、ボタンの作成と初期設定を行う。 */
   p.setup = () => {
-    canvasController.fullScreen(p);
+    canvasController.createCanvas(p);
     buttonCreation(p);
     initSettings(p);
     buttonSettings(p);
@@ -139,7 +139,7 @@ const sketch = (p: p5) => {
 
   /** ウィンドウサイズの変更に合わせてキャンバスとボタンの配置を再設定する。 */
   p.windowResized = () => {
-    canvasController.resizeScreen(p);
+    canvasController.resizeCanvas(p);
     initSettings(p);
     buttonSettings(p);
   };

@@ -2,7 +2,7 @@
 
 import { state } from "./state.js";
 import { computePhaseRetardation } from "./physics.js";
-import { createLazyImporter } from "@bicpema/lib/bicpema-lazy-import.js";
+import { createLazyImporter } from "@bicpema/lib/utils/lazy-import.js";
 import {
   CELLOPHANE_RADIUS,
   POLARIZER_SIZE,

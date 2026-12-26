@@ -2,8 +2,8 @@
 
 import p5 from "p5";
 import "../../../css/tailwind.css";
-import { BicpemaCanvasController } from "@bicpema/lib/bicpema-canvas-controller.js";
-import { hideLoadingSpinner } from "@bicpema/lib/bicpema-loading-spinner.js";
+import { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.js";
+import { hideLoadingSpinner } from "@bicpema/lib/ui/loading-spinner.js";
 import { V_W } from "./constants.js";
 import { elementSelectInit, settingInit, valueInit } from "./init.js";
 import {
@@ -55,7 +55,7 @@ const sketch = (p: p5) => {
 
   /** キャンバスを生成し、初期設定を行う。 */
   p.setup = () => {
-    canvasController.fullScreen(p);
+    canvasController.createCanvas(p);
     settingInit(p);
     elementSelectInit(p);
     valueInit(p);
@@ -143,7 +143,7 @@ const sketch = (p: p5) => {
 
   /** ウィンドウサイズの変更に合わせてキャンバスを再設定し、再描画を要求する。 */
   p.windowResized = () => {
-    canvasController.resizeScreen(p);
+    canvasController.resizeCanvas(p);
     state.dirty = true;
   };
 };

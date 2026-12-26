@@ -1,11 +1,9 @@
 // init.jsは初期処理専用のファイルです。
 
 import type p5 from "p5";
-import {
-  initModal,
-  initOffcanvas,
-  initTabs
-} from "@bicpema/lib/bicpema-modal-controller.js";
+import { initModal } from "@bicpema/lib/ui/modal.js";
+import { initOffcanvas } from "@bicpema/lib/ui/offcanvas.js";
+import { initTabs } from "@bicpema/lib/ui/tabs.js";
 import { state } from "./state.js";
 import {
   onScreenshotClick,
@@ -85,7 +83,7 @@ export function uiInit() {
   initModal({
     openSelectors: ".data-register-modal-open",
     modalSelector: "#dataRegisterModal",
-    closeSelectors: ".modal-close"
+    closeSelectors: ".js-modal-close"
   });
   initModal({
     openSelectors: ".csv-example-modal-open",

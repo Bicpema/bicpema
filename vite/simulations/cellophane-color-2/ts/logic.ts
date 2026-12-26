@@ -3,7 +3,7 @@
 import { state } from "./state.js";
 import { computePhaseRetardation } from "./physics.js";
 import { drawGraph } from "./graph.js";
-import { createLazyImporter } from "@bicpema/lib/bicpema-lazy-import.js";
+import { createLazyImporter } from "@bicpema/lib/utils/lazy-import.js";
 import {
   WAVELENGTH_MIN,
   WAVELENGTH_MAX,

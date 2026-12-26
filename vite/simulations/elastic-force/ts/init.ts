@@ -4,8 +4,8 @@ import p5 from "p5";
 import { state, SPRING_Y, ATTACH_X, NATURAL_LENGTH } from "./state.js";
 import { Spring } from "./class.js";
 import { onSpringConstantChange, onReset } from "./element-function.js";
-import { initModal } from "@bicpema/lib/bicpema-modal-controller.js";
-import { bindResetControl } from "@bicpema/lib/bicpema-controls-controller.js";
+import { initModal } from "@bicpema/lib/ui/modal.js";
+import { bindResetControl } from "@bicpema/lib/ui/play-controls.js";
 
 const FPS = 30;
 
@@ -23,7 +23,7 @@ export function elCreate(p: p5) {
   initModal({
     openSelectors: "#toggleModal",
     modalSelector: "#settingsModal",
-    closeSelectors: "#settingsModal .modal-close"
+    closeSelectors: "#settingsModal .js-modal-close"
   });
 
   p.frameRate(FPS);

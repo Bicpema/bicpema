@@ -1,5 +1,5 @@
 import { state } from "./state.js";
-import { bindToggleControls } from "@bicpema/lib/bicpema-controls-controller.js";
+import { bindToggleControls } from "@bicpema/lib/ui/play-controls.js";
 
 /**
  * 波長・振幅・波数・角振動数・波の速さを設定する。

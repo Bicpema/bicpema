@@ -1,7 +1,7 @@
 import { state } from "./state.js";
 import { updateWaveLayer } from "./logic.js";
-import { initModal } from "@bicpema/lib/bicpema-modal-controller.js";
-import { bindToggleControls } from "@bicpema/lib/bicpema-controls-controller.js";
+import { initModal } from "@bicpema/lib/ui/modal.js";
+import { bindToggleControls } from "@bicpema/lib/ui/play-controls.js";
 
 /** 振動次数 m/n の最小値 */
 const MN_MIN = 1;
@@ -127,6 +127,6 @@ export function setupControls(p: p5) {
   initModal({
     openSelectors: "#toggleModal",
     modalSelector: "#settingsModal",
-    closeSelectors: "#settingsModal .modal-close"
+    closeSelectors: "#settingsModal .js-modal-close"
   });
 }

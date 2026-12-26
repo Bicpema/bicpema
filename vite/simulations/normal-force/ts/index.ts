@@ -1,11 +1,11 @@
 // index.jsはメインのメソッドを呼び出すためのエントリーポイントです。
 
 import p5 from "p5";
-import { hideLoadingSpinner } from "@bicpema/lib/bicpema-loading-spinner.js";
+import { hideLoadingSpinner } from "@bicpema/lib/ui/loading-spinner.js";
 import "../../../css/tailwind.css";
 import {
-  fullScreen,
-  resizeScreen,
+  createCanvas,
+  resizeCanvas,
   buttonCreation,
   materialSet,
   buttonSettings,
@@ -32,7 +32,7 @@ const sketch = (p: p5) => {
 
   /** キャンバスを生成し、初期設定を行う。 */
   p.setup = () => {
-    fullScreen(p);
+    createCanvas(p);
     buttonCreation(p, {
       sortButtonAction1,
       sortButtonAction2,
@@ -56,7 +56,7 @@ const sketch = (p: p5) => {
 
   /** ウィンドウサイズの変更に合わせてキャンバスとボタンの配置を再設定する。 */
   p.windowResized = () => {
-    resizeScreen(p);
+    resizeCanvas(p);
     updateLayout(p);
     buttonSettings(p);
   };

@@ -1,8 +1,8 @@
 import p5 from "p5";
-import { hideLoadingSpinner } from "@bicpema/lib/bicpema-loading-spinner.js";
+import { hideLoadingSpinner } from "@bicpema/lib/ui/loading-spinner.js";
 import "../../../css/tailwind.css";
-import { BicpemaCanvasController } from "@bicpema/lib/bicpema-canvas-controller.js";
-import { initModal } from "@bicpema/lib/bicpema-modal-controller.js";
+import { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.js";
+import { initModal } from "@bicpema/lib/ui/modal.js";
 import { state } from "./state.js";
 import { elCreate, initValue, FPS } from "./init.js";
 import {
@@ -30,7 +30,7 @@ const sketch = (p: p5) => {
 
   /** キャンバスとDOM要素を生成し、フレームレートや設定モーダルなどの初期設定を行う。 */
   p.setup = () => {
-    canvasController.fullScreen(p);
+    canvasController.createCanvas(p);
     elCreate(p);
     initValue(p);
     p.frameRate(FPS);
@@ -39,7 +39,7 @@ const sketch = (p: p5) => {
     initModal({
       openSelectors: "#settingsButton",
       modalSelector: "#simulationSettingModal",
-      closeSelectors: "#simulationSettingModal .modal-close"
+      closeSelectors: "#simulationSettingModal .js-modal-close"
     });
   };
 
@@ -67,7 +67,7 @@ const sketch = (p: p5) => {
 
   /** ウィンドウサイズの変更に合わせてキャンバスサイズを再設定する。 */
   p.windowResized = () => {
-    canvasController.resizeScreen(p);
+    canvasController.resizeCanvas(p);
   };
 };
 

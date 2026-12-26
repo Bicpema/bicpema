@@ -1,9 +1,9 @@
 // index.jsはメインのメソッドを呼び出すためのエントリーポイントです。
 
 import p5 from "p5";
-import { hideLoadingSpinner } from "@bicpema/lib/bicpema-loading-spinner.js";
+import { hideLoadingSpinner } from "@bicpema/lib/ui/loading-spinner.js";
 import "../../../css/tailwind.css";
-import { BicpemaCanvasController } from "@bicpema/lib/bicpema-canvas-controller.js";
+import { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.js";
 import { state } from "./state.js";
 import { elCreate, elInit, initValue, uiInit } from "./init.js";
 import {
@@ -71,7 +71,7 @@ const sketch = (p: p5) => {
 
   /** キャンバスを生成し、初期設定・カメラ設定・UIの生成と色計算の初期化を行う。 */
   p.setup = () => {
-    canvasController.fullScreen(p);
+    canvasController.createCanvas(p);
     elCreate(p);
     elInit(p);
     initValue(p);
@@ -99,7 +99,7 @@ const sketch = (p: p5) => {
 
   /** ウィンドウサイズの変更に合わせてキャンバスとDOMを再設定し、セロハンを削除して色計算をやり直す。 */
   p.windowResized = () => {
-    canvasController.resizeScreen(p);
+    canvasController.resizeCanvas(p);
     elInit(p);
     // cellophaneRemoveButtonFunctionは呼ぶたびにstate.colabNum(組数)を1減らす。
     // state.cellophaneNum(総枚数)は更新されないため、colabNumを基準に

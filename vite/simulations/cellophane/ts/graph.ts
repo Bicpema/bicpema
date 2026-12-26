@@ -2,7 +2,7 @@
 
 import type { ChartDataset } from "chart.js";
 import { state } from "./state.js";
-import { createLazyImporter } from "@bicpema/lib/bicpema-lazy-import.js";
+import { createLazyImporter } from "@bicpema/lib/utils/lazy-import.js";
 
 // Chart.jsの型定義には`lineTension`（v2時代のオプション名。現行版では`tension`が
 // 対応するが、既存の実行時挙動を変えないためオプション名はそのまま維持する）が

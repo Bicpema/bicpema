@@ -3,7 +3,7 @@ import {
   computeEquilibriumTemperature,
   computeTemperatureAtTime
 } from "./physics.js";
-import { getCheckedRadioValue } from "@bicpema/lib/bicpema-dom.js";
+import { getCheckedRadioValue } from "@bicpema/lib/utils/dom.js";
 import { CoordinateSystem } from "@bicpema/lib/components/coordinate-system.js";
 import { drawPolyline } from "@bicpema/lib/components/plot-area.js";
 

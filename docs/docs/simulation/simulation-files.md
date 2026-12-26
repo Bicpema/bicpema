@@ -106,7 +106,7 @@ export const state = {
 Bootstrap コンポーネント（スライダー・ボタン等）のイベントハンドラーを定義します。  
 `setup()` 内で `initElements(p)` を呼び出して登録します。
 
-### `@bicpema/lib/bicpema-canvas-controller.js`
+### `@bicpema/lib/canvas/canvas-controller.js`
 
 キャンバスのサイズ制御を担当するクラスです。
 
@@ -115,13 +115,13 @@ Bootstrap コンポーネント（スライダー・ボタン等）のイベン�
 - オプションの一覧は[シミュレーションの実装方法](./index.md#実装パターン)を参照
 
 ```js title="BicpemaCanvasController の使い方"
-import { BicpemaCanvasController } from "@bicpema/lib/bicpema-canvas-controller.js";
+import { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.js";
 
 const controller = new BicpemaCanvasController({ fixedAspectRatio: true });
 
 // setup() 内
-controller.fullScreen(p);
+controller.createCanvas(p);
 
 // windowResized() 内
-controller.resizeScreen(p);
+controller.resizeCanvas(p);
 ```

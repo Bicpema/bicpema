@@ -1,9 +1,9 @@
 // index.ts はメインのメソッドを呼び出すためのエントリーポイントです。
 
 import p5 from "p5";
-import { hideLoadingSpinner } from "@bicpema/lib/bicpema-loading-spinner.js";
+import { hideLoadingSpinner } from "@bicpema/lib/ui/loading-spinner.js";
 import "../../../css/tailwind.css";
-import { BicpemaCanvasController } from "@bicpema/lib/bicpema-canvas-controller.js";
+import { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.js";
 import { state } from "./state.js";
 import { settingInit, elementSelectInit, valueInit } from "./init.js";
 import { drawSimulation } from "./logic.js";
@@ -29,7 +29,7 @@ const sketch = (p: p5) => {
 
   /** キャンバスを生成し、初期設定を行う。 */
   p.setup = () => {
-    canvasController.fullScreen(p);
+    canvasController.createCanvas(p);
     settingInit(p);
     elementSelectInit(p);
     valueInit(p);
@@ -49,7 +49,7 @@ const sketch = (p: p5) => {
 
   /** ウィンドウサイズの変更に合わせてキャンバスと初期値を再設定する。 */
   p.windowResized = () => {
-    canvasController.resizeScreen(p);
+    canvasController.resizeCanvas(p);
     valueInit(p);
   };
 };

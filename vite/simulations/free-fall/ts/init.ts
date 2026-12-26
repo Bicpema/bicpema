@@ -10,8 +10,8 @@ import {
 } from "./element-function.js";
 import { Ball } from "./ball.js";
 import { BallGraph } from "./graph.js";
-import { initModal } from "@bicpema/lib/bicpema-modal-controller.js";
-import { bindToggleControls } from "@bicpema/lib/bicpema-controls-controller.js";
+import { initModal } from "@bicpema/lib/ui/modal.js";
+import { bindToggleControls } from "@bicpema/lib/ui/play-controls.js";
 import { LABEL_TEXT_SIZE } from "./constants.js";
 
 export const FPS = 30;
@@ -41,7 +41,7 @@ export function elCreate(p: p5) {
   initModal({
     openSelectors: "#toggleModal",
     modalSelector: "#settingsModal",
-    closeSelectors: "#settingsModal .modal-close"
+    closeSelectors: "#settingsModal .js-modal-close"
   });
 
   // グラフトグルボタン
