@@ -8,7 +8,7 @@ import {
   cellophaneRemoveButtonFunction,
   onScreenshotClick
 } from "./element-function.js";
-import { beforeColorCalculate } from "./logic.js";
+import { beforeColorCalculate } from "./color-calculation.js";
 import {
   FPS,
   MAX_CELLOPHANE_GROUPS,
