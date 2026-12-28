@@ -74,21 +74,21 @@ export function createCanvas(p: p5) {
  */
 export function elementSelectInit(p: p5) {
   state.backgroundDiv = p.createElement("div").parent(p.select("#p5Canvas")!);
-  state.startButton = p.createButton("スタート").id("startButton");
-  state.stopButton = p.createButton("ストップ").id("stopButton");
+  state.startButton = p.createButton("開始").id("startButton");
+  state.stopButton = p.createButton("一時停止").id("stopButton");
   state.resetButton = p.createButton("リセット").id("resetButton");
   state.ballExpla1 = p.createElement("label", "赤玉");
   state.ballExpla2 = p.createElement("label", "青玉");
-  state.speedExpla = p.createElement("label", "速度[m/s]");
+  state.speedExpla = p.createElement("label", "速度 (m/s)");
   state.speedButton1 = p.createInput(String(DEFAULT_SPEED), "number");
   state.speedButton2 = p.createInput(String(DEFAULT_SPEED), "number");
-  state.angleExpla = p.createElement("label", "角度[°]");
+  state.angleExpla = p.createElement("label", "角度 (°)");
   state.angleButton1 = p.createInput(String(DEFAULT_ANGLE_1), "number");
   state.angleButton2 = p.createInput(String(DEFAULT_ANGLE_2), "number");
-  state.weightExpla = p.createElement("label", "質量[kg]");
+  state.weightExpla = p.createElement("label", "質量 (kg)");
   state.weightButton1 = p.createInput(String(DEFAULT_WEIGHT), "number");
   state.weightButton2 = p.createInput(String(DEFAULT_WEIGHT), "number");
-  state.heightExpla = p.createElement("label", "高さ[m]");
+  state.heightExpla = p.createElement("label", "高さ (m)");
   state.heightButton1 = p.createInput(String(0), "number");
   state.heightButton2 = p.createInput(String(0), "number");
   state.konstantExpla = p.createElement("label", "空気抵抗係数");

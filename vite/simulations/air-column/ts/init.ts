@@ -22,7 +22,7 @@ const INITIAL_M_N = 1;
 const INITIAL_PIPE_L = 400;
 
 /**
- * 波の描画用のグラフィックスレイヤーを作り直し、定常波を再描画する。
+ * 波の描画用のグラフィックスレイヤーを作り直し、定在波を再描画する。
  * @param p - p5インスタンス
  */
 export function elementPositionInit(p: p5) {

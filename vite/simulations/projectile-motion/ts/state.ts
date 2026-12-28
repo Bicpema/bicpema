@@ -35,7 +35,7 @@ export const state: {
 
   /** 経過フレーム数に対応するカウンタ（再生中は毎フレーム10ずつ加算） */
   count: number;
-  /** スタートボタンが押され再生中かどうか */
+  /** 開始ボタンが押され再生中かどうか */
   clickedCount: boolean;
   /** リセット直後かどうか */
   resetCount: boolean;

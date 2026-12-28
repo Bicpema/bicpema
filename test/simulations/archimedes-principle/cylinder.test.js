@@ -52,7 +52,7 @@ describe("Cylinder.update (アルキメデスの原理)", () => {
     expect(cylinder.ay).toBeLessThan(0); // 上向き加速度
   });
 
-  it("密度が水と等しい物体は完全水没状態で加速度0になる（重力と浮力が釣り合う）", () => {
+  it("密度が水と等しい物体は完全水没状態で加速度0になる（重力と浮力がつり合う）", () => {
     const cylinder = new Cylinder(0, 300, 20, 40, 1.0); // 完全水没、密度1.0(水と同じ)
 
     cylinder.update(100, 1000);

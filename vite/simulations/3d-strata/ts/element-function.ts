@@ -164,7 +164,7 @@ export function placeRemoveButtonFunction(p: p5) {
 }
 
 /**
- * 平面を構成する１つ目の地点のデータに関連する処理。
+ * 平面を構成する1つ目の地点のデータに関連する処理。
  * @param p - p5インスタンス
  */
 export function firstPlaceSelectFunction(p: p5) {
@@ -204,7 +204,7 @@ export function firstPlaceSelectFunction(p: p5) {
 }
 
 /**
- * 平面を構成する２つ目の地点のデータに関連する処理。
+ * 平面を構成する2つ目の地点のデータに関連する処理。
  * @param p - p5インスタンス
  */
 export function secondPlaceSelectFunction(p: p5) {
@@ -244,7 +244,7 @@ export function secondPlaceSelectFunction(p: p5) {
 }
 
 /**
- * 平面を構成する３つ目の地点のデータに関連する処理。
+ * 平面を構成する3つ目の地点のデータに関連する処理。
  * @param p - p5インスタンス
  */
 export function thirdPlaceSelectFunction(p: p5) {

@@ -289,12 +289,12 @@ function drawSpecificHeatLabels(p: p5, VH: number) {
   p.textSize(LABEL_FONT_SIZE);
   p.textAlign(p.LEFT, p.CENTER);
   p.text(
-    SPECIFIC_HEAT_LABELS[state.materialA] + "(J/(ｇ・K))",
+    SPECIFIC_HEAT_LABELS[state.materialA] + " (J/(g·K))",
     VW / 100,
     VH / 4.5
   );
   p.text(
-    SPECIFIC_HEAT_LABELS[state.materialB] + "(J/(ｇ・K))",
+    SPECIFIC_HEAT_LABELS[state.materialB] + " (J/(g·K))",
     VW / 3.3,
     VH / 4.5
   );

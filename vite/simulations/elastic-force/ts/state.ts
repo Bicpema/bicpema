@@ -16,15 +16,15 @@ export const WALL_TOP = 180;
 export const WALL_BOTTOM = 382;
 export const ATTACH_X = WALL_X + WALL_W;
 
-// バネの自然長・制限値（px）
+// ばねの自然長・制限値（px）
 // NATURAL_LENGTH = 200px = 50cm (PX_PER_M=400)
 // 最大伸び: +50cm = 200px → MAX = 200 + 200 = 400px（グラフ軸上限 +50cm に一致）
-// 最大縮み: -40cm = 160px → MIN = 200 - 160 = 40px（縮みすぎてバネ長ゼロを防ぐ）
+// 最大縮み: -40cm = 160px → MIN = 200 - 160 = 40px（縮みすぎてばね長ゼロを防ぐ）
 export const NATURAL_LENGTH = 200;
 export const MIN_SPRING_LENGTH = 40;
 export const MAX_SPRING_LENGTH = 400;
 
-// バネ取り付けY座標（中央1本）
+// ばね取り付けY座標（中央1本）
 export const SPRING_Y = 281;
 
 // グラフ領域（右半分）
@@ -36,7 +36,7 @@ export const GRAPH_BOTTOM = 480;
 export const GRAPH_X_RANGE = 50;
 
 export const state: {
-  /** バネの配列 */
+  /** ばねの配列 */
   springs: Spring[];
   /** ばね定数スライダーの参照 */
   springConstantInput: p5.Element | null;

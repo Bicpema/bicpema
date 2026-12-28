@@ -33,7 +33,7 @@ export const state = {
   mass: DEFAULT_MASS,
   /** 重力加速度[m/s^2] */
   gravity: DEFAULT_GRAVITY,
-  /** 再生中か（停止中は追加・削除や矢印の更新アニメーションを行わず即時に反映する） */
+  /** 再生中か（一時停止中は追加・削除や矢印の更新アニメーションを行わず即時に反映する） */
   isPlaying: true,
 
   /** 重力を表示するか */
@@ -58,7 +58,7 @@ export const state = {
   drag: null as DragState | null,
   /** 強調表示する力の id（ペアの相手も同時に強調する） */
   hoverId: null as string | null,
-  /** 再描画が必要か（停止中・待機中の描画抑制に使う） */
+  /** 再描画が必要か（一時停止中・待機中の描画抑制に使う） */
   dirty: true,
   /** 当たり判定用の一時的な線分（毎フレームの生成物を避ける） */
   scratchSegment: { x1: 0, y1: 0, x2: 0, y2: 0 } as Segment,

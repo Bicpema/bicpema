@@ -27,7 +27,7 @@ const sketch = (p: p5) => {
   const demoArrow = new Arrow();
   // 複数の部品は ComponentGroup にまとめる。引数は「一時停止中か」を返す関数で、
   // 一時停止中は update() がスキップされ draw(p) のみ実行される。
-  // 再生・停止の状態を持つシミュレーションでは、その状態を返す関数に置き換える。
+  // 再生・一時停止の状態を持つシミュレーションでは、その状態を返す関数に置き換える。
   const components = new ComponentGroup(() => false);
   components.add(demoArrow);
 

@@ -37,7 +37,7 @@ loadChart()
   });
 
 /**
- * １枚目の偏光板を透過した後とシミュレーションのスペクトルの比較グラフを描画する。
+ * 1枚目の偏光板を透過した後とシミュレーションのスペクトルの比較グラフを描画する。
  * Chart.jsの読み込みが完了するまでは描画をスキップする。
  */
 export function drawSpectrumGraph() {
@@ -74,7 +74,7 @@ export function drawSpectrumGraph() {
         showLine: true
       },
       {
-        label: "１枚目の偏光板を透過した時のスペクトル", //options.legend で凡例の表示・非表示を設定できる
+        label: "1枚目の偏光板を透過した時のスペクトル", //options.legend で凡例の表示・非表示を設定できる
         data: state.osArrOrigin,
         backgroundColor:
           "rgba(" +
@@ -111,7 +111,7 @@ export function drawSpectrumGraph() {
       },
       title: {
         display: true,
-        text: "１枚目の偏光板を透過した後とシミュレーションのスペクトルの比較",
+        text: "1枚目の偏光板を透過した後とシミュレーションのスペクトルの比較",
         font: {
           size: GRAPH_TITLE_FONT_SIZE
         }
@@ -125,7 +125,7 @@ export function drawSpectrumGraph() {
         display: true,
         title: {
           display: true,
-          text: "波長(nm)",
+          text: "波長 (nm)",
           font: {
             size: GRAPH_LABEL_FONT_SIZE
           }

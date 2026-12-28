@@ -25,9 +25,9 @@ export const state: {
   /** 右の振り子 */
   rightPendulum: Ball | null;
 
-  /** スタートボタンの参照 */
+  /** 開始ボタンの参照 */
   startButton: p5.Element | null;
-  /** ストップボタンの参照 */
+  /** 一時停止ボタンの参照 */
   stopButton: p5.Element | null;
   /** リセットボタンの参照 */
   resetButton: p5.Element | null;

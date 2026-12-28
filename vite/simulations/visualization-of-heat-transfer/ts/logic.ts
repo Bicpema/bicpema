@@ -226,7 +226,7 @@ function drawTemperatureGraph(p: p5) {
   // 軸ラベル
   p.stroke(0);
   p.fill(0);
-  p.text("接触してからの経過時間(s)", 838, 416);
+  p.text("接触してからの経過時間 (s)", 838, 416);
   p.text("温", 686, 141);
   p.text("度", 686, 157);
   p.text("(K)", 685, 172);

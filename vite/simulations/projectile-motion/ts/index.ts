@@ -26,7 +26,7 @@ import { bindStartStopControls } from "@bicpema/lib/ui/play-controls.js";
 const sketch = (p: p5) => {
   let isFirstDraw = true;
 
-  /** キャンバスとDOM要素を生成し、状態の初期化と開始・停止・リセットボタンの設定を行う。 */
+  /** キャンバスとDOM要素を生成し、状態の初期化と開始・一時停止・リセットボタンの設定を行う。 */
   p.setup = () => {
     createCanvas(p);
     elementSelectInit(p);

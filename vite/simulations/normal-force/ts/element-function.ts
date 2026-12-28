@@ -21,7 +21,7 @@ export function sortButtonAction3() {
   state.material!.sort = 3;
 }
 
-/** スタートボタンが押されたときの処理。 */
+/** 開始ボタンが押されたときの処理。 */
 export function onStartClick() {
   state.clickedCount = true;
   state.resetCount = false;
@@ -29,7 +29,7 @@ export function onStartClick() {
   state.stopButton!.show();
 }
 
-/** ストップボタンが押されたときの処理。 */
+/** 一時停止ボタンが押されたときの処理。 */
 export function onStopClick() {
   state.clickedCount = false;
   state.startButton!.show();

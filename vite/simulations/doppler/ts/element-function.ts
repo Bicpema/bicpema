@@ -4,14 +4,14 @@ import { state } from "./state.js";
 import { ORIGIN_X } from "./constants.js";
 
 /**
- * スタートボタンがクリックされたときの処理。
+ * 開始ボタンがクリックされたときの処理。
  */
 export function startButtonFunction() {
   state.clickedCount = true;
 }
 
 /**
- * ストップボタンがクリックされたときの処理。
+ * 一時停止ボタンがクリックされたときの処理。
  */
 export function stopButtonFunction() {
   state.clickedCount = false;

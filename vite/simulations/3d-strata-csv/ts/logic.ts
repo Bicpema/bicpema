@@ -197,8 +197,8 @@ function backgroundSetting(
     xLabel = "経度";
     yLabel = "緯度";
   } else {
-    xLabel = "x方向(m)";
-    yLabel = "y方向(m)";
+    xLabel = "x方向 (m)";
+    yLabel = "y方向 (m)";
   }
   p.push();
   p.translate(0, 0, WORLD_MAX);
@@ -233,7 +233,7 @@ function drawDirMark(p: p5, x: number, y: number) {
 }
 
 /**
- * ３点を結び平面を生成する。
+ * 3点を結び平面を生成する。
  * @param p - p5インスタンス
  */
 function createPlane1(
@@ -256,7 +256,7 @@ function createPlane1(
 }
 
 /**
- * ４点を結び平面を生成する。
+ * 4点を結び平面を生成する。
  * @param p - p5インスタンス
  */
 function createPlane2(

@@ -4,6 +4,16 @@
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
     "redirects": [
       {
+        "source": "/post/3力の釣り合い/:slug*",
+        "destination": "/post/3%E5%8A%9B%E3%81%AE%E3%81%A4%E3%82%8A%E5%90%88%E3%81%84/:slug*",
+        "type": 301
+      },
+      {
+        "source": "/post/3%E5%8A%9B%E3%81%AE%E9%87%A3%E3%82%8A%E5%90%88%E3%81%84/:slug*",
+        "destination": "/post/3%E5%8A%9B%E3%81%AE%E3%81%A4%E3%82%8A%E5%90%88%E3%81%84/:slug*",
+        "type": 301
+      },
+      {
         "source": "/vite/simulations/2025_DGI_cellophane-color2_ELK/:slug*",
         "destination": "/vite/simulations/cellophane-color-2/:slug*",
         "type": 301

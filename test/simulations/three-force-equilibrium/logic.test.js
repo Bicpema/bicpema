@@ -26,7 +26,7 @@ describe("calcEquilibrium", () => {
     expect(state.T1).toBeGreaterThan(0);
   });
 
-  it("釣り合いが成立するとき、力の水平成分の和は0になる", () => {
+  it("つり合いが成立するとき、力の水平成分の和は0になる", () => {
     state.ring = { x: 100, y: 100 };
     state.anchorA = { x: 20, y: 10 };
     state.anchorB = { x: 180, y: 30 };
@@ -49,7 +49,7 @@ describe("calcEquilibrium", () => {
     expect(state.T1 * u1x + state.T2 * u2x).toBeCloseTo(0, 6);
   });
 
-  it("釣り合いが成立するとき、力の垂直成分の和が重力とつり合う", () => {
+  it("つり合いが成立するとき、力の垂直成分の和が重力とつり合う", () => {
     state.ring = { x: 100, y: 100 };
     state.anchorA = { x: 20, y: 10 };
     state.anchorB = { x: 180, y: 30 };
@@ -71,7 +71,7 @@ describe("calcEquilibrium", () => {
     expect(state.T1 * u1y + state.T2 * u2y + state.weight).toBeCloseTo(0, 6);
   });
 
-  it("アンカーとリングがほぼ重なる場合は釣り合わないと判定する", () => {
+  it("アンカーとリングがほぼ重なる場合はつり合わないと判定する", () => {
     state.ring = { x: 100, y: 100 };
     state.anchorA = { x: 101, y: 100 };
     state.anchorB = { x: 150, y: 50 };
@@ -81,7 +81,7 @@ describe("calcEquilibrium", () => {
     expect(state.isEquilibrium).toBe(false);
   });
 
-  it("2本の糸が一直線上にある（行列式が0に近い）場合は釣り合わないと判定する", () => {
+  it("2本の糸が一直線上にある（行列式が0に近い）場合はつり合わないと判定する", () => {
     state.ring = { x: 100, y: 100 };
     state.anchorA = { x: 50, y: 50 };
     state.anchorB = { x: 150, y: 150 };
@@ -91,7 +91,7 @@ describe("calcEquilibrium", () => {
     expect(state.isEquilibrium).toBe(false);
   });
 
-  it("計算上の張力が負になる配置では釣り合わないと判定する", () => {
+  it("計算上の張力が負になる配置ではつり合わないと判定する", () => {
     state.ring = { x: 100, y: 100 };
     state.anchorA = { x: 150, y: 50 };
     state.anchorB = { x: 200, y: 80 };

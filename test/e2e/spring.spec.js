@@ -13,7 +13,7 @@ test("シミュレーションページが正常に表示される", async ({ pa
   await expect(page.locator(CANVAS)).toBeVisible();
 });
 
-test("スタートボタンの操作でシミュレーションが動き出す", async ({ page }) => {
+test("開始ボタンの操作でシミュレーションが動き出す", async ({ page }) => {
   const canvas = page.locator(CANVAS);
 
   await page.locator("#startButton").click();

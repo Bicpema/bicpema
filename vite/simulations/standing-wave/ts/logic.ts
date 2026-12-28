@@ -10,7 +10,7 @@ import {
 import { GRID_LINES_PER_WAVELENGTH } from "./constants.js";
 
 /**
- * グリッド・x軸・右向きの波・左向きの波・定常波を描画し、再生中は時間と波の先端位置を進める。
+ * グリッド・x軸・右向きの波・左向きの波・定在波を描画し、再生中は時間と波の先端位置を進める。
  * @param p - p5インスタンス
  */
 export function drawSimulation(p: p5) {
@@ -132,7 +132,7 @@ function drawLeftWave(p: p5) {
 }
 
 /**
- * 2つの波が重なり合う範囲に定常波を緑色で描画する。
+ * 2つの波が重なり合う範囲に定在波を緑色で描画する。
  * @param p - p5インスタンス
  */
 function drawStandingWave(p: p5) {

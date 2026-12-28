@@ -50,7 +50,7 @@ function toRGB(a: number) {
 }
 
 /**
- * 偏光板１枚を透過したときの色の計算。
+ * 偏光板1枚を透過したときの色の計算。
  * mathjsが未読み込みの場合は読み込みを待ってから計算する。
  * @param p - p5インスタンス
  */
@@ -115,16 +115,16 @@ export async function beforeColorCalculate(p: p5) {
  * @param p - p5インスタンス
  */
 export function afterColorCalculate(p: p5) {
-  // セロハンの組数が１枚以上ある場合
+  // セロハンの組数が1枚以上ある場合
   if (state.colabNum >= 1) {
     const ls_xArrAfter: number[] = [];
     const ls_yArrAfter: number[] = [];
     const ls_zArrAfter: number[] = [];
 
-    // 計算には１組目のセロハンを基準とした相対角度を使う
+    // 計算には1組目のセロハンを基準とした相対角度を使う
     const referenceAngle = p.select("#rotateInput-1")!;
     const a = p.radians(-Number(referenceAngle.value())); // 一組目のセロハンに対する偏光板一枚目の相対的な回転角
-    const firstCellophaneNum = p.select("#numInput-1")!; // セロハン１組目の枚数
+    const firstCellophaneNum = p.select("#numInput-1")!; // セロハン1組目の枚数
     const firstopdInput = p.select("#opdInput-1")!; // セロハン1組目の光路差
     state.E_1 = [[-p.sin(a)], [p.cos(a)]];
 
@@ -262,12 +262,12 @@ export function afterColorCalculate(p: p5) {
  * @param p - p5インスタンス
  */
 export function afterColorCalculate1(p: p5) {
-  // セロハンの組数が１枚以上ある場合
+  // セロハンの組数が1枚以上ある場合
   if (state.colabNum >= 1) {
-    // 計算には１組目のセロハンを基準とした相対角度を使う
+    // 計算には1組目のセロハンを基準とした相対角度を使う
     const referenceAngle = p.select("#rotateInput-1")!;
     const a = p.radians(-Number(referenceAngle.value())); // 一組目のセロハンに対する偏光板一枚目の相対的な回転角
-    const firstCellophaneNum = p.select("#numInput-1")!; // セロハン１組目の枚数
+    const firstCellophaneNum = p.select("#numInput-1")!; // セロハン1組目の枚数
     const firstopdInput = p.select("#opdInput-1")!; // セロハン1組目の光路差
     state.E_1 = [[-p.sin(a)], [p.cos(a)]];
 
@@ -383,10 +383,10 @@ export function afterColorCalculates(p: p5, binaryString: string) {
 
   if (bit[0] === 0) {
     //colabNum2: 00,01
-    // 計算には１組目のセロハンを基準とした相対角度を使う
+    // 計算には1組目のセロハンを基準とした相対角度を使う
     referenceAngle = p.select("#rotateInput-1");
     a = p.radians(-Number(referenceAngle!.value())); // 一組目のセロハンに対する偏光板一枚目の相対的な回転角
-    firstCellophaneNum = p.select("#numInput-1"); // セロハン１組目の枚数
+    firstCellophaneNum = p.select("#numInput-1"); // セロハン1組目の枚数
     state.E_1 = [[-p.sin(a)], [p.cos(a)]];
     numStart = 1;
   } else {
@@ -411,7 +411,7 @@ export function afterColorCalculates(p: p5, binaryString: string) {
       const numS = numStart + 1;
       referenceAngle = p.select("#rotateInput-" + numS);
       a = p.radians(-Number(referenceAngle!.value())); // 一組目のセロハンに対する偏光板一枚目の相対的な回転角
-      firstCellophaneNum = p.select("#numInput-" + numS); // セロハン１組目の枚数
+      firstCellophaneNum = p.select("#numInput-" + numS); // セロハン1組目の枚数
       state.E_1 = [[-p.sin(a)], [p.cos(a)]];
     }
   }

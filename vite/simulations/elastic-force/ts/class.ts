@@ -6,14 +6,14 @@ import { FORCE_ARROW_COLOR } from "./constants.js";
 
 // 変位の表示しきい値 (m) ─ これ以下は変位・弾性力を表示しない
 const DISPLACEMENT_THRESHOLD = 0.001;
-// バネコイルの振幅（上下の高さ px）
+// ばねコイルの振幅（上下の高さ px）
 const SPRING_COIL_AMPLITUDE = 20;
-// バネ両端の直線部分の長さ（px）
+// ばね両端の直線部分の長さ（px）
 const SPRING_STRAIGHT_SEGMENT = 18;
 
 /**
  * Springクラス
- * 弾性力シミュレーションにおけるバネを表現する
+ * 弾性力シミュレーションにおけるばねを表現する
  */
 export class Spring {
   attachX: number;
@@ -28,9 +28,9 @@ export class Spring {
   hitR: number;
 
   /**
-   * @param attachX - バネの壁側端点 X座標（仮想座標）
-   * @param attachY - バネの壁側端点 Y座標（仮想座標）
-   * @param naturalLength - バネの自然長（ピクセル）
+   * @param attachX - ばねの壁側端点 X座標（仮想座標）
+   * @param attachY - ばねの壁側端点 Y座標（仮想座標）
+   * @param naturalLength - ばねの自然長（ピクセル）
    * @param k - ばね定数 (N/m)
    * @param coilCount - コイルの数（偶数）
    */
@@ -47,7 +47,7 @@ export class Spring {
     this.k = k;
     this.coilCount = coilCount;
 
-    // バネの先端（引っ張る側）の位置
+    // ばねの先端（引っ張る側）の位置
     this.endX = attachX + naturalLength;
     this.endY = attachY;
 
@@ -60,7 +60,7 @@ export class Spring {
   }
 
   /**
-   * バネの現在の長さ (px)
+   * ばねの現在の長さ (px)
    * @returns
    */
   get currentLength() {
@@ -86,7 +86,7 @@ export class Spring {
   }
 
   /**
-   * バネの変形状態に応じた色を返す
+   * ばねの変形状態に応じた色を返す
    * 青: 自然長、赤系: 伸び、緑系: 縮み
    * @param p - p5 インスタンス
    * @returns [r, g, b]
@@ -110,7 +110,7 @@ export class Spring {
   }
 
   /**
-   * マウスがバネ先端の上にあるか判定
+   * マウスがばね先端の上にあるか判定
    * @param mx - マウスX（仮想座標）
    * @param my - マウスY（仮想座標）
    * @returns
@@ -170,7 +170,7 @@ export class Spring {
   }
 
   /**
-   * バネのコイル形状（ジグザグ）を描画
+   * ばねのコイル形状（ジグザグ）を描画
    * @param p - p5 インスタンス
    */
   drawCoil(p: p5) {
@@ -221,7 +221,7 @@ export class Spring {
 
     if (Math.abs(dispM) < DISPLACEMENT_THRESHOLD) return;
 
-    // 変位ラベル（バネの上）
+    // 変位ラベル（ばねの上）
     const labelX = (this.attachX + this.endX) / 2;
     const labelY = this.attachY - 42;
     p.noStroke();
@@ -231,12 +231,12 @@ export class Spring {
     const xSign = dispCm > 0 ? "+" : "";
     p.text("x = " + xSign + dispCm.toFixed(1) + " cm", labelX, labelY);
 
-    // 弾性力ラベル（バネの下）
+    // 弾性力ラベル（ばねの下）
     p.textSize(16);
     p.fill(...FORCE_ARROW_COLOR);
     p.text("F = " + F.toFixed(2) + " N", labelX, this.attachY + 46);
 
-    // 弾性力の矢印（バネ先端から弾性力の向きへ）
+    // 弾性力の矢印（ばね先端から弾性力の向きへ）
     const arrowDir = dispM > 0 ? -1 : 1;
     const arrowLen = F * 20;
     const arrowStartX = this.endX;
@@ -257,7 +257,7 @@ export class Spring {
   }
 
   /**
-   * バネ全体を描画
+   * ばね全体を描画
    * @param p - p5 インスタンス
    */
   display(p: p5) {
@@ -267,7 +267,7 @@ export class Spring {
   }
 
   /**
-   * バネを自然長の状態にリセット
+   * ばねを自然長の状態にリセット
    */
   reset() {
     this.endX = this.attachX + this.naturalLength;

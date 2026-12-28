@@ -15,7 +15,7 @@ import {
 const timeAxis: ChartLineAxis = {
   id: "x",
   direction: "x",
-  title: "経過時間 t [s]",
+  title: "経過時間 t (s)",
   max: CHART_X_MIN_MAX,
   minMax: CHART_X_MIN_MAX,
   maxRatio: CHART_MAX_RATIO,
@@ -26,7 +26,7 @@ const timeAxis: ChartLineAxis = {
 const velocityAxis: ChartLineAxis = {
   id: "y",
   direction: "y",
-  title: "速さ v [m/s]",
+  title: "速さ v (m/s)",
   max: CHART_Y_MIN_MAX,
   minMax: CHART_Y_MIN_MAX,
   maxRatio: CHART_MAX_RATIO,

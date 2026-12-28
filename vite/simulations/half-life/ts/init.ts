@@ -47,7 +47,7 @@ export function elementPositionInit(p: p5) {
   const rect = canvasEl.getBoundingClientRect();
   const margin = 12;
 
-  // 左下: スタート/ストップ + リセット ボタン
+  // 左下: 開始/一時停止 + リセット ボタン
   const toggleWrapper = document.getElementById("toggleBtnWrapper");
   if (toggleWrapper) {
     toggleWrapper.style.position = "fixed";
@@ -80,17 +80,17 @@ export function valueInit(p: p5) {
   const { toggleButton, resetButton } = bindToggleControls(p, {
     toggleSelector: "#toggleBtn",
     resetSelector: "#resetBtn",
-    /** シミュレーションの実行・停止を切り替え、ボタンの表示を更新する。 */
+    /** シミュレーションの実行・一時停止を切り替え、ボタンの表示を更新する。 */
     onToggle: () => {
       state.isRunning = !state.isRunning;
-      state.toggleBtn.html(state.isRunning ? "ストップ" : "スタート");
+      state.toggleBtn.html(state.isRunning ? "一時停止" : "開始");
     },
-    /** シミュレーションを停止して経過時間と原子を初期化し、ボタンをスタート表示に戻す。 */
+    /** シミュレーションを一時停止して経過時間と原子を初期化し、ボタンを開始表示に戻す。 */
     onReset: () => {
       state.isRunning = false;
       state.currentTime = 0;
       initAtoms();
-      state.toggleBtn.html("スタート");
+      state.toggleBtn.html("開始");
     }
   });
   state.toggleBtn = toggleButton;

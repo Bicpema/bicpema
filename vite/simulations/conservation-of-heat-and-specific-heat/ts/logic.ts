@@ -204,12 +204,12 @@ function showPara(p: p5) {
     p.textSize(HEADER_FONT_SIZE);
     p.text("物質A(95℃)", 100, 440);
     p.stroke(...HOT_COLOR);
-    p.text("比熱 ?(J/(g・K))", 100, 480);
+    p.text("比熱 ? (J/(g·K))", 100, 480);
     p.stroke(0);
     p.textSize(HEADER_FONT_SIZE);
     p.text("水(15℃), 150 g", 480, 175);
     p.stroke(...COLD_COLOR);
-    p.text("比熱 4.2(J/(g・K))", 480, 215);
+    p.text("比熱 4.2 (J/(g·K))", 480, 215);
     p.pop();
   }
 }

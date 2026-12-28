@@ -18,7 +18,7 @@ export const state = {
   cart: null as SlopeCart | null,
   /** リセットボタン（p.select()で取得するまではnull） */
   resetButton: null as p5.Element | null,
-  /** 再生/停止ボタン（p.select()で取得するまではnull） */
+  /** 再生/一時停止ボタン（p.select()で取得するまではnull） */
   playPauseButton: null as p5.Element | null,
   /** 角度入力（p.select()で取得するまではnull） */
   angleInput: null as p5.Element | null,
