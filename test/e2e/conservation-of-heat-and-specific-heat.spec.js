@@ -1,0 +1,55 @@
+import { test, expect } from "@playwright/test";
+
+const PATH = "/vite/simulations/conservation-of-heat-and-specific-heat/";
+// p5.jsが生成するメインキャンバスのid
+const CANVAS = "#defaultCanvas0";
+
+/**
+ * キャンバスの描画内容を取得する。重なっているDOM要素の影響を受けないようにする。
+ * @param {import("@playwright/test").Page} page
+ */
+const canvasImage = (page) =>
+  page
+    .locator(CANVAS)
+    .evaluate((canvas) =>
+      /** @type {HTMLCanvasElement} */ (canvas).toDataURL()
+    );
+
+test.beforeEach(async ({ page }) => {
+  await page.goto(PATH);
+  await expect(page.locator("#loadingSpinner")).toBeHidden();
+});
+
+test("シミュレーションページが正常に表示される", async ({ page }) => {
+  await expect(page.locator(CANVAS)).toBeVisible();
+});
+
+test("接触させると温度が変化し、接触前に戻すと初期状態になる", async ({
+  page
+}) => {
+  const initial = await canvasImage(page);
+
+  await page.locator("#contactYes").check();
+  await expect.poll(() => canvasImage(page)).not.toBe(initial);
+  const contacted = await canvasImage(page);
+  await expect.poll(() => canvasImage(page)).not.toBe(contacted);
+
+  await page.locator("#contactNo").check();
+  await expect.poll(() => canvasImage(page)).toBe(initial);
+});
+
+test("物質Aの種類を変更すると表示が変わる", async ({ page }) => {
+  const initial = await canvasImage(page);
+
+  await page.locator("#matCu").check();
+
+  await expect.poll(() => canvasImage(page)).not.toBe(initial);
+});
+
+test("物質Aの質量を変更すると表示が変わる", async ({ page }) => {
+  const initial = await canvasImage(page);
+
+  await page.locator("#massHeavy").check();
+
+  await expect.poll(() => canvasImage(page)).not.toBe(initial);
+});
