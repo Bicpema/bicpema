@@ -69,13 +69,19 @@ function drawMessage(p: p5) {
   p.fill(0);
   p.textAlign(p.LEFT, p.TOP);
   p.textSize(16);
-  p.text(
-    state.audioStarted
-      ? "マイク入力を可視化しています"
-      : "左下の「音の入力開始」をクリックしてください",
-    24,
-    20
-  );
+  p.text(getMessage(), 24, 20);
+}
+
+/**
+ * 音声入力の状態に応じた案内文を返します。
+ * @returns 案内文
+ */
+function getMessage() {
+  if (state.audioStarted) return "マイク入力を可視化しています";
+  if (state.micError) {
+    return "マイクを使用できません。ブラウザでマイクの使用を許可して、もう一度「音の入力開始」をクリックしてください";
+  }
+  return "左下の「音の入力開始」をクリックしてください";
 }
 
 /**
