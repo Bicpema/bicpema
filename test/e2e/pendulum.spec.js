@@ -47,19 +47,11 @@ test("開始で振り子が動き、一時停止で止まり、リセットで�
 test("グリッド線の表示を切り替えられる", async ({ page }) => {
   const initial = await readCanvas(page);
 
-  // ボタンが画面外にあるためclick()できない。p5のmousePressedが受け取る
-  // mousedownを直接発火して、切り替えの処理を確認する
-  await page.locator("#gridButton").dispatchEvent("mousedown");
+  await page.locator("#gridButton").click();
   await expect.poll(() => readCanvas(page)).not.toBe(initial);
 
-  await page.locator("#gridButton").dispatchEvent("mousedown");
+  await page.locator("#gridButton").click();
   await expect.poll(() => readCanvas(page)).toBe(initial);
-});
-
-// 既知の不具合: ボタンに上下位置の指定がなく、キャンバスの下の画面外に配置される。
-// 修正するとこのテストが失敗するので、test.failを外してclick()での確認に置き換える
-test.fail("グリッド線の表示ボタンが画面内にある", async ({ page }) => {
-  await expect(page.locator("#gridButton")).toBeInViewport({ timeout: 1000 });
 });
 
 test("設定パネルの開閉ができる", async ({ page }) => {
