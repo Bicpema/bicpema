@@ -5,7 +5,12 @@ import "../../../css/tailwind.css";
 import { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.js";
 import { hideLoadingSpinner } from "@bicpema/lib/ui/loading-spinner.js";
 import { V_W } from "./constants.js";
-import { elementSelectInit, settingInit, valueInit } from "./init.js";
+import {
+  elementSelectInit,
+  imageInit,
+  settingInit,
+  valueInit
+} from "./init.js";
 import {
   endDrag,
   moveDrag,
@@ -59,6 +64,7 @@ const sketch = (p: p5) => {
     settingInit(p);
     elementSelectInit(p);
     valueInit(p);
+    imageInit(p);
   };
 
   /** 毎フレームの描画を行う。 */

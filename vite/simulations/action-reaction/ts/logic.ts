@@ -2,6 +2,7 @@
 
 import type p5 from "p5";
 import { drawArrow } from "@bicpema/lib/components/arrow.js";
+import { drawBook } from "@bicpema/lib/components/book.js";
 import { drawDashedLine } from "@bicpema/lib/components/dashed-line.js";
 import {
   ANIMATION_EPSILON,
@@ -11,6 +12,9 @@ import {
   ARROW_WEIGHT_HIGHLIGHT,
   BACKGROUND_GRAY,
   BOOK_HEIGHT,
+  BOOK_LABEL_BG_ALPHA,
+  BOOK_LABEL_HEIGHT,
+  BOOK_LABEL_WIDTH,
   BOOK_WIDTH,
   DASH_GAP,
   DASH_LENGTH,
@@ -19,6 +23,8 @@ import {
   DESK_TOP_Y,
   DESK_WIDTH,
   DESK_ZONE,
+  DISABLED_BOOK_ALPHA,
+  DRAGGED_BOOK_ALPHA,
   LABEL_FONT_SIZE,
   LEGEND_FONT_SIZE,
   PALETTE,
@@ -30,15 +36,6 @@ import { bookRect, forceSegment, labelAnchor } from "./geometry.js";
 import { isForceVisible } from "./element-function.js";
 import { MAX_BOOKS, forceName, formatNewton, type Force } from "./physics.js";
 import { state } from "./state.js";
-
-/** 本の表紙の色（冊数に応じて繰り返す） */
-const BOOK_COLORS: readonly (readonly [number, number, number])[] = [
-  [240, 228, 160],
-  [190, 220, 200],
-  [225, 195, 215],
-  [200, 215, 240],
-  [245, 210, 170]
-];
 
 /** ラベル位置の計算用の一時オブジェクト（毎フレームの生成物を避ける） */
 const labelScratch = { x: 0, y: 0, side: "left" as "left" | "right" };
@@ -133,36 +130,59 @@ function drawDesk(p: p5): void {
 }
 
 /**
- * 本を1冊描画する。
+ * 本の画像を描画する。画像の読み込みが終わるまでは無地の矩形で代用する。
  * @param p - p5インスタンス
  * @param x - 左上のX座標
  * @param y - 左上のY座標
- * @param colorIndex - 表紙の色の番号
- * @param label - 本に書く文字（空なら書かない）
+ * @param w - 幅
+ * @param h - 高さ
  * @param alpha - 不透明度（0〜255）
  */
-function drawColoredBook(
+function drawBookShape(
   p: p5,
   x: number,
   y: number,
-  colorIndex: number,
-  label: string,
+  w: number,
+  h: number,
   alpha: number
 ): void {
-  const [r, g, b] = BOOK_COLORS[colorIndex % BOOK_COLORS.length];
   p.push();
-  p.fill(r, g, b, alpha);
-  p.stroke(70, 60, 50, alpha);
-  p.strokeWeight(2);
-  p.rect(x, y, BOOK_WIDTH, BOOK_HEIGHT, 3);
-  p.line(x + 8, y + 1, x + 8, y + BOOK_HEIGHT - 1);
-  if (label) {
-    p.noStroke();
-    p.fill(60, 50, 40, alpha);
-    p.textSize(LABEL_FONT_SIZE);
-    p.textAlign(p.CENTER, p.CENTER);
-    p.text(label, x + BOOK_WIDTH / 2, y + BOOK_HEIGHT / 2);
+  if (state.bookImage) {
+    p.tint(255, alpha);
+    drawBook(p, state.bookImage, x, y, w, h);
+  } else {
+    p.fill(200, alpha);
+    p.stroke(70, 60, 50, alpha);
+    p.strokeWeight(2);
+    p.rect(x, y, w, h, 3);
   }
+  p.pop();
+}
+
+/**
+ * 本の中央に、下地を敷いた文字を重ねて描画する。
+ * @param p - p5インスタンス
+ * @param x - 本の左上のX座標
+ * @param y - 本の左上のY座標
+ * @param label - 本に書く文字
+ */
+function drawBookLabel(p: p5, x: number, y: number, label: string): void {
+  const cx = x + BOOK_WIDTH / 2;
+  const cy = y + BOOK_HEIGHT / 2;
+  p.push();
+  p.noStroke();
+  p.fill(255, BOOK_LABEL_BG_ALPHA);
+  p.rect(
+    cx - BOOK_LABEL_WIDTH / 2,
+    cy - BOOK_LABEL_HEIGHT / 2,
+    BOOK_LABEL_WIDTH,
+    BOOK_LABEL_HEIGHT,
+    4
+  );
+  p.fill(60, 50, 40);
+  p.textSize(LABEL_FONT_SIZE);
+  p.textAlign(p.CENTER, p.CENTER);
+  p.text(label, cx, cy);
   p.pop();
 }
 
@@ -174,7 +194,9 @@ function drawBooks(p: p5): void {
   for (let k = 1; k <= state.bookCount; k++) {
     const rect = bookRect(k);
     const offset = k === state.drop.index ? state.drop.offset : 0;
-    drawColoredBook(p, rect.x, rect.y - offset, k - 1, `本${k}`, 255);
+    const y = rect.y - offset;
+    drawBookShape(p, rect.x, y, BOOK_WIDTH, BOOK_HEIGHT, 255);
+    drawBookLabel(p, rect.x, y, `本${k}`);
   }
 }
 
@@ -301,13 +323,13 @@ function drawPalette(p: p5): void {
   );
   const iconW = BOOK_WIDTH * 0.45;
   const iconH = BOOK_HEIGHT * 0.6;
-  drawBookIcon(
+  drawBookShape(
     p,
     PALETTE.x + (PALETTE.w - iconW) / 2,
     PALETTE.y + 44,
     iconW,
     iconH,
-    full
+    full ? DISABLED_BOOK_ALPHA : 255
   );
   p.push();
   p.noStroke();
@@ -319,37 +341,6 @@ function drawPalette(p: p5): void {
     PALETTE.x + PALETTE.w / 2,
     PALETTE.y + PALETTE.h - 14
   );
-  p.pop();
-}
-
-/**
- * パレット用の小さな本のアイコンを描画する。
- * @param p - p5インスタンス
- * @param x - 左上のX座標
- * @param y - 左上のY座標
- * @param w - 幅
- * @param h - 高さ
- * @param disabled - 無効表示にするか
- */
-function drawBookIcon(
-  p: p5,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  disabled: boolean
-): void {
-  p.push();
-  p.strokeWeight(2);
-  if (disabled) {
-    p.fill(200);
-    p.stroke(160);
-  } else {
-    p.fill(240, 228, 160);
-    p.stroke(70, 60, 50);
-  }
-  p.rect(x, y, w, h, 3);
-  p.line(x + 6, y + 1, x + 6, y + h - 1);
   p.pop();
 }
 
@@ -396,13 +387,13 @@ function drawDeskZoneHighlight(p: p5): void {
 function drawDraggedBook(p: p5): void {
   const drag = state.drag;
   if (!drag) return;
-  drawColoredBook(
+  drawBookShape(
     p,
     drag.x - BOOK_WIDTH / 2,
     drag.y - BOOK_HEIGHT / 2,
-    state.bookCount,
-    "",
-    200
+    BOOK_WIDTH,
+    BOOK_HEIGHT,
+    DRAGGED_BOOK_ALPHA
   );
 }
 

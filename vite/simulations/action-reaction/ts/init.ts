@@ -1,6 +1,7 @@
 // init.ts は初期処理専用のファイルです。
 
 import type p5 from "p5";
+import { BOOK_IMAGE_URL } from "@bicpema/lib/components/book.js";
 import { initModal } from "@bicpema/lib/ui/modal.js";
 import { bindToggleControls } from "@bicpema/lib/ui/play-controls.js";
 import { BALANCE_COLOR, FPS, REACTION_COLOR } from "./constants.js";
@@ -22,6 +23,17 @@ const DIM_ALPHA = 70;
  */
 export function settingInit(p: p5): void {
   p.frameRate(FPS);
+}
+
+/**
+ * 本の画像を読み込みます。読み込みを待たずに起動し、完了した時点で再描画します。
+ * @param p - p5インスタンス
+ */
+export function imageInit(p: p5): void {
+  p.loadImage(BOOK_IMAGE_URL, (image) => {
+    state.bookImage = image;
+    state.dirty = true;
+  });
 }
 
 /**
