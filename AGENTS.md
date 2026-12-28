@@ -4,7 +4,7 @@
 
 ## フォルダー構成
 
-- `.claude/` : Claude Code・GitHub Copilot Coding Agent共通のスキル（`skills/`）・サブエージェント（`agents/`）定義を格納するフォルダー
+- `.claude/` : Claude Code・GitHub Copilot Coding Agent共通のスキル（`skills/`）定義を格納するフォルダー
 - `.github/` : GitHub関連の設定ファイルを格納するフォルダー
 - `.vscode/` : VSCode関連の設定ファイルを格納するフォルダー
 - `archetypes/` : コンテンツのアーキタイプ（テンプレート）を格納するフォルダー
@@ -210,6 +210,6 @@ PRのレビューを実施・支援する際は、以下の観点を確認して
 
 指摘はコードに対して行い、断定的な表現は避けて理由を添えてください。重要度が異なる指摘は区別し（例: 些細な指摘には `nit:` を付ける）、良い点も積極的にコメントしてください。なお、p5.jsから提供される関数群やファイルを跨いだメソッド・クラス参照についての指摘は「[レビューの注意点](#レビューの注意点)」のとおり不要です。
 
-## Agent Skills / Subagents
+## Agent Skills
 
-ワークフロースキルは `.claude/skills/`、サブエージェントは `.claude/agents/` に配置されています。Claude Code・GitHub Copilot Coding Agent共通の置き場所です。
+ワークフロースキルは `.claude/skills/` に配置されています。Claude Code・GitHub Copilot Coding Agent共通の置き場所です。
