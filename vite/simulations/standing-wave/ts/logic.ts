@@ -8,6 +8,7 @@ import {
   computeWaveFronts
 } from "./physics.js";
 import { GRID_LINES_PER_WAVELENGTH } from "./constants.js";
+import { drawArrow } from "@bicpema/lib/components/arrow.js";
 
 /**
  * グリッド・x軸・右向きの波・左向きの波・定在波を描画し、再生中は時間と波の先端位置を進める。
@@ -56,25 +57,21 @@ function drawBackgroundGrid(p: p5) {
   });
 }
 
+/** x軸の矢印の色（初回描画時に生成して使い回す） */
+let axisColor: p5.Color | null = null;
+
 /**
  * 矢印とラベル付きのx軸を描画する。
  * @param p - p5インスタンス
  */
 function drawXAxis(p: p5) {
   const yAxis = state.innerH / 2;
-  p.stroke(0);
-  p.strokeWeight(2);
-  p.line(0, yAxis, state.innerW - 1, yAxis);
-  p.strokeWeight(1);
-  p.fill(0);
-  p.triangle(
-    state.innerW - 10,
-    yAxis - 5,
-    state.innerW - 10,
-    yAxis + 5,
-    state.innerW,
-    yAxis
-  );
+  axisColor ??= p.color(0);
+  drawArrow(p, 0, yAxis, state.innerW, yAxis, axisColor, {
+    weight: 2,
+    headSize: 11,
+    headWidthDivisor: 2
+  });
   p.noStroke();
   p.fill(0);
   p.textSize(14);
