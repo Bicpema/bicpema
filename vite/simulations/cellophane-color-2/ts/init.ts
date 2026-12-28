@@ -7,7 +7,7 @@ import {
   cellophaneRemoveButtonFunction,
   onScreenshotClick
 } from "./element-function.js";
-import { beforeColorCalculate } from "./logic.js";
+import { beforeColorCalculate } from "./color-calculation.js";
 import {
   CAMERA_DISTANCE,
   STAGE_SIZE,
