@@ -5,7 +5,6 @@ name: シミュレーションのテンプレート準拠チェック
   pull_request:
     paths:
       - "vite/simulations/**"
-      - "vite/_templates/**"
       - "scripts/check-simulation-template-compliance.js"
       - "scripts/template-compliance-allowlist.js"
       - "scripts/_lib/checkSimulationTemplateCompliance.js"
@@ -16,7 +15,6 @@ name: シミュレーションのテンプレート準拠チェック
       - main
     paths:
       - "vite/simulations/**"
-      - "vite/_templates/**"
       - "scripts/check-simulation-template-compliance.js"
       - "scripts/template-compliance-allowlist.js"
       - "scripts/_lib/checkSimulationTemplateCompliance.js"

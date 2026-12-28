@@ -15,7 +15,7 @@
 - `docs/` : 開発者ドキュメント（Zensical）を格納するフォルダー
 - `i18n/` : 多言語対応の翻訳ファイルを格納するフォルダー
 - `layouts/` : サイトのレイアウトテンプレートを格納するフォルダー
-- `scripts/` : シミュレーションの雛形生成・検証・ベンチマーク、開発環境の保守用のスクリプトを格納するフォルダー
+- `scripts/` : シミュレーションの検証・ベンチマーク、開発環境の保守用のスクリプトを格納するフォルダー
 - `static/` : CSS、JavaScript、画像などの静的ファイルを格納するフォルダー
 - `test/` : テストを格納するフォルダー
     - `e2e/` : PlaywrightによるE2Eテストを格納するフォルダー
@@ -23,7 +23,6 @@
 - `themes/` : Hugoテーマ（git submodule）を格納するフォルダー
 - `vite/` : Viteを使用したフロントエンドのビルド設定やシミュレーションファイルを格納するフォルダー
     - `_build/` : Viteのビルド設定を格納するフォルダー
-    - `_templates/` : シミュレーションの雛形テンプレートファイルを格納するフォルダー（`_` で始まるディレクトリはビルド対象外）
     - `css/` : 共通のCSSファイルを格納するフォルダー
     - `simulations/` : 各シミュレーションのファイルを格納するフォルダー
     - `types/` : TypeScriptの型定義ファイルを格納するフォルダー
@@ -33,6 +32,8 @@
 - `public/` : Hugoのビルド出力先
 - `resources/` : Hugoが生成するキャッシュ（`resources/_gen`）
 - `static/vite/` : Viteのビルド出力先
+
+シミュレーションの雛形と生成コマンドは、別リポジトリの[Bicpema/bicpema-cli](https://github.com/Bicpema/bicpema-cli)で管理し、npmのgit依存（`@bicpema/cli`）として取り込みます。
 
 共通の描画部品・UI部品・物理計算・Viteプラグインは、別リポジトリの[Bicpema/bicpema-lib](https://github.com/Bicpema/bicpema-lib)で管理し、npmのgit依存（`@bicpema/lib`）として取り込みます。部品の追加手順は[コンポーネント追加手順](docs/docs/simulation/index.md#コンポーネント追加手順)を参照してください。
 
@@ -86,7 +87,7 @@
 - 基本的には、右上に設定表示ボタンを配置してください。
 - シミュレーションの設定パネルは、ユーザーが簡単にアクセスできるように設計してください。
 - 教科書などに掲載されたURLのリンク切れを防ぐため、シミュレーション名・記事スラッグの変更やページの移転を行う場合は、`firebase.json` の `hosting.redirects` に旧URLからのリダイレクトを必ず追加してください。掲載URLは `data/published-urls.yaml` で管理し、`npm run check:published-urls`（CIでも実行）でアクセス可能かを検査します。詳細は[掲載URLの維持とリダイレクト](docs/docs/development-flow.md#掲載urlの維持とリダイレクト)を参照してください。
-- p5.jsの記述スタイルはインスタンスモード（`new p5(sketch)`）に統一します。新規シミュレーションは`npm run new:simulation`（`scripts/new-simulation.js`）が生成するひな形（ESモジュール + インスタンスモード）に従い、グローバルモード（`function setup()`の直接定義）では実装しないでください。詳細は[シミュレーション実装方法](docs/docs/simulation/index.md#実装パターン)を参照してください。
+- p5.jsの記述スタイルはインスタンスモード（`new p5(sketch)`）に統一します。新規シミュレーションは`npm run new:simulation`（`@bicpema/cli` の `bicpema new`）が生成するひな形（ESモジュール + インスタンスモード）に従い、グローバルモード（`function setup()`の直接定義）では実装しないでください。詳細は[シミュレーション実装方法](docs/docs/simulation/index.md#実装パターン)を参照してください。
 
 ## コミットメッセージ
 

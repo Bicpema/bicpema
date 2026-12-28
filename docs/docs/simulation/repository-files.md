@@ -36,7 +36,6 @@ bicpema/
 ├── themes/                   # Hugo テーマ（サブモジュール）
 ├── vite/                     # シミュレーションのソースコード
 │   ├── _build/               # ビルド設定
-│   ├── _templates/           # シミュレーション雛形テンプレート（ビルド対象外）
 │   ├── css/                  # 共通 CSS
 │   ├── simulations/          # 各シミュレーション
 │   └── types/                # 型定義
@@ -79,11 +78,6 @@ Firebase Hosting の設定ファイルです。Hugo のビルド出力先（`pub
 ### `data/published-urls.yaml`
 
 教科書などの外部出版物に掲載されたURLの一覧です。`npm run check:published-urls`（`scripts/check-published-urls.js`）と CI の `check-published-urls.yml` で、各URLがビルド成果物からアクセス可能か検査します。
-
-### `scripts/new-simulation.js`
-
-新規シミュレーションの雛形を生成する Node.js スクリプトです。`npm run new:simulation` で実行します。  
-日本語名と英語名を入力すると `vite/simulations/` 配下にフォルダと基本テンプレートを生成します。命名規則のチェックと既存フォルダーとの重複チェックを行います。
 
 ### `.github/workflows/deploy.yml`
 

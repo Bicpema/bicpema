@@ -10,7 +10,7 @@
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
 | シミュレーション               | `vite/simulations/<英語名>/` に置く、p5.jsで作った教材の1画面                                                                         |
 | 記事                           | `content/post/<日本語名>/` に置く、現象とシミュレーションの説明ページ。画面の戻るボタンでは「解説ページ」と表示する                   |
-| 雛形                           | `vite/_templates/simulation/` のファイル一式。`npm run new:simulation` でコピーして使う。「テンプレート」と同じ意味                   |
+| 雛形                           | `@bicpema/cli` の `templates/simulation/` のファイル一式。`npm run new:simulation` でコピーして使う。「テンプレート」と同じ意味       |
 | テンプレート準拠チェック       | シミュレーションが雛形の必須構成に沿うかの検査（`npm run check:template-compliance`）                                                 |
 | 許可リスト                     | 検査の対象外を登録する一覧（`scripts/` の `*-allowlist.js`）                                                                          |
 | 共通ライブラリ                 | `@bicpema/lib`（[Bicpema/bicpema-lib](https://github.com/Bicpema/bicpema-lib)）。描画部品・UI部品・物理計算・Viteプラグインをまとめる |

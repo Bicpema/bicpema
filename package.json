@@ -11,7 +11,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
-    "new:simulation": "node scripts/new-simulation.js",
+    "new:simulation": "bicpema new",
     "verify:runtime": "node scripts/verify-simulation-runtime.js",
     "pretest:e2e": "npm run build",
     "test:e2e": "playwright test",
@@ -27,6 +27,7 @@
     "lint:yaml": "yamllint --strict ."
   },
   "devDependencies": {
+    "@bicpema/cli": "github:Bicpema/bicpema-cli#v0.1.0",
     "@bicpema/lib": "github:Bicpema/bicpema-lib#v0.3.0",
     "@playwright/test": "^1.64.1",
     "@tailwindcss/vite": "^4.3.4",

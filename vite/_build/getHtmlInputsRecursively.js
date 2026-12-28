@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 
 /**
  * 指定したディレクトリから再帰的にHTMLファイルを取得
- * `_` で始まるディレクトリ（`_templates/` などビルド対象外のファイル置き場）は除外する
+ * `_` で始まるディレクトリ（ビルド対象外のファイル置き場）は除外する
  * @param {string} dir - 検索するディレクトリ
  * @returns {Record<string, string>} - input設定用のオブジェクト
  */

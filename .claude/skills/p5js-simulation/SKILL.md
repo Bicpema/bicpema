@@ -9,7 +9,7 @@ argument-hint: "作りたいシミュレーションの内容、または改修�
 ## 前提
 
 - 実装ルールは [AGENTS.md の実装の注意点](../../../AGENTS.md#実装の注意点)と[シミュレーション実装方法](../../../docs/docs/simulation/index.md)に従います。着手前に両方を読みます。
-- 見た目と構成は、雛形（`vite/_templates/simulation/`）と分野の近い既存シミュレーションに合わせます。UIは TailwindCSS と `<bicpema-*>` タグで作り、共通部品は `@bicpema/lib` を使います。
+- 見た目と構成は、雛形（`node_modules/@bicpema/cli/templates/simulation/`）と分野の近い既存シミュレーションに合わせます。UIは TailwindCSS と `<bicpema-*>` タグで作り、共通部品は `@bicpema/lib` を使います。
 - `@bicpema/lib` の部品の追加・変更は別リポジトリの作業です。必要になった場合はユーザーに確認し、[コンポーネント追加手順](../../../docs/docs/simulation/index.md#コンポーネント追加手順)に従います。
 
 ## 手順
@@ -24,10 +24,10 @@ argument-hint: "作りたいシミュレーションの内容、または改修�
 
 ### 2. 対象を用意する
 
-新規作成の場合は、次のコマンドで雛形を生成します。日本語名とフォルダー名（半角英小文字・数字のハイフン区切り）は、この順に標準入力へ渡せます。
+新規作成の場合は、次のコマンドで雛形を生成します。フォルダー名は半角英小文字・数字のハイフン区切りです。
 
 ```bash
-printf '%s\n' "<日本語名>" "<フォルダー名>" | npm run new:simulation
+npm run new:simulation -- <フォルダー名> --title "<日本語名>"
 ```
 
 改修の場合は雛形を生成せず、`vite/simulations/<フォルダー名>/` と関連する記事・テストを読んでから着手します。古い構成を見つけても、依頼にない書き換えはしません。
