@@ -40,12 +40,14 @@ v{MAJOR}.{MINOR}.{PATCH}-Beta{N}
 ## タグの作成方法
 
 ```bash
+git fetch origin
+
 # 正式リリース
-git tag v1.2.0
+git tag -a v1.2.0 origin/main -m "v1.2.0"
 git push origin v1.2.0
 
 # プレリリース
-git tag v1.2.0-Beta1
+git tag -a v1.2.0-Beta1 origin/main -m "v1.2.0-Beta1"
 git push origin v1.2.0-Beta1
 ```
 
