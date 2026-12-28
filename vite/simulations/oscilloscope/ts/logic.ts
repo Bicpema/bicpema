@@ -69,13 +69,23 @@ function drawMessage(p: p5) {
   p.fill(0);
   p.textAlign(p.LEFT, p.TOP);
   p.textSize(16);
-  p.text(
-    state.audioStarted
-      ? "マイク入力を可視化しています"
-      : "左下の「音の入力開始」をクリックしてください",
-    24,
-    20
-  );
+  p.text(getMessage(), 24, 20);
+}
+
+/**
+ * 音声入力の状態に応じた案内文を返します。
+ * @returns 案内文
+ */
+function getMessage() {
+  if (state.audioStarted) return "マイク入力を可視化しています";
+  if (state.micError) {
+    // 一度ブロックされると確認ダイアログは再表示されないため、解除方法も案内する
+    return [
+      "マイクを使用できません。もう一度「音の入力開始」をクリックしてください",
+      "許可の確認が表示されない場合は、ブラウザの設定でマイクを許可して、ページを再読み込みしてください"
+    ].join("\n");
+  }
+  return "左下の「音の入力開始」をクリックしてください";
 }
 
 /**
