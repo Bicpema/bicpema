@@ -197,7 +197,7 @@ p5.jsはインスタンスモード（`new p5(sketch)`）で実装する。実�
 
 ## Others
 
-- `main`ブランチにマージすると、GitHub Actionsで自動的にデプロイされる。
+- 正式リリースのタグ（`vX.Y.Z`）をpushすると、GitHub Actionsでデプロイされる（手動実行も可能）。`main`へのマージだけではデプロイされない。詳しくは[リリースフロー](./docs/docs/release-flow.md)を参照。
 - デプロイの状況は[こちら](https://github.com/Bicpema/bicpema/actions)で確認できる。
 - デプロイ先 URL → <https://bicpema.com/>
 - 開発者向けインストラクション（フォルダー構成、実装手順、コミットメッセージのルールなど）は[AGENTS.md](./AGENTS.md)を参照。Claude Code（`CLAUDE.md`経由）とGitHub Copilot Coding Agentで共通の内容。

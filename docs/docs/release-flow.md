@@ -11,7 +11,7 @@ flowchart LR
   C -- Yes --> D[プレリリースとして GitHub Release を作成]
   C -- No --> E[正式リリースとして GitHub Release を作成]
   E --> F[deploy.yml が起動]
-  F --> V[リント・型チェック・テストなどの品質チェック]
+  F --> V[リント・型チェック・テスト・E2Eテストなどの品質チェック]
   V -- 成功 --> G[Vite ビルド + Hugo ビルド]
   G --> H[Firebase Hosting へデプロイ]
 ```
@@ -30,19 +30,20 @@ flowchart LR
 ### 1. `main` ブランチを最新化する
 
 ```bash
-git checkout main
-git pull origin main
+git fetch origin --tags
 ```
 
-### 2. タグを作成してプッシュする
+### 2. 注釈付きタグを作成してプッシュする
+
+タグは `origin/main` の最新コミットに付与します。
 
 ```bash
 # 正式リリース
-git tag v1.2.0
+git tag -a v1.2.0 origin/main -m "v1.2.0"
 git push origin v1.2.0
 
 # プレリリース
-git tag v1.2.0-Beta1
+git tag -a v1.2.0-Beta1 origin/main -m "v1.2.0-Beta1"
 git push origin v1.2.0-Beta1
 ```
 
@@ -51,7 +52,7 @@ git push origin v1.2.0-Beta1
 [Actions タブ](https://github.com/Bicpema/bicpema/actions) で以下のワークフローが正常終了したことを確認します。
 
 1. `create-release-note.yml` — GitHub Release の作成
-2. `deploy.yml`（正式リリースのみ） — 品質チェック（`verify` ジョブ）の後、Firebase Hosting へのデプロイ
+2. `deploy.yml`（正式リリースのみ） — 品質チェック（`verify` ジョブ）とE2Eテスト（`e2e-test` ジョブ）の後、Firebase Hosting へのデプロイ
 
 ### 4. デプロイを確認する
 
@@ -67,9 +68,11 @@ git push origin v1.2.0-Beta1
 | 🔧 シミュレーションのメンテナンス | `シミュレーションのメンテナンス`                 |
 | 📝 記事の新規作成                 | `記事の新規作成`                                 |
 | ✏️ 記事のメンテナンス             | `記事のメンテナンス`                             |
-| 📦 依存関係の更新                 | `依存関係`, `npm`                                |
+| 📦 依存関係の更新                 | `依存関係`                                       |
 | 🛠️ 開発環境改善                   | `開発環境改善`, `github actions`, `Agent Skills` |
 | 🎨 Hugo テンプレート              | `Hugo`                                           |
+| 🔒 セキュリティ                   | `セキュリティ`                                   |
+| 📌 その他                         | 上記以外                                         |
 
 !!! tip
 `not triaged` ラベルと `リリース` ラベルはリリースノートから除外されます。
@@ -86,6 +89,6 @@ git push origin v1.2.0-Beta1
 
 `deploy.yml` には、本番環境を守るための以下の設定が入っています。
 
-- **品質チェック**: `verify` ジョブでリント・型チェック・ユニットテスト・テンプレート準拠チェック・記事リンク整合性チェックを実行し、すべて成功した場合のみ `deploy` ジョブが実行されます。失敗した場合は本番にデプロイされません。
+- **品質チェック**: `verify` ジョブでリント・型チェック・ユニットテスト・テンプレート準拠チェック・記事リンク整合性チェックを、`e2e-test` ジョブで全シミュレーションのE2Eテストを実行し、すべて成功した場合のみ `deploy` ジョブが実行されます。失敗した場合は本番にデプロイされません。
 - **最小権限**: `permissions` で `contents: read` のみを許可しています（`check-article-links.yml` も同様）。
 - **同時実行制御**: `concurrency`（グループ `deploy-production`、`cancel-in-progress: false`）により、デプロイが同時に実行されず、実行中のデプロイは中断されません。
