@@ -56,7 +56,7 @@ function drawDivider(p: p5) {
  * フック則グラフを描画する
  * @param p - p5 インスタンス。
  */
-function drawGraph(p: p5) {
+function drawHookeGraph(p: p5) {
   const spring = state.springs[0];
   if (!spring) return;
 
@@ -182,7 +182,7 @@ export function drawSimulation(p: p5) {
   }
 
   drawDivider(p);
-  drawGraph(p);
+  drawHookeGraph(p);
 
   const anyInteracting =
     state.springs.some((s) => s.isOverHandle(vmx, vmy)) ||

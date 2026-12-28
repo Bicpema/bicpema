@@ -2,7 +2,7 @@
 
 import { state } from "./state.js";
 import { computePhaseRetardation } from "./physics.js";
-import { drawGraph } from "./graph.js";
+import { drawSpectrumGraph } from "./graph.js";
 import { createLazyImporter } from "@bicpema/lib/utils/lazy-import.js";
 import {
   WAVELENGTH_MIN,
@@ -51,7 +51,7 @@ export function drawSimulation(p: p5) {
   document.getElementById("mainSpectrumGraphParent0")!.style.display = "none";
   document.getElementById("mainSpectrumGraphParent")!.style.display = "block";
   // グラフの描画
-  drawGraph();
+  drawSpectrumGraph();
   if (state.preValue !== state.currentValue) {
     optChanged();
     p.ellipse(0, 0, 50, 50);
