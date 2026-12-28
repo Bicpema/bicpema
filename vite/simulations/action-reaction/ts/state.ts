@@ -65,6 +65,8 @@ export const state = {
 
   /** 色（setup で生成するまでは null） */
   colors: null as Palette | null,
+  /** 本の画像（読み込みが終わるまでは null） */
+  bookImage: null as p5.Image | null,
   /** DOM要素（p.select()で取得するまでは null） */
   playPauseButton: null as p5.Element | null,
   gravityInput: null as p5.Element | null,

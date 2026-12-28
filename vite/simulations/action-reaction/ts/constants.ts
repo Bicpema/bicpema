@@ -24,6 +24,16 @@ export const DESK_WIDTH = 460;
 export const DESK_THICKNESS = 36;
 export const DESK_LEG_HEIGHT = 100;
 
+// 本の見た目
+/** 本の文字の下地の寸法[px]と不透明度（0〜255） */
+export const BOOK_LABEL_WIDTH = 40;
+export const BOOK_LABEL_HEIGHT = 20;
+export const BOOK_LABEL_BG_ALPHA = 220;
+/** ドラッグ中の本の不透明度（0〜255） */
+export const DRAGGED_BOOK_ALPHA = 200;
+/** 上限に達したときのパレットの本の不透明度（0〜255） */
+export const DISABLED_BOOK_ALPHA = 80;
+
 /** 机とスタックを含むドロップ可能領域（本をここへドロップすると追加される） */
 export const DESK_ZONE: Rect = {
   x: STACK_CENTER_X - DESK_WIDTH / 2,
