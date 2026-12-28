@@ -12,7 +12,7 @@ argument-hint: "Issue 番号（例: 890）"
 
 ## 前提
 
-- 変更が commit・push 済みであること。未 push の場合は先に push します（`main` への直接 push は行いません）。
+- 変更が commit・push 済みであること。未 push の場合は先に push します。
 - 変更領域に対応するチェック（`npm run lint:md` / `npm run lint:yaml` / `npm run format:check` / `npm run typecheck` / `npm test` など。詳細は [package.json](../../../package.json) の `scripts`）がローカルで成功済みであること。未実行・失敗が残っている場合は先に実行・修正します。
 - 本文は日本語で、[pull_request_template.md](../../../.github/pull_request_template.md) の見出し・構成をそのまま使用します。
 - PR タイトルは `<type>: <変更内容の要約>` 形式（[.vscode/commit-style.md](../../../.vscode/commit-style.md)）にします。
@@ -25,8 +25,6 @@ argument-hint: "Issue 番号（例: 890）"
 4. `gh pr create --title ... --body-file ... --label ... --milestone ...` で、手順 1 で取得した Issue の値のみを作成時に付与します。Issue にラベル・Milestone がなければ PR にも付けません。
 5. `gh pr view <番号> --json labels,milestone,closingIssuesReferences` で、Issue と同じ値であること、Issue 紐付けを確認します。不一致なら `gh pr edit` で修正します。
 6. PR の URL を報告します。マージは `pr-merge` で行います。
-
-Priority・Effort は PR に設定できないため設定しません（Issue 側のみで管理します）。
 
 ## 非対象
 

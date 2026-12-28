@@ -36,7 +36,7 @@ argument-hint: "対象スキル名（例: issue-work）。省略時は利用頻�
 
 ## 非対象
 
-- `AGENTS.md`・エージェント定義の全体点検（`docs-drift-check` を使用します）。
+- `AGENTS.md`・`README.md`・docs の全体点検（`docs-drift-check` を使用します）。
 - 本番コード・docs の修正。
 
 ## 完了条件
