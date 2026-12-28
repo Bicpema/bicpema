@@ -7,7 +7,7 @@ import { initModal } from "@bicpema/lib/ui/modal.js";
 // import { bindToggleControls, bindStartStopControls } from "@bicpema/lib/ui/play-controls.js";
 
 /** シミュレーションのフレームレートを設定します。*/
-export const FPS = 30;
+export const FPS = 60;
 /**
  * シミュレーションそのものの設定を行います。
  * @param p - p5インスタンス
