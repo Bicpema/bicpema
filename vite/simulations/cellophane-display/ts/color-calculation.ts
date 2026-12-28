@@ -1,0 +1,547 @@
+// color-calculation.jsは偏光板・セロハンを透過した光の色の計算専用のファイルです。
+
+import { createLazyImporter } from "@bicpema/lib/utils/lazy-import.js";
+import { state } from "./state.js";
+import { computePhaseRetardation } from "./physics.js";
+import {
+  CROSSED_POLARIZER_OFFSET_DEG,
+  XYZ_TO_SRGB_MATRIX,
+  WAVELENGTH_MIN,
+  WAVELENGTH_MAX,
+  SRGB_GAMMA_THRESHOLD,
+  SRGB_LINEAR_SCALE,
+  SRGB_GAMMA_SCALE,
+  SRGB_GAMMA_EXPONENT,
+  SRGB_GAMMA_OFFSET,
+  DEFAULT_GRAY
+} from "./constants.js";
+import { r_theta, mai_r_theta, jhons } from "./jones-matrix.js";
+
+// mathjsの動的importをモジュール読み込み時に開始する。p5のpreload()による
+// CSV/画像の取得と並行して読み込まれるため、setup()到達時には解決済みになる想定。
+const loadMath = createLazyImporter(() => import("mathjs"));
+let math: typeof import("mathjs") | null = null;
+loadMath()
+  .then((module) => {
+    math = module;
+  })
+  .catch(() => {
+    // 失敗時のエラー報告はbeforeColorCalculate側のcatchに任せ、ここでは
+    // unhandled rejectionにならないようにするだけに留める。
+  });
+
+/**
+ * mathjsの読み込みが完了しているかを返す。
+ * @returns 読み込み済みならtrue
+ */
+export function isMathReady() {
+  return math !== null;
+}
+
+/** RGBへの変換 */
+function toRGB(a: number) {
+  if (a <= SRGB_GAMMA_THRESHOLD) {
+    a *= SRGB_LINEAR_SCALE;
+  } else {
+    a = SRGB_GAMMA_SCALE * a ** SRGB_GAMMA_EXPONENT - SRGB_GAMMA_OFFSET;
+  }
+  // 0〜1にクリップ
+  a = Math.max(0, Math.min(1, a));
+  return Math.round(a * 255);
+}
+
+/**
+ * 偏光板１枚を透過したときの色の計算。
+ * mathjsが未読み込みの場合は読み込みを待ってから計算する。
+ * @param p - p5インスタンス
+ */
+export async function beforeColorCalculate(p: p5) {
+  if (!math) {
+    math = await loadMath();
+  }
+  // XYZ刺激値への変換（等色関数×スペクトル）
+  for (let i = WAVELENGTH_MIN; i <= WAVELENGTH_MAX; i++) {
+    state.xArrBefore[i - WAVELENGTH_MIN] =
+      state.R_all[i - WAVELENGTH_MIN] *
+      state.osArrOrigin[i - WAVELENGTH_MIN] *
+      state.xLambda[i - WAVELENGTH_MIN];
+    state.yArrBefore[i - WAVELENGTH_MIN] =
+      state.R_all[i - WAVELENGTH_MIN] *
+      state.osArrOrigin[i - WAVELENGTH_MIN] *
+      state.yLambda[i - WAVELENGTH_MIN];
+    state.zArrBefore[i - WAVELENGTH_MIN] =
+      state.R_all[i - WAVELENGTH_MIN] *
+      state.osArrOrigin[i - WAVELENGTH_MIN] *
+      state.zLambda[i - WAVELENGTH_MIN];
+    state.R_os[i - WAVELENGTH_MIN] =
+      state.R_all[i - WAVELENGTH_MIN] * state.osArrOrigin[i - WAVELENGTH_MIN];
+  }
+  state.Intensity_all_now = math.sum(state.R_os);
+  for (let i = WAVELENGTH_MIN; i <= WAVELENGTH_MAX; i++) {
+    state.speyBox[i - WAVELENGTH_MIN] =
+      state.osArrOrigin[i - WAVELENGTH_MIN] *
+      state.yLambda[i - WAVELENGTH_MIN] *
+      state.R_all[i - WAVELENGTH_MIN];
+  }
+  state.spey = math.sum(state.speyBox);
+  state.K = 1.0 / state.spey; //0.5
+  // RGBへの変換
+  state.xSumBefore = math.sum(state.xArrBefore) * state.K;
+  state.ySumBefore = math.sum(state.yArrBefore) * state.K;
+  state.zSumBefore = math.sum(state.zArrBefore) * state.K;
+  state.tosRGB = XYZ_TO_SRGB_MATRIX;
+  state.rgbBefore = math.multiply(state.tosRGB, [
+    state.xSumBefore,
+    state.ySumBefore,
+    state.zSumBefore
+  ]);
+  state.rBefore = toRGB(state.rgbBefore[0]);
+  state.gBefore = toRGB(state.rgbBefore[1]);
+  state.bBefore = toRGB(state.rgbBefore[2]);
+}
+
+/**
+ * セロハン及び二枚目の偏光板を透過した時の処理。
+ * @param p - p5インスタンス
+ */
+export function afterColorCalculate(p: p5) {
+  // セロハンの組数が１枚以上ある場合
+  if (state.colabNum >= 1) {
+    const ls_xArrAfter: number[] = [];
+    const ls_yArrAfter: number[] = [];
+    const ls_zArrAfter: number[] = [];
+
+    // 計算には１組目のセロハンを基準とした相対角度を使う
+    const referenceAngle = p.select("#rotateInput-1")!;
+    const a = p.radians(-Number(referenceAngle.value())); // 一組目のセロハンに対する偏光板一枚目の相対的な回転角
+    const firstCellophaneNum = p.select("#numInput-1")!; // セロハン１組目の枚数
+    state.E_1 = [[-p.sin(a)], [p.cos(a)]];
+
+    // それぞれの波長毎に計算
+    for (let i = WAVELENGTH_MIN; i <= WAVELENGTH_MAX; i++) {
+      const l = i;
+      const delta = computePhaseRetardation(
+        state.dArr[i - WAVELENGTH_MIN],
+        Number(firstCellophaneNum.value()),
+        Number(state.opdInput!.value()),
+        l
+      );
+      const cello = [
+        [1, 0],
+        [0, math!.exp(math!.complex(0, -delta))]
+      ];
+      state.E_2 = math!.multiply(cello, state.E_1);
+
+      // セロハンの組数が2組以上の場合、それぞれのセロハンに関する計算を再帰的に行う
+      if (state.colabNum >= 2) {
+        for (let n = 2; n <= state.colabNum; n++) {
+          const otherCellophaneNum = p.select("#numInput-" + n)!;
+          const loopDelta = computePhaseRetardation(
+            state.dArr[i - WAVELENGTH_MIN],
+            Number(otherCellophaneNum.value()),
+            Number(state.opdInput!.value()),
+            l
+          );
+          const loopCello = [
+            [1, 0],
+            [0, math!.exp(math!.complex(0, -loopDelta))]
+          ];
+          const targetAngle = p.select("#rotateInput-" + n)!;
+          const b = p.radians(
+            Number(targetAngle.value()) - Number(referenceAngle.value())
+          );
+          state.E_2 = math!.multiply(
+            r_theta(p, b),
+            math!.multiply(
+              loopCello,
+              math!.multiply(mai_r_theta(p, b), state.E_2)
+            )
+          );
+        }
+      }
+
+      let c;
+      if (state.polarizerSelect!.value() === "平行ニコル配置") {
+        c = p.radians(-Number(referenceAngle.value()));
+      } else if (state.polarizerSelect!.value() === "直交ニコル配置") {
+        c =
+          p.radians(-Number(referenceAngle.value())) -
+          p.radians(CROSSED_POLARIZER_OFFSET_DEG);
+      }
+
+      state.E_3 = math!.multiply(jhons(p, c!), state.E_2);
+      const relativeStrength = math!.abs(
+        Number(math!.abs(math!.multiply(state.E_3[0], state.E_3[0]))) +
+          Number(math!.abs(math!.multiply(state.E_3[1], state.E_3[1])))
+      );
+      state.osArr[i - WAVELENGTH_MIN] =
+        relativeStrength *
+        state.osArrOrigin[i - WAVELENGTH_MIN] *
+        state.R_all[i - WAVELENGTH_MIN];
+      state.xArrAfter[i - WAVELENGTH_MIN] =
+        state.osArr[i - WAVELENGTH_MIN] * state.xLambda[i - WAVELENGTH_MIN];
+      state.yArrAfter[i - WAVELENGTH_MIN] =
+        state.osArr[i - WAVELENGTH_MIN] * state.yLambda[i - WAVELENGTH_MIN];
+      state.zArrAfter[i - WAVELENGTH_MIN] =
+        state.osArr[i - WAVELENGTH_MIN] * state.zLambda[i - WAVELENGTH_MIN];
+      // 明度の表現の為の, 光源スペクトル成分*等色関数*補正関数
+      ls_xArrAfter[i - WAVELENGTH_MIN] =
+        state.osArrOrigin[i - WAVELENGTH_MIN] *
+        state.R_all[i - WAVELENGTH_MIN] *
+        state.xLambda[i - WAVELENGTH_MIN];
+      ls_yArrAfter[i - WAVELENGTH_MIN] =
+        state.osArrOrigin[i - WAVELENGTH_MIN] *
+        state.R_all[i - WAVELENGTH_MIN] *
+        state.yLambda[i - WAVELENGTH_MIN];
+      ls_zArrAfter[i - WAVELENGTH_MIN] =
+        state.osArrOrigin[i - WAVELENGTH_MIN] *
+        state.R_all[i - WAVELENGTH_MIN] *
+        state.zLambda[i - WAVELENGTH_MIN];
+    }
+    state.Intensity_all_now = math!.sum(state.osArr);
+    for (let i = WAVELENGTH_MIN; i <= WAVELENGTH_MAX; i++) {
+      state.speyBox[i - WAVELENGTH_MIN] =
+        state.osArrOrigin[i - WAVELENGTH_MIN] *
+        state.yLambda[i - WAVELENGTH_MIN] *
+        state.R_all[i - WAVELENGTH_MIN];
+    }
+    state.spey = math!.sum(state.speyBox);
+    state.K = 1.0 / state.spey;
+    state.xSumAfter = math!.sum(state.xArrAfter) * state.K;
+    state.ySumAfter = math!.sum(state.yArrAfter) * state.K;
+    state.zSumAfter = math!.sum(state.zArrAfter) * state.K;
+    state.tosRGB = XYZ_TO_SRGB_MATRIX;
+    state.sRGB = math!.multiply(state.tosRGB, [
+      state.xSumAfter,
+      state.ySumAfter,
+      state.zSumAfter
+    ]);
+    state.rAfter = toRGB(state.sRGB[0]);
+    state.gAfter = toRGB(state.sRGB[1]);
+    state.bAfter = toRGB(state.sRGB[2]);
+  }
+  // セロハンの組が0組の場合
+  else if (state.polarizerSelect!.value() === "平行ニコル配置") {
+    state.rAfter = state.rBefore;
+    state.gAfter = state.gBefore;
+    state.bAfter = state.bBefore;
+  } else if (state.polarizerSelect!.value() === "直交ニコル配置") {
+    state.rAfter = 0;
+    state.gAfter = 0;
+    state.bAfter = 0;
+    for (let i = WAVELENGTH_MIN; i <= WAVELENGTH_MAX; i++) {
+      state.osArr[i - WAVELENGTH_MIN] = 0;
+    }
+  }
+}
+
+/**
+ * セロハン及び二枚目の偏光板を透過した時の処理(セロハン1枚のみ)。
+ * @param p - p5インスタンス
+ */
+export function afterColorCalculate1(p: p5) {
+  // セロハンの組数が１枚以上ある場合
+  if (state.colabNum >= 1) {
+    // 計算には１組目のセロハンを基準とした相対角度を使う
+    const referenceAngle = p.select("#rotateInput-1")!;
+    const a = p.radians(-Number(referenceAngle.value())); // 一組目のセロハンに対する偏光板一枚目の相対的な回転角
+    const firstCellophaneNum = p.select("#numInput-1")!; // セロハン１組目の枚数
+    state.E_1 = [[-p.sin(a)], [p.cos(a)]];
+
+    // それぞれの波長毎に計算
+    for (let i = WAVELENGTH_MIN; i <= WAVELENGTH_MAX; i++) {
+      const l = i;
+      const delta = computePhaseRetardation(
+        state.dArr[i - WAVELENGTH_MIN],
+        Number(firstCellophaneNum.value()),
+        Number(state.opdInput!.value()),
+        l
+      );
+      const cello = [
+        [1, 0],
+        [0, math!.exp(math!.complex(0, -delta))]
+      ];
+      state.E_2 = math!.multiply(cello, state.E_1);
+      let c;
+      if (state.polarizerSelect!.value() === "平行ニコル配置") {
+        c = p.radians(-Number(referenceAngle.value()));
+      } else if (state.polarizerSelect!.value() === "直交ニコル配置") {
+        c =
+          p.radians(-Number(referenceAngle.value())) -
+          p.radians(CROSSED_POLARIZER_OFFSET_DEG);
+      }
+
+      state.E_3 = math!.multiply(jhons(p, c!), state.E_2);
+      const relativeStrength = math!.abs(
+        Number(math!.abs(math!.multiply(state.E_3[0], state.E_3[0]))) +
+          Number(math!.abs(math!.multiply(state.E_3[1], state.E_3[1])))
+      );
+      state.osArr[i - WAVELENGTH_MIN] =
+        relativeStrength *
+        state.osArrOrigin[i - WAVELENGTH_MIN] *
+        state.R_all[i - WAVELENGTH_MIN];
+      state.xArrAfter[i - WAVELENGTH_MIN] =
+        state.osArr[i - WAVELENGTH_MIN] * state.xLambda[i - WAVELENGTH_MIN];
+      state.yArrAfter[i - WAVELENGTH_MIN] =
+        state.osArr[i - WAVELENGTH_MIN] * state.yLambda[i - WAVELENGTH_MIN];
+      state.zArrAfter[i - WAVELENGTH_MIN] =
+        state.osArr[i - WAVELENGTH_MIN] * state.zLambda[i - WAVELENGTH_MIN];
+      // 明度の表現の為の, 光源スペクトル成分*等色関数*補正関数
+      state.ls_xArrAfter[i - WAVELENGTH_MIN] =
+        state.osArrOrigin[i - WAVELENGTH_MIN] *
+        state.R_all[i - WAVELENGTH_MIN] *
+        state.xLambda[i - WAVELENGTH_MIN];
+      state.ls_yArrAfter[i - WAVELENGTH_MIN] =
+        state.osArrOrigin[i - WAVELENGTH_MIN] *
+        state.R_all[i - WAVELENGTH_MIN] *
+        state.yLambda[i - WAVELENGTH_MIN];
+      state.ls_zArrAfter[i - WAVELENGTH_MIN] =
+        state.osArrOrigin[i - WAVELENGTH_MIN] *
+        state.R_all[i - WAVELENGTH_MIN] *
+        state.zLambda[i - WAVELENGTH_MIN];
+    }
+    state.Intensity_all_now = math!.sum(state.osArr);
+    state.sum_ls_xArrAfter = math!.sum(state.ls_xArrAfter);
+    state.sum_ls_yArrAfter = math!.sum(state.ls_yArrAfter);
+    state.sum_ls_zArrAfter = math!.sum(state.ls_zArrAfter);
+    for (let i = WAVELENGTH_MIN; i <= WAVELENGTH_MAX; i++) {
+      state.speyBox[i - WAVELENGTH_MIN] =
+        state.osArrOrigin[i - WAVELENGTH_MIN] *
+        state.yLambda[i - WAVELENGTH_MIN] *
+        state.R_all[i - WAVELENGTH_MIN];
+    }
+    state.spey = math!.sum(state.speyBox);
+    state.K = 1.0 / state.spey;
+    state.xSumAfter = math!.sum(state.xArrAfter) * state.K;
+    state.ySumAfter = math!.sum(state.yArrAfter) * state.K;
+    state.zSumAfter = math!.sum(state.zArrAfter) * state.K;
+    state.tosRGB = XYZ_TO_SRGB_MATRIX;
+    state.sRGB = math!.multiply(state.tosRGB, [
+      state.xSumAfter,
+      state.ySumAfter,
+      state.zSumAfter
+    ]);
+    state.rAfter1 = toRGB(state.sRGB[0]);
+    state.gAfter1 = toRGB(state.sRGB[1]);
+    state.bAfter1 = toRGB(state.sRGB[2]);
+  }
+  // セロハンの組が0組の場合
+  else if (state.polarizerSelect!.value() === "平行ニコル配置") {
+    state.rAfter1 = state.rBefore;
+    state.gAfter1 = state.gBefore;
+    state.bAfter1 = state.bBefore;
+  } else if (state.polarizerSelect!.value() === "直交ニコル配置") {
+    state.rAfter1 = 0;
+    state.gAfter1 = 0;
+    state.bAfter1 = 0;
+    for (let i = WAVELENGTH_MIN; i <= WAVELENGTH_MAX; i++) {
+      state.osArr[i - WAVELENGTH_MIN] = 0;
+    }
+  }
+}
+
+/**
+ * セロハン及び二枚目の偏光板を透過した時の処理(組数2以上, 分割計算用)。
+ * @param p - p5インスタンス
+ * @param binaryString - 各セロハンの組を偏光板1枚目/2枚目のどちら側として扱うかを表す2進数文字列
+ */
+export function afterColorCalculates(p: p5, binaryString: string) {
+  let bi = 0;
+  let tape_sum = 0;
+  let numStart = 0;
+  let firstCellophaneNum;
+  let referenceAngle;
+  let a;
+  const bit = new Array(binaryString.length).fill(0); //配列の宣言-バイナリの要素を指定する配列
+  for (let j = 0; j < binaryString.length; j++) {
+    bit[j] = parseInt(binaryString[j], 10);
+    if (bit[j] === 0) {
+      tape_sum += 1;
+    }
+  }
+
+  if (bit[0] === 0) {
+    //colabNum2: 00,01
+    // 計算には１組目のセロハンを基準とした相対角度を使う
+    referenceAngle = p.select("#rotateInput-1")!;
+    a = p.radians(-Number(referenceAngle.value())); // 一組目のセロハンに対する偏光板一枚目の相対的な回転角
+    firstCellophaneNum = p.select("#numInput-1")!; // セロハン１組目の枚数
+    state.E_1 = [[-p.sin(a)], [p.cos(a)]];
+    numStart = 1;
+  } else {
+    //colabNum:10,11
+    for (let j = 0; j < binaryString.length - 1; j++) {
+      //10等の小さい数でも探索できるように，0から探索開始 2024.6.21
+      if (bit[j] === 0) {
+        numStart = j; //10について, 1
+        bi = 1;
+        break;
+      }
+    }
+    if (bi === 0) {
+      //全て1であった場合
+      if (bit[binaryString.length - 1] === 0) {
+        numStart = binaryString.length - 1;
+      } else {
+        numStart = 0;
+      }
+    }
+    if (numStart !== 0) {
+      const numS = numStart + 1;
+      referenceAngle = p.select("#rotateInput-" + numS)!;
+      a = p.radians(-Number(referenceAngle.value())); // 一組目のセロハンに対する偏光板一枚目の相対的な回転角
+      firstCellophaneNum = p.select("#numInput-" + numS)!; // セロハン１組目の枚数
+      state.E_1 = [[-p.sin(a)], [p.cos(a)]];
+    }
+  }
+
+  if (numStart !== 0) {
+    // それぞれの波長毎に計算
+    for (let i = WAVELENGTH_MIN; i <= WAVELENGTH_MAX; i++) {
+      const l = i;
+      const delta = computePhaseRetardation(
+        state.dArr[i - WAVELENGTH_MIN],
+        Number(firstCellophaneNum!.value()),
+        Number(state.opdInput!.value()),
+        l
+      ); //2024.6.22 firstCellophaneの値をvalueで数値化しないとだめだった!
+      const cello = [
+        [1, 0],
+        [0, math!.exp(math!.complex(0, -delta))]
+      ];
+      state.E_2 = math!.multiply(cello, state.E_1);
+
+      if (bit[0] === 0) {
+        for (let j = 1; j < state.colabNum; j++) {
+          //2角組目以降..
+          const n = j + 1;
+          const otherCellophaneNum = p.select("#numInput-" + n)!;
+          const loopDelta = computePhaseRetardation(
+            state.dArr[i - WAVELENGTH_MIN],
+            Number(otherCellophaneNum.value()),
+            Number(state.opdInput!.value()),
+            l
+          );
+          const loopCello = [
+            [1, 0],
+            [0, math!.exp(math!.complex(0, -loopDelta))]
+          ];
+          const targetAngle = p.select("#rotateInput-" + n)!;
+          const b = p.radians(
+            Number(targetAngle.value()) - Number(referenceAngle!.value())
+          );
+          if (bit[j] === 0) {
+            state.E_2 = math!.multiply(
+              r_theta(p, b),
+              math!.multiply(
+                loopCello,
+                math!.multiply(mai_r_theta(p, b), state.E_2)
+              )
+            );
+          }
+        }
+      } else if (tape_sum > 1) {
+        for (let k = numStart + 1; k < binaryString.length; k++) {
+          //2024.6.19 n=numStartから+1?
+          const num = k + 1;
+          const otherCellophaneNum = p.select("#numInput-" + num)!;
+          const loopDelta = computePhaseRetardation(
+            state.dArr[i - WAVELENGTH_MIN],
+            Number(otherCellophaneNum.value()),
+            Number(state.opdInput!.value()),
+            l
+          );
+          const loopCello = [
+            [1, 0],
+            [0, math!.exp(math!.complex(0, -loopDelta))]
+          ];
+          const targetAngle = p.select("#rotateInput-" + num)!;
+          const b = p.radians(
+            Number(targetAngle.value()) - Number(referenceAngle!.value())
+          ); //2024.6.21 いや,こっちでダメ?!
+          if (bit[k] === 0) {
+            state.E_2 = math!.multiply(
+              r_theta(p, b),
+              math!.multiply(
+                loopCello,
+                math!.multiply(mai_r_theta(p, b), state.E_2)
+              )
+            ); //2024.6.21 ここでバグが生じる
+          }
+        }
+      }
+
+      let c;
+      if (state.polarizerSelect!.value() === "平行ニコル配置") {
+        c = p.radians(-Number(referenceAngle!.value()));
+      } else if (state.polarizerSelect!.value() === "直交ニコル配置") {
+        c =
+          p.radians(-Number(referenceAngle!.value())) -
+          p.radians(CROSSED_POLARIZER_OFFSET_DEG);
+      }
+
+      state.E_3 = math!.multiply(jhons(p, c!), state.E_2);
+      const relativeStrength = math!.abs(
+        Number(math!.abs(math!.multiply(state.E_3[0], state.E_3[0]))) +
+          Number(math!.abs(math!.multiply(state.E_3[1], state.E_3[1])))
+      );
+      state.osArr[i - WAVELENGTH_MIN] =
+        relativeStrength *
+        state.osArrOrigin[i - WAVELENGTH_MIN] *
+        state.R_all[i - WAVELENGTH_MIN];
+      state.xArrAfter[i - WAVELENGTH_MIN] =
+        state.osArr[i - WAVELENGTH_MIN] * state.xLambda[i - WAVELENGTH_MIN];
+      state.yArrAfter[i - WAVELENGTH_MIN] =
+        state.osArr[i - WAVELENGTH_MIN] * state.yLambda[i - WAVELENGTH_MIN];
+      state.zArrAfter[i - WAVELENGTH_MIN] =
+        state.osArr[i - WAVELENGTH_MIN] * state.zLambda[i - WAVELENGTH_MIN];
+      // 明度の表現の為の, 光源スペクトル成分*等色関数*補正関数
+      state.ls_xArrAfter[i - WAVELENGTH_MIN] =
+        state.osArrOrigin[i - WAVELENGTH_MIN] *
+        state.R_all[i - WAVELENGTH_MIN] *
+        state.xLambda[i - WAVELENGTH_MIN];
+      state.ls_yArrAfter[i - WAVELENGTH_MIN] =
+        state.osArrOrigin[i - WAVELENGTH_MIN] *
+        state.R_all[i - WAVELENGTH_MIN] *
+        state.yLambda[i - WAVELENGTH_MIN];
+      state.ls_zArrAfter[i - WAVELENGTH_MIN] =
+        state.osArrOrigin[i - WAVELENGTH_MIN] *
+        state.R_all[i - WAVELENGTH_MIN] *
+        state.zLambda[i - WAVELENGTH_MIN];
+    }
+    state.Intensity_all_now = math!.sum(state.osArr);
+    state.sum_ls_xArrAfter = math!.sum(state.ls_xArrAfter);
+    state.sum_ls_yArrAfter = math!.sum(state.ls_yArrAfter);
+    state.sum_ls_zArrAfter = math!.sum(state.ls_zArrAfter);
+    for (let i = WAVELENGTH_MIN; i <= WAVELENGTH_MAX; i++) {
+      state.speyBox[i - WAVELENGTH_MIN] =
+        state.osArrOrigin[i - WAVELENGTH_MIN] *
+        state.yLambda[i - WAVELENGTH_MIN] *
+        state.R_all[i - WAVELENGTH_MIN];
+    }
+    state.spey = math!.sum(state.speyBox);
+    state.K = 1.0 / state.spey;
+    state.xSumAfter = math!.sum(state.xArrAfter) * state.K;
+    state.ySumAfter = math!.sum(state.yArrAfter) * state.K;
+    state.zSumAfter = math!.sum(state.zArrAfter) * state.K;
+    state.tosRGB = XYZ_TO_SRGB_MATRIX;
+    state.sRGB = math!.multiply(state.tosRGB, [
+      state.xSumAfter,
+      state.ySumAfter,
+      state.zSumAfter
+    ]);
+    state.rAfter2 = toRGB(state.sRGB[0]);
+    state.gAfter2 = toRGB(state.sRGB[1]);
+    state.bAfter2 = toRGB(state.sRGB[2]);
+  } else if (state.polarizerSelect!.value() === "平行ニコル配置") {
+    state.rAfter2 = DEFAULT_GRAY;
+    state.gAfter2 = DEFAULT_GRAY;
+    state.bAfter2 = DEFAULT_GRAY;
+  } else if (state.polarizerSelect!.value() === "直交ニコル配置") {
+    state.rAfter2 = 0;
+    state.gAfter2 = 0;
+    state.bAfter2 = 0;
+  }
+
+  //rAfter2 = 255-50*tape_sum
+}
