@@ -1,0 +1,79 @@
+import { test, expect } from "@playwright/test";
+
+const PATH = "/vite/simulations/3d-strata-csv/";
+const CANVAS = "#defaultCanvas0";
+// 末尾の空行は読み込み時に無視される
+const CSV = `地点名,y方向,x方向,堆積物の上端の深さ,堆積物の下端の深さ,岩相の種類
+地点A,35.6586,139.7454,0,5,砂岩層
+,,,5,12,泥岩層
+地点B,35.6812,139.7671,0,8,れき岩層
+`;
+
+/**
+ * キャンバスに重なるDOM要素を隠して、描画内容だけを撮影する。
+ * @param {import("@playwright/test").Page} page - Playwrightのページ
+ */
+function captureCanvas(page) {
+  return page.locator(CANVAS).screenshot({
+    style: "#buttonParent, input[type=file] { visibility: hidden !important; }"
+  });
+}
+
+test.beforeEach(async ({ page }) => {
+  await page.goto(PATH);
+  await expect(page.locator("#loadingSpinner")).toBeHidden();
+});
+
+test("シミュレーションページが正常に表示される", async ({ page }) => {
+  await expect(page.locator(CANVAS)).toBeVisible();
+});
+
+test("凡例とCSVの例を開閉できる", async ({ page }) => {
+  const legend = page.locator("#legendOffCanvas");
+  await page.locator(".legend-offcanvas-open").click();
+  await expect(legend).toBeInViewport();
+  await legend.locator(".offcanvas-close").click();
+  await expect(legend).not.toBeInViewport();
+
+  const example = page.locator("#csvExampleModal");
+  await page.locator(".csv-example-modal-open").click();
+  await expect(example).toBeVisible();
+  await example.locator(".csv-example-modal-close").last().click();
+  await expect(example).toBeHidden();
+});
+
+test("単位と手動設定の切り替えで入力欄の状態が変わる", async ({ page }) => {
+  await page.locator(".data-register-modal-open").click();
+  const widthSetting = page.locator("#setWidthParent");
+  const depthMax = page.locator("#depthDirectionMaxInput");
+  await expect(widthSetting).toBeHidden();
+  await expect(depthMax).toBeDisabled();
+
+  await page.locator("#unitSelect").selectOption("meter");
+  await expect(widthSetting).toBeVisible();
+
+  await page.locator("#setRadioParent input[value=manual]").check();
+  await expect(depthMax).toBeEnabled();
+
+  await page.locator("#setRadioParent input[value=auto]").check();
+  await expect(depthMax).toBeDisabled();
+});
+
+test("CSVファイルを読み込むと地点が登録され描画が変わる", async ({ page }) => {
+  const before = await captureCanvas(page);
+
+  await page.locator("input[type=file]").setInputFiles({
+    name: "strata.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from(CSV)
+  });
+
+  await expect(page.locator("#firstPlaceSelect option")).toHaveText([
+    "-",
+    "地点A",
+    "地点B"
+  ]);
+  await expect
+    .poll(async () => (await captureCanvas(page)).equals(before))
+    .toBe(false);
+});
