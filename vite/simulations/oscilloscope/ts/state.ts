@@ -1,5 +1,6 @@
 export const state = {
   audioStarted: false,
+  micError: false,
   paused: false,
   displayMode: "waveform",
   mic: null as p5.AudioIn | null,
