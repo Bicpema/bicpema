@@ -1,6 +1,41 @@
 import { test, expect } from "@playwright/test";
 
 const PATH = "/vite/simulations/oscilloscope/";
+const CANVAS = "#defaultCanvas0";
+
+/**
+ * キャンバスの描画内容を取得する。
+ * @param {import("@playwright/test").Page} page - Playwrightのページ
+ * @returns {Promise<string>} data URL
+ */
+function readCanvas(page) {
+  return page
+    .locator(CANVAS)
+    .evaluate((element) =>
+      /** @type {HTMLCanvasElement} */ (element).toDataURL()
+    );
+}
+
+/**
+ * マイク入力を連続する正弦波に差し替えてページを開き、読み込みの完了を待つ。
+ * 実機のマイクや無音区間のある音に依存せず、毎フレーム波形が変化するようにする。
+ * @param {import("@playwright/test").Page} page - Playwrightのページ
+ */
+async function openPageWithTone(page) {
+  await page.addInitScript(() => {
+    navigator.mediaDevices.getUserMedia = async () => {
+      const context = new AudioContext();
+      const oscillator = context.createOscillator();
+      const destination = context.createMediaStreamDestination();
+      oscillator.connect(destination);
+      oscillator.start();
+      await context.resume();
+      return destination.stream;
+    };
+  });
+  await page.goto(PATH);
+  await expect(page.locator("#loadingSpinner")).toBeHidden();
+}
 
 /**
  * 開始ボタンをクリックし、マイク取得の失敗がコンソールに出力されるまで待つ。
@@ -37,4 +72,49 @@ test("マイクの取得に失敗した場合は、開始ボタンで再試行�
 
   await clickStartAndWaitForFailure(page);
   expect(requestCount).toBe(2);
+});
+
+test("シミュレーションページが正常に表示される", async ({ page }) => {
+  await openPageWithTone(page);
+  await expect(page.locator(CANVAS)).toBeVisible();
+});
+
+test("音の入力開始で波形が動き、一時停止で止まり、再開で動き出す", async ({
+  page
+}) => {
+  await openPageWithTone(page);
+  const initial = await readCanvas(page);
+
+  await page.locator("#startButton").click();
+  await expect.poll(() => readCanvas(page)).not.toBe(initial);
+
+  await page.locator("#stopButton").click();
+  await page.waitForTimeout(200);
+  const stopped = await readCanvas(page);
+  await page.waitForTimeout(500);
+  expect(await readCanvas(page)).toBe(stopped);
+
+  await page.locator("#restartButton").click();
+  await expect.poll(() => readCanvas(page)).not.toBe(stopped);
+});
+
+test("設定パネルで表示モードを切り替えると描画が変わる", async ({ page }) => {
+  await openPageWithTone(page);
+  const initial = await readCanvas(page);
+  await page.locator("#startButton").click();
+  await expect.poll(() => readCanvas(page)).not.toBe(initial);
+  await page.locator("#stopButton").click();
+  await page.waitForTimeout(200);
+  const waveform = await readCanvas(page);
+
+  const modal = page.locator("#simulationSettingModal");
+  await expect(modal).toBeHidden();
+  await page.locator(".js-settings-modal-open").click();
+  await expect(modal).toBeVisible();
+
+  await page.locator("#modeSelect").selectOption("spectrum");
+  await expect.poll(() => readCanvas(page)).not.toBe(waveform);
+
+  await modal.locator(".js-modal-close").first().click();
+  await expect(modal).toBeHidden();
 });

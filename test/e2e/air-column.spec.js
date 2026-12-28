@@ -1,0 +1,109 @@
+import { test, expect } from "@playwright/test";
+
+const PATH = "/vite/simulations/air-column/";
+const CANVAS = "#defaultCanvas0";
+
+/**
+ * キャンバスの描画内容を取得する。重なっているボタンや設定パネルを含めないため、
+ * スクリーンショットではなくcanvasの画素データを使う。
+ * @param {import("@playwright/test").Page} page - Playwrightのページ
+ * @returns {Promise<string>} data URL
+ */
+function readCanvas(page) {
+  return page
+    .locator(CANVAS)
+    .evaluate((element) =>
+      /** @type {HTMLCanvasElement} */ (element).toDataURL()
+    );
+}
+
+test.beforeEach(async ({ page }) => {
+  await page.goto(PATH);
+  await expect(page.locator("#loadingSpinner")).toBeHidden();
+});
+
+test("シミュレーションページが正常に表示される", async ({ page }) => {
+  await expect(page.locator(CANVAS)).toBeVisible();
+});
+
+test("開始で定在波が振動し、一時停止で止まり、リセットで初期状態に戻る", async ({
+  page
+}) => {
+  const button = page.locator("#playPauseButton");
+  const initial = await readCanvas(page);
+  await expect(button).toHaveText("▶ 開始");
+
+  await button.click();
+  await expect(button).toHaveText("⏸ 一時停止");
+  await expect.poll(() => readCanvas(page)).not.toBe(initial);
+
+  await button.click();
+  await expect(button).toHaveText("▶ 再開");
+  await page.waitForTimeout(100);
+  const stopped = await readCanvas(page);
+  await page.waitForTimeout(300);
+  expect(await readCanvas(page)).toBe(stopped);
+
+  await page.locator("#resetButton").click();
+  await expect(button).toHaveText("▶ 開始");
+  await expect.poll(() => readCanvas(page)).toBe(initial);
+});
+
+test("設定パネルの開閉ができる", async ({ page }) => {
+  const modal = page.locator("#settingsModal");
+  await expect(modal).toBeHidden();
+
+  await page.locator("#toggleModal").click();
+  await expect(modal).toBeVisible();
+
+  await page.locator("#settingsModal .js-modal-close").click();
+  await expect(modal).toBeHidden();
+});
+
+test("閉管の倍振動数は1から9までの奇数で変化する", async ({ page }) => {
+  const display = page.locator("#mnDisplay");
+  const initial = await readCanvas(page);
+  await page.locator("#toggleModal").click();
+
+  await page.locator("#mnPlusBtn").click();
+  await expect(display).toHaveText("3");
+  await expect.poll(() => readCanvas(page)).not.toBe(initial);
+
+  await page.locator("#mnPlusBtn").click({ clickCount: 4 });
+  await expect(display).toHaveText("9");
+
+  await page.locator("#mnMinusBtn").click({ clickCount: 5 });
+  await expect(display).toHaveText("1");
+});
+
+test("開管では倍振動数が1ずつ変化し、閉管に戻すと奇数になる", async ({
+  page
+}) => {
+  const display = page.locator("#mnDisplay");
+  const initial = await readCanvas(page);
+  await page.locator("#toggleModal").click();
+
+  await page.locator("#typeSelect").selectOption("open");
+  await expect.poll(() => readCanvas(page)).not.toBe(initial);
+  await page.locator("#mnPlusBtn").click();
+  await expect(display).toHaveText("2");
+
+  await page.locator("#typeSelect").selectOption("closed");
+  await expect(display).toHaveText("1");
+});
+
+test("管の長さは200から600の範囲で変化する", async ({ page }) => {
+  const display = page.locator("#lDisplay");
+  const initial = await readCanvas(page);
+  await page.locator("#toggleModal").click();
+
+  await page.locator("#lplusBtn").click();
+  await expect(display).toHaveText("450");
+  await expect.poll(() => readCanvas(page)).not.toBe(initial);
+
+  await page.locator("#lplusBtn").click({ clickCount: 4 });
+  await expect(display).toHaveText("600");
+
+  await page.locator("#lminusBtn").click({ clickCount: 9 });
+  await expect(display).toHaveText("200");
+});
