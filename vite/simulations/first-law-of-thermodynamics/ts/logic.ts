@@ -14,6 +14,7 @@ import {
   DT_UNIT
 } from "./constants.js";
 import { drawFlame } from "@bicpema/lib/components/flame.js";
+import { drawArrow } from "@bicpema/lib/components/arrow.js";
 
 /**
  * シミュレーションを描画する。
@@ -117,41 +118,47 @@ function drawPiston(p: p5) {
   p.pop();
 }
 
+/** 仕事の矢印の色（初回描画時に生成して使い回す） */
+let workArrowColor: p5.Color | null = null;
+
+/** 内部エネルギーの矢印の色（初回描画時に生成して使い回す） */
+let energyArrowColor: p5.Color | null = null;
+
 /**
  * 仕事・内部エネルギーの矢印を描画する。
  * @param p - p5 インスタンス
  */
 function drawArrows(p: p5) {
-  p.strokeWeight(3);
+  if (state.step <= 0) return;
+
+  workArrowColor ??= p.color(0);
+  energyArrowColor ??= p.color(150, 80, 0);
 
   // 仕事の矢印（ピストン右向き）
-  if (state.step > 0) {
-    p.stroke(0);
-    p.line(state.pistonX + 37, CYL_CENTER_Y, state.pistonX + 110, CYL_CENTER_Y);
-    p.triangle(
-      state.pistonX + 110,
-      CYL_CENTER_Y,
-      state.pistonX + 91,
-      CYL_CENTER_Y - 12,
-      state.pistonX + 91,
-      CYL_CENTER_Y + 12
-    );
-    p.noStroke();
-    p.fill(0);
-    p.textSize(24);
-    p.text(`${state.W}Wout`, state.pistonX + 43, CYL_CENTER_Y - 24);
-  }
+  drawArrow(
+    p,
+    state.pistonX + 37,
+    CYL_CENTER_Y,
+    state.pistonX + 110,
+    CYL_CENTER_Y,
+    workArrowColor,
+    { weight: 3, headSize: 23, headWidthDivisor: 23 / 14.5 }
+  );
+  p.noStroke();
+  p.fill(0);
+  p.textSize(24);
+  p.text(`${state.W}Wout`, state.pistonX + 43, CYL_CENTER_Y - 24);
 
   // 内部エネルギーの矢印（上向き）
-  if (state.step > 0) {
-    p.stroke(150, 80, 0);
-    p.line(317, 293, 317, 195);
-    p.triangle(317, 183, 305, 207, 329, 207);
-    p.noStroke();
-    p.fill(120, 80, 0);
-    p.textSize(24);
-    p.text("ΔU", 335, CYL_CENTER_Y);
-  }
+  drawArrow(p, 317, 293, 317, 183, energyArrowColor, {
+    weight: 3,
+    headSize: 27,
+    headWidthDivisor: 27 / 14
+  });
+  p.noStroke();
+  p.fill(120, 80, 0);
+  p.textSize(24);
+  p.text("ΔU", 335, CYL_CENTER_Y);
 }
 
 /**

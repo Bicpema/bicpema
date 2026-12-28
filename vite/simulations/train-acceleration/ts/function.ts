@@ -11,6 +11,7 @@ import {
   COLOR
 } from "./constants.js";
 import { drawInfoPanel as drawInfoPanelComponent } from "@bicpema/lib/components/info-panel.js";
+import { drawArrow } from "@bicpema/lib/components/arrow.js";
 
 /** 地面の高さに依存する、使い回すグラデーション */
 const cache: { vh: number; ground: CanvasGradient | null } = {
@@ -189,6 +190,9 @@ export const drawTrain = (p: p5, groundY: number, positionM: number) => {
   p.rect(left + w - 7, top + h - 32, 5, 9, 2);
 };
 
+/** 加速度の矢印の色（初回描画時に生成して使い回す） */
+let accelerationColor: p5.Color | null = null;
+
 /**
  * 加速度の向きと大きさを示す矢印を電車の上に描画する。
  * @param p - p5インスタンス
@@ -204,14 +208,14 @@ export const drawAccelerationArrow = (
   const y = groundY - 14 - 58 - 18;
   const length = acceleration * 16;
   const tip = TRAIN_X + length;
-  const head = Math.sign(length) * 10;
-  p.stroke(COLOR.text);
-  p.strokeWeight(3);
-  p.strokeCap(p.ROUND);
-  p.line(TRAIN_X, y, tip - head, y);
+  accelerationColor ??= p.color(COLOR.text);
+  drawArrow(p, TRAIN_X, y, tip, y, accelerationColor, {
+    weight: 3,
+    headSize: 10,
+    headWidthDivisor: 10 / 6
+  });
   p.noStroke();
   p.fill(COLOR.text);
-  p.triangle(tip, y, tip - head, y - 6, tip - head, y + 6);
   p.textSize(14);
   p.text("a", TRAIN_X, y - 14);
 };
