@@ -16,6 +16,10 @@ describe("computeConvexLensImageDistance", () => {
     );
   });
 
+  it("物体が焦点上にあるとき像の距離は Infinity になる", () => {
+    expect(computeConvexLensImageDistance(10, 10)).toBe(Infinity);
+  });
+
   it("物体が焦点距離の2倍の位置にあるとき、像の距離の大きさも焦点距離の2倍になる", () => {
     const f = 10;
     const a = 2 * f;

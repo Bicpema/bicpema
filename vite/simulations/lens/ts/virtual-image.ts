@@ -152,10 +152,11 @@ export function objectAndVirtualImageDisplay(p: p5, img: p5.Image) {
   //半分の凸レンズの場合
   if (state.lensSelect.value() === "半分の凸レンズ") {
     if (a <= (4 * p.width) / 10 - state.focusLengthSlider.value()) {
-      b =
-        (a * ((4 * p.width) / 10 - state.focusLengthSlider.value())) /
-        ((4 * p.width) / 10 - state.focusLengthSlider.value() - a);
-      m = b / a;
+      b = computeConvexLensImageDistance(
+        a,
+        (4 * p.width) / 10 - state.focusLengthSlider.value()
+      );
+      m = computeMagnification(b, a);
       drawLensObject(
         p,
         img,
@@ -194,10 +195,11 @@ export function objectAndVirtualImageDisplay(p: p5, img: p5.Image) {
   //縞々の凸レンズの場合
   if (state.lensSelect.value() === "縞々のスリットの凸レンズ") {
     if (a <= (4 * p.width) / 10 - state.focusLengthSlider.value()) {
-      b =
-        (a * ((4 * p.width) / 10 - state.focusLengthSlider.value())) /
-        ((4 * p.width) / 10 - state.focusLengthSlider.value() - a);
-      m = b / a;
+      b = computeConvexLensImageDistance(
+        a,
+        (4 * p.width) / 10 - state.focusLengthSlider.value()
+      );
+      m = computeMagnification(b, a);
       drawLensObject(
         p,
         img,

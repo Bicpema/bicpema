@@ -12,6 +12,10 @@ describe("computePendulumAngle", () => {
     expect(angle).toBeCloseTo((theta0Deg * Math.PI) / 180, 10);
   });
 
+  it("紐の長さが0のとき振れ角は NaN になる", () => {
+    expect(computePendulumAngle(15, 0, 9.8, 0)).toBeNaN();
+  });
+
   it("振り子の周期は T = 2π√(L/g) に一致する", () => {
     const theta0Deg = 10;
     const stringLengthPx = 500;

@@ -25,6 +25,13 @@ describe("computeFreqConst", () => {
     );
   });
 
+  it("閉管の高次の振動（m=5）でも (m・π)/(2L) になる", () => {
+    expect(computeFreqConst("closed", 5, 400)).toBeCloseTo(
+      (5 * Math.PI) / 800,
+      10
+    );
+  });
+
   it("同じ次数・管長なら開管は閉管の2倍の定数になる", () => {
     const m = 1;
     const pipeL = 400;

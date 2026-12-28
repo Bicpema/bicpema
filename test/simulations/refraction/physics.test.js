@@ -28,6 +28,10 @@ describe("computeRefractionAngle (スネルの法則)", () => {
     expect(computeRefractionAngle(theta1, n12)).toBeCloseTo(theta1, 10);
   });
 
+  it("全反射のとき屈折角は NaN になる", () => {
+    expect(computeRefractionAngle(Math.PI / 3, 1 / 1.5)).toBeNaN();
+  });
+
   it("n1 sinθ1 = n2 sinθ2 の関係を満たす", () => {
     const n1 = 1;
     const n2 = 1.5;

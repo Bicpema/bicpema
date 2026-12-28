@@ -1,3 +1,8 @@
+import {
+  computeClosedTubeWavelength,
+  computeOpenTubeWavelength
+} from "@bicpema/lib/physics/waves.js";
+
 /**
  * 気柱の両端の境界条件（閉管・開管）から定常波の波数に相当する定数を計算する。
  * 閉管: (m・π)/(2L)、開管: (n・π)/L
@@ -11,9 +16,12 @@ export function computeFreqConst(
   mn: number,
   pipeL: number
 ) {
-  return type === "closed"
-    ? (mn * Math.PI) / (2 * pipeL)
-    : (mn * Math.PI) / pipeL;
+  // 閉管の共通関数は m = 1, 2, ... で数えるため、奇数次の mn を読み替える
+  const wavelength =
+    type === "closed"
+      ? computeClosedTubeWavelength(pipeL, (mn + 1) / 2)
+      : computeOpenTubeWavelength(pipeL, mn);
+  return (2 * Math.PI) / wavelength;
 }
 
 /**
