@@ -15,17 +15,15 @@ bicpema/
 │   ├── pull_request_template.md  # PR テンプレート
 │   └── release.yml           # リリースノートのカテゴリ設定
 ├── archetypes/               # `hugo new` で生成されるファイルのテンプレート
+├── assets/                   # Hugo Pipes で処理するアセット（CSS）
 ├── config/
 │   ├── _default/             # 共通の Hugo 設定（hugo.toml, params.toml など）
 │   └── production/           # 本番環境向けの Hugo 設定
 ├── content/
-│   ├── categories/           # カテゴリーページ
 │   ├── post/                 # 記事（各フォルダに index.md）
-│   ├── series/               # シリーズページ
-│   └── tags/                 # タグページ
+│   └── *.md                  # 固定ページ（about.md など）
 ├── data/                     # Hugo データファイル・掲載URL一覧（published-urls.yaml）
 ├── docs/                     # 開発者ドキュメント（Zensical）
-├── e2e/                      # Playwright E2E テスト
 ├── i18n/                     # UI 文言の翻訳ファイル
 ├── layouts/                  # Hugo レイアウトのオーバーライド
 ├── public/                   # Hugo ビルド出力先（生成物・git 管理外）
@@ -33,13 +31,13 @@ bicpema/
 ├── scripts/                  # 開発用スクリプト（雛形生成・各種チェック・ベンチマーク）
 ├── static/                   # 静的ファイル（CSS, 画像, ビルド済みシミュレーション）
 │   └── vite/                 # Vite ビルド出力先（生成物・git 管理外）
-├── test/                     # Vitest 単体テスト
+├── test/                     # テスト
+│   └── e2e/                  # Playwright E2E テスト（それ以外は Vitest 単体テスト）
 ├── themes/                   # Hugo テーマ（サブモジュール）
 ├── vite/                     # シミュレーションのソースコード
 │   ├── _build/               # ビルド設定
 │   ├── _templates/           # シミュレーション雛形テンプレート（ビルド対象外）
 │   ├── css/                  # 共通 CSS
-│   ├── js/                   # 共通 JavaScript
 │   ├── simulations/          # 各シミュレーション
 │   └── types/                # 型定義
 ├── .gitignore
