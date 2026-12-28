@@ -49,7 +49,7 @@ export function drawSimulation(p: p5) {
   leftArea(p);
   rightArea(p);
   middleArrow(p);
-  drawGraph(p);
+  drawTemperatureGraph(p);
 }
 
 /**
@@ -175,7 +175,7 @@ function middleArrow(p: p5) {
  * 高温側・低温側の温度変化のグラフを、平衡温度の破線と現在点のラベルとともに描画する。
  * @param p - p5インスタンス
  */
-function drawGraph(p: p5) {
+function drawTemperatureGraph(p: p5) {
   /**
    * 時刻をグラフのx座標に変換する。
    * @param t - 時刻

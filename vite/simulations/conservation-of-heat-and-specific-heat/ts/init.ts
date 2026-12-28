@@ -18,7 +18,7 @@ export function elementSelectInit(_p: p5) {
 
 /** キャンバスサイズに依存するレイアウト変数の更新 */
 export function elementPositionInit(_p: p5) {
-  // グラフ座標は drawGraph() 内の仮想座標系（1600×800）で計算するため
+  // グラフ座標は drawTemperatureGraph() 内の仮想座標系（1600×800）で計算するため
   // ここでの位置更新は不要
 }
 

@@ -1,6 +1,7 @@
 // logic.js はシミュレーションの描画ロジックと物理計算を管理するファイルです。
 
 import { drawArrow } from "@bicpema/lib/components/arrow.js";
+import { drawAngleArc } from "@bicpema/lib/components/angle-arc.js";
 import {
   state,
   V_W,
@@ -241,7 +242,7 @@ function drawAnchor(
 /**
  * 重りを描画する（四角形＋W表示＋N値ラベル）。
  */
-function drawWeight(p: p5) {
+function drawHangingWeight(p: p5) {
   const { ring, weight: W } = state;
   const wCX = ring.x;
   const wTop = ring.y + WEIGHT_HANG_LENGTH;
@@ -400,34 +401,31 @@ function drawAngleLabels(p: p5) {
   const a2 = Math.atan2(anchorB.y - ring.y, anchorB.x - ring.x);
 
   /**
-   * 2角度間の短い側の弧をポリラインで描画する。
+   * 鉛直上向きから糸の向きまで、短い側の弧を描画する。
+   * @returns 弧の中央の角度（ラベルの配置に使う）
    */
-  const drawAngleArc = (
+  const drawArcFromVertical = (
     radius: number,
-    from: number,
     to: number,
     col: readonly [number, number, number]
   ) => {
-    let delta = to - from;
+    let delta = to - upAngle;
     while (delta > Math.PI) delta -= Math.PI * 2;
     while (delta < -Math.PI) delta += Math.PI * 2;
 
-    const steps = 20;
-    p.noFill();
-    p.stroke(col[0], col[1], col[2], 200);
-    p.strokeWeight(2);
-    p.beginShape();
-    for (let i = 0; i <= steps; i += 1) {
-      const t = i / steps;
-      const ang = from + delta * t;
-      p.vertex(
-        ring.x + Math.cos(ang) * radius,
-        ring.y + Math.sin(ang) * radius
-      );
-    }
-    p.endShape();
+    // 共通の円弧は右向きが基準で反時計回りが正のため、座標系を回転して符号を反転する。
+    // ラベルは回転させないため、呼び出し側で描画する
+    p.push();
+    p.translate(ring.x, ring.y);
+    p.rotate(upAngle);
+    drawAngleArc(p, 0, 0, -delta, radius, {
+      color: p.color(col[0], col[1], col[2], 200),
+      weight: 2,
+      label: ""
+    });
+    p.pop();
 
-    return from + delta * 0.5;
+    return upAngle + delta * 0.5;
   };
 
   // 鉛直基準線（リングから上向き）
@@ -437,8 +435,8 @@ function drawAngleLabels(p: p5) {
   p.line(ring.x, ring.y, ring.x, Math.max(CEILING_Y + 8, ring.y - 105));
   p.drawingContext.setLineDash([]);
 
-  const mid1 = drawAngleArc(38, upAngle, a1, T1_COLOR);
-  const mid2 = drawAngleArc(53, upAngle, a2, T2_COLOR);
+  const mid1 = drawArcFromVertical(38, a1, T1_COLOR);
+  const mid2 = drawArcFromVertical(53, a2, T2_COLOR);
 
   p.noStroke();
   p.textSize(13);
@@ -484,7 +482,7 @@ function drawPhysicsPanel(p: p5) {
   p.strokeWeight(2.5);
   p.line(ring.x, ring.y, ring.x, ring.y + WEIGHT_HANG_LENGTH);
 
-  drawWeight(p);
+  drawHangingWeight(p);
 
   if (isEquilibrium) {
     drawForceArrows(p);

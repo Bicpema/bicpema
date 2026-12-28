@@ -141,7 +141,7 @@ function drawDesk(p: p5): void {
  * @param label - 本に書く文字（空なら書かない）
  * @param alpha - 不透明度（0〜255）
  */
-function drawBook(
+function drawColoredBook(
   p: p5,
   x: number,
   y: number,
@@ -174,7 +174,7 @@ function drawBooks(p: p5): void {
   for (let k = 1; k <= state.bookCount; k++) {
     const rect = bookRect(k);
     const offset = k === state.drop.index ? state.drop.offset : 0;
-    drawBook(p, rect.x, rect.y - offset, k - 1, `本${k}`, 255);
+    drawColoredBook(p, rect.x, rect.y - offset, k - 1, `本${k}`, 255);
   }
 }
 
@@ -396,7 +396,7 @@ function drawDeskZoneHighlight(p: p5): void {
 function drawDraggedBook(p: p5): void {
   const drag = state.drag;
   if (!drag) return;
-  drawBook(
+  drawColoredBook(
     p,
     drag.x - BOOK_WIDTH / 2,
     drag.y - BOOK_HEIGHT / 2,

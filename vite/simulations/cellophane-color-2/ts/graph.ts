@@ -30,7 +30,7 @@ loadChart()
     Chart = ChartCtor;
   })
   .catch((error) => {
-    // 失敗時はdrawGraphの`if (!Chart) return;`ガードによりグラフ描画のみが
+    // 失敗時はdrawSpectrumGraphの`if (!Chart) return;`ガードによりグラフ描画のみが
     // スキップされ続けるため、ここではログ出力のみ行いunhandled rejectionを防ぐ。
     // oxlint-disable-next-line no-console -- 上記コメントの理由により意図的な出力
     console.error("Chart.jsの読み込みに失敗しました。", error);
@@ -40,7 +40,7 @@ loadChart()
  * １枚目の偏光板を透過した後とシミュレーションのスペクトルの比較グラフを描画する。
  * Chart.jsの読み込みが完了するまでは描画をスキップする。
  */
-export function drawGraph() {
+export function drawSpectrumGraph() {
   if (!Chart) return;
   if (state.mainChartObj) {
     state.mainChartObj.destroy();

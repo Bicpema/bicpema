@@ -263,7 +263,7 @@ function updateTemperature(p: p5) {
  * 温度の時間変化のグラフ（軸・凡例・温度曲線・現在温度のラベル）を描画する。
  * @param p - p5インスタンス
  */
-function drawGraph(p: p5) {
+function drawTemperatureGraph(p: p5) {
   p.push();
   p.scale(0.65);
   p.translate(900, 200);
@@ -441,5 +441,5 @@ export function drawSimulation(p: p5) {
   updateTemperature(p);
   // drawButton(p);
   showPara(p);
-  drawGraph(p);
+  drawTemperatureGraph(p);
 }
