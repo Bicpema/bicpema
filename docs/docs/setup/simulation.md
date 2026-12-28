@@ -11,8 +11,10 @@ cd bicpema
 
 ## npm パッケージのインストール
 
+`package-lock.json` どおりの版を入れるため `npm ci` を使います（`npm install` はパッケージを追加・更新するときだけ使います）。
+
 ```bash
-npm install
+npm ci
 ```
 
 ## ローカルサーバーの起動

@@ -4,24 +4,25 @@ Bicpema の開発を始めるための環境構築手順を説明します。
 
 ## 必要なツール
 
-| ツール                                     | バージョン         | 用途                                     |
-| ------------------------------------------ | ------------------ | ---------------------------------------- |
-| [Hugo](https://gohugo.io/installation/)    | 最新版（extended） | 静的サイトジェネレーター                 |
-| [Node.js](https://nodejs.org/ja/download/) | 24.x               | JavaScript ランタイム                    |
-| npm                                        | 11.x               | パッケージマネージャー（Node.js と同梱） |
-| [Git](https://git-scm.com/)                | 最新版             | バージョン管理                           |
+| ツール                                     | バージョン                                                      | 用途                                     |
+| ------------------------------------------ | --------------------------------------------------------------- | ---------------------------------------- |
+| [Hugo](https://gohugo.io/installation/)    | リポジトリ直下の `.hugo-version` に記載のバージョン（extended） | 静的サイトジェネレーター                 |
+| [Node.js](https://nodejs.org/ja/download/) | 24.x                                                            | JavaScript ランタイム                    |
+| npm                                        | 11.x                                                            | パッケージマネージャー（Node.js と同梱） |
+| [Python](https://www.python.org/)・pip     | 3.x                                                             | yamllint、開発者ドキュメント（Zensical） |
+| [Git](https://git-scm.com/)                | 最新版                                                          | バージョン管理                           |
 
 インストール確認コマンド:
 
 ```bash
 hugo version
-# hugo v0.140.2+extended+withdeploy darwin/arm64 ...
+# hugo v0.168.0+extended ...
 
 node -v
-# v22.12.0
+# v24.x.x
 
 npm -v
-# 11.0.0
+# 11.x.x
 ```
 
 ## セクション一覧
