@@ -4,6 +4,7 @@ import p5 from "p5";
 import { PX_PER_M, MIN_SPRING_LENGTH, MAX_SPRING_LENGTH } from "./state.js";
 import { FORCE_ARROW_COLOR } from "./constants.js";
 import { drawDashedLine } from "@bicpema/lib/components/dashed-line.js";
+import { drawArrow } from "@bicpema/lib/components/arrow.js";
 
 // 変位の表示しきい値 (m) ─ これ以下は変位・弾性力を表示しない
 const DISPLACEMENT_THRESHOLD = 0.001;
@@ -11,6 +12,9 @@ const DISPLACEMENT_THRESHOLD = 0.001;
 const SPRING_COIL_AMPLITUDE = 20;
 // ばね両端の直線部分の長さ（px）
 const SPRING_STRAIGHT_SEGMENT = 18;
+
+/** 弾性力の矢印の色（初回描画時に生成して使い回す） */
+let forceArrowColor: p5.Color | null = null;
 
 /**
  * Springクラス
@@ -242,18 +246,15 @@ export class Spring {
     const arrowLen = F * 20;
     const arrowStartX = this.endX;
     const arrowEndX = arrowStartX + arrowDir * arrowLen;
-    p.stroke(...FORCE_ARROW_COLOR);
-    p.strokeWeight(2.5);
-    p.fill(...FORCE_ARROW_COLOR);
-    p.line(arrowStartX, this.attachY, arrowEndX, this.attachY);
-    const hs = 9;
-    p.triangle(
+    forceArrowColor ??= p.color(...FORCE_ARROW_COLOR);
+    drawArrow(
+      p,
+      arrowStartX,
+      this.attachY,
       arrowEndX,
       this.attachY,
-      arrowEndX - arrowDir * hs,
-      this.attachY - hs * 0.6,
-      arrowEndX - arrowDir * hs,
-      this.attachY + hs * 0.6
+      forceArrowColor,
+      { weight: 2.5, headSize: 12, headWidthDivisor: 5 / 3 }
     );
   }
 

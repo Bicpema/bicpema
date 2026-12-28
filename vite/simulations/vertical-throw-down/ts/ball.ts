@@ -22,6 +22,10 @@ import { drawBrownBall } from "@bicpema/lib/components/brown-ball.js";
 import { drawGround } from "@bicpema/lib/components/ground.js";
 import { drawBuilding } from "@bicpema/lib/components/building.js";
 import { drawDashedLine } from "@bicpema/lib/components/dashed-line.js";
+import { drawArrow } from "@bicpema/lib/components/arrow.js";
+
+/** 速度の矢印の色（初回描画時に生成して使い回す） */
+let velocityArrowColor: p5.Color | null = null;
 
 /**
  * Ballクラス
@@ -157,18 +161,16 @@ export class Ball {
         this.velocity * ARROW_LENGTH_VELOCITY_SCALE,
         ARROW_MAX_LENGTH
       );
-      p.stroke(220, 60, 60);
-      p.strokeWeight(LINE_STROKE_WEIGHT);
-      p.line(ballX, ballY + this.radius, ballX, ballY + this.radius + arrowLen);
-      p.fill(220, 60, 60);
-      p.noStroke();
-      p.triangle(
-        ballX - 6,
-        ballY + this.radius + arrowLen,
-        ballX + 6,
-        ballY + this.radius + arrowLen,
+      velocityArrowColor ??= p.color(220, 60, 60);
+      // 矢印の頭の分（10px）だけ、矢印の長さを伸ばす
+      drawArrow(
+        p,
         ballX,
-        ballY + this.radius + arrowLen + 10
+        ballY + this.radius,
+        ballX,
+        ballY + this.radius + arrowLen + 10,
+        velocityArrowColor,
+        { weight: LINE_STROKE_WEIGHT, headSize: 10, headWidthDivisor: 5 / 3 }
       );
 
       p.fill(255, 100, 100);

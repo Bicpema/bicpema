@@ -1,7 +1,7 @@
 // logic.jsはシミュレーションの描画処理と物理更新専用のファイルです。
 
 import type p5 from "p5";
-import { drawArrow as drawSharedArrow } from "@bicpema/lib/components/arrow.js";
+import { drawArrow } from "@bicpema/lib/components/arrow.js";
 import { state } from "./state.js";
 import {
   FPS,
@@ -158,6 +158,9 @@ function drawCartBook(p: p5) {
   }
 }
 
+/** 速度の矢印の色（初回描画時に生成して使い回す） */
+let velocityColor: p5.Color | null = null;
+
 /**
  * 速度の矢印を描画する
  * @param p - p5インスタンス
@@ -173,14 +176,14 @@ function drawVelocityArrow(p: p5, cartLeftX: number, v: number) {
   const ax1 = arrowCenterX - arrowLen / 2;
   const ax2 = arrowCenterX + arrowLen / 2;
 
-  p.stroke(...VELOCITY_COLOR);
-  p.strokeWeight(3);
-  p.line(ax1, arrowY, ax2, arrowY);
+  velocityColor ??= p.color(...VELOCITY_COLOR);
+  drawArrow(p, ax1, arrowY, ax2, arrowY, velocityColor, {
+    weight: 3,
+    headSize: 13,
+    headWidthDivisor: 13 / 7
+  });
 
-  p.fill(...VELOCITY_COLOR);
   p.noStroke();
-  p.triangle(ax2, arrowY, ax2 - 13, arrowY - 7, ax2 - 13, arrowY + 7);
-
   p.textAlign(p.CENTER, p.BOTTOM);
   p.textSize(14);
   p.fill(...VELOCITY_COLOR);
@@ -201,7 +204,7 @@ function drawForceArrow(p: p5, cartLeftX: number) {
   const arrowStartX = arrowEndX + 80;
 
   forceColor ??= p.color(...FORCE_COLOR);
-  drawSharedArrow(p, arrowStartX, arrowY, arrowEndX, arrowY, forceColor, {
+  drawArrow(p, arrowStartX, arrowY, arrowEndX, arrowY, forceColor, {
     weight: 3,
     headSize: 13,
     headWidthDivisor: 13 / 7
