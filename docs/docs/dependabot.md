@@ -15,18 +15,49 @@ updates:
       directory: "/"
       schedule:
           interval: "weekly"
+      open-pull-requests-limit: 50
+      cooldown:
+          default-days: 7
+      labels:
+          - "依存関係"
 
     # GitHub Actions の依存関係
     - package-ecosystem: "github-actions"
-      directory: "/.github/workflows"
+      directories:
+          - "/.github/workflows"
+          - "/.github/actions/*"
       schedule:
           interval: "weekly"
+      open-pull-requests-limit: 50
+      cooldown:
+          default-days: 7
+      labels:
+          - "依存関係"
+          - "github actions"
+      # codeql-action の init と analyze は同じバージョンで揃える必要があるため、1つのPRにまとめる
+      groups:
+          codeql-action:
+              patterns:
+                  - "github/codeql-action/*"
+
+    # Python（yamllint 等の開発ツール）の依存関係
+    - package-ecosystem: "pip"
+      directory: "/"
+      schedule:
+          interval: "weekly"
+      open-pull-requests-limit: 50
+      cooldown:
+          default-days: 7
+      labels:
+          - "依存関係"
 ```
 
-| 項目                      | 設定値 |
-| ------------------------- | ------ |
-| npm 依存関係の更新頻度    | 毎週   |
-| GitHub Actions の更新頻度 | 毎週   |
+| 項目                             | 設定値 |
+| -------------------------------- | ------ |
+| npm 依存関係の更新頻度           | 毎週   |
+| GitHub Actions の更新頻度        | 毎週   |
+| pip 依存関係の更新頻度           | 毎週   |
+| 公開から更新PR作成までの待機期間 | 7日    |
 
 ## 自動更新の対象
 
@@ -34,24 +65,28 @@ updates:
 
 `package.json` に定義されている依存パッケージ（`dependencies` / `devDependencies`）が対象です。
 
-| パッケージ  | 用途                         |
-| ----------- | ---------------------------- |
-| `p5`        | シミュレーション描画エンジン |
-| `bootstrap` | UI フレームワーク            |
-| `chart.js`  | グラフ描画                   |
-| `mathjs`    | 数学演算ライブラリ           |
-| `vite`      | ビルドツール                 |
-| `prettier`  | コードフォーマッター         |
+| パッケージ    | 用途                         |
+| ------------- | ---------------------------- |
+| `p5`          | シミュレーション描画エンジン |
+| `tailwindcss` | UI フレームワーク            |
+| `chart.js`    | グラフ描画                   |
+| `mathjs`      | 数学演算ライブラリ           |
+| `vite`        | ビルドツール                 |
+| `prettier`    | コードフォーマッター         |
+
+### Python パッケージ
+
+`requirements-dev.txt` に定義されている開発ツール（yamllint など）が対象です。
 
 ### GitHub Actions
 
-`.github/workflows/` 内のワークフローで使用しているアクション（例: `actions/checkout`, `peaceiris/actions-hugo`）が対象です。
+`.github/workflows/` と `.github/actions/` で使用しているアクション（例: `actions/checkout`, `peaceiris/actions-hugo`）が対象です。
 
 ## Dependabot PR の対応手順
 
 1. Dependabot が自動的に更新 PR を作成する
 2. PR の内容を確認し、**破壊的変更がないか**チェックする
-3. ローカルで動作確認を行う（`npm install && npm run build`）
+3. ローカルで動作確認を行う（`npm ci && npm run build`）
 4. 問題がなければ `main` にマージする
 
 !!! warning
