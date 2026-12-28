@@ -1,6 +1,6 @@
 ---
 name: issue-work
-description: "WORKFLOW SKILL — Issue番号を指定してgit worktreeと専用ブランチを作成し、内容に応じたスキル・サブエージェントへ実装作業を委譲したうえで、完了後にworktreeとブランチを削除する標準ワークフローを提供する。使用例: Issue対応の開始、Issue単位の実装依頼。"
+description: "WORKFLOW SKILL — Issue番号を指定してgit worktreeと専用ブランチを作成し、内容に応じたスキルへ実装作業を委譲したうえで、完了後にworktreeとブランチを削除する標準ワークフローを提供する。使用例: Issue対応の開始、Issue単位の実装依頼。"
 argument-hint: "対象Issue番号（例: 590）"
 ---
 
@@ -12,7 +12,7 @@ Issue単位の作業を、[AGENTS.md](../../../AGENTS.md) の「ブランチ運�
 
 ## 前提
 
-- git操作（worktree作成・削除、ブランチ作成・削除、commit、push、PR作成）は本スキルの実行者（Claude Code本体）が行う。委譲先のスキル・サブエージェントはGit操作をしないため、実装作業のみを委譲する。
+- git操作（worktree作成・削除、ブランチ作成・削除、commit、push、PR作成）は本スキルの実行者（Claude Code本体）が行う。委譲先のスキル・エージェントはGit操作をしないため、実装作業のみを委譲する。
 - 引数としてIssue番号を受け取る。未指定の場合はユーザーに確認する。
 
 ## 手順
@@ -23,7 +23,7 @@ Issue単位の作業を、[AGENTS.md](../../../AGENTS.md) の「ブランチ運�
 4. Issue内容から種別（`feature` / `fix` / `chore` 等。[コミットメッセージ](../../../AGENTS.md#コミットメッセージ)のtypeと対応）と内容を表す日本語スラッグ（体言止め）を決め、[AGENTS.mdのブランチ命名規則](../../../AGENTS.md#ブランチ運用方針)に従いブランチ名を `<type>/<日本語スラッグ>` の形式で決定する。ブランチ名にIssue番号は含めない。
 5. `git worktree add .claude/worktrees/issue<Issue番号> -b <ブランチ名> origin/main` でworktreeとブランチを作成する。作成先はリポジトリルート直下の `.claude/worktrees/` 配下（`.gitignore` によりgit管理対象外）に限定する。
 6. 以降の実装作業は、作成したworktreeディレクトリ内で実施する。変更範囲に応じて以下へ委譲する。
-    - シミュレーションの新規実装: `p5js-simulation-dev` サブエージェント（[p5js-simulation](../p5js-simulation/SKILL.md) スキルも参照）
+    - シミュレーションの新規実装: [p5js-simulation](../p5js-simulation/SKILL.md) スキル
     - テストの生成・整備: [p5js-simulation-testing](../p5js-simulation-testing/SKILL.md) スキル
     - コードレビュー・簡素化: `code-review` / `simplify` スキル
     - 記事の追加・修正、上記に当てはまらない変更: `general-purpose` エージェントまたは自身で対応する

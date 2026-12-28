@@ -6,8 +6,7 @@ Bicpema リポジトリのトップレベルのディレクトリ構成と、各
 
 ```txt
 bicpema/
-├── .claude/                  # Claude Code / GitHub Copilot Coding Agent 共通のスキル・サブエージェント定義
-│   ├── agents/                # サブエージェント定義
+├── .claude/                  # Claude Code / GitHub Copilot Coding Agent 共通のスキル定義
 │   └── skills/                # ワークフロースキル定義
 ├── .github/                  # GitHub 関連設定
 │   ├── ISSUE_TEMPLATE/       # Issue テンプレート
