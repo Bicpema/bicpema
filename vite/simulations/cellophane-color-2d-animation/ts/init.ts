@@ -7,6 +7,14 @@ import {
   cellophaneAddButtonFunction,
   cellophaneRemoveButtonFunction
 } from "./element-function.js";
+import {
+  STAGE_SIZE,
+  STAGE_HALF_SIZE,
+  TAPE_WIDTH_SLIDER_MIN,
+  TAPE_WIDTH_SLIDER_MAX,
+  TAPE_WIDTH_SLIDER_DEFAULT,
+  BLANK_IMAGE_GRAY_LEVEL
+} from "./constants.js";
 
 /**
  * DOM要素の生成
@@ -107,4 +115,47 @@ export function initValue(p: p5) {
   state.changeisDead = false;
   document.getElementById("mainSpectrumGraphParent")!.style.display = "block"; //On
   document.getElementById("mainSpectrumGraphParent0")!.style.display = "none"; //OFf
+}
+
+/**
+ * テープの幅のスライダーや、補助線・素材の種類などを選ぶラジオボタンを作成する。
+ * @param p - p5インスタンス
+ */
+export function createSliderandRadio(p: p5) {
+  state.slider = p.createSlider(
+    TAPE_WIDTH_SLIDER_MIN,
+    TAPE_WIDTH_SLIDER_MAX,
+    TAPE_WIDTH_SLIDER_DEFAULT
+  ); //テープの幅を決定するslider
+  state.slider!.position(50, 100);
+  state.lastSlider = state.slider!.value();
+  state.lineradio = p.createRadio();
+  state.lineradio.option("補助線あり");
+  state.lineradio.option("補助線なし");
+  state.lineradio.selected("補助線なし");
+  state.lineradio.position(400, 130);
+  state.optRadio = p.createRadio();
+  state.optRadio.option("セロハンテープ");
+  state.optRadio.option("OPPフィルム");
+  state.optRadio.position(400, 100);
+  state.optRadio.selected("セロハンテープ");
+  state.preValue = state.optRadio.value();
+}
+
+/**
+ * 白画像を定位置に配置し、pixelsの色を初期値にする。入力画像のサイズを設定する。
+ */
+export function createStartimg() {
+  state.img!.resize(STAGE_SIZE, STAGE_SIZE);
+  state.centerX = STAGE_HALF_SIZE;
+  state.centerY = STAGE_HALF_SIZE;
+  state.img!.loadPixels();
+  for (let i = 0; i < state.img!.pixels.length; i += 4) {
+    state.img!.pixels[i] = BLANK_IMAGE_GRAY_LEVEL;
+    state.img!.pixels[i + 1] = BLANK_IMAGE_GRAY_LEVEL;
+    state.img!.pixels[i + 2] = BLANK_IMAGE_GRAY_LEVEL;
+    state.img!.pixels[i + 3] = 255; // 7.13までは80
+  }
+  state.img!.updatePixels();
+  //img2.resize(200, 200);
 }

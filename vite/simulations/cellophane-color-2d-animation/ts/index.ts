@@ -5,13 +5,16 @@ import { hideLoadingSpinner } from "@bicpema/lib/ui/loading-spinner.js";
 import "../../../css/tailwind.css";
 import { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.js";
 import { state } from "./state.js";
-import { elCreate, elInit, initValue, uiInit } from "./init.js";
 import {
-  beforeColorCalculate,
+  elCreate,
+  elInit,
+  initValue,
+  uiInit,
   createStartimg,
-  createSliderandRadio,
-  drawSimulation
-} from "./logic.js";
+  createSliderandRadio
+} from "./init.js";
+import { beforeColorCalculate } from "./color-calculation.js";
+import { drawSimulation } from "./logic.js";
 import { cellophaneRemoveButtonFunction } from "./element-function.js";
 import { FPS, CAMERA_DISTANCE } from "./constants.js";
 import { HORSE_IMAGE_URL } from "@bicpema/lib/components/horse.js";
