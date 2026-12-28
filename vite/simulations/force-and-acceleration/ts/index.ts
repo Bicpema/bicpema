@@ -27,6 +27,7 @@ import {
   GROUND_IMAGE_URL,
   drawGround
 } from "@bicpema/lib/components/ground.js";
+import { drawDashedLine } from "@bicpema/lib/components/dashed-line.js";
 
 /** キャンバスの論理幅 */
 const W = CANVAS_WIDTH;
@@ -202,11 +203,11 @@ function drawForceArrow(p: p5, x1: number, y: number, x2: number) {
  * @param y - ヒントのy座標
  */
 function drawDragHint(p: p5, x: number, y: number) {
-  p.stroke(DRAG_HINT_COLOR);
-  p.strokeWeight(2);
-  p.drawingContext.setLineDash([8, 6]);
-  p.line(x + 10, y, x + 160, y);
-  p.drawingContext.setLineDash([]);
+  drawDashedLine(p, x + 10, y, x + 160, y, p.color(DRAG_HINT_COLOR), {
+    weight: 2,
+    dashLength: 8,
+    gapLength: 6
+  });
 
   p.fill(DRAG_HINT_COLOR);
   p.noStroke();

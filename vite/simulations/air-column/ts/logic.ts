@@ -3,6 +3,7 @@ import {
   computeFreqConst,
   computeStandingWaveDisplacement
 } from "./physics.js";
+import { drawDashedLine } from "@bicpema/lib/components/dashed-line.js";
 
 /** 仮想キャンバス幅 */
 const CANVAS_WIDTH = 1000;
@@ -75,13 +76,20 @@ export function drawUIContext(p: p5) {
   const { type, pipeL, pipeY } = state;
 
   const dimY = pipeY + pipeH;
-  p.stroke(150);
-  p.strokeWeight(1);
-  p.drawingContext.setLineDash([5, 5]);
-  p.line(startX, pipeY + pipeH / 2, startX, dimY + 10);
-  p.line(startX + pipeL, pipeY + pipeH / 2, startX + pipeL, dimY + 10);
-  p.drawingContext.setLineDash([]);
+  const extensionStyle = { weight: 1, dashLength: 5, gapLength: 5 };
+  for (const x of [startX, startX + pipeL]) {
+    drawDashedLine(
+      p,
+      x,
+      pipeY + pipeH / 2,
+      x,
+      dimY + 10,
+      p.color(150),
+      extensionStyle
+    );
+  }
   p.stroke(0);
+  p.strokeWeight(1);
   p.line(startX, dimY, startX + pipeL, dimY);
   p.line(startX, dimY - 5, startX, dimY + 5);
   p.line(startX + pipeL, dimY - 5, startX + pipeL, dimY + 5);

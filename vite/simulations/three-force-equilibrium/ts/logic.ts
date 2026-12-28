@@ -24,6 +24,7 @@ import {
   MIN_STRING_LENGTH,
   DETERMINANT_EPSILON
 } from "./constants.js";
+import { drawDashedLine } from "@bicpema/lib/components/dashed-line.js";
 
 // ────────────────────────────────────────────
 // 物理計算
@@ -429,11 +430,15 @@ function drawAngleLabels(p: p5) {
   };
 
   // 鉛直基準線（リングから上向き）
-  p.stroke(120, 120, 120, 170);
-  p.strokeWeight(1.5);
-  p.drawingContext.setLineDash([4, 4]);
-  p.line(ring.x, ring.y, ring.x, Math.max(CEILING_Y + 8, ring.y - 105));
-  p.drawingContext.setLineDash([]);
+  drawDashedLine(
+    p,
+    ring.x,
+    ring.y,
+    ring.x,
+    Math.max(CEILING_Y + 8, ring.y - 105),
+    p.color(120, 120, 120, 170),
+    { weight: 1.5, dashLength: 4, gapLength: 4 }
+  );
 
   const mid1 = drawArcFromVertical(38, a1, T1_COLOR);
   const mid2 = drawArcFromVertical(53, a2, T2_COLOR);
@@ -749,11 +754,11 @@ function drawForceTrianglePanel(p: p5) {
  * 左右パネルの区切り線を描画する。
  */
 function drawDivider(p: p5) {
-  p.stroke(180);
-  p.strokeWeight(1.5);
-  p.drawingContext.setLineDash([8, 8]);
-  p.line(PANEL_DIVIDER_X, 0, PANEL_DIVIDER_X, V_H);
-  p.drawingContext.setLineDash([]);
+  drawDashedLine(p, PANEL_DIVIDER_X, 0, PANEL_DIVIDER_X, V_H, p.color(180), {
+    weight: 1.5,
+    dashLength: 8,
+    gapLength: 8
+  });
 }
 
 // ────────────────────────────────────────────

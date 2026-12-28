@@ -18,6 +18,7 @@ import { HOOKE_LINE_COLOR } from "./constants.js";
 import { CoordinateSystem } from "@bicpema/lib/components/coordinate-system.js";
 import { drawPlotArea } from "@bicpema/lib/components/plot-area.js";
 import { drawGround } from "@bicpema/lib/components/ground.js";
+import { drawDashedLine } from "@bicpema/lib/components/dashed-line.js";
 
 /**
  * 壁（地面画像を90°回転）を描画する
@@ -45,11 +46,11 @@ function drawWall(p: p5) {
  * @param p - p5 インスタンス。
  */
 function drawDivider(p: p5) {
-  p.stroke(200);
-  p.strokeWeight(1.5);
-  p.drawingContext.setLineDash([6, 6]);
-  p.line(510, GRAPH_TOP - 30, 510, GRAPH_BOTTOM + 30);
-  p.drawingContext.setLineDash([]);
+  drawDashedLine(p, 510, GRAPH_TOP - 30, 510, GRAPH_BOTTOM + 30, p.color(200), {
+    weight: 1.5,
+    dashLength: 6,
+    gapLength: 6
+  });
 }
 
 /**
@@ -127,6 +128,7 @@ function drawHookeGraph(p: p5) {
 
   // F = kx の式（グラフ内）
   p.fill(...HOOKE_LINE_COLOR);
+  p.noStroke();
   p.textAlign(p.LEFT, p.TOP);
   p.textSize(13);
   p.text(`k = ${k} N/m`, GRAPH_LEFT + 8, GRAPH_TOP + 8);
