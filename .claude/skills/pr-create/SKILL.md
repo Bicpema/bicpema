@@ -14,7 +14,7 @@ argument-hint: "Issue 番号（例: 890）"
 
 - 変更が commit・push 済みであること。未 push の場合は先に push します。
 - 変更領域に対応するチェック（`npm run lint:md` / `npm run lint:yaml` / `npm run format:check` / `npm run typecheck` / `npm test` など。詳細は [package.json](../../../package.json) の `scripts`）がローカルで成功済みであること。未実行・失敗が残っている場合は先に実行・修正します。
-- 本文は日本語で、[pull_request_template.md](../../../.github/pull_request_template.md) の見出し・構成をそのまま使用します。
+- 本文は日本語で、組織共通の [pull_request_template.md](https://github.com/Bicpema/.github/blob/main/.github/pull_request_template.md) の見出し・構成をそのまま使用します。
 - PR タイトルは `<type>: <変更内容の要約>` 形式（[.vscode/commit-style.md](../../../.vscode/commit-style.md)）にします。
 
 ## 手順

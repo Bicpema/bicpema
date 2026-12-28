@@ -12,7 +12,6 @@ bicpema/
 │   ├── ISSUE_TEMPLATE/       # Issue テンプレート
 │   ├── workflows/            # GitHub Actions ワークフロー
 │   ├── dependabot.yml        # Dependabot 設定
-│   ├── pull_request_template.md  # PR テンプレート
 │   └── release.yml           # リリースノートのカテゴリ設定
 ├── archetypes/               # `hugo new` で生成されるファイルのテンプレート
 ├── assets/                   # Hugo Pipes で処理するアセット（CSS）
