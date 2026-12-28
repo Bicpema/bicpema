@@ -114,11 +114,11 @@
 1. 作業前に、対応するIssueが存在することを確認してください（なければ「[Issueの登録手順](#issueの登録手順)」に従って作成します）。
 1. 「[ブランチ運用方針](#ブランチ運用方針)」に従いブランチを作成します。
 1. 変更内容に応じて該当するチェックを実行してください（`npm run lint:md` / `npm run lint:yaml` / `npm run format:check` / `npm run typecheck` / `npm test` など。詳細は [package.json](package.json) の `scripts` を参照）。
-1. [.github/pull_request_template.md](.github/pull_request_template.md) に従い、以下の項目を省略せず記入してPRを作成します。
+1. 組織共通の[pull_request_template.md](https://github.com/Bicpema/.github/blob/main/.github/pull_request_template.md)に従い、以下の項目を省略せず記入してPRを作成します。
     - 本プルリクエストで実施したこと
     - 本プルリクエストで実施していないこと
     - 関連Issue、参考ページ（`Closes #<Issue番号>` の形式でIssueを紐付けます）
-    - `gh pr create` などCLIでPRを作成する場合、テンプレートは本文に自動反映されません。`gh pr create --body-file .github/pull_request_template.md` などでテンプレートを読み込んでから各項目を記入してください。
+    - `gh pr create` などCLIでPRを作成する場合、テンプレートは本文に自動反映されません。`gh api repos/Bicpema/.github/contents/.github/pull_request_template.md -H "Accept: application/vnd.github.raw" > <一時ファイル>` でテンプレートを取得してから各項目を記入してください。
     - 本リポジトリにはPRテンプレートの記入漏れを検知するCIは存在しないため、レビュー時に目視で確認してください。
 1. PRタイトルは[コミットメッセージ](#コミットメッセージ)と同様の `<type>: <変更内容の要約>` 形式にしてください。
 1. 関連Issueと情報を紐付けるため、PRにも以下のフィールドを設定してください。
