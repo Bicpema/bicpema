@@ -25,6 +25,8 @@ flowchart TD
 npm run new:simulation
 ```
 
+このコマンドは[Bicpema/bicpema-cli](https://github.com/Bicpema/bicpema-cli)（`@bicpema/cli`）の `bicpema new` を実行します。雛形を変更する場合は、`bicpema-cli` で変更してタグを作成し、本リポジトリの参照するタグを更新します。
+
 対話形式で以下を入力します。
 
 | 項目                     | 例               |
@@ -47,7 +49,7 @@ npm run new:simulation
 
 ### ES モジュール + p5 インスタンスモード（標準）
 
-シミュレーションの標準構成です。新規シミュレーションは`npm run new:simulation`が生成するひな形（`vite/_templates/simulation/`配下）がこの構成に沿っているため、そのまま実装を進めてください。
+シミュレーションの標準構成です。新規シミュレーションは`npm run new:simulation`が生成するひな形（[`bicpema-cli`の`templates/simulation/`](https://github.com/Bicpema/bicpema-cli/tree/main/templates/simulation)）がこの構成に沿っているため、そのまま実装を進めてください。
 
 ```txt
 vite/simulations/{name}/

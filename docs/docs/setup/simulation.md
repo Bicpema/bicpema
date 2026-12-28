@@ -40,7 +40,7 @@ npm run dev
 
 ## 新規シミュレーションの追加
 
-`npm run new:simulation`（`scripts/new-simulation.js`）を使って雛形を生成します。
+`npm run new:simulation`（[Bicpema/bicpema-cli](https://github.com/Bicpema/bicpema-cli)の `bicpema new`）を使って雛形を生成します。
 
 ```bash
 npm run new:simulation

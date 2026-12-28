@@ -174,7 +174,7 @@ npm run check:published-urls
 ## Simulation
 
 [`vite/simulations/`](./vite/simulations/)にシミュレーションのHTML・CSS・TypeScriptを配置する。  
-新規のシミュレーションを追加する場合は、以下のコマンドを実行し、対話形式で日本語名とハイフン区切りの英語名（例: `sample-simulation`）を入力する。[`vite/_templates/simulation/`](./vite/_templates/simulation/)の雛形から`vite/simulations/<英語名>/`が生成される。
+新規のシミュレーションを追加する場合は、以下のコマンドを実行し、対話形式で日本語名とハイフン区切りの英語名（例: `sample-simulation`）を入力する。[`@bicpema/cli`](https://github.com/Bicpema/bicpema-cli/tree/main/templates/simulation)の雛形から`vite/simulations/<英語名>/`が生成される。
 
 ```bash
 npm run new:simulation
