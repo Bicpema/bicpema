@@ -39,7 +39,7 @@ export function valueInit() {
 }
 
 /**
- * 開始・停止・再開ボタンと表示モードの選択要素にイベントを登録する。
+ * 開始・一時停止・再開ボタンと表示モードの選択要素にイベントを登録する。
  * 開始時にはマイク入力とFFTを初期化する。
  * @param p - p5インスタンス
  * @param elements - `elementSelectInit` で取得したDOM要素

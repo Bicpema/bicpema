@@ -31,14 +31,14 @@ export class BallGraph {
   private readonly vtTimeAxis: ChartLineAxis = {
     id: "x",
     direction: "x",
-    title: "時間 t [s]",
+    title: "時間 t (s)",
     max: INITIAL_MAX_TIME
   };
 
   private readonly vtVelocityAxis: ChartLineAxis = {
     id: "y",
     direction: "y",
-    title: "速度 v [m/s]",
+    title: "速度 v (m/s)",
     color: VELOCITY_COLOR,
     max: INITIAL_MAX_TIME
   };
@@ -46,14 +46,14 @@ export class BallGraph {
   private readonly ytTimeAxis: ChartLineAxis = {
     id: "x",
     direction: "x",
-    title: "時間 t [s]",
+    title: "時間 t (s)",
     max: INITIAL_MAX_TIME
   };
 
   private readonly ytHeightAxis: ChartLineAxis = {
     id: "y",
     direction: "y",
-    title: "変位 y [m]",
+    title: "変位 y (m)",
     color: HEIGHT_COLOR,
     max: INITIAL_MAX_TIME
   };

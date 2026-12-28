@@ -36,7 +36,7 @@ export function computePendulumAngle(
  *   - `halfPanelWidth`: 支点からパネル端までの水平距離(px)
  *   - `ballRadius`: おもりの表示半径(px)
  *   - `bottomMargin`: 操作ボタン等と重ならないよう下端に確保する余白(px)（省略時: 0）
- *   - `pendulums`: 紐の長さ（内部単位）と振れ幅（度）の一覧
+ *   - `pendulums`: 紐の長さ（内部単位）と振れ角（度）の一覧
  *   - `maxScale`: 倍率の上限（省略時: 1）
  * @returns 表示倍率（px / 内部単位）
  */

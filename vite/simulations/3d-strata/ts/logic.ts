@@ -188,7 +188,7 @@ function drawDirMark(p: p5, x: number, y: number) {
 }
 
 /**
- * ３点を結び平面を生成する。
+ * 3点を結び平面を生成する。
  * @param p - p5インスタンス
  */
 function createPlane1(
@@ -211,7 +211,7 @@ function createPlane1(
 }
 
 /**
- * ４点を結び平面を生成する。
+ * 4点を結び平面を生成する。
  * @param p - p5インスタンス
  */
 function createPlane2(

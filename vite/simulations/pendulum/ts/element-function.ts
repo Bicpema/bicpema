@@ -7,14 +7,14 @@ import { LENGTH_INPUT_SCALE } from "./constants.js";
 import type { Ball } from "./class.js";
 
 /**
- * スタートボタンが押されたときの処理
+ * 開始ボタンが押されたときの処理
  */
 export function onStartClick() {
   state.clickedCount = true;
 }
 
 /**
- * ストップボタンが押されたときの処理
+ * 一時停止ボタンが押されたときの処理
  */
 export function onStopClick() {
   state.clickedCount = false;
@@ -49,7 +49,7 @@ function readNumber(input: p5.Element) {
 /**
  * 振れ角度・紐の長さの入力が変更されたときの処理。
  * 経過時間を引き継いだまま周期や振幅を変えるとおもりが瞬間移動するため、
- * 条件を変更したら両方の振り子を初期位置に戻して停止する。
+ * 条件を変更したら両方の振り子を初期位置に戻して一時停止する。
  * 入力途中の空欄・0以下の長さなど無効な値は反映しない。
  */
 export function onInputChange() {

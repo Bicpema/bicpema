@@ -4,7 +4,7 @@ import { state } from "./state.js";
 import { resetSimulationState } from "./logic.js";
 
 /**
- * スタートボタンがクリックされたときの処理。
+ * 開始ボタンがクリックされたときの処理。
  */
 export function onStartClick() {
   state.clickedCount = true;
@@ -14,7 +14,7 @@ export function onStartClick() {
 }
 
 /**
- * ストップボタンがクリックされたときの処理。
+ * 一時停止ボタンがクリックされたときの処理。
  */
 export function onStopClick() {
   state.clickedCount = false;

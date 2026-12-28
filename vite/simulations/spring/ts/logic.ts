@@ -60,7 +60,7 @@ export async function initCharts() {
       labels: state.countData,
       datasets: [
         {
-          label: "ばね１の位置の時間変化",
+          label: "ばね1の位置の時間変化",
           data: state.data1,
           backgroundColor: "rgb(255,0,0)",
           borderColor: "rgb(255,0,0)"
@@ -79,7 +79,7 @@ export async function initCharts() {
       labels: state.countData,
       datasets: [
         {
-          label: "ばね２の位置の時間変化",
+          label: "ばね2の位置の時間変化",
           data: state.data2,
           backgroundColor: "rgb(0,0,255)",
           borderColor: "rgb(0,0,255)"

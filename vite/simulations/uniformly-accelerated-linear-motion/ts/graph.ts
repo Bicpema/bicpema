@@ -23,7 +23,7 @@ export class MotionGraph {
   private readonly timeAxis: ChartLineAxis = {
     id: "x",
     direction: "x",
-    title: "時間 t [s]",
+    title: "時間 t (s)",
     max: INITIAL_AXIS_MAX,
     titleFontSize: 14,
     tickFontSize: 12
@@ -32,7 +32,7 @@ export class MotionGraph {
   private readonly velocityAxis: ChartLineAxis = {
     id: "y1",
     direction: "y",
-    title: "速度 v [m/s]",
+    title: "速度 v (m/s)",
     color: VELOCITY_COLOR,
     max: INITIAL_AXIS_MAX,
     titleFontSize: 14,
@@ -52,7 +52,7 @@ export class MotionGraph {
       {
         id: "y",
         direction: "y",
-        title: "位置 x [m]",
+        title: "位置 x (m)",
         color: POSITION_COLOR,
         max: INITIAL_AXIS_MAX,
         minMax: AXIS_DATA_MAX_FLOOR,

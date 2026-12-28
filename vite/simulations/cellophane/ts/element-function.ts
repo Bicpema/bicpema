@@ -85,11 +85,11 @@ export function onPlayPause() {
   if (state.isRunning) {
     state.isRunning = false;
     swapButtonClass(state.playPauseButton!, BTN_DANGER, BTN_PRIMARY);
-    state.playPauseButton!.html("スタート");
+    state.playPauseButton!.html("開始");
   } else {
     state.isRunning = true;
     swapButtonClass(state.playPauseButton!, BTN_PRIMARY, BTN_DANGER);
-    state.playPauseButton!.html("ストップ");
+    state.playPauseButton!.html("一時停止");
   }
 }
 

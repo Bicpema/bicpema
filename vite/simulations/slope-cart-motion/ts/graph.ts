@@ -28,7 +28,7 @@ const theoreticalData: ChartPoint[] = [];
 const timeAxis: ChartLineAxis = {
   id: "x",
   direction: "x",
-  title: "時間 t [s]",
+  title: "時間 t (s)",
   max: 1,
   titleFontSize: AXIS_TITLE_FONT_SIZE,
   tickFontSize: AXIS_TICK_FONT_SIZE
@@ -37,7 +37,7 @@ const timeAxis: ChartLineAxis = {
 const velocityAxis: ChartLineAxis = {
   id: "y",
   direction: "y",
-  title: "速度 v [m/s]",
+  title: "速度 v (m/s)",
   max: 1,
   titleFontSize: AXIS_TITLE_FONT_SIZE,
   tickFontSize: AXIS_TICK_FONT_SIZE

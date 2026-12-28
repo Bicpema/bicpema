@@ -50,7 +50,7 @@ describe("Spring", () => {
     expect(stiff.forceMagnitude).toBeGreaterThan(soft.forceMagnitude);
   });
 
-  it("isOverHandle() はバネ先端の判定半径内かどうかを返す", () => {
+  it("isOverHandle() はばね先端の判定半径内かどうかを返す", () => {
     const spring = new Spring(100, 200, 200, 50);
 
     expect(spring.isOverHandle(spring.endX, spring.endY)).toBe(true);

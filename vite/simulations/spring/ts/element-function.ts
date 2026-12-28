@@ -5,8 +5,8 @@ import { state } from "./state.js";
 import { initValue } from "./init.js";
 
 /**
- * スタート/ストップボタンが押されたときの処理。
- * スタートボタン・ストップボタンの両方に割り当てられており、再生状態をトグルする。
+ * 開始/一時停止ボタンが押されたときの処理。
+ * 開始ボタン・一時停止ボタンの両方に割り当てられており、再生状態をトグルする。
  */
 export function moveButtonAction() {
   state.clickedCount = !state.clickedCount;

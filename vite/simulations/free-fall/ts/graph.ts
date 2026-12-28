@@ -21,7 +21,7 @@ export class BallGraph {
   private readonly heightAxis: ChartLineAxis = {
     id: "y1",
     direction: "y",
-    title: "高さ y [m]",
+    title: "高さ y (m)",
     color: HEIGHT_COLOR,
     max: AXIS_DATA_MAX_FLOOR * AXIS_MAX_MARGIN_RATIO,
     titleFontSize: 14,
@@ -40,7 +40,7 @@ export class BallGraph {
       {
         id: "x",
         direction: "x",
-        title: "時間 t [s]",
+        title: "時間 t (s)",
         max: AXIS_DATA_MAX_FLOOR * AXIS_MAX_MARGIN_RATIO,
         minMax: AXIS_DATA_MAX_FLOOR,
         maxRatio: AXIS_MAX_MARGIN_RATIO,
@@ -50,7 +50,7 @@ export class BallGraph {
       {
         id: "y",
         direction: "y",
-        title: "速度 v [m/s]",
+        title: "速度 v (m/s)",
         color: VELOCITY_COLOR,
         max: AXIS_DATA_MAX_FLOOR * AXIS_MAX_MARGIN_RATIO,
         minMax: AXIS_DATA_MAX_FLOOR,

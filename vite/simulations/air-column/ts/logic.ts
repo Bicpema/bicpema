@@ -6,7 +6,7 @@ import {
 
 /** 仮想キャンバス幅 */
 const CANVAS_WIDTH = 1000;
-/** 定常波を表す色 */
+/** 定在波を表す色 */
 const WAVE_COLOR = [0, 100, 255] as const;
 /** 管の輪郭線の太さ */
 const PIPE_LINE_WEIGHT = 5;
@@ -14,7 +14,7 @@ const PIPE_LINE_WEIGHT = 5;
 const CAPTION_FONT_SIZE = 14;
 
 /**
- * 定常波の振動の軌跡（複数位相の波形）を波レイヤーに描き直す。
+ * 定在波の振動の軌跡（複数位相の波形）を波レイヤーに描き直す。
  * @param p - p5インスタンス
  */
 export function updateWaveLayer(p: p5) {
@@ -39,7 +39,7 @@ export function updateWaveLayer(p: p5) {
 }
 
 /**
- * 現在時刻の定常波を描画し、実行中であれば時刻を進める。
+ * 現在時刻の定在波を描画し、実行中であれば時刻を進める。
  * @param p - p5インスタンス
  */
 export function drawWave(p: p5) {

@@ -32,9 +32,9 @@ export const GRAVITY_MAX = 20;
 export const state = {
   /** 操作パネルの背景div（p.select()で取得するまではnull） */
   backgroundDiv: null as p5.Element | null,
-  /** スタートボタン（p.select()で取得するまではnull） */
+  /** 開始ボタン（p.select()で取得するまではnull） */
   startButton: null as p5.Element | null,
-  /** ストップボタン（p.select()で取得するまではnull） */
+  /** 一時停止ボタン（p.select()で取得するまではnull） */
   stopButton: null as p5.Element | null,
   /** リセットボタン（p.select()で取得するまではnull） */
   resetButton: null as p5.Element | null,

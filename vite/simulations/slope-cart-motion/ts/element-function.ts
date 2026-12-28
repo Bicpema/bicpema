@@ -22,11 +22,11 @@ export function onPlayPause() {
     // 下端に到達済みの場合はリセットして再開
     onReset();
     state.isPlaying = true;
-    state.playPauseButton!.html("⏸ 停止");
+    state.playPauseButton!.html("⏸ 一時停止");
     return;
   }
   state.isPlaying = !state.isPlaying;
-  state.playPauseButton!.html(state.isPlaying ? "⏸ 停止" : "▶ 再開");
+  state.playPauseButton!.html(state.isPlaying ? "⏸ 一時停止" : "▶ 再開");
 }
 
 /**

@@ -19,7 +19,7 @@ export const CEILING_Y = 75;
 export const ANCHOR_RADIUS = 14;
 export const RING_RADIUS = 15;
 export const WEIGHT_SIZE = 36;
-export const WEIGHT_HANG_LENGTH = 90; // リングから重りまでの糸の長さ（px）
+export const WEIGHT_HANG_LENGTH = 90; // リングからおもりまでの糸の長さ（px）
 
 // 力の矢印スケール（px/N）：左パネルでの物理表示用
 export const ARROW_SCALE = 3.0;
@@ -70,7 +70,7 @@ export const state: {
   T1: 0,
   /** 計算された糸2の張力（N） */
   T2: 0,
-  /** 釣り合いが成立しているか */
+  /** つり合いが成立しているか */
   isEquilibrium: false,
 
   /** ドラッグ中の要素（'anchorA' | 'anchorB' | 'ring' | null） */

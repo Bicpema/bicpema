@@ -66,7 +66,7 @@ export function recomputeForces(): void {
 export function addBook(): boolean {
   if (state.bookCount >= MAX_BOOKS) return false;
   state.bookCount = clampBookCount(state.bookCount + 1);
-  // 停止中は落下アニメーションを行わず即時に配置する
+  // 一時停止中は落下アニメーションを行わず即時に配置する
   state.drop.index = state.bookCount;
   state.drop.offset = state.isPlaying ? DROP_START_OFFSET : 0;
   recomputeForces();
@@ -224,10 +224,10 @@ export function endDrag(): void {
   state.dirty = true;
 }
 
-/** 再生・停止を切り替える。停止すると進行中のアニメーションは即時に完了する。 */
+/** 再生・一時停止を切り替える。一時停止すると進行中のアニメーションは即時に完了する。 */
 export function onPlayPause(): void {
   state.isPlaying = !state.isPlaying;
-  state.playPauseButton?.html(state.isPlaying ? "⏸ 一時停止" : "▶ 再生");
+  state.playPauseButton?.html(state.isPlaying ? "⏸ 一時停止" : "▶ 再開");
   if (!state.isPlaying) state.drop.offset = 0;
   state.dirty = true;
 }

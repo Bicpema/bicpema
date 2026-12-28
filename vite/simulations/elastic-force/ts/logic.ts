@@ -111,7 +111,7 @@ function drawHookeGraph(p: p5) {
     axisLine: {},
     ticks: { stepX: X_STEP, stepY: Y_STEP },
     labels: {
-      xTitle: "バネの伸び x (cm)",
+      xTitle: "ばねの伸び x (cm)",
       yTitle: "弾性力 F (N)"
     }
   });

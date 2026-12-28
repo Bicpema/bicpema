@@ -22,7 +22,7 @@ export const state: {
   atomPlusBtn: HTMLElement | null;
   atomMinusBtn: HTMLElement | null;
   materialRadios: NodeListOf<HTMLInputElement> | null;
-  /** p.select()が返すp5.Elementインスタンス（スタート/ストップ トグルボタン） */
+  /** p.select()が返すp5.Elementインスタンス（開始/一時停止 トグルボタン） */
   toggleBtn: any;
   /** p.select()が返すp5.Elementインスタンス（リセットボタン） */
   resetBtn: any;
@@ -53,7 +53,7 @@ export const state: {
   atomMinusBtn: null,
   /** 物質選択ラジオボタン群 */
   materialRadios: null,
-  /** スタート/ストップ トグルボタン（p5.Element） */
+  /** 開始/一時停止 トグルボタン（p5.Element） */
   toggleBtn: null,
   /** リセットボタン（p5.Element） */
   resetBtn: null

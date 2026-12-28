@@ -30,12 +30,12 @@ import {
 // ────────────────────────────────────────────
 
 /**
- * 3力の釣り合い条件から糸1・糸2の張力を計算する。
+ * 3力のつり合い条件から糸1・糸2の張力を計算する。
  *
  * リング位置を固定し、アンカーA・Bへの方向ベクトルと重力から
  * T1・T2 を連立方程式で解く。
  *
- * 釣り合い条件: T1*u1 + T2*u2 + W*(0,1) = 0  （スクリーン座標: y下向き）
+ * つり合い条件: T1*u1 + T2*u2 + W*(0,1) = 0  （スクリーン座標: y下向き）
  *
  * | u1x  u2x | |T1|   | 0  |
  * | u1y  u2y | |T2| = |-W  |
@@ -240,7 +240,7 @@ function drawAnchor(
 }
 
 /**
- * 重りを描画する（四角形＋W表示＋N値ラベル）。
+ * おもりを描画する（四角形＋W表示＋N値ラベル）。
  */
 function drawHangingWeight(p: p5) {
   const { ring, weight: W } = state;
@@ -279,7 +279,7 @@ function drawRing(p: p5) {
 }
 
 /**
- * 力の矢印と数値ラベルを描画する（釣り合い成立時のみ）。
+ * 力の矢印と数値ラベルを描画する（つり合い成立時のみ）。
  */
 function drawForceArrows(p: p5) {
   const { ring, anchorA, anchorB, T1, T2, weight: W } = state;
@@ -477,7 +477,7 @@ function drawPhysicsPanel(p: p5) {
   p.strokeWeight(2.5);
   p.line(anchorB.x, anchorB.y, ring.x, ring.y);
 
-  // 糸3（緑、重りへ）
+  // 糸3（緑、おもりへ）
   p.stroke(W_COLOR[0], W_COLOR[1], W_COLOR[2]);
   p.strokeWeight(2.5);
   p.line(ring.x, ring.y, ring.x, ring.y + WEIGHT_HANG_LENGTH);
@@ -498,13 +498,13 @@ function drawPhysicsPanel(p: p5) {
   drawAngleLabels(p);
 
   if (!isEquilibrium) {
-    // 釣り合い不成立の警告
+    // つり合い不成立の警告
     p.fill(200, 0, 0, 210);
     p.noStroke();
     p.textAlign(p.CENTER, p.CENTER);
     p.textSize(15);
     p.text(
-      "この配置では釣り合いが成立しません",
+      "この配置ではつり合いが成立しません",
       PANEL_DIVIDER_X / 2,
       V_H / 2 + 60
     );
@@ -586,7 +586,7 @@ function drawForceTrianglePanel(p: p5) {
     p.textSize(14);
     p.textAlign(p.CENTER, p.CENTER);
     p.text(
-      "釣り合いの状態ではありません",
+      "つり合いの状態ではありません",
       (PANEL_DIVIDER_X + V_W) / 2,
       V_H / 2
     );
@@ -738,7 +738,7 @@ function drawForceTrianglePanel(p: p5) {
   p.fill(60);
   p.textSize(15);
   p.textAlign(p.CENTER, p.BOTTOM);
-  p.text("ΣF = 0（力の釣り合い）", (PANEL_DIVIDER_X + V_W) / 2, V_H - 8);
+  p.text("ΣF = 0（力のつり合い）", (PANEL_DIVIDER_X + V_W) / 2, V_H - 8);
 }
 
 // ────────────────────────────────────────────

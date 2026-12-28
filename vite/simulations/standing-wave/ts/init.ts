@@ -16,7 +16,7 @@ export function settingInit(p: p5) {
 }
 
 /**
- * スタート／ストップボタンとリセットボタンにイベントを登録する。
+ * 開始／一時停止ボタンとリセットボタンにイベントを登録する。
  * @param p - p5インスタンス
  */
 export function elementSelectInit(p: p5) {
@@ -49,7 +49,7 @@ export function elementPositionInit(p: p5) {
 }
 
 /**
- * 時刻と左右の波の先端位置を初期化し、停止状態にする。
+ * 時刻と左右の波の先端位置を初期化し、一時停止状態にする。
  * @param p - p5インスタンス
  */
 export function valueInit(p: p5) {
@@ -60,26 +60,26 @@ export function valueInit(p: p5) {
 }
 
 /**
- * 再生・停止を切り替え、ボタンの表示とスタイルを更新する。
- * @param moveBtn - スタート／ストップボタンの要素
+ * 再生・一時停止を切り替え、ボタンの表示とスタイルを更新する。
+ * @param moveBtn - 開始／一時停止ボタンの要素
  */
 function toggleMove(moveBtn: HTMLElement | null | undefined) {
   state.running = !state.running;
   if (!moveBtn) return;
   if (!state.running) {
-    moveBtn.textContent = "スタート";
+    moveBtn.textContent = "開始";
     moveBtn.classList.remove("bg-red-600", "hover:bg-red-500");
     moveBtn.classList.add("bg-blue-600", "hover:bg-blue-500");
   } else {
-    moveBtn.textContent = "ストップ";
+    moveBtn.textContent = "一時停止";
     moveBtn.classList.remove("bg-blue-600", "hover:bg-blue-500");
     moveBtn.classList.add("bg-red-600", "hover:bg-red-500");
   }
 }
 
 /**
- * 時刻と波の先端位置を初期化して停止状態に戻し、ボタンの表示をスタートに戻す。
- * @param moveBtn - スタート／ストップボタンの要素
+ * 時刻と波の先端位置を初期化して一時停止状態に戻し、ボタンの表示を開始に戻す。
+ * @param moveBtn - 開始／一時停止ボタンの要素
  */
 function resetSim(moveBtn: HTMLElement | null | undefined) {
   state.t = 0;
@@ -87,7 +87,7 @@ function resetSim(moveBtn: HTMLElement | null | undefined) {
   state.leftFront = state.innerW;
   state.running = false;
   if (!moveBtn) return;
-  moveBtn.textContent = "スタート";
+  moveBtn.textContent = "開始";
   moveBtn.classList.remove("bg-red-600", "hover:bg-red-500");
   moveBtn.classList.add("bg-blue-600", "hover:bg-blue-500");
 }

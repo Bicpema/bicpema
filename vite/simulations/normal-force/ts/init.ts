@@ -85,14 +85,14 @@ export function buttonCreation(
   }
 ) {
   state.backgroundDiv = p.createElement("div");
-  state.startButton = p.createButton("スタート").id("startButton");
-  state.stopButton = p.createButton("ストップ").id("stopButton");
+  state.startButton = p.createButton("開始").id("startButton");
+  state.stopButton = p.createButton("一時停止").id("stopButton");
   state.resetButton = p.createButton("リセット").id("resetButton");
-  state.slopeAngleButtonLabel = p.createElement("label", "坂の角度[°]");
+  state.slopeAngleButtonLabel = p.createElement("label", "坂の角度 (°)");
   state.slopeAngleButton = p.createInput(String(DEFAULT_SLOPE_ANGLE), "number");
-  state.weightButtonLabel = p.createElement("label", "質量[kg]");
+  state.weightButtonLabel = p.createElement("label", "質量 (kg)");
   state.weightButton = p.createInput(String(DEFAULT_WEIGHT), "number");
-  state.gravityButtonLabel = p.createElement("label", "重力加速度[m/s^2]");
+  state.gravityButtonLabel = p.createElement("label", "重力加速度 (m/s²)");
   state.gravityButton = p.createInput(String(DEFAULT_GRAVITY), "number");
   state.sortButton1 = p.createButton(String(1)).mousePressed(sortButtonAction1);
   state.sortButton2 = p.createButton(String(2)).mousePressed(sortButtonAction2);
@@ -111,7 +111,7 @@ export function materialSet(p: p5) {
  * ボタンのイベント登録・表示状態の初期化を行う（初回セットアップ専用。
  * リサイズ時に再登録するとリスナーが重複するため呼ばない）。
  * @param p - p5インスタンス
- * @param handlers - スタート/ストップ/リセットボタンのイベントハンドラ
+ * @param handlers - 開始/一時停止/リセットボタンのイベントハンドラ
  *   - `onStartClick`
  *   - `onStopClick`
  *   - `resetButtonAction`

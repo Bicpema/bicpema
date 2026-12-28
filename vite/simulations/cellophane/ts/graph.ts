@@ -61,7 +61,7 @@ export async function initGraph() {
       scales: {
         x: {
           display: true,
-          title: { display: true, text: "波長(nm)" }
+          title: { display: true, text: "波長 (nm)" }
         },
         y: {
           display: true,
@@ -136,7 +136,7 @@ export async function initCmfGraph() {
       scales: {
         x: {
           display: true,
-          title: { display: true, text: "波長(nm)" }
+          title: { display: true, text: "波長 (nm)" }
         },
         y: {
           display: true,

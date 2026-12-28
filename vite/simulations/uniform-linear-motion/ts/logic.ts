@@ -82,7 +82,7 @@ export function graphDraw(p: p5) {
     yellowCarData = state.YELLOW_CAR.xarr;
     redCarData = state.RED_CAR.xarr;
     title = "x-tグラフ";
-    verticalAxisLabel = "移動距離 x [cm]";
+    verticalAxisLabel = "移動距離 x (cm)";
     yMax *= DEFAULT_SIMULATION_DURATION;
   } else {
     yellowCarData = state.YELLOW_CAR.varr;
@@ -136,7 +136,7 @@ export function graphDraw(p: p5) {
         ticks: { display: true, font: { size: TICK_LABEL_FONT_SIZE } },
         title: {
           display: true,
-          text: "経過時間 t [s]",
+          text: "経過時間 t (s)",
           font: { size: CHART_LABEL_FONT_SIZE }
         }
       },
