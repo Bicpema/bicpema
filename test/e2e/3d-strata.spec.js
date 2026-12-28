@@ -1,0 +1,87 @@
+import { test, expect } from "@playwright/test";
+
+const PATH = "/vite/simulations/3d-strata/";
+const CANVAS = "#defaultCanvas0";
+const PLACE_HEADERS = "#firstPlaceName, #secondPlaceName, #thirdPlaceName";
+
+// 3D描画が常に動き続けて操作の完了が遅れるため、描画面積を抑えて待ち時間を延ばす
+test.use({ viewport: { width: 1000, height: 600 } });
+
+test.beforeEach(async ({ page }) => {
+  test.slow();
+  await page.goto(PATH);
+  await expect(page.locator("#loadingSpinner")).toBeHidden();
+});
+
+test("シミュレーションページが正常に表示される", async ({ page }) => {
+  await expect(page.locator(CANVAS)).toBeVisible();
+});
+
+test("凡例の表示を切り替えられる", async ({ page }) => {
+  const legend = page.locator("#collapse");
+  await expect(legend).toBeHidden();
+
+  await page.locator(".collapse-toggle").click();
+  await expect(legend).toBeVisible();
+
+  await page.locator(".collapse-toggle").click();
+  await expect(legend).toBeHidden();
+});
+
+test("データの登録モーダルで地点の追加と削除ができる", async ({ page }) => {
+  const modal = page.locator("#dataRegisterModal");
+  const places = page.locator("#placePointNameInput > *");
+  await page.locator(".data-register-modal-open").click();
+  await expect(modal).toBeVisible();
+  // 初期表示で7地点のテストデータが読み込まれている
+  await expect(places).toHaveCount(7);
+
+  await page.locator("#placeAddButton").click();
+  await expect(places).toHaveCount(8);
+
+  await page.locator("#placeRemoveButton").click();
+  await expect(places).toHaveCount(7);
+
+  await modal.locator(".modal-close-outline").click();
+  await expect(modal).toBeHidden({ timeout: 15_000 });
+});
+
+for (const { button, places, rows } of [
+  {
+    button: "#aSetButton",
+    places: ["南白糸台小", "府中第六中", "飛田給小"],
+    rows: 2
+  },
+  {
+    button: "#bSetButton",
+    places: ["南白糸台小", "飛田給小", "石原小"],
+    rows: 2
+  },
+  {
+    button: "#cSetButton",
+    places: ["南白糸台小", "府中第四小", "警察学校"],
+    rows: 3
+  },
+  {
+    button: "#dSetButton",
+    places: ["府中第四小", "府中第二中", "警察学校"],
+    rows: 3
+  }
+]) {
+  test(`${button}で表示する地点と地層の組が切り替わる`, async ({ page }) => {
+    await page.locator(button).click();
+
+    await expect(page.locator(PLACE_HEADERS)).toHaveText(places);
+    await expect(page.locator("#strataSelect > tr")).toHaveCount(rows);
+  });
+}
+
+test("全体ボタンで地点の選択と地層の組が解除される", async ({ page }) => {
+  await page.locator("#aSetButton").click();
+  await expect(page.locator("#strataSelect > tr")).toHaveCount(2);
+
+  await page.locator("#allSetButton").click();
+
+  await expect(page.locator(PLACE_HEADERS)).toHaveText(["-", "-", "-"]);
+  await expect(page.locator("#strataSelect > tr")).toHaveCount(0);
+});
