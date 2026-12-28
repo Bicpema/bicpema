@@ -37,6 +37,8 @@ Bicpema のシミュレーションはブラウザで動作するため、イン
 
 ## 変更履歴
 
+- 2026-11-10: v1.3.1 公開（依存関係の更新、セキュリティ対応など：[詳細](https://github.com/Bicpema/bicpema/releases/tag/v1.3.1)）
+- 2026-11-10: v1.3.0 公開（作用反作用のシミュレーション追加、電車の加速と減速の作り直し、情報パネルやグラフの見た目改善、定在波の不具合修正など：[詳細](https://github.com/Bicpema/bicpema/releases/tag/v1.3.0)）
 - 2026-09-28: v1.2.1 公開（振り子の不具合修正、解説ページへ戻るボタンの追加、記事のシミュレーションリンクのカード表示など：[詳細](https://github.com/Bicpema/bicpema/releases/tag/v1.2.1)）
 - 2026-09-26: v1.2.0 公開（シミュレーションの操作UI統一・不具合修正、振り子の記事追加など：[詳細](https://github.com/Bicpema/bicpema/releases/tag/v1.2.0)）
 - 2026-09-01: v1.1.1 公開（軽微な改善：[詳細](https://github.com/Bicpema/bicpema/releases/tag/v1.1.1)）
