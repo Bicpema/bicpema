@@ -6,7 +6,7 @@
 flowchart TD
   A[npm run new:simulation を実行] --> B[日本語名・英語名を入力]
   B --> C[vite/simulations/シミュレーション名/ が生成される]
-  C --> D[index.html / CSS / JS を実装]
+  C --> D[index.html / TypeScript を実装]
   D --> E[hugo server + npm run dev で動作確認]
   E --> F[content/post/ に記事を追加]
   F --> G[PR を作成してマージ]
@@ -43,19 +43,15 @@ npm run new:simulation
 
 ## 実装パターン
 
-シミュレーションには **2 つの実装パターン** がありますが、[Issue #512](https://github.com/Bicpema/bicpema/issues/512) により **パターン A（p5 インスタンスモード）に統一する方針** が決定しています。新規シミュレーションは必ずパターン A で実装してください。
+シミュレーションは **p5 インスタンスモード** で実装します（[Issue #512](https://github.com/Bicpema/bicpema/issues/512)）。p5.jsのAPIを`window`のグローバル関数として定義するグローバルモードは使用しません。
 
-パターン B（グローバルモード）はp5.jsのAPIを`window`のグローバル関数として直接定義するため、TypeScript化（[#424](https://github.com/Bicpema/bicpema/issues/424)）で導入した型チェック（`checkJs`/`.ts`）との相性が悪く、新規実装では使用しません。既存のパターン B 実装は、[#511](https://github.com/Bicpema/bicpema/issues/511) の段階移行の中でパターン A へ書き換えたうえで`.ts`化します。
+### ES モジュール + p5 インスタンスモード（標準）
 
-### パターン A — ES モジュール + p5 インスタンスモード（標準）
-
-採用しているシミュレーションの標準構成です。新規シミュレーションは`npm run new:simulation`が生成するひな形（`vite/_templates/simulation/`配下）がこの構成に沿っているため、そのまま実装を進めてください。
+シミュレーションの標準構成です。新規シミュレーションは`npm run new:simulation`が生成するひな形（`vite/_templates/simulation/`配下）がこの構成に沿っているため、そのまま実装を進めてください。
 
 ```txt
 vite/simulations/{name}/
 ├── index.html
-├── css/
-│   └── style.css
 └── ts/
     ├── index.ts               # エントリーポイント（p5 スケッチの定義）
     ├── init.ts                # 初期化処理
@@ -374,24 +370,13 @@ vtGraph.update();
 
 #### 重複定義の検査
 
-`npm run check:duplicate-components`（CIの`check-duplicate-components.yml`でも実行）が、`vite/simulations/` 内で `drawArrow` / `drawArrowWithLabel` / `drawDashed` / `drawDashedLine` / `drawGrid` / `drawAxes` / `drawGraph` / `drawPlotArea` / `drawPolyline` を独自に定義していないかを検査します。未移行の既存分は `scripts/duplicate-components-allowlist.json` に `シミュレーション名:関数名` 形式で登録します（現在はグラフ描画の `drawGraph` 未移行の5件 `cellophane-color-2` / `cellophane-color-2d-animation` / `conservation-of-heat-and-specific-heat` / `elastic-force` / `visualization-of-heat-transfer` が登録されています。グラフ描画の移行が完了したら、エントリーを削除して許可リストを空にします）。新しい重複はCIで失敗し、移行して解消済みなのに許可リストへ残っているエントリも失敗するため、移行時は許可リストから削除してください。検査対象の関数名を増やす場合は `scripts/_lib/checkDuplicateComponents.js` の `COMPONENT_FUNCTION_NAMES` に追加します。
+`npm run check:duplicate-components`（CIの`check-duplicate-components.yml`でも実行）が、`vite/simulations/` 内で `drawArrow` / `drawArrowWithLabel` / `drawDashed` / `drawDashedLine` / `drawGrid` / `drawAxes` / `drawGraph` / `drawPlotArea` / `drawPolyline` などの共通部品と同種の関数を独自に定義していないかを検査します（対象の関数名は `scripts/_lib/checkDuplicateComponents.js` の `COMPONENT_FUNCTION_NAMES`）。未移行の既存分は `scripts/duplicate-components-allowlist.json` に `シミュレーション名:関数名` 形式で登録します（登録中の項目は同ファイルを参照してください。グラフ描画の移行が完了した `drawGraph` のエントリーは削除します）。新しい重複はCIで失敗し、移行して解消済みなのに許可リストへ残っているエントリも失敗するため、移行時は許可リストから削除してください。検査対象の関数名を増やす場合は `scripts/_lib/checkDuplicateComponents.js` の `COMPONENT_FUNCTION_NAMES` に追加します。
 
 優先度は、重複数と実装の同一性から、矢印の派生 → 点線 → 座標軸・グリッド → グラフの順を推奨します。
 
-### パターン B — グローバルモード（旧実装・移行対象）
-
-古いシミュレーションで採用していた構成です。新規作成では使用せず、既存実装は順次パターン A へ移行します。
-
-```txt
-vite/simulations/{name}/
-├── index.html
-├── style.css
-└── sketch.js    # p5 グローバルモードのスケッチ
-```
-
 ## 実装上の注意
 
-- スクロールが発生しないよう、`html, body { overflow: hidden; height: 100%; }` を設定する
+- スクロールが発生しないよう、`body` に `h-full overflow-hidden` を指定する
 - ナビバー・ローディングスピナー・設定ボタン・設定モーダルの外枠は、マークアップを手書きせず[共通UIコンポーネント](#共通uiコンポーネント)の `<bicpema-*>` タグで記述する
 - 設定モーダル・操作ボタン・フォーム部品などシミュレーション間で共通のUIパーツは、ユーティリティクラスを個別に並べる前に `@bicpema/lib/tailwind.css` の `@layer components`（`.modal-panel` / `.btn-settings-modal-open` / `.form-control` 等）に既存のコンポーネントクラスがないか確認し、再利用する
 - 再生・停止ボタンは左下に配置する
@@ -528,6 +513,17 @@ npm run new:component
 - [ ] `npm run lint` / `npm run typecheck` / `npm test` / `npm run format:check` が通る
 - [ ] `npm run lint:md`（docsを変更した場合）が通る
 
+### 6. 本体へ反映する
+
+1. bicpema-libの `main` へのマージ後、`package.json` の `version` に合わせたタグ（`vX.Y.Z`）を作成します。
+1. 本リポジトリで参照するタグを更新し、`package.json` と `package-lock.json` をPRにします。
+
+    ```bash
+    npm install --save-dev github:Bicpema/bicpema-lib#vX.Y.Z
+    ```
+
+タグを作成する前に本リポジトリで動作を確認するには、bicpema-libを同じ階層にcloneして `npm install ../bicpema-lib --no-save` を実行します。
+
 ## 記事の追加
 
 シミュレーションを公開するには、対応する Hugo 記事も追加します。
@@ -581,14 +577,3 @@ tags:
 | 地学                     | 地学入門     |
 
 光学（レンズ・屈折・偏光色など）と地学（地層など）は、対応する記事がまだ存在しないシミュレーション向けに新設した分野です。今後これらのシミュレーションを記事化する際は、上表の `categories` / `series` を使用してください。
-
-### 6. 本体へ反映する
-
-1. bicpema-libの `main` へのマージ後、`package.json` の `version` に合わせたタグ（`vX.Y.Z`）を作成します。
-1. 本リポジトリで参照するタグを更新し、`package.json` と `package-lock.json` をPRにします。
-
-    ```bash
-    npm install --save-dev github:Bicpema/bicpema-lib#vX.Y.Z
-    ```
-
-タグを作成する前に本リポジトリで動作を確認するには、bicpema-libを同じ階層にcloneして `npm install ../bicpema-lib --no-save` を実行します。

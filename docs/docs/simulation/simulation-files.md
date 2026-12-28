@@ -16,15 +16,18 @@ vite/
 └── simulations/
     ├── {simulation-name}/           # 各シミュレーション（例: doppler）
     │   ├── index.html
-    │   ├── css/
-    │   │   └── style.css
     │   └── ts/
     │       ├── index.ts
-    │       ├── state.ts
     │       ├── init.ts
-    │       └── element-function.ts
+    │       ├── state.ts
+    │       ├── logic.ts
+    │       ├── element-function.ts
+    │       ├── class.ts
+    │       └── graph.ts
     └── ...
 ```
+
+使わないファイルは削除するため、構成はシミュレーションによって異なります。
 
 ## 共通ファイルの説明
 
@@ -44,67 +47,48 @@ vite/
 
 シミュレーションのエントリーポイントとなる HTML ファイルです。
 
-- `./css/style.css` を `<link>` タグで読み込む（`vite-ignore` 属性付き）
-- `./ts/index.ts` を `<script type="module">` で読み込む（`vite-ignore` 属性付き）
-- Bootstrap のコンポーネント（モーダル・スライダー等）を HTML に記述する
-
-### `css/style.css`
-
-シミュレーション固有のスタイルシートです。
-
-- `html, body { height: 100%; overflow: hidden; }` を設定してスクロールを禁止
-- `#p5Container` などキャンバスを配置する要素のサイズを設定
+- `./ts/index.ts` を `<script type="module">` で読み込む
+- ナビバー・ローディングスピナー・設定ボタン・設定モーダルは `<bicpema-*>` タグで記述する
+- 見た目は [TailwindCSS](https://tailwindcss.com/) のユーティリティクラスで指定する
+- スクロールを禁止するため、`body` に `h-full overflow-hidden` を指定する
 
 ### `ts/index.ts`
 
 シミュレーションのメインエントリーポイントです。
 
-- `p5` と `bootstrap` を ES モジュールとしてインポート
-- `const sketch = (p) => { p.setup = ...; p.draw = ...; }; new p5(sketch);` でスケッチを定義
+- `p5` を ES モジュールとしてインポート
+- `../../../css/tailwind.css` をインポートしてスタイルを読み込む
+- `const sketch = (p: p5) => { p.setup = ...; p.draw = ...; }; new p5(sketch);` でスケッチを定義する
 
-```js title="ts/index.ts の基本構造"
-import p5 from "p5";
-import "bootstrap";
-import { initElements } from "./element-function.js";
-import { state } from "./state.js";
-
-const sketch = (p) => {
-    p.setup = () => {
-        // キャンバス作成・初期化
-    };
-
-    p.draw = () => {
-        // 毎フレームの描画
-    };
-
-    p.windowResized = () => {
-        // ウィンドウリサイズ対応
-    };
-};
-
-new p5(sketch);
-```
-
-### `ts/state.ts`
-
-シミュレーション全体で共有する状態（変数）を管理するファイルです。
-
-```js title="ts/state.ts の基本構造"
-export const state = {
-    isPlaying: true
-    // その他のシミュレーション固有の状態
-};
-```
+基本構造は[シミュレーション実装方法](./index.md#実装パターン)を参照してください。
 
 ### `ts/init.ts`
 
-シミュレーションの初期化処理を担当します。  
-`p.setup()` や「リセット」ボタンのコールバックから呼ばれます。
+初期化処理（フレームレートの設定、DOM要素のイベント登録、初期値の設定）を担当します。`p.setup` から呼び出します。
+
+### `ts/state.ts`
+
+シミュレーション全体で共有する状態（変数）を管理します。
+
+```ts title="ts/state.ts の基本構造"
+export const state: Record<string, unknown> = {};
+```
+
+### `ts/logic.ts`
+
+シミュレーションの中心となるロジックを定義します。
 
 ### `ts/element-function.ts`
 
-Bootstrap コンポーネント（スライダー・ボタン等）のイベントハンドラーを定義します。  
-`setup()` 内で `initElements(p)` を呼び出して登録します。
+操作部品（ボタン・スライダーなど）のイベントハンドラーを定義します。
+
+### `ts/class.ts`
+
+シミュレーション固有のクラスを定義します。
+
+### `ts/graph.ts`
+
+グラフ描画の処理を定義します。
 
 ### `@bicpema/lib/canvas/canvas-controller.js`
 
@@ -114,14 +98,14 @@ Bootstrap コンポーネント（スライダー・ボタン等）のイベン�
 - `p.createCanvas()` / `p.resizeCanvas()` を `p5` インスタンス（`p`）経由で呼び出す
 - オプションの一覧は[シミュレーションの実装方法](./index.md#実装パターン)を参照
 
-```js title="BicpemaCanvasController の使い方"
+```ts title="BicpemaCanvasController の使い方"
 import { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.js";
 
-const controller = new BicpemaCanvasController({ fixedAspectRatio: true });
+const canvasController = new BicpemaCanvasController();
 
-// setup() 内
-controller.createCanvas(p);
+// p.setup 内
+canvasController.createCanvas(p);
 
-// windowResized() 内
-controller.resizeCanvas(p);
+// p.windowResized 内
+canvasController.resizeCanvas(p);
 ```

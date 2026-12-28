@@ -8,6 +8,7 @@
 - `.github/` : GitHub関連の設定ファイルを格納するフォルダー
 - `.vscode/` : VSCode関連の設定ファイルを格納するフォルダー
 - `archetypes/` : コンテンツのアーキタイプ（テンプレート）を格納するフォルダー
+- `assets/` : Hugo Pipesで処理するアセット（CSS）を格納するフォルダー
 - `config/` : Hugoの設定ファイルを格納するフォルダー
 - `content/` : サイトのコンテンツ（記事やページ）を格納するフォルダー
 - `data/` : Hugoのデータファイルと、外部に掲載されたURLの一覧（`published-urls.yaml`）を格納するフォルダー
