@@ -1,3 +1,8 @@
+import { computeImageDistance } from "@bicpema/lib/physics/optics.js";
+
+// このシミュレーションの像までの距離 b は虚像を正とする。共通関数（実像が正）とは
+// 符号が逆で、像が無限遠のときは null ではなく Infinity を返す。
+
 /**
  * 凸レンズによる像までの距離を計算する（レンズの公式）。
  * 1/f = 1/a + 1/b を b について解いた形。
@@ -9,7 +14,8 @@ export function computeConvexLensImageDistance(
   objectDistance: number,
   focalLength: number
 ) {
-  return (objectDistance * focalLength) / (focalLength - objectDistance);
+  const distance = computeImageDistance(focalLength, objectDistance);
+  return distance === null ? Infinity : -distance;
 }
 
 /**
@@ -22,7 +28,9 @@ export function computeConcaveLensImageDistance(
   objectDistance: number,
   focalLength: number
 ) {
-  return (objectDistance * focalLength) / (objectDistance + focalLength);
+  // 凹レンズは焦点距離を負として扱う
+  const distance = computeImageDistance(-focalLength, objectDistance);
+  return distance === null ? Infinity : -distance;
 }
 
 /**
