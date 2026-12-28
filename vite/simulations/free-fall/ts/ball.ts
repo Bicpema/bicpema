@@ -16,6 +16,7 @@ import {
 } from "./constants.js";
 import { drawBrownBall } from "@bicpema/lib/components/brown-ball.js";
 import { drawGround } from "@bicpema/lib/components/ground.js";
+import { drawDashedLine } from "@bicpema/lib/components/dashed-line.js";
 
 /**
  * Ballクラス
@@ -112,16 +113,16 @@ export class Ball {
       canvasHeight - GROUND_HEIGHT - this.initialHeight * HEIGHT_SCALE;
 
     // 目盛り線（初期高さ）
-    p.stroke(0, 0, 0);
-    p.strokeWeight(LINE_STROKE_WEIGHT);
-    p.drawingContext.setLineDash(SCALE_LINE_DASH);
-    p.line(
+    const [dashLength, gapLength] = SCALE_LINE_DASH;
+    drawDashedLine(
+      p,
       SCALE_LINE_MARGIN,
       initialBallY,
       CANVAS_VIRTUAL_WIDTH - SCALE_LINE_MARGIN,
-      initialBallY
+      initialBallY,
+      p.color(0),
+      { weight: LINE_STROKE_WEIGHT, dashLength, gapLength }
     );
-    p.drawingContext.setLineDash([]);
 
     p.fill(0);
     p.noStroke();

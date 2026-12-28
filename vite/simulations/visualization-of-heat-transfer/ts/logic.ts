@@ -12,6 +12,7 @@ import {
 import { CoordinateSystem } from "@bicpema/lib/components/coordinate-system.js";
 import { drawPolyline } from "@bicpema/lib/components/plot-area.js";
 import { getCheckedRadioValue } from "@bicpema/lib/utils/dom.js";
+import { drawDashedLine } from "@bicpema/lib/components/dashed-line.js";
 
 // 仮想キャンバス寸法: p.scale(p.width / 1000) 適用後の 1000×562 論理ピクセル空間
 // 左側ブロック (接触前)
@@ -256,11 +257,15 @@ function drawTemperatureGraph(p: p5) {
 
   if (contactVal === "0") {
     // 平衡温度の破線
-    p.drawingContext.setLineDash([8, 6]);
-    p.strokeWeight(1);
-    p.stroke(0);
-    p.line(tx(0), ty(state.Teq), tx(state.tMax), ty(state.Teq));
-    p.drawingContext.setLineDash([]);
+    drawDashedLine(
+      p,
+      tx(0),
+      ty(state.Teq),
+      tx(state.tMax),
+      ty(state.Teq),
+      p.color(0),
+      { weight: 1, dashLength: 8, gapLength: 6 }
+    );
 
     // 温度変化曲線（高温・低温）
     /**

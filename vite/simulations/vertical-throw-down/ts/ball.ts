@@ -21,6 +21,7 @@ import {
 import { drawBrownBall } from "@bicpema/lib/components/brown-ball.js";
 import { drawGround } from "@bicpema/lib/components/ground.js";
 import { drawBuilding } from "@bicpema/lib/components/building.js";
+import { drawDashedLine } from "@bicpema/lib/components/dashed-line.js";
 import { drawArrow } from "@bicpema/lib/components/arrow.js";
 
 /** 速度の矢印の色（初回描画時に生成して使い回す） */
@@ -124,16 +125,16 @@ export class Ball {
 
       const initialBallY =
         canvasHeight - GROUND_HEIGHT - this.initialHeight * HEIGHT_SCALE;
-      p.stroke(0, 0, 0);
-      p.strokeWeight(3);
-      p.drawingContext.setLineDash(SCALE_LINE_DASH);
-      p.line(
+      const [dashLength, gapLength] = SCALE_LINE_DASH;
+      drawDashedLine(
+        p,
         buildingX + buildingWidth,
         initialBallY,
         buildingX + 2 * buildingWidth,
-        initialBallY
+        initialBallY,
+        p.color(0),
+        { weight: 3, dashLength, gapLength }
       );
-      p.drawingContext.setLineDash([]);
 
       p.fill(0, 0, 0);
       p.noStroke();

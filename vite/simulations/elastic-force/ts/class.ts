@@ -3,6 +3,7 @@
 import p5 from "p5";
 import { PX_PER_M, MIN_SPRING_LENGTH, MAX_SPRING_LENGTH } from "./state.js";
 import { FORCE_ARROW_COLOR } from "./constants.js";
+import { drawDashedLine } from "@bicpema/lib/components/dashed-line.js";
 import { drawArrow } from "@bicpema/lib/components/arrow.js";
 
 // 変位の表示しきい値 (m) ─ これ以下は変位・弾性力を表示しない
@@ -160,11 +161,11 @@ export class Spring {
   drawNaturalLengthLine(p: p5) {
     const nx = this.attachX + this.naturalLength;
     const y = this.attachY;
-    p.stroke(180);
-    p.strokeWeight(1.5);
-    p.drawingContext.setLineDash([8, 8]);
-    p.line(nx, y - 35, nx, y + 35);
-    p.drawingContext.setLineDash([]);
+    drawDashedLine(p, nx, y - 35, nx, y + 35, p.color(180), {
+      weight: 1.5,
+      dashLength: 8,
+      gapLength: 8
+    });
 
     p.fill(150);
     p.noStroke();

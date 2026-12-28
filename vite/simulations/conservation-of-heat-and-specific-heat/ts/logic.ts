@@ -7,6 +7,7 @@ import { getCheckedRadioValue } from "@bicpema/lib/utils/dom.js";
 import { CoordinateSystem } from "@bicpema/lib/components/coordinate-system.js";
 import { drawPolyline } from "@bicpema/lib/components/plot-area.js";
 import { drawCalorimeter } from "@bicpema/lib/components/calorimeter.js";
+import { drawDashedLine } from "@bicpema/lib/components/dashed-line.js";
 
 /** 冷却の緩和係数の係数 G（k_eff = G / C_hot） */
 const COOLING_RATE_CONSTANT = 1.8;
@@ -324,13 +325,16 @@ function drawTemperatureGraph(p: p5) {
     p.pop();
   }
 
-  p.strokeWeight(2);
-
   if (getContactState() === 0) {
-    p.drawingContext.setLineDash([8, 6]);
-    p.stroke(0);
-    p.line(tx(p, 0), ty(p, state.Teq), tx(p, state.tMax), ty(p, state.Teq));
-    p.drawingContext.setLineDash([]);
+    drawDashedLine(
+      p,
+      tx(p, 0),
+      ty(p, state.Teq),
+      tx(p, state.tMax),
+      ty(p, state.Teq),
+      p.color(0),
+      { weight: 2, dashLength: 8, gapLength: 6 }
+    );
 
     p.noFill();
     p.strokeWeight(3);

@@ -14,6 +14,7 @@ import {
 } from "./constants.js";
 import { drawBrownBall } from "@bicpema/lib/components/brown-ball.js";
 import { drawGround } from "@bicpema/lib/components/ground.js";
+import { drawDashedLine } from "@bicpema/lib/components/dashed-line.js";
 
 /**
  * Ballクラス
@@ -87,11 +88,16 @@ export class Ball {
     // 最高到達点の点線を描画
     const maxHeightY =
       canvasHeight - GROUND_HEIGHT - this.maxHeight * heightScale;
-    p.stroke(80);
-    p.strokeWeight(1.5);
-    p.drawingContext.setLineDash(MAX_HEIGHT_LINE_DASH);
-    p.line(BALL_X + 30, maxHeightY, BALL_X + 310, maxHeightY);
-    p.drawingContext.setLineDash([]);
+    const [dashLength, gapLength] = MAX_HEIGHT_LINE_DASH;
+    drawDashedLine(
+      p,
+      BALL_X + 30,
+      maxHeightY,
+      BALL_X + 310,
+      maxHeightY,
+      p.color(80),
+      { weight: 1.5, dashLength, gapLength }
+    );
 
     // 最高到達点の高さテキスト
     p.fill(50);
@@ -286,11 +292,12 @@ export class Ball {
 
     // ゼロライン（v-t グラフで y=0 の破線）
     if (minY < 0 && maxY > 0) {
-      p.stroke(160);
-      p.strokeWeight(1);
-      p.drawingContext.setLineDash(ZERO_LINE_DASH);
-      p.line(plotX, mapY(0), plotX + plotW, mapY(0));
-      p.drawingContext.setLineDash([]);
+      const [dashLength, gapLength] = ZERO_LINE_DASH;
+      drawDashedLine(p, plotX, mapY(0), plotX + plotW, mapY(0), p.color(160), {
+        weight: 1,
+        dashLength,
+        gapLength
+      });
     }
 
     // 軸線
