@@ -1,28 +1,8 @@
 import { describe, it, expect } from "vitest";
 import { computeDragFreeFall } from "../../../vite/simulations/free-fall/ts/physics.js";
 
+// 通常の値の計算は bicpema-lib 側で確認するため、不正な値の扱いだけを確認する
 describe("computeDragFreeFall", () => {
-  it("k が0のとき等加速度運動の式と一致する", () => {
-    const { distanceFallen, velocity } = computeDragFreeFall({
-      t: 1,
-      gravity: 9.8,
-      k: 0
-    });
-
-    expect(velocity).toBeCloseTo(9.8, 5);
-    expect(distanceFallen).toBeCloseTo(0.5 * 9.8 * 1 ** 2, 5);
-  });
-
-  it("k が正の場合、速度は終端速度 gravity/k に漸近する", () => {
-    const gravity = 9.8;
-    const k = 1;
-    const terminalVelocity = gravity / k;
-
-    const { velocity } = computeDragFreeFall({ t: 50, gravity, k });
-
-    expect(velocity).toBeCloseTo(terminalVelocity, 3);
-  });
-
   it("k が NaN の場合は抵抗なし扱いとして NaN を伝播させない", () => {
     const { distanceFallen, velocity } = computeDragFreeFall({
       t: 1,

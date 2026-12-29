@@ -42,3 +42,31 @@ export function onPlayPause() {
     state.playPauseButton!.html("⏸ 一時停止");
   }
 }
+
+/**
+ * 入力中の値が、確定を待たずに反映できる範囲内の数値かを返す。
+ * 入力途中の値は範囲外になることがあるため、入力欄は書き換えない。
+ * @param value - 入力欄の値
+ * @param min - 下限
+ * @param max - 上限
+ * @returns 範囲内の数値ならtrue
+ */
+function isInRange(value: unknown, min: number, max: number) {
+  const number = parseFloat(String(value));
+  return number >= min && number <= max;
+}
+
+/**
+ * 初速度の入力中の処理。範囲内の値だけを反映する。
+ */
+export function onVelocityInput() {
+  if (
+    isInRange(
+      state.velocityInput!.value(),
+      MIN_INITIAL_VELOCITY,
+      MAX_INITIAL_VELOCITY
+    )
+  ) {
+    onVelocityChange();
+  }
+}

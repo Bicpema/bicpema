@@ -120,3 +120,21 @@ test("質量を変更すると表示が変わる", async ({ page }) => {
 
   await expectCanvasToChange(page, before);
 });
+
+/**
+ * 入力欄の値を全選択して、1文字ずつ入力する。
+ * @param {import("@playwright/test").Locator} input - 入力欄
+ * @param {string} text - 入力する文字列
+ */
+async function typeValue(input, text) {
+  await input.press("ControlOrMeta+a");
+  await input.press("Backspace");
+  await input.pressSequentially(text);
+  await input.blur();
+}
+
+test("数値を1文字ずつ入力できる", async ({ page }) => {
+  await page.locator("#toggleModal").click();
+  await typeValue(page.locator("#massInput"), "2.5");
+  await expect(page.locator("#massInput")).toHaveValue("2.5");
+});

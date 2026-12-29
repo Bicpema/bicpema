@@ -1,5 +1,10 @@
 import { state } from "./state.js";
-import { onVelocityChange, onReset, onPlayPause } from "./element-function.js";
+import {
+  onVelocityChange,
+  onVelocityInput,
+  onReset,
+  onPlayPause
+} from "./element-function.js";
 import { Ball } from "./ball.js";
 import { initModal } from "@bicpema/lib/ui/modal.js";
 import { bindToggleControls } from "@bicpema/lib/ui/play-controls.js";
@@ -12,7 +17,8 @@ export const FPS = 30;
  */
 export function elCreate(p: p5) {
   state.velocityInput = p.select("#velocityInput");
-  state.velocityInput!.input(() => onVelocityChange());
+  state.velocityInput!.input(() => onVelocityInput());
+  state.velocityInput!.changed(() => onVelocityChange());
 
   const { toggleButton, resetButton } = bindToggleControls(p, {
     toggleSelector: "#playPauseButton",

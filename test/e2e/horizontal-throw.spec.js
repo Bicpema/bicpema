@@ -128,9 +128,11 @@ test("範囲外の高さは下限・上限に補正される", async ({ page }) 
   const input = page.locator("#heightInput");
 
   await input.fill("999");
+  await input.blur();
   await expect(input).toHaveValue("80");
 
   await input.fill("0");
+  await input.blur();
   await expect(input).toHaveValue("10");
 });
 
@@ -139,8 +141,30 @@ test("範囲外の初速度は下限・上限に補正される", async ({ page 
   const input = page.locator("#velocityInput");
 
   await input.fill("999");
+  await input.blur();
   await expect(input).toHaveValue("30");
 
   await input.fill("0");
+  await input.blur();
   await expect(input).toHaveValue("5");
+});
+
+/**
+ * 入力欄の値を全選択して、1文字ずつ入力する。
+ * @param {import("@playwright/test").Locator} input - 入力欄
+ * @param {string} text - 入力する文字列
+ */
+async function typeValue(input, text) {
+  await input.press("ControlOrMeta+a");
+  await input.press("Backspace");
+  await input.pressSequentially(text);
+  await input.blur();
+}
+
+test("数値を1文字ずつ入力できる", async ({ page }) => {
+  await page.locator("#toggleModal").click();
+  await typeValue(page.locator("#heightInput"), "25");
+  await expect(page.locator("#heightInput")).toHaveValue("25");
+  await typeValue(page.locator("#velocityInput"), "12");
+  await expect(page.locator("#velocityInput")).toHaveValue("12");
 });

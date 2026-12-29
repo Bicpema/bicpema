@@ -120,3 +120,42 @@ export function onToggleGraph() {
     state.graphVisible ? "📊 グラフを非表示" : "📊 グラフを表示"
   );
 }
+
+/**
+ * 入力中の値が、確定を待たずに反映できる範囲内の数値かを返す。
+ * 入力途中の値は範囲外になることがあるため、入力欄は書き換えない。
+ * @param value - 入力欄の値
+ * @param min - 下限
+ * @param max - 上限
+ * @returns 範囲内の数値ならtrue
+ */
+function isInRange(value: unknown, min: number, max: number) {
+  const number = parseFloat(String(value));
+  return number >= min && number <= max;
+}
+
+/**
+ * 高さの入力中の処理。範囲内の値だけを反映する。
+ */
+export function onHeightInput() {
+  if (
+    isInRange(state.heightInput.value(), MIN_HEIGHT_INPUT, MAX_HEIGHT_INPUT)
+  ) {
+    onHeightChange();
+  }
+}
+
+/**
+ * 空気抵抗係数の入力中の処理。範囲内の値だけを反映する。
+ */
+export function onDragCoefficientInput() {
+  if (
+    isInRange(
+      state.dragCoefficientInput.value(),
+      DRAG_COEFFICIENT_MIN,
+      DRAG_COEFFICIENT_MAX
+    )
+  ) {
+    onDragCoefficientChange();
+  }
+}

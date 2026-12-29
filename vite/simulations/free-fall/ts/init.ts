@@ -1,7 +1,9 @@
 import { state } from "./state.js";
 import {
   onHeightChange,
+  onHeightInput,
   onDragCoefficientChange,
+  onDragCoefficientInput,
   onReset,
   onPlayPause,
   onToggleGraph,
@@ -22,10 +24,12 @@ export const FPS = 30;
  */
 export function elCreate(p: p5) {
   state.heightInput = p.select("#heightInput");
-  state.heightInput.input(() => onHeightChange());
+  state.heightInput.input(() => onHeightInput());
+  state.heightInput.changed(() => onHeightChange());
 
   state.dragCoefficientInput = p.select("#dragCoefficientInput");
-  state.dragCoefficientInput.input(() => onDragCoefficientChange());
+  state.dragCoefficientInput.input(() => onDragCoefficientInput());
+  state.dragCoefficientInput.changed(() => onDragCoefficientChange());
 
   const { toggleButton, resetButton } = bindToggleControls(p, {
     toggleSelector: "#playPauseButton",

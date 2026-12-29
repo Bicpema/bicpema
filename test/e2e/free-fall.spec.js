@@ -55,6 +55,7 @@ test("範囲外の高さを入力すると最大値に補正される", async ({
   const heightInput = page.locator("#heightInput");
 
   await heightInput.fill("999");
+  await heightInput.blur();
   await expect(heightInput).toHaveValue("100");
 });
 
@@ -68,4 +69,86 @@ test("キャンバスのリサイズが正常に行われる", async ({ page }) 
     const after = await canvas.boundingBox();
     expect(after?.width).not.toBeCloseTo(before?.width ?? 0, 0);
   }).toPass();
+});
+
+/**
+ * 入力欄の値を全選択して、1文字ずつ入力する。
+ * @param {import("@playwright/test").Locator} input - 入力欄
+ * @param {string} text - 入力する文字列
+ */
+async function typeValue(input, text) {
+  await input.press("ControlOrMeta+a");
+  await input.press("Backspace");
+  await input.pressSequentially(text);
+  await input.blur();
+}
+
+test("数値を1文字ずつ入力できる", async ({ page }) => {
+  await page.locator("#toggleModal").click();
+  await typeValue(page.locator("#heightInput"), "25");
+  await expect(page.locator("#heightInput")).toHaveValue("25");
+  await typeValue(page.locator("#dragCoefficientInput"), "0.5");
+  await expect(page.locator("#dragCoefficientInput")).toHaveValue("0.5");
+});
+
+/**
+ * キャンバスに重なるDOM要素を隠して、描画内容だけを撮影する。
+ * @param {import("@playwright/test").Page} page - Playwrightのページ
+ */
+function captureCanvas(page) {
+  return page.locator(CANVAS).screenshot({
+    style:
+      "button, bicpema-settings-button, #graph, #graphToggleParent { visibility: hidden !important; }"
+  });
+}
+
+test("開始でボールが動き、一時停止で止まり、リセットで戻る", async ({
+  page
+}) => {
+  const button = page.locator("#playPauseButton");
+  const initial = await captureCanvas(page);
+
+  await button.click();
+  await expect
+    .poll(async () => (await captureCanvas(page)).equals(initial))
+    .toBe(false);
+
+  await button.click();
+  await page.waitForTimeout(200);
+  const paused = await captureCanvas(page);
+  await page.waitForTimeout(300);
+  expect((await captureCanvas(page)).equals(paused)).toBe(true);
+
+  await page.locator("#resetButton").click();
+  await expect
+    .poll(async () => (await captureCanvas(page)).equals(initial))
+    .toBe(true);
+});
+
+test("グラフの表示を切り替えられる", async ({ page }) => {
+  const graph = page.locator("#graph");
+  const button = page.locator("#graphToggleButton");
+  const visible = await graph.isVisible();
+
+  await button.click();
+  await expect(graph).toBeVisible({ visible: !visible });
+
+  await button.click();
+  await expect(graph).toBeVisible({ visible });
+});
+
+test("高さの下限と空気抵抗係数の範囲外の値は補正される", async ({ page }) => {
+  await page.locator("#toggleModal").click();
+  const height = page.locator("#heightInput");
+  const drag = page.locator("#dragCoefficientInput");
+
+  await height.fill("1");
+  await height.blur();
+  await expect(height).toHaveValue("10");
+  await drag.fill("5");
+  await drag.blur();
+  await expect(drag).toHaveValue("2");
+  await drag.fill("-1");
+  await drag.blur();
+  await expect(drag).toHaveValue("0");
 });
