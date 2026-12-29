@@ -10,7 +10,6 @@ argument-hint: "作りたいシミュレーションの内容、または改修�
 
 - 実装ルールは [AGENTS.md の実装の注意点](../../../AGENTS.md#実装の注意点)と[シミュレーション実装方法](../../../docs/docs/simulation/index.md)に従います。着手前に両方を読みます。
 - 見た目と構成は、雛形（`node_modules/@bicpema/cli/templates/simulation/`）と分野の近い既存シミュレーションに合わせます。UIは TailwindCSS と `<bicpema-*>` タグで作り、共通部品は `@bicpema/lib` を使います。色などのデザインは `node_modules/@bicpema/lib/DESIGN.md` に従います。
-- 雛形の手書きの再生・リセットボタンは `<bicpema-play-controls>` に置き換えます（[共通UIコンポーネント](../../../docs/docs/simulation/index.md#共通uiコンポーネント)）。
 - `@bicpema/lib` の部品の追加・変更は別リポジトリの作業です。必要になった場合はユーザーに確認し、[コンポーネント追加手順](../../../docs/docs/simulation/index.md#コンポーネント追加手順)に従います。
 
 ## 手順
