@@ -129,3 +129,11 @@ describe("computeWaveFronts", () => {
     expect(leftFront).toBe(0);
   });
 });
+
+describe("長時間経過後の反射端", () => {
+  it("経過時間が非常に大きくても反射端は節になる", () => {
+    expect(
+      computeStandingWaveDisplacement(50, 0.05, 800, 3, 1e6, 800)
+    ).toBeCloseTo(0, 6);
+  });
+});

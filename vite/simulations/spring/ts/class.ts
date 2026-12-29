@@ -48,8 +48,9 @@ export class Spring {
   ) {
     this.posx = 0;
     this.posy = 0;
-    this.konstant = Number(k);
-    this.weight = Number(w);
+    // 空欄や0以下の値では振動数を計算できないため、初期値の1を使う
+    this.konstant = Number(k) > 0 ? Number(k) : 1;
+    this.weight = Number(w) > 0 ? Number(w) : 1;
     this.combination = Number(c);
     this.amplitude = Number(a);
     this.number = n;

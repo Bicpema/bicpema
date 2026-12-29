@@ -6,7 +6,7 @@ import { state } from "./state.js";
  * 減速ボタンがクリックされたときの処理。
  */
 export function onDecelerationButtonClick() {
-  state.speed -= 1;
+  state.speed = Math.max(0, state.speed - 1);
 }
 
 /**

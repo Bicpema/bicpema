@@ -47,3 +47,20 @@ test("開始で波が進み、一時停止で止まり、リセットで初期�
   await expect(moveButton).toHaveText("▶ 開始");
   await expect.poll(() => readCanvas(page)).toBe(initial);
 });
+
+test("停止中に画面サイズを変えて戻しても、同じ波形になる", async ({ page }) => {
+  const moveButton = page.locator("#playPauseButton");
+  const initial = await readCanvas(page);
+  await moveButton.click();
+  await expect.poll(() => readCanvas(page)).not.toBe(initial);
+  await moveButton.click();
+  await page.waitForTimeout(300);
+  const stopped = await readCanvas(page);
+  const size = page.viewportSize() ?? { width: 1280, height: 720 };
+
+  await page.setViewportSize({ width: 800, height: 600 });
+  await expect.poll(() => readCanvas(page)).not.toBe(stopped);
+  await page.setViewportSize(size);
+
+  await expect.poll(() => readCanvas(page)).toBe(stopped);
+});

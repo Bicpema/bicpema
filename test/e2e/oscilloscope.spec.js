@@ -118,3 +118,40 @@ test("設定パネルで表示モードを切り替えると描画が変わる",
   await modal.locator(".js-modal-close").first().click();
   await expect(modal).toBeHidden();
 });
+
+test("スペクトル表示のまま再開すると描画が更新される", async ({ page }) => {
+  await openPageWithTone(page);
+  await page.locator(".js-settings-modal-open").click();
+  await page.locator("#modeSelect").selectOption("spectrum");
+  await page.locator("#simulationSettingModal .js-modal-close").first().click();
+  const initial = await readCanvas(page);
+  await page.locator("#startButton").click();
+  await expect.poll(() => readCanvas(page)).not.toBe(initial);
+  await page.locator("#stopButton").click();
+  await page.waitForTimeout(200);
+  const stopped = await readCanvas(page);
+
+  await page.locator("#restartButton").click();
+
+  await expect.poll(() => readCanvas(page)).not.toBe(stopped);
+});
+
+test("無音の入力でも例外を出さない", async ({ page }) => {
+  /** @type {string[]} */
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.addInitScript(() => {
+    navigator.mediaDevices.getUserMedia = async () => {
+      const context = new AudioContext();
+      await context.resume();
+      return context.createMediaStreamDestination().stream;
+    };
+  });
+  await page.goto(PATH);
+  await expect(page.locator("#loadingSpinner")).toBeHidden();
+
+  await page.locator("#startButton").click();
+  await page.waitForTimeout(500);
+
+  expect(errors).toEqual([]);
+});

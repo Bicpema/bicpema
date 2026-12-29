@@ -92,3 +92,29 @@ test("速度スライダーで描画の速さが変わる", async ({ page }) => 
   expect(slow).toBeGreaterThan(0);
   expect(fast).toBeGreaterThan(slow * 3);
 });
+
+test("停止中に画面サイズを変えて戻しても、同じ波形になる", async ({ page }) => {
+  const moveButton = page.locator("#playPauseButton");
+  const initial = await readCanvas(page);
+  await moveButton.click();
+  await expect.poll(() => readCanvas(page)).not.toBe(initial);
+  await moveButton.click();
+  await page.waitForTimeout(300);
+  const stopped = await readCanvas(page);
+  const size = page.viewportSize() ?? { width: 1280, height: 720 };
+
+  await page.setViewportSize({ width: 800, height: 600 });
+  await expect.poll(() => readCanvas(page)).not.toBe(stopped);
+  await page.setViewportSize(size);
+
+  await expect.poll(() => readCanvas(page)).toBe(stopped);
+});
+
+test("再生中に速度を変えても再生が続く", async ({ page }) => {
+  await page.locator("#playPauseButton").click();
+  await page.locator("#speedSlider").fill("60");
+  const before = await readCanvas(page);
+
+  await expect.poll(() => readCanvas(page)).not.toBe(before);
+  await expect(page.locator("#playPauseButton")).toHaveText("⏸ 一時停止");
+});

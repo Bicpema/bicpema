@@ -81,3 +81,14 @@ test("振れ角度を変更すると振り子の位置が変わり、一時停�
   await page.waitForTimeout(300);
   expect(await readCanvas(page)).toBe(changed);
 });
+
+for (const id of ["leftLengthInput", "rightAngleInput", "rightLengthInput"]) {
+  test(`${id}を変更すると振り子の描画が変わる`, async ({ page }) => {
+    const initial = await readCanvas(page);
+    await page.locator(".js-settings-modal-open").click();
+
+    await page.locator(`#${id}`).fill(id.endsWith("Angle") ? "40" : "5");
+
+    await expect.poll(() => readCanvas(page)).not.toBe(initial);
+  });
+}

@@ -84,3 +84,15 @@ test("ストッパーをドラッグして移動できる", async ({ page }) => 
 
   await expect.poll(() => readCanvas(page)).not.toBe(initial);
 });
+
+test("減速を繰り返した後でも、1回の加速で波が進み出す", async ({ page }) => {
+  const initial = await readCanvas(page);
+  await page.locator("#decelerationButton").click();
+  await page.locator("#decelerationButton").click();
+  await page.locator("#decelerationButton").click();
+  await pressRedButton(page);
+
+  await page.locator("#accelerationButton").click();
+
+  await expect.poll(() => readCanvas(page)).not.toBe(initial);
+});
