@@ -51,7 +51,7 @@ describe("computeFreqConst", () => {
 });
 
 describe("computeStandingWaveDisplacement", () => {
-  it("管の閉端(x=0)では常に腹（最大振幅）になる", () => {
+  it("管の開口端(x=0)では常に腹（最大振幅）になる", () => {
     const amplitude = 10;
     const freqConst = 0.01;
 
@@ -75,5 +75,26 @@ describe("computeStandingWaveDisplacement", () => {
     expect(
       computeStandingWaveDisplacement(amplitude, freqConst, x, timeSinValue)
     ).toBeCloseTo(amplitude * Math.cos(x * freqConst) * timeSinValue, 10);
+  });
+});
+
+describe("管の端の条件", () => {
+  it.each([1, 3, 5])("閉管の閉端(x=L)は節になる（m=%s）", (m) => {
+    const freqConst = computeFreqConst("closed", m, 400);
+
+    expect(computeStandingWaveDisplacement(50, freqConst, 400, 1)).toBeCloseTo(
+      0,
+      10
+    );
+  });
+
+  it.each([1, 2, 3])("開管は両端が腹になる（n=%s）", (n) => {
+    const freqConst = computeFreqConst("open", n, 400);
+
+    for (const x of [0, 400]) {
+      expect(
+        Math.abs(computeStandingWaveDisplacement(50, freqConst, x, 1))
+      ).toBeCloseTo(50, 10);
+    }
   });
 });

@@ -107,3 +107,20 @@ test("管の長さは200から600の範囲で変化する", async ({ page }) => 
   await page.locator("#lminusBtn").click({ clickCount: 9 });
   await expect(display).toHaveText("200");
 });
+
+test("設定を変えた後のリセットで、管の種類・倍振動数・長さが初期値に戻る", async ({
+  page
+}) => {
+  const initial = await readCanvas(page);
+  await page.locator("#toggleModal").click();
+  await page.locator("#typeSelect").selectOption("open");
+  await page.locator("#mnPlusBtn").click();
+  await page.locator("#lplusBtn").click();
+  await page.locator(".js-modal-close").first().click();
+
+  await page.locator("#resetButton").click();
+
+  await expect(page.locator("#typeSelect")).toHaveValue("closed");
+  await expect(page.locator("#mnDisplay")).toHaveText("1");
+  await expect.poll(() => readCanvas(page)).toBe(initial);
+});

@@ -80,3 +80,14 @@ describe("computeWaveDisplacement", () => {
     }
   });
 });
+
+describe("到達時刻ちょうど", () => {
+  it("波が到達する瞬間の変位は0で、直後から動く", () => {
+    const arrival = computeArrivalTime(2, 4, 100, 0);
+
+    expect(computeWaveDisplacement(10, 2, 4, 100, 0, arrival)).toBe(0);
+    expect(computeWaveDisplacement(10, 2, 4, 100, 0, arrival + 0.1)).not.toBe(
+      0
+    );
+  });
+});

@@ -30,9 +30,13 @@ export function valueInit(p: p5) {
   state.weightImage.resize(p.width / WEIGHT_IMAGE_WIDTH_DIVISOR, 0);
 
   state.balls = [];
-  for (let i = 0; i < BALL_COUNT; i++) {
+  const rowCount = Math.min(BALL_COUNT, state.pendulumData.getRowCount());
+  for (let i = 0; i < rowCount; i++) {
     const length = state.pendulumData.getNum(i, LENGTH_COLUMN);
-    state.balls.push(new Ball(length, p.asin(PIVOT_Y / length)));
+    // 支点より短い長さや数値でない値は、振れ幅を計算できないため読み飛ばす
+    if (length >= PIVOT_Y) {
+      state.balls.push(new Ball(length, p.asin(PIVOT_Y / length)));
+    }
   }
 
   state.count = 0;

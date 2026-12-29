@@ -4,6 +4,20 @@ const PATH = "/vite/simulations/doppler/";
 // p5.jsが生成するメインキャンバスのid
 const CANVAS = "#defaultCanvas0";
 
+/**
+ * キャンバスの描画内容を取得する。重なっているボタンの表示変化を含めないため、
+ * スクリーンショットではなくcanvasの画素データを使う。
+ * @param {import("@playwright/test").Page} page - Playwrightのページ
+ * @returns {Promise<string>} data URL
+ */
+function readCanvas(page) {
+  return page
+    .locator(CANVAS)
+    .evaluate((element) =>
+      /** @type {HTMLCanvasElement} */ (element).toDataURL()
+    );
+}
+
 test.beforeEach(async ({ page }) => {
   await page.goto(PATH);
   await expect(page.locator("#loadingSpinner")).toBeHidden();
@@ -55,4 +69,40 @@ test("キャンバスのリサイズが正常に行われる", async ({ page }) 
     const after = await canvas.boundingBox();
     expect(after?.width).not.toBeCloseTo(before?.width ?? 0, 0);
   }).toPass();
+});
+
+test("停止で描画が止まり、リセットで初期状態に戻る", async ({ page }) => {
+  const initial = await readCanvas(page);
+  await page.locator("#startButton").click();
+  await expect
+    .poll(async () => (await readCanvas(page)) === initial)
+    .toBe(false);
+
+  await page.locator("#stopButton").click();
+  await page.waitForTimeout(200);
+  const stopped = await readCanvas(page);
+  await page.waitForTimeout(300);
+  expect(await readCanvas(page)).toBe(stopped);
+
+  await page.locator("#resetButton").click();
+  await expect
+    .poll(async () => (await readCanvas(page)) === initial)
+    .toBe(true);
+});
+
+test("負の速さは0に補正され、音速を超えても再生できる", async ({ page }) => {
+  /** @type {string[]} */
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.locator("#settingsButton").click();
+  const speedInput = page.locator("#speedInput");
+
+  await speedInput.fill("-5");
+  await expect(speedInput).toHaveValue("0");
+  await speedInput.fill("500");
+  await page.locator(".js-modal-close").first().click();
+  await page.locator("#startButton").click();
+  await page.waitForTimeout(500);
+
+  expect(errors).toEqual([]);
 });

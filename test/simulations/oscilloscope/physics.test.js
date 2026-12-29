@@ -45,3 +45,11 @@ describe("mapSpectrumValueToY", () => {
     expect(high).toBeLessThan(low);
   });
 });
+
+describe("境界値", () => {
+  it("先頭のサンプルと最大の強度値が有限の座標になる", () => {
+    expect(mapIndexToX(0, 1, 800)).toBe(0);
+    expect(mapSpectrumValueToY(255, 0)).toBeCloseTo(0);
+    expect(mapWaveformValueToY(0, 0)).toBe(0);
+  });
+});
