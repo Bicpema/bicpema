@@ -135,3 +135,82 @@ test("地点名に含まれるHTMLは解釈せず、文字のまま表示する"
     page.locator("#firstPlaceSelect option", { hasText: name })
   ).toHaveCount(1);
 });
+
+/**
+ * CSVファイルを選択する。
+ * @param {import("@playwright/test").Page} page - Playwrightのページ
+ * @param {string} text - CSVの内容
+ */
+function loadCsv(page, text) {
+  return page.locator("input[type=file]").setInputFiles({
+    name: "strata.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from(text)
+  });
+}
+
+test("不正なCSVは取り込まず、理由を表示する", async ({ page }) => {
+  await loadCsv(page, CSV);
+  const options = page.locator("#firstPlaceSelect option");
+  await expect(options).toHaveText(["-", "地点A", "地点B"]);
+
+  await loadCsv(page, "見出し\n地点C,abc,139,0,5,砂岩層\n");
+  const error = page.locator("#csvError");
+  await expect(error).toContainText("地点「地点C」");
+  await expect(options).toHaveText(["-", "地点A", "地点B"]);
+
+  await loadCsv(page, "見出し\n地点D,35,139,0,5,砂岩層\n");
+  await expect(error).toBeHidden();
+  await expect(options).toHaveText(["-", "地点D"]);
+  await expect(
+    page.locator("#placePointNameInput input[type=number]")
+  ).toHaveCount(2);
+});
+
+test("手動設定の幅と深さは確定時に補正する", async ({ page }) => {
+  await loadCsv(page, CSV);
+  await page.locator(".data-register-modal-open").click();
+  await page.locator("#unitSelect").selectOption("meter");
+  await page.locator("#setRadioParent input[value=manual]").check();
+  const width = page.locator("#widthDirectionInput");
+  const max = page.locator("#depthDirectionMaxInput");
+  const min = page.locator("#depthDirectionMinInput");
+
+  await width.fill("-1");
+  await width.blur();
+  await expect(width).toHaveValue("0.001");
+
+  await max.fill("5");
+  await max.blur();
+  await min.fill("8");
+  await min.blur();
+  await expect(min).toHaveValue("8");
+  await expect(max).toHaveValue("9");
+});
+
+test("子画面の深さは範囲内へ補正し、上端と下端を逆転させない", async ({
+  page
+}) => {
+  await loadCsv(page, CSV);
+  await page.locator(".data-register-modal-open").click();
+  await page
+    .locator('#dataRegisterModal a[href="#placePointDataRegister"]')
+    .click();
+  const popupPromise = page.waitForEvent("popup");
+  await page.locator("#placeDataInput1").click();
+  const popup = await popupPromise;
+  await popup.locator("#trAddButton").click();
+  const row = popup.locator("#tablebody tr").last();
+  const top = row.locator("input").nth(0);
+  const bottom = row.locator("input").nth(1);
+
+  await top.fill("20000");
+  await top.blur();
+  await expect(top).toHaveValue("10000");
+  await expect(bottom).toHaveValue("10000");
+
+  await bottom.fill("");
+  await bottom.blur();
+  await expect(bottom).toHaveValue("0");
+  await expect(top).toHaveValue("0");
+});

@@ -1,5 +1,6 @@
 // logic.jsはシミュレーションの描画処理と物理更新専用のファイルです。
 
+import { readValue, readValidValue } from "./input.js";
 import type p5 from "p5";
 import { state, STRATA_COLORS } from "./state.js";
 import { computeCoordinateBounds, computeSquareBounds } from "./physics.js";
@@ -24,7 +25,10 @@ import {
   PLACE_MARKER_COLOR,
   PLACE_MARKER_VERTICAL_OFFSET,
   ROTATION_INCREMENT_DEG,
-  TEXT_SIZE
+  TEXT_SIZE,
+  COORDINATE_RANGE,
+  WIDTH_RANGE,
+  DEPTH_RANGE
 } from "./constants.js";
 
 /**
@@ -59,13 +63,11 @@ function calculateValue(p: p5) {
         const data = value.data;
         // input要素のvalue()は文字列を返すため、min/max比較が文字列比較になる
         // （例: "9" > "10"）のを避けるためNumber()で数値に正規化する。
-        const latitude = data.y.value();
-        latitudeArr.push(latitude !== "" ? Number(latitude) : 0);
-        const longitude = data.x.value();
-        longitudeArr.push(longitude !== "" ? Number(longitude) : 0);
+        latitudeArr.push(readValue(data.y, COORDINATE_RANGE));
+        longitudeArr.push(readValue(data.x, COORDINATE_RANGE));
         const layer = value.layer;
         for (let i = 0; i < layer.length; i++) {
-          depthArr.push(layer[i][0], layer[i][1]);
+          depthArr.push(Number(layer[i][0]), Number(layer[i][1]));
         }
       }
     }
@@ -91,16 +93,22 @@ function calculateValue(p: p5) {
     const ele1 = p.select("#widthDirectionInput")!;
     const ele2 = p.select("#depthDirectionMaxInput")!;
     const ele3 = p.select("#depthDirectionMinInput")!;
+    // 入力途中の無効な値は反映せず、直前の範囲を使う
     if (unitSelectValue === "meter") {
-      // widthDirectionInputのvalue()は文字列を返すため、他の経路（auto時の
-      // computeCoordinateBounds等）と型を揃えて数値として保持する。
-      state.xMin = 0;
-      state.xMax = p.float(ele1.value() as string);
-      state.yMin = 0;
-      state.yMax = p.float(ele1.value() as string);
+      const width = readValidValue(ele1, WIDTH_RANGE);
+      if (width !== null) {
+        state.xMin = 0;
+        state.xMax = width;
+        state.yMin = 0;
+        state.yMax = width;
+      }
     }
-    state.zMax = p.int(ele2.value() as string);
-    state.zMin = p.int(ele3.value() as string);
+    const zMax = readValidValue(ele2, DEPTH_RANGE);
+    const zMin = readValidValue(ele3, DEPTH_RANGE);
+    if (zMax !== null && zMin !== null && zMin < zMax) {
+      state.zMax = zMax;
+      state.zMin = zMin;
+    }
   }
   return {
     x: { min: state.xMin, max: state.xMax },
@@ -300,11 +308,9 @@ function drawStrata(
   let name = state.dataInputArr[key].name.value();
   if (name === "") name = key;
   const data = state.dataInputArr[key].data;
-  let x = data.x.value();
-  if (x === "") x = 0;
+  let x = readValue(data.x, COORDINATE_RANGE);
   x = p.map(x, xMin, xMax, WORLD_MIN, WORLD_MAX);
-  let y = data.y.value();
-  if (y === "") y = 0;
+  let y = readValue(data.y, COORDINATE_RANGE);
   y = p.map(y, yMin, yMax, WORLD_MAX, WORLD_MIN);
   const layer = state.dataInputArr[key].layer;
   p.noStroke();
@@ -390,19 +396,19 @@ function connectStrata(
   const p3 = [0, 0];
   for (const key in state.dataInputArr) {
     if (state.dataInputArr[key].name.value() === p1Name) {
-      p1[0] = state.dataInputArr[key].data.x.value();
+      p1[0] = readValue(state.dataInputArr[key].data.x, COORDINATE_RANGE);
       p1[0] = p.map(p1[0], xMin, xMax, WORLD_MIN, WORLD_MAX);
-      p1[1] = state.dataInputArr[key].data.y.value();
+      p1[1] = readValue(state.dataInputArr[key].data.y, COORDINATE_RANGE);
       p1[1] = p.map(p1[1], yMin, yMax, WORLD_MAX, WORLD_MIN);
     } else if (state.dataInputArr[key].name.value() === p2Name) {
-      p2[0] = state.dataInputArr[key].data.x.value();
+      p2[0] = readValue(state.dataInputArr[key].data.x, COORDINATE_RANGE);
       p2[0] = p.map(p2[0], xMin, xMax, WORLD_MIN, WORLD_MAX);
-      p2[1] = state.dataInputArr[key].data.y.value();
+      p2[1] = readValue(state.dataInputArr[key].data.y, COORDINATE_RANGE);
       p2[1] = p.map(p2[1], yMin, yMax, WORLD_MAX, WORLD_MIN);
     } else if (state.dataInputArr[key].name.value() === p3Name) {
-      p3[0] = state.dataInputArr[key].data.x.value();
+      p3[0] = readValue(state.dataInputArr[key].data.x, COORDINATE_RANGE);
       p3[0] = p.map(p3[0], xMin, xMax, WORLD_MIN, WORLD_MAX);
-      p3[1] = state.dataInputArr[key].data.y.value();
+      p3[1] = readValue(state.dataInputArr[key].data.y, COORDINATE_RANGE);
       p3[1] = p.map(p3[1], yMin, yMax, WORLD_MAX, WORLD_MIN);
     }
   }

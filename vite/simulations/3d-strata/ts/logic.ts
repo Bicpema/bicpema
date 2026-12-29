@@ -1,5 +1,6 @@
 // logic.jsはシミュレーションの描画処理と物理更新専用のファイルです。
 
+import { readValue } from "./input.js";
 import type p5 from "p5";
 import { state, STRATA_COLORS, ALL_SET_DATA } from "./state.js";
 import { computeCoordinateBounds } from "./physics.js";
@@ -25,7 +26,9 @@ import {
   PLACE_MARKER_VERTICAL_OFFSET,
   ROTATION_INCREMENT_DEG,
   Z_MIN_OVERRIDE,
-  JA_FONT_SIZE
+  JA_FONT_SIZE,
+  LATITUDE_RANGE,
+  LONGITUDE_RANGE
 } from "./constants.js";
 
 /**
@@ -55,10 +58,8 @@ function calculateValue() {
       const data = value.data;
       // input要素のvalue()は文字列を返すため、min/max比較が文字列比較になる
       // （例: "9" > "10"）のを避けるためNumber()で数値に正規化する。
-      const latitude = data.y.value();
-      latitudeArr.push(latitude !== "" ? Number(latitude) : 0);
-      const longitude = data.x.value();
-      longitudeArr.push(longitude !== "" ? Number(longitude) : 0);
+      latitudeArr.push(readValue(data.y, LATITUDE_RANGE));
+      longitudeArr.push(readValue(data.x, LONGITUDE_RANGE));
       const layer = value.layer;
       for (let i = 0; i < layer.length; i++) {
         depthArr.push(Number(layer[i][0]), Number(layer[i][1]));
@@ -255,11 +256,9 @@ function drawStrata(
   let name = state.dataInputArr[key].name.value();
   if (name === "") name = key;
   const data = state.dataInputArr[key].data;
-  let x = data.x.value();
-  if (x === "") x = 0;
+  let x = readValue(data.x, LONGITUDE_RANGE);
   x = p.map(x, xMin, xMax, WORLD_MIN, WORLD_MAX);
-  let y = data.y.value();
-  if (y === "") y = 0;
+  let y = readValue(data.y, LATITUDE_RANGE);
   y = p.map(y, yMin, yMax, WORLD_MAX, WORLD_MIN);
   const layer = state.dataInputArr[key].layer;
   p.noStroke();
@@ -344,14 +343,14 @@ function drawSelectedPlanes(
   for (const key in state.dataInputArr) {
     if (state.dataInputArr[key].name.value() === p1Name) {
       p1[0] = p.map(
-        state.dataInputArr[key].data.x.value(),
+        readValue(state.dataInputArr[key].data.x, LONGITUDE_RANGE),
         xMin,
         xMax,
         WORLD_MIN,
         WORLD_MAX
       );
       p1[1] = p.map(
-        state.dataInputArr[key].data.y.value(),
+        readValue(state.dataInputArr[key].data.y, LATITUDE_RANGE),
         yMin,
         yMax,
         WORLD_MAX,
@@ -359,14 +358,14 @@ function drawSelectedPlanes(
       );
     } else if (state.dataInputArr[key].name.value() === p2Name) {
       p2[0] = p.map(
-        state.dataInputArr[key].data.x.value(),
+        readValue(state.dataInputArr[key].data.x, LONGITUDE_RANGE),
         xMin,
         xMax,
         WORLD_MIN,
         WORLD_MAX
       );
       p2[1] = p.map(
-        state.dataInputArr[key].data.y.value(),
+        readValue(state.dataInputArr[key].data.y, LATITUDE_RANGE),
         yMin,
         yMax,
         WORLD_MAX,
@@ -374,14 +373,14 @@ function drawSelectedPlanes(
       );
     } else if (state.dataInputArr[key].name.value() === p3Name) {
       p3[0] = p.map(
-        state.dataInputArr[key].data.x.value(),
+        readValue(state.dataInputArr[key].data.x, LONGITUDE_RANGE),
         xMin,
         xMax,
         WORLD_MIN,
         WORLD_MAX
       );
       p3[1] = p.map(
-        state.dataInputArr[key].data.y.value(),
+        readValue(state.dataInputArr[key].data.y, LATITUDE_RANGE),
         yMin,
         yMax,
         WORLD_MAX,

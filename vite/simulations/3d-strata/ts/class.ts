@@ -1,6 +1,8 @@
 // class.js は地点データ入力用DOM要素をまとめるクラス管理専用のファイルです。
 
 import { placeNameInputFunction } from "./element-function.js";
+import { normalizeValue } from "./input.js";
+import { LATITUDE_RANGE, LONGITUDE_RANGE } from "./constants.js";
 
 /**
  * 1地点分の名前・緯度・経度の入力欄と、地層データ編集リンクを生成するクラス。
@@ -51,6 +53,9 @@ export class DOM {
       .createInput(0, "number")
       .parent(this.inputGroup2)
       .class("form-control");
+    this.yInput.attribute("min", String(LATITUDE_RANGE.min));
+    this.yInput.attribute("max", String(LATITUDE_RANGE.max));
+    this.yInput.changed(() => normalizeValue(this.yInput, LATITUDE_RANGE));
     p.createElement("span", "経度")
       .parent(this.inputGroup2)
       .class("input-group-text");
@@ -58,6 +63,9 @@ export class DOM {
       .createInput(0, "number")
       .parent(this.inputGroup2)
       .class("form-control");
+    this.xInput.attribute("min", String(LONGITUDE_RANGE.min));
+    this.xInput.attribute("max", String(LONGITUDE_RANGE.max));
+    this.xInput.changed(() => normalizeValue(this.xInput, LONGITUDE_RANGE));
     p.createDiv("地点" + n + "の名前、緯度、経度を入力してください。")
       .parent(this.parentDiv)
       .class("text-sm text-neutral-500");

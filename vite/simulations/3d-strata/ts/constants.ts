@@ -1,5 +1,7 @@
 // constants.js は本シミュレーション内で共有する定数を管理するファイルです。
 
+import type { InputRange } from "./input.js";
+
 /** 初期カメラの視点位置X座標 */
 export const CAMERA_EYE_X = 800;
 /** 初期カメラの視点位置Y座標 */
@@ -68,3 +70,20 @@ export const ROTATION_INCREMENT_DEG = 2;
  * 今後軸ラベルの最小値と最大値をスライダーで変更できる仕様に変える必要がある（緊急的な措置）。
  */
 export const Z_MIN_OVERRIDE = -53;
+
+/** 地層の深さの許容範囲（標高が高い地点は負の値になる） */
+export const DEPTH_RANGE: InputRange = {
+  min: -10000,
+  max: 10000,
+  fallback: 0
+};
+
+/** 緯度の許容範囲 */
+export const LATITUDE_RANGE: InputRange = { min: -90, max: 90, fallback: 0 };
+
+/** 経度の許容範囲 */
+export const LONGITUDE_RANGE: InputRange = {
+  min: -180,
+  max: 180,
+  fallback: 0
+};

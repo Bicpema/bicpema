@@ -1,6 +1,8 @@
 // class.js は新しく生成するtable要素内のtr（1層分の入力行）を管理するクラス専用のファイルです。
 
 import { state, STRATA_KINDS } from "./state.js";
+import { normalizeOrderedPair } from "../input.js";
+import { DEPTH_RANGE } from "../constants.js";
 
 /**
  * 地層データ編集テーブルの1行（tr要素）を表すクラス。
@@ -17,6 +19,8 @@ export class TR {
   td3Select: any;
   td4: any;
   trRemoveButton: any;
+  /** 親ウィンドウへ送る、最後に有効だった[上端, 下端]の深さ */
+  depth: [string, string] = ["0", "0"];
 
   /**
    * @param n - 新しく生成するtr要素の番号
@@ -57,6 +61,16 @@ export class TR {
       .id("td2Input" + num)
       .parent("td2" + num)
       .class("form-control");
+    for (const input of [this.td1Input, this.td2Input]) {
+      input.attribute("min", String(DEPTH_RANGE.min));
+      input.attribute("max", String(DEPTH_RANGE.max));
+    }
+    this.td1Input.changed(() =>
+      normalizeOrderedPair(this.td1Input, this.td2Input, "lower", DEPTH_RANGE)
+    );
+    this.td2Input.changed(() =>
+      normalizeOrderedPair(this.td1Input, this.td2Input, "upper", DEPTH_RANGE)
+    );
     this.td3 = p
       .createElement("td")
       .id("td3" + num)
