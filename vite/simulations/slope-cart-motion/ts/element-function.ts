@@ -1,7 +1,7 @@
 // element-function.js - イベントハンドラー専用のファイルです。
 
 import { state } from "./state.js";
-import { updateGraph } from "./graph.js";
+import { MIN_ANGLE_DEG, MAX_ANGLE_DEG } from "./constants.js";
 
 /**
  * リセットボタンが押されたときの処理
@@ -30,34 +30,27 @@ export function onPlayPause() {
 }
 
 /**
- * 設定を適用してシミュレーションをリセットする
+ * 角度の入力が確定したときの処理。
+ * 整数の許容範囲内へ補正して入力欄に反映する。
+ * @returns 補正後の角度 (度)
  */
-export function applySettings() {
-  const newAngle = parseInt(String(state.angleInput!.value()), 10);
-  const newInterval = parseFloat(String(state.intervalInput!.value()));
-
-  if (newAngle >= 0 && newAngle <= 30) {
-    state.slopeDeg = newAngle;
-    state.cart!.setAngle(newAngle);
-  }
-  state.recInterval = newInterval;
-  onReset();
+export function onAngleChange() {
+  // elementSelectInit()で取得済みのため呼び出し時点でnullになりえない
+  const value = parseFloat(String(state.angleInput!.value()));
+  const angle = Number.isNaN(value)
+    ? MIN_ANGLE_DEG
+    : Math.min(Math.max(Math.trunc(value), MIN_ANGLE_DEG), MAX_ANGLE_DEG);
+  state.angleInput!.value(angle);
+  return angle;
 }
 
 /**
- * v-tグラフの表示/非表示を切り替える
+ * 設定を適用してシミュレーションをリセットする
  */
-export function onToggleGraph() {
-  state.graphVisible = !state.graphVisible;
-  const graphDiv = document.getElementById("graph");
-  const toggleBtn = document.getElementById("graphToggleButton");
-  if (!graphDiv || !toggleBtn) return;
-  if (state.graphVisible) {
-    graphDiv.style.display = "block";
-    toggleBtn.textContent = "v-tグラフを非表示";
-    updateGraph();
-  } else {
-    graphDiv.style.display = "none";
-    toggleBtn.textContent = "v-tグラフを表示";
-  }
+export function applySettings() {
+  const angle = onAngleChange();
+  state.slopeDeg = angle;
+  state.cart!.setAngle(angle);
+  state.recInterval = parseFloat(String(state.intervalInput!.value()));
+  onReset();
 }

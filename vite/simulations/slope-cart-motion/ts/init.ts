@@ -3,7 +3,12 @@
 import { state } from "./state.js";
 import { SlopeCart } from "./slope-cart.js";
 import { SLOPE_LENGTH_M } from "./function.js";
-import { onReset, onPlayPause, applySettings } from "./element-function.js";
+import {
+  onReset,
+  onPlayPause,
+  onAngleChange,
+  applySettings
+} from "./element-function.js";
 import { initModal } from "@bicpema/lib/ui/modal.js";
 import { bindToggleControls } from "@bicpema/lib/ui/play-controls.js";
 import type { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.js";
@@ -31,6 +36,7 @@ export function elementSelectInit(p: p5) {
   // ボタン・入力の参照
   state.angleInput = p.select("#angleInput");
   state.intervalInput = p.select("#intervalInput");
+  state.angleInput!.changed(() => onAngleChange());
 
   // イベントハンドラーをここで一度だけ登録
   const { toggleButton, resetButton } = bindToggleControls(p, {
@@ -55,7 +61,7 @@ export function elementSelectInit(p: p5) {
  * @param _p - p5インスタンス
  */
 export function elementPositionInit(_p: p5) {
-  // グラフは CSS position:absolute で配置するため JS 側の設定不要
+  // 操作部品はCSSで配置するため、JS側の設定は不要
 }
 
 /**
