@@ -29,22 +29,22 @@ test("シミュレーションページが正常に表示される", async ({ pa
 test("開始で波が進み、一時停止で止まり、リセットで初期状態に戻る", async ({
   page
 }) => {
-  const moveButton = page.locator("#moveBtn");
+  const moveButton = page.locator("#playPauseButton");
   const initial = await readCanvas(page);
 
   await moveButton.click();
-  await expect(moveButton).toHaveText("一時停止");
+  await expect(moveButton).toHaveText("⏸ 一時停止");
   await expect.poll(() => readCanvas(page)).not.toBe(initial);
 
   await moveButton.click();
-  await expect(moveButton).toHaveText("開始");
+  await expect(moveButton).toHaveText("▶ 開始");
   await page.waitForTimeout(100);
   const stopped = await readCanvas(page);
   await page.waitForTimeout(300);
   expect(await readCanvas(page)).toBe(stopped);
 
-  await page.locator("#resetBtn").click();
-  await expect(moveButton).toHaveText("開始");
+  await page.locator("#resetButton").click();
+  await expect(moveButton).toHaveText("▶ 開始");
   await expect.poll(() => readCanvas(page)).toBe(initial);
 });
 

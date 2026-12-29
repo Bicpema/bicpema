@@ -26,44 +26,38 @@ export class DOM {
       .parent("placePointNameInput")
       .class("mb-2")
       .id("placeNameInput" + n);
-    this.inputGroup1 = p.createDiv().parent(this.parentDiv).class("flex");
-    this.inputGroup2 = p.createDiv().parent(this.parentDiv).class("flex");
+    this.inputGroup1 = p
+      .createDiv()
+      .parent(this.parentDiv)
+      .class("input-group");
+    this.inputGroup2 = p
+      .createDiv()
+      .parent(this.parentDiv)
+      .class("input-group");
     // input要素の上の部分
     p.createElement("span", "地点" + n + "：")
       .parent(this.inputGroup1)
-      .class(
-        "inline-flex items-center whitespace-nowrap rounded-l border border-r-0 border-neutral-300 bg-neutral-100 px-3 text-sm text-neutral-700"
-      );
+      .class("input-group-text");
     this.placeNameInput = p
       .createInput()
       .parent(this.inputGroup1)
-      .class(
-        "w-full rounded-r border border-neutral-300 bg-white px-3 py-1.5 text-neutral-900"
-      )
+      .class("form-control")
       .input(() => placeNameInputFunction(p));
     // input要素の下の部分
     p.createElement("span", "y方向")
       .parent(this.inputGroup2)
-      .class(
-        "inline-flex items-center whitespace-nowrap rounded-l border border-r-0 border-neutral-300 bg-neutral-100 px-3 text-sm text-neutral-700"
-      );
+      .class("input-group-text");
     this.yInput = p
       .createInput(0, "number")
       .parent(this.inputGroup2)
-      .class(
-        "w-full rounded-r border border-neutral-300 bg-white px-3 py-1.5 text-neutral-900"
-      );
+      .class("form-control");
     p.createElement("span", "x方向")
       .parent(this.inputGroup2)
-      .class(
-        "inline-flex items-center whitespace-nowrap rounded-l border border-r-0 border-neutral-300 bg-neutral-100 px-3 text-sm text-neutral-700"
-      );
+      .class("input-group-text");
     this.xInput = p
       .createInput(0, "number")
       .parent(this.inputGroup2)
-      .class(
-        "w-full rounded-r border border-neutral-300 bg-white px-3 py-1.5 text-neutral-900"
-      );
+      .class("form-control");
     p.createDiv("地点" + n + "の名前、y方向、x方向を入力してください。")
       .parent(this.parentDiv)
       .class("text-sm text-neutral-500");
@@ -71,9 +65,7 @@ export class DOM {
     this.placeDataInput = p
       // oxlint-disable-next-line no-script-url -- 実際のナビゲーション先ではなく、後続のonclick差し替え専用のプレースホルダーhref
       .createA("javascript:void(0)", "地点" + n + "のデータを編集")
-      .class(
-        "mb-2 inline-block rounded border border-blue-600 bg-white px-3 py-1.5 text-blue-600 hover:bg-blue-50"
-      )
+      .class("mb-2 inline-block btn-outline-primary")
       .parent("placePointDataInput")
       .id("placeDataInput" + n);
   }

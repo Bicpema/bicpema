@@ -4,10 +4,10 @@ import { state } from "./state.js";
 import { createRays } from "./class.js";
 import { updateGraph } from "./graph.js";
 import {
-  BTN_PRIMARY,
-  BTN_DANGER,
-  BTN_SECONDARY,
-  BTN_SUCCESS,
+  BTN_RED,
+  BTN_GREEN,
+  BTN_BLUE,
+  BTN_OFF,
   swapButtonClass,
   INCIDENT_LIGHT_CSS_COLOR
 } from "./constants.js";
@@ -57,10 +57,8 @@ export function csvDataLoad() {
 export function waveRepresentationFunction() {
   if (state.waveRepresentation === "line") {
     state.waveRepresentation = "sphere";
-    swapButtonClass(state.waveRepresentationButton!, BTN_DANGER, BTN_PRIMARY);
   } else {
     state.waveRepresentation = "line";
-    swapButtonClass(state.waveRepresentationButton!, BTN_PRIMARY, BTN_DANGER);
   }
 }
 
@@ -84,11 +82,9 @@ export function cellophaneCountSliderFunction() {
 export function onPlayPause() {
   if (state.isRunning) {
     state.isRunning = false;
-    swapButtonClass(state.playPauseButton!, BTN_DANGER, BTN_PRIMARY);
     state.playPauseButton!.html("開始");
   } else {
     state.isRunning = true;
-    swapButtonClass(state.playPauseButton!, BTN_PRIMARY, BTN_DANGER);
     state.playPauseButton!.html("一時停止");
   }
 }
@@ -97,9 +93,9 @@ export function onPlayPause() {
 export function rButtonFunction() {
   state.rIs = !state.rIs;
   if (state.rIs) {
-    swapButtonClass(state.rButton!, BTN_SECONDARY, BTN_DANGER);
+    swapButtonClass(state.rButton!, BTN_OFF, BTN_RED);
   } else {
-    swapButtonClass(state.rButton!, BTN_DANGER, BTN_SECONDARY);
+    swapButtonClass(state.rButton!, BTN_RED, BTN_OFF);
   }
 }
 
@@ -107,9 +103,9 @@ export function rButtonFunction() {
 export function gButtonFunction() {
   state.gIs = !state.gIs;
   if (state.gIs) {
-    swapButtonClass(state.gButton!, BTN_SECONDARY, BTN_SUCCESS);
+    swapButtonClass(state.gButton!, BTN_OFF, BTN_GREEN);
   } else {
-    swapButtonClass(state.gButton!, BTN_SUCCESS, BTN_SECONDARY);
+    swapButtonClass(state.gButton!, BTN_GREEN, BTN_OFF);
   }
 }
 
@@ -117,8 +113,8 @@ export function gButtonFunction() {
 export function bButtonFunction() {
   state.bIs = !state.bIs;
   if (state.bIs) {
-    swapButtonClass(state.bButton!, BTN_SECONDARY, BTN_PRIMARY);
+    swapButtonClass(state.bButton!, BTN_OFF, BTN_BLUE);
   } else {
-    swapButtonClass(state.bButton!, BTN_PRIMARY, BTN_SECONDARY);
+    swapButtonClass(state.bButton!, BTN_BLUE, BTN_OFF);
   }
 }

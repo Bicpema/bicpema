@@ -67,6 +67,8 @@ export function elementSelectInit(p: p5): void {
     onReset: () => onReset()
   });
   state.playPauseButton = toggleButton;
+  // 読み込み直後から再生するため、タグの初期表示を差し替える
+  state.playPauseButton?.html("⏸ 一時停止");
 
   initModal({
     openSelectors: "#toggleModal",

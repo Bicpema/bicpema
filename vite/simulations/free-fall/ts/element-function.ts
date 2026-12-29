@@ -94,13 +94,13 @@ export function onPlayPause() {
   if (!ball) return;
   if (ball.isMoving) {
     ball.stop();
-    state.playPauseButton.html("再開");
+    state.playPauseButton.html("▶ 再開");
   } else {
     if (ball.height <= GROUND_LEVEL_HEIGHT) {
       return;
     }
     ball.start();
-    state.playPauseButton.html("一時停止");
+    state.playPauseButton.html("⏸ 一時停止");
   }
 }
 

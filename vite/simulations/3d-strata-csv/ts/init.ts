@@ -42,7 +42,7 @@ export function elCreate(p: p5) {
   state.strataFileInput = p
     .createFileInput((file: p5.File) => strataFileInputFunction(file, p))
     .class(
-      "block text-sm text-neutral-700 file:mr-3 file:rounded-full file:border-0 file:bg-blue-600 file:px-3 file:py-2 file:text-white hover:file:bg-blue-500"
+      "block text-sm text-neutral-700 file:mr-3 file:rounded-full file:border-0 file:bg-bicpema-primary file:px-3 file:py-2 file:text-white hover:file:bg-bicpema-primary-hover"
     );
 }
 

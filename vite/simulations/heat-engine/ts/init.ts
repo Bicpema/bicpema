@@ -7,7 +7,7 @@ import { bindToggleControls } from "@bicpema/lib/ui/play-controls.js";
  */
 function onPlayPause() {
   state.isPlaying = !state.isPlaying;
-  state.playButton.html(state.isPlaying ? "一時停止" : "再開");
+  state.playButton.html(state.isPlaying ? "⏸ 一時停止" : "▶ 再開");
 }
 
 /**
@@ -19,7 +19,7 @@ function onReset() {
   state.pistonY = PISTON_Y_TOP;
   state.weightOn = true;
   state.isPlaying = true;
-  state.playButton.html("一時停止");
+  state.playButton.html("⏸ 一時停止");
 }
 
 /**
@@ -30,10 +30,12 @@ export function elementPositionInit(p: p5) {
   state.pistonY = PISTON_Y_TOP;
 
   const { toggleButton } = bindToggleControls(p, {
-    toggleSelector: "#playButton",
+    toggleSelector: "#playPauseButton",
     resetSelector: "#resetButton",
     onToggle: onPlayPause,
     onReset
   });
   state.playButton = toggleButton;
+  // 読み込み直後から再生するため、タグの初期表示を差し替える
+  state.playButton?.html("⏸ 一時停止");
 }

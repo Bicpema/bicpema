@@ -1,1 +1,6 @@
 @import "@bicpema/lib/tailwind.css";
+
+/* p5が生成するスライダー・ラジオボタンなど、共通クラスを持たない入力欄の色を揃える */
+:root {
+  accent-color: var(--color-bicpema-primary);
+}

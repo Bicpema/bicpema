@@ -364,9 +364,7 @@ export function strataAddButtonFunction(p: p5) {
   const select1 = p
     .createSelect()
     .parent("td1-" + nextTrNum)
-    .class(
-      "block w-full rounded border border-neutral-300 bg-white px-3 py-1.5 text-neutral-900"
-    )
+    .class("form-control")
     .id("select1-" + nextTrNum) as SelectElement;
   requireElementById("select1-" + nextTrNum).addEventListener("change", () =>
     strataSelectFunction(p)
@@ -378,9 +376,7 @@ export function strataAddButtonFunction(p: p5) {
     .id("td2-" + nextTrNum);
   p.createSelect()
     .parent("td2-" + nextTrNum)
-    .class(
-      "block w-full rounded border border-neutral-300 bg-white px-3 py-1.5 text-neutral-900"
-    )
+    .class("form-control")
     .id("select2-" + nextTrNum);
   p.createElement("td")
     .parent("tr-" + nextTrNum)
@@ -388,9 +384,7 @@ export function strataAddButtonFunction(p: p5) {
     .id("td3-" + nextTrNum);
   p.createSelect()
     .parent("td3-" + nextTrNum)
-    .class(
-      "block w-full rounded border border-neutral-300 bg-white px-3 py-1.5 text-neutral-900"
-    )
+    .class("form-control")
     .id("select3-" + nextTrNum);
   p.createElement("td")
     .parent("tr-" + nextTrNum)
@@ -398,9 +392,7 @@ export function strataAddButtonFunction(p: p5) {
     .id("td4-" + nextTrNum);
   p.createSelect()
     .parent("td4-" + nextTrNum)
-    .class(
-      "block w-full rounded border border-neutral-300 bg-white px-3 py-1.5 text-neutral-900"
-    )
+    .class("form-control")
     .id("select4-" + nextTrNum);
   firstPlaceSelectFunction(p);
   secondPlaceSelectFunction(p);

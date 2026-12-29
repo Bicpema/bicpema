@@ -68,9 +68,9 @@ async function operateSetting(page, operate) {
 async function resetAndPause(page) {
   await page.evaluate(() => {
     document.getElementById("resetButton")?.click();
-    document.getElementById("playButton")?.click();
+    document.getElementById("playPauseButton")?.click();
   });
-  await expect(page.locator("#playButton")).toHaveText("再開");
+  await expect(page.locator("#playPauseButton")).toHaveText("▶ 再開");
   await expectCanvasStill(page);
 }
 
@@ -87,22 +87,22 @@ test("シミュレーションページが正常に表示される", async ({ pa
 test("読み込み直後は車が動き、一時停止で止まり、再開できる", async ({
   page
 }) => {
-  const button = page.locator("#playButton");
-  await expect(button).toHaveText("一時停止");
+  const button = page.locator("#playPauseButton");
+  await expect(button).toHaveText("⏸ 一時停止");
   await expectCanvasChanged(page, await captureCanvas(page));
 
   await button.click();
-  await expect(button).toHaveText("再開");
+  await expect(button).toHaveText("▶ 再開");
   await expectCanvasStill(page);
   const paused = await captureCanvas(page);
 
   await button.click();
-  await expect(button).toHaveText("一時停止");
+  await expect(button).toHaveText("⏸ 一時停止");
   await expectCanvasChanged(page, paused);
 });
 
 test("リセットで車が初期位置に戻って走り直す", async ({ page }) => {
-  const button = page.locator("#playButton");
+  const button = page.locator("#playPauseButton");
   await resetAndPause(page);
   const start = await captureCanvas(page);
   await button.click();
@@ -112,13 +112,13 @@ test("リセットで車が初期位置に戻って走り直す", async ({ page 
   await expectCanvasRestored(page, start);
 
   await page.locator("#resetButton").click();
-  await expect(button).toHaveText("一時停止");
+  await expect(button).toHaveText("⏸ 一時停止");
   await expectCanvasChanged(page, start);
 });
 
 test("グラフの切り替えでx-tグラフとv-tグラフが入れ替わる", async ({ page }) => {
   const graph = page.locator("#graphCanvas");
-  await page.locator("#playButton").click();
+  await page.locator("#playPauseButton").click();
   // Chart.jsは非同期に読み込まれるため、描画が始まるまで待つ
   await page.waitForTimeout(500);
   const xt = await graph.screenshot();
@@ -146,7 +146,7 @@ test("設定パネルの開閉ができる", async ({ page }) => {
 });
 
 test("スケールの表示を切り替えられる", async ({ page }) => {
-  await page.locator("#playButton").click();
+  await page.locator("#playPauseButton").click();
   await expectCanvasStill(page);
   const shown = await captureCanvas(page);
 
@@ -165,9 +165,9 @@ for (const { name, selector } of [
     const graph = page.locator("#graphCanvas");
     await resetAndPause(page);
     const start = await captureCanvas(page);
-    await page.locator("#playButton").click();
+    await page.locator("#playPauseButton").click();
     await expectCanvasChanged(page, start);
-    await page.locator("#playButton").click();
+    await page.locator("#playPauseButton").click();
     await expectCanvasStill(page);
     // Chart.jsは非同期に読み込まれるため、描画が始まるまで待つ
     await page.waitForTimeout(500);

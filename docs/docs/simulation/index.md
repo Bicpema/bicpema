@@ -161,7 +161,7 @@ const canvasController = new BicpemaCanvasController({
 | 座標軸・グリッド             | `drawGrid`・`drawAxes`（いずれも移行済み。独自定義は`check:duplicate-components`で検出）                                                                                                                                                                                      | `components/coordinate-system.ts`（座標変換）→ `components/grid.ts`・`components/axes.ts` | `CoordinateSystem`（原点・スケール・Y軸反転・原点基準のグリッド値）と、それを使う`drawGrid`（`grid.ts`）を提供済み。`wave-reflection`・`standing-wave`・`force-composition`・`oscilloscope`・`force-decomposition`の`drawGrid`も移行済み。`axes.ts`（`drawAxes`）も提供済みで、`force-decomposition`・`force-composition`・`half-life`・`tate-yoko-wave`は軸を移行済み                                                                                                                                                                                                                |
 | 点線                         | `drawDashed`: `force-decomposition` / `slope-force-decomposition`（同一実装）。同様の処理: `force-composition` / `lens` / `normal-force`                                                                                                                                      | `components/dashed-line.ts`                                                               | 提供済み。`force-decomposition`・`slope-force-decomposition`・`force-composition`・`lens`・`action-reaction`に加え、直線の破線を`drawingContext.setLineDash`で描いていた`vertical-throw-down`・`vertical-throw-up`・`free-fall`・`air-column`・`three-force-equilibrium`・`force-and-acceleration`・`elastic-force`・`conservation-of-heat-and-specific-heat`・`visualization-of-heat-transfer`も移行済み。残すもの: `normal-force`は一点鎖線（`[10, 5, 2, 5]`）で`drawDashedLine`の等間隔の点線では表現できない。`wave-reflection`は破線が曲線のため直線用の`drawDashedLine`の対象外 |
 | 再生・停止・リセットボタン   | 全件が`bindToggleControls` / `bindStartStopControls`を利用済み（リセットボタンのみのシミュレーションは`bindResetControl`）                                                                                                                                                    | 既存の`ui/play-controls.ts`を継続（クラス化は不要）                                       | 移行済み                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| ボタンのマークアップ         | 再生・リセットボタンのHTML（Tailwindクラス）が各`index.html`にコピーされている                                                                                                                                                                                                | `<bicpema-*>`タグ（`@bicpema/lib/vite-plugin`）として共通化する案                         | 調査済み。共通化しない（[判断](#再生リセットボタンのマークアップの共通化判断)を参照）                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ボタンのマークアップ         | 再生・リセットボタンのHTML（Tailwindクラス）が各`index.html`にコピーされている                                                                                                                                                                                                | `<bicpema-play-controls>`と共通クラス（`.btn-*`）                                         | 移行済み（[経緯](#再生リセットボタンのマークアップの共通化判断)）                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | 初期化・イベントハンドラー群 | `drawSimulation`（30件）、`elCreate`（29件）、`initValue`（27件）、`settingInit`（15件）、`onReset`（13件）、`onPlayPause`（11件）などが同名で各シミュレーションに存在する                                                                                                    | 中身はシミュレーション固有のため、共通化の対象外（ひな形の構成で揃っている）              | 対象外                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 
 #### p5版グラフの軸を`drawAxes`へ統合する判断
@@ -179,25 +179,7 @@ const canvasController = new BicpemaCanvasController({
 
 #### 再生・リセットボタンのマークアップの共通化判断
 
-[Issue #848](https://github.com/Bicpema/bicpema/issues/848)（2026-10-17時点）の調査結果です。`vite/simulations/`（45件）のうち、リセットボタンを持つのは27件です。
-
-| 観点   | 調査結果                                                                                                                                                                                                                                                       |
-| ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID     | リセットは`resetButton`（22件）・`resetBtn`（4件）・`restartButton`（1件）。再生は`playPauseButton`（13件）・`startButton` / `stopButton`（各4件）・`playButton`（2件）・`toggleBtn`（1件）で、`bindToggleControls`等のセレクタ指定で吸収している              |
-| 個数   | リセットのみの1個（`archimedes-principle`など）、再生とリセットの2個、開始・停止・リセットの3個（`doppler` / `pendulum` / `oscilloscope` / `spring`）が混在する                                                                                                |
-| 配置   | 左下の`absolute bottom-5 left-5 z-[1000] flex flex-wrap gap-2.5`（約15件）が最多。ほかに`bottom-0 start-0 m-3`系、`bottom-0 end-0`（`pendulum`は右下）、`m-1`、コンテナなし（`heat-engine` / `uniform-linear-motion`など約10件は設定パネル内などに配置）がある |
-| クラス | 色（`neutral` / `green` / `blue` / `red`）・余白（`m-1` / `mr-2`）・サイズ（`px-3 py-2`と`px-5 py-2.5`など）が異なり、ボタンのクラス文字列だけでリセット6種・再生5種以上ある。ラベルも「リセット」以外が混在する                                               |
-
-`ui-tags.js`の`<bicpema-*>`タグは、ナビバー・スピナー・設定ボタンなど、全シミュレーションでほぼ同一の構造と配置を持つ部品を、ビルド時に展開する仕組みです。属性で変えられるのは`variant`・`panel-class`などごく一部で、中身（設定項目）はタグの子要素として渡します。
-
-判断は**共通化しない**（現状維持）とします。理由は以下のとおりです。
-
-- 配置・個数・ID・色・ラベルの差異が大きく、タグ化するには属性やスロットが多くなる。差異を属性で吸収すると、手書きのTailwindクラスより読みにくくなる
-- 挙動の共通化は`ui/play-controls.ts`（`bindToggleControls` / `bindStartStopControls`）で済んでおり、bicpema-libの`stories/play-controls.stories.js`もこれを使って確認できている。マークアップ側はセレクタで差異を吸収できている
-- 見た目を統一する目的なら、タグ化よりも`@bicpema/lib/tailwind.css`の`@layer components`にボタンのクラス（例: `.btn-play`・`.btn-reset`）を追加するほうが、既存の手書きのIDや配置を保てて移行の影響範囲も小さい
-- 手書きの検出（`npm run check:template-compliance`）は、配置・IDが多様なため誤検出が多くなり、現状では費用に見合わない
-
-見た目の統一が必要になった場合は、`@layer components`へのクラス追加を先に検討してください。
+[Issue #848](https://github.com/Bicpema/bicpema/issues/848)では、配置・個数・ID・色・ラベルの差異が大きいため「共通化しない」と判断していました。`@bicpema/lib` v0.4.0で`<bicpema-play-controls>`と汎用ボタンの共通クラスが追加されたため、[Issue #1070](https://github.com/Bicpema/bicpema/issues/1070)でこの判断を改め、ID・色・ラベル・配置をタグに揃えて移行しました。使い方は[共通UIコンポーネント](#共通uiコンポーネント)を参照してください。
 
 #### グラフ描画の共通コンポーネント化の設計（推奨案）
 
@@ -380,7 +362,7 @@ vtGraph.update();
 
 - スクロールが発生しないよう、`body` に `h-full overflow-hidden` を指定する
 - ナビバー・ローディングスピナー・設定ボタン・設定モーダルの外枠は、マークアップを手書きせず[共通UIコンポーネント](#共通uiコンポーネント)の `<bicpema-*>` タグで記述する
-- 設定モーダル・操作ボタン・フォーム部品などシミュレーション間で共通のUIパーツは、ユーティリティクラスを個別に並べる前に `@bicpema/lib/tailwind.css` の `@layer components`（`.modal-panel` / `.btn-settings-modal-open` / `.form-control` 等）に既存のコンポーネントクラスがないか確認し、再利用する
+- 設定モーダル・操作ボタン・フォーム部品などシミュレーション間で共通のUIパーツは、ユーティリティクラスを個別に並べる前に `@bicpema/lib/tailwind.css` の `@layer components`（`.modal-panel` / `.btn-primary` / `.form-control` 等。[ボタンと入力欄の共通クラス](#ボタンと入力欄の共通クラス)を参照）に既存のコンポーネントクラスがないか確認し、再利用する
 - 再生・停止ボタンは左下に配置する
 - 設定表示ボタンは右上に配置する
 - 重いファイル（画像等）は [Firebase Storage](https://console.firebase.google.com/project/bicpema/storage) にアップロードし、URL で参照する
@@ -406,6 +388,7 @@ vtGraph.update();
 | ----------------------------------------------------- | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | `<bicpema-nav-bar></bicpema-nav-bar>`                 | ページ上部のナビバー（`#navBar`）                                                             | `title`: 表示するタイトル（省略時は `<title>` の内容）                                                                  |
 | `<bicpema-loading-spinner></bicpema-loading-spinner>` | ローディングスピナー（`#loadingSpinner`）                                                     | なし                                                                                                                    |
+| `<bicpema-play-controls></bicpema-play-controls>`     | 左下の再生操作ボタン                                                                          | `mode`: `toggle`（既定）・`start-stop`・`reset`、`class`: ラッパーの配置クラス（省略時は左下）                          |
 | `<bicpema-settings-button></bicpema-settings-button>` | 設定モーダルを開くボタン（`.js-settings-modal-open`）                                         | `id`: ボタンのid、`class`: ラッパーの配置クラス（省略時は右上）                                                         |
 | `<bicpema-settings-modal>…</bicpema-settings-modal>`  | 設定モーダルの外枠（見出し・閉じるボタン）。タグの中身を設定項目として差し込む                | `id`（既定: `simulationSettingModal`）、`title`（既定: `シミュレーションの設定`）、`variant`、`panel-class`（下記参照） |
 | `<bicpema-icon name="camera"></bicpema-icon>`         | [Bootstrap Icons](https://icons.getbootstrap.com/) のSVGアイコン（`aria-hidden="true"` 付き） | `name`: アイコン名（必須）、`size`: 幅・高さのpx（既定: `16`）、`class`: 追加するクラス                                 |
@@ -425,6 +408,30 @@ vtGraph.update();
 - `<bicpema-settings-modal>` の中身など、他の `<bicpema-*>` タグの内側に書いた `<bicpema-icon>` も展開されます
 - アイコンは装飾扱い（`aria-hidden="true"`）のため、アイコンのみのボタンにはボタン側に `aria-label` を付与してください
 - ナビバー・ローディングスピナー・設定ボタン（`.js-settings-modal-open` / `.btn-settings-modal-open`）・設定モーダル（`.modal-panel` / `.js-modal-close`）を手書きしている場合、Bootstrap IconsのSVG（`class="bi bi-..."`）をべた書きしている場合、`npm run check:template-compliance` がエラーにします。データ登録用など設定以外の目的のモーダルを手書きする場合は、`scripts/template-compliance-allowlist.js` の `NON_SETTINGS_MODAL_SLUGS` に追加してください
+
+- `<bicpema-play-controls>` のボタンのIDは固定です。`ui/play-controls.ts` の関数には次のセレクタを渡します
+    - `toggle`: `#resetButton`・`#playPauseButton`（`bindToggleControls`）
+    - `start-stop`: `#resetButton`・`#startButton`・`#stopButton`（`bindStartStopControls`）
+    - `reset`: `#resetButton`（`bindResetControl`）
+- 初期表示のラベルは「▶ 開始」です。読み込み直後から再生するシミュレーションは、`ts/init.ts` で「⏸ 一時停止」に差し替えます。切り替え後のラベルも「▶ 開始」「⏸ 一時停止」「▶ 再開」に揃えます
+- シミュレーション固有のボタンは、タグの中身に `btn-neutral btn-floating` を指定して並べます
+- `class` は配置クラスをすべて置き換えます。ボタン以外の要素と領域を分け合う場合など、重ねて表示しないときに指定します
+
+### ボタンと入力欄の共通クラス
+
+| 対象                                             | クラス                                          |
+| ------------------------------------------------ | ----------------------------------------------- |
+| 主要な操作（開始・一時停止・データの登録など）   | `.btn-primary`                                  |
+| 補助の操作（リセット・表示の切り替え・増減など） | `.btn-neutral`                                  |
+| 削除                                             | `.btn-danger` / `.btn-outline-danger`           |
+| 枠線のボタン                                     | `.btn-outline-primary` / `.btn-outline-neutral` |
+| シミュレーションの上に重ねるボタン               | 上記に続けて `.btn-floating`                    |
+| テキスト・数値・選択の入力欄                     | `.form-control`                                 |
+| スライダー                                       | `.form-range`                                   |
+| チェックボックス・ラジオボタン                   | `.form-check`                                   |
+| 見出しや単位の付いた入力欄                       | `.input-group` / `.input-group-text`            |
+
+色・余白・文字サイズの定義は `node_modules/@bicpema/lib/DESIGN.md` を参照してください。光の三原色のように物理的な意味を持つ色は、共通の配色に置き換えません。
 
 ## パフォーマンス方針
 

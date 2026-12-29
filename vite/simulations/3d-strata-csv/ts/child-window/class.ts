@@ -46,9 +46,7 @@ export class TR {
       .createInput(0, "number")
       .id("td1Input" + num)
       .parent("td1" + num)
-      .class(
-        "w-full rounded border border-neutral-300 bg-white px-3 py-1.5 text-neutral-900"
-      );
+      .class("form-control");
     this.td2 = p
       .createElement("td")
       .id("td2" + num)
@@ -58,9 +56,7 @@ export class TR {
       .createInput(0, "number")
       .id("td2Input" + num)
       .parent("td2" + num)
-      .class(
-        "w-full rounded border border-neutral-300 bg-white px-3 py-1.5 text-neutral-900"
-      );
+      .class("form-control");
     this.td3 = p
       .createElement("td")
       .id("td3" + num)
@@ -70,9 +66,7 @@ export class TR {
       .createSelect()
       .id("td3Select" + num)
       .parent("td3" + num)
-      .class(
-        "block w-full rounded border border-neutral-300 bg-white px-3 py-1.5 text-neutral-900"
-      );
+      .class("form-control");
     this.td4 = p
       .createElement("td")
       .id("td4" + num)
@@ -106,9 +100,7 @@ export class TR {
     this.trRemoveButton = p
       .createButton("削除")
       .parent("td4" + num)
-      .class(
-        "w-full rounded border border-red-600 bg-white px-3 py-1.5 text-red-600 hover:bg-red-50"
-      )
+      .class("w-full btn-outline-danger")
       .id("trRemoveButton" + num)
       .mousePressed(removeButtonFunction);
 

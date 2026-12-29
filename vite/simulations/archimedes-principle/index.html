@@ -14,15 +14,7 @@
     </div>
 
     <!-- 下部ボタン -->
-    <div class="absolute bottom-0 start-0 m-2 flex gap-2">
-      <button
-        type="button"
-        class="rounded bg-neutral-600 px-3 py-2 text-white hover:bg-neutral-500"
-        id="resetButton"
-      >
-        🔄 リセット
-      </button>
-    </div>
+    <bicpema-play-controls mode="reset"></bicpema-play-controls>
 
     <!-- 右上の設定ボタン -->
     <bicpema-settings-button
@@ -38,7 +30,7 @@
         >
         <input
           type="range"
-          class="w-full accent-blue-600"
+          class="form-range"
           id="densitySlider"
           min="0.1"
           max="2.0"

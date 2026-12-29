@@ -17,40 +17,28 @@ export class Cellophane {
       .parent("#cellophaneColabNum")
       .id("cellophane-" + this.number)
       .class("mb-1 pb-1");
-    const inputGroup = p.createDiv().parent(parentDiv).class("flex");
+    const inputGroup = p.createDiv().parent(parentDiv).class("input-group");
     p.createSpan(this.number + "組目の枚数")
       .parent(inputGroup)
-      .class(
-        "inline-flex items-center whitespace-nowrap rounded-l border border-neutral-300 bg-neutral-100 px-3 text-sm text-neutral-700"
-      );
+      .class("input-group-text");
     p.createInput("1", "number")
       .parent(inputGroup)
-      .class(
-        "min-w-0 flex-1 border border-l-0 border-neutral-300 bg-white px-3 py-1.5 text-neutral-900"
-      )
+      .class("form-control")
       .attribute("min", "1")
       .id("numInput-" + this.number);
     p.createSpan(this.number + "組目の回転角")
       .parent(inputGroup)
-      .class(
-        "inline-flex items-center whitespace-nowrap border border-l-0 border-neutral-300 bg-neutral-100 px-3 text-sm text-neutral-700"
-      );
+      .class("input-group-text");
     p.createInput("1", "number")
       .parent(inputGroup)
-      .class(
-        "min-w-0 flex-1 border border-l-0 border-neutral-300 bg-white px-3 py-1.5 text-neutral-900"
-      )
+      .class("form-control")
       .id("rotateInput-" + this.number);
     p.createSpan(this.number + "組目の光路差")
       .parent(inputGroup)
-      .class(
-        "inline-flex items-center whitespace-nowrap border border-l-0 border-neutral-300 bg-neutral-100 px-3 text-sm text-neutral-700"
-      );
+      .class("input-group-text");
     p.createInput("270", "number")
       .parent(inputGroup)
-      .class(
-        "min-w-0 flex-1 rounded-r border border-l-0 border-neutral-300 bg-white px-3 py-1.5 text-neutral-900"
-      )
+      .class("form-control")
       .id("opdInput-" + this.number);
   }
 }

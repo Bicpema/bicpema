@@ -19,8 +19,8 @@ export function settingInit(p: p5) {
  */
 export function elementSelectInit(p: p5) {
   const { toggleButton } = bindToggleControls(p, {
-    toggleSelector: "#moveBtn",
-    resetSelector: "#resetBtn",
+    toggleSelector: "#playPauseButton",
+    resetSelector: "#resetButton",
     /** 再生状態を切り替える。 */
     onToggle: () => toggleMove(toggleButton?.elt),
     /** シミュレーションをリセットする。 */
@@ -54,49 +54,29 @@ export function valueInit(p: p5) {
 }
 
 /**
- * 再生状態を切り替え、開始／一時停止ボタンの表示とスタイルを更新する。
+ * 再生状態を切り替え、開始／一時停止ボタンの表示を更新する。
  * @param moveBtn - 開始／一時停止ボタンの要素
  */
 function toggleMove(moveBtn: HTMLElement | null | undefined) {
   state.running = !state.running;
   if (!moveBtn) return;
   if (!state.running) {
-    moveBtn.textContent = "開始";
-    moveBtn.classList.remove("bg-red-600", "hover:bg-red-500");
-    moveBtn.classList.add("bg-blue-600", "hover:bg-blue-500");
+    moveBtn.textContent = "▶ 開始";
   } else {
-    moveBtn.textContent = "一時停止";
-    moveBtn.classList.remove("bg-blue-600", "hover:bg-blue-500");
-    moveBtn.classList.add("bg-red-600", "hover:bg-red-500");
+    moveBtn.textContent = "⏸ 一時停止";
   }
 }
 
 /**
- * 反射の条件を自由端と固定端で切り替え、切り替えボタンの表示とスタイルを更新する。
+ * 反射の条件を自由端と固定端で切り替え、切り替えボタンの表示を更新する。
  * @param modeBtn - 自由端／固定端の切り替えボタンの要素
  */
 function toggleMode(modeBtn: HTMLElement) {
   state.mode = state.mode === "free" ? "fixed" : "free";
   if (state.mode === "free") {
     modeBtn.textContent = "自由端";
-    modeBtn.classList.remove(
-      "bg-green-600",
-      "hover:bg-green-500",
-      "text-white"
-    );
-    modeBtn.classList.add(
-      "bg-amber-500",
-      "hover:bg-amber-400",
-      "text-neutral-900"
-    );
   } else {
     modeBtn.textContent = "固定端";
-    modeBtn.classList.remove(
-      "bg-amber-500",
-      "hover:bg-amber-400",
-      "text-neutral-900"
-    );
-    modeBtn.classList.add("bg-green-600", "hover:bg-green-500", "text-white");
   }
 }
 
@@ -109,7 +89,5 @@ function resetSim(moveBtn: HTMLElement | null | undefined) {
   state.front = 0;
   state.running = false;
   if (!moveBtn) return;
-  moveBtn.textContent = "開始";
-  moveBtn.classList.remove("bg-red-600", "hover:bg-red-500");
-  moveBtn.classList.add("bg-blue-600", "hover:bg-blue-500");
+  moveBtn.textContent = "▶ 開始";
 }

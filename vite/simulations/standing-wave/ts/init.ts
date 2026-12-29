@@ -21,8 +21,8 @@ export function settingInit(p: p5) {
  */
 export function elementSelectInit(p: p5) {
   const { toggleButton } = bindToggleControls(p, {
-    toggleSelector: "#moveBtn",
-    resetSelector: "#resetBtn",
+    toggleSelector: "#playPauseButton",
+    resetSelector: "#resetButton",
     /** 再生状態を切り替える。 */
     onToggle: () => toggleMove(toggleButton?.elt),
     /** シミュレーションをリセットする。 */
@@ -60,20 +60,16 @@ export function valueInit(p: p5) {
 }
 
 /**
- * 再生・一時停止を切り替え、ボタンの表示とスタイルを更新する。
+ * 再生・一時停止を切り替え、ボタンの表示を更新する。
  * @param moveBtn - 開始／一時停止ボタンの要素
  */
 function toggleMove(moveBtn: HTMLElement | null | undefined) {
   state.running = !state.running;
   if (!moveBtn) return;
   if (!state.running) {
-    moveBtn.textContent = "開始";
-    moveBtn.classList.remove("bg-red-600", "hover:bg-red-500");
-    moveBtn.classList.add("bg-blue-600", "hover:bg-blue-500");
+    moveBtn.textContent = "▶ 開始";
   } else {
-    moveBtn.textContent = "一時停止";
-    moveBtn.classList.remove("bg-blue-600", "hover:bg-blue-500");
-    moveBtn.classList.add("bg-red-600", "hover:bg-red-500");
+    moveBtn.textContent = "⏸ 一時停止";
   }
 }
 
@@ -87,7 +83,5 @@ function resetSim(moveBtn: HTMLElement | null | undefined) {
   state.leftFront = state.innerW;
   state.running = false;
   if (!moveBtn) return;
-  moveBtn.textContent = "開始";
-  moveBtn.classList.remove("bg-red-600", "hover:bg-red-500");
-  moveBtn.classList.add("bg-blue-600", "hover:bg-blue-500");
+  moveBtn.textContent = "▶ 開始";
 }

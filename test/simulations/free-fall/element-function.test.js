@@ -143,7 +143,7 @@ describe("onPlayPause", () => {
     onPlayPause();
 
     expect(getBall().isMoving).toBe(true);
-    expect(state.playPauseButton.text()).toBe("一時停止");
+    expect(state.playPauseButton.text()).toBe("⏸ 一時停止");
   });
 
   it("運動中に呼ぶと運動を停止し、ボタン表示を「再開」にする", () => {
@@ -152,7 +152,7 @@ describe("onPlayPause", () => {
     onPlayPause();
 
     expect(getBall().isMoving).toBe(false);
-    expect(state.playPauseButton.text()).toBe("再開");
+    expect(state.playPauseButton.text()).toBe("▶ 再開");
   });
 
   it("地面に到達している（高さ1以下）ときは開始しない", () => {

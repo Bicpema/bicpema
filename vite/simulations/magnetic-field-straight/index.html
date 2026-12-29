@@ -54,7 +54,7 @@
           >
           <input
             type="range"
-            class="accent-blue-600 w-full"
+            class="form-range"
             id="currentSlider"
             min="-4"
             max="4"
@@ -65,20 +65,7 @@
       </bicpema-settings-modal>
 
       <!-- 左下: 再生/一時停止・リセット -->
-      <div class="absolute bottom-0 start-0 z-[1000] m-3 flex gap-2">
-        <button
-          id="playPauseButton"
-          class="rounded bg-green-600 px-4 py-2 text-white hover:bg-green-500"
-        >
-          ▶ 開始
-        </button>
-        <button
-          id="resetButton"
-          class="rounded bg-neutral-600 px-4 py-2 text-white hover:bg-neutral-500"
-        >
-          🔄 リセット
-        </button>
-      </div>
+      <bicpema-play-controls></bicpema-play-controls>
 
       <!-- 右上: 設定ボタン -->
       <bicpema-settings-button id="toggleModal"></bicpema-settings-button>

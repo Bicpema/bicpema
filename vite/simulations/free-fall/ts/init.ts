@@ -55,9 +55,7 @@ export function elCreate(p: p5) {
     .createButton("📊 グラフを表示")
     .id("graphToggleButton")
     .parent(graphToggleParent)
-    .class(
-      "mt-2 cursor-pointer rounded bg-neutral-600 px-3 py-1.5 text-white hover:bg-neutral-500"
-    );
+    .class("mt-2 btn-neutral btn-floating cursor-pointer");
 
   state.graphToggleButton.mousePressed(() => onToggleGraph());
 }
