@@ -81,3 +81,24 @@ test("リセットで電流と表示が初期状態に戻る", async ({ page }) 
   await expect(page.locator("#currentSlider")).toHaveValue("1");
   await expect(page.locator("#bValueDisplay")).toHaveText("0.0200");
 });
+
+test("電流スライダーの最小値と最大値で、表示が変わる", async ({ page }) => {
+  const readCanvas = () =>
+    page
+      .locator("#defaultCanvas0")
+      .evaluate((element) =>
+        /** @type {HTMLCanvasElement} */ (element).toDataURL()
+      );
+  const slider = page.locator('input[type="range"]').first();
+  const min = (await slider.getAttribute("min")) ?? "";
+  const max = (await slider.getAttribute("max")) ?? "";
+  const initial = await readCanvas();
+  await page.locator("#toggleModal").click();
+
+  await slider.fill(min);
+  await expect.poll(readCanvas).not.toBe(initial);
+  const atMin = await readCanvas();
+  await slider.fill(max);
+
+  await expect.poll(readCanvas).not.toBe(atMin);
+});

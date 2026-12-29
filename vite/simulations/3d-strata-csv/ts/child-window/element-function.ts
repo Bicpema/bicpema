@@ -23,7 +23,7 @@ export function trAddButtonFunction(p: p5) {
  */
 export function loadOpenerLayers(p: p5) {
   // 受け取った地点名入りURLから地点名を抽出
-  let placeName = decodeURI(location.search);
+  let placeName = decodeURIComponent(location.search);
   placeName = placeName.substring(1, placeName.length);
 
   // 親ウィンドウがない場合の処理
