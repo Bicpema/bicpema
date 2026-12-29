@@ -52,3 +52,22 @@ describe("computeSlideDisplacement", () => {
     expect(later.dy).toBeGreaterThan(early.dy);
   });
 });
+
+describe("computeSlideDisplacement の累積", () => {
+  /**
+   * 1フレームごとの移動量を n フレーム分足し合わせる。
+   * @param {number} frames - フレーム数
+   */
+  function distance(frames) {
+    let total = 0;
+    for (let count = 1; count <= frames; count++) {
+      const { dx, dy } = computeSlideDisplacement(9.8, 30, count);
+      total += Math.hypot(dx, dy);
+    }
+    return total;
+  }
+
+  it("移動距離は時間の2乗にほぼ比例する（等加速度運動）", () => {
+    expect(distance(1200) / distance(600)).toBeCloseTo(4, 1);
+  });
+});

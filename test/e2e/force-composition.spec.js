@@ -111,3 +111,57 @@ for (const [name, from, to] of /** @type {const} */ ([
     await expectCanvasToBe(page, before);
   });
 }
+
+/**
+ * canvasに描いた文字を記録するようにして、ページを開き直す。
+ * @param {import("@playwright/test").Page} page - Playwrightのページ
+ */
+async function recordCanvasText(page) {
+  await page.addInitScript(() => {
+    const texts = new Set();
+    Reflect.set(window, "canvasTexts", texts);
+    const fillText = CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText = function record(...args) {
+      texts.add(String(args[0]));
+      return fillText.apply(this, args);
+    };
+  });
+  await page.reload();
+  await expect(page.locator("#loadingSpinner")).toBeHidden({ timeout: 30_000 });
+}
+
+/**
+ * これから描かれる文字の中に、指定した文字がすべて現れることを確認する。
+ * @param {import("@playwright/test").Page} page - Playwrightのページ
+ * @param {string[]} expected - 期待する文字
+ */
+async function expectCanvasText(page, expected) {
+  await page.evaluate(() => Reflect.get(window, "canvasTexts").clear());
+  await expect
+    .poll(async () => {
+      const texts = await page.evaluate(() =>
+        [...Reflect.get(window, "canvasTexts")].join("\n").split("\n")
+      );
+      return expected.filter(
+        (value) => !texts.some((text) => text.includes(value))
+      );
+    })
+    .toEqual([]);
+}
+
+test("直交する3Nと4Nの合力は5Nになる", async ({ page }) => {
+  await recordCanvasText(page);
+
+  await drag(page, [650, 181], [650, 281]);
+  await drag(page, [450, 181], [500, 81]);
+
+  await expectCanvasText(page, ["3.0", "4.0", "5.0", "53.1"]);
+});
+
+test("逆向きで同じ大きさの2力の合力は0になる", async ({ page }) => {
+  await recordCanvasText(page);
+
+  await drag(page, [450, 181], [350, 381]);
+
+  await expectCanvasText(page, ["0.0"]);
+});

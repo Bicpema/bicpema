@@ -129,3 +129,63 @@ test("リングをドラッグすると描画が変化し、リセットで戻�
   await page.locator("#resetButton").click();
   await expectCanvasToBe(page, before);
 });
+
+/**
+ * canvasに描いた文字を記録するようにして、ページを開き直す。
+ * @param {import("@playwright/test").Page} page - Playwrightのページ
+ */
+async function recordCanvasText(page) {
+  await page.addInitScript(() => {
+    const texts = new Set();
+    Reflect.set(window, "canvasTexts", texts);
+    const fillText = CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText = function record(...args) {
+      texts.add(String(args[0]));
+      return fillText.apply(this, args);
+    };
+  });
+  await page.reload();
+  await expect(page.locator("#loadingSpinner")).toBeHidden({ timeout: 30_000 });
+}
+
+/**
+ * これから描かれる文字の中に、指定した文字がすべて現れることを確認する。
+ * @param {import("@playwright/test").Page} page - Playwrightのページ
+ * @param {string[]} expected - 期待する文字
+ */
+async function expectCanvasText(page, expected) {
+  await page.evaluate(() => Reflect.get(window, "canvasTexts").clear());
+  await expect
+    .poll(async () => {
+      const texts = await page.evaluate(() =>
+        [...Reflect.get(window, "canvasTexts")].join("\n").split("\n")
+      );
+      return expected.filter(
+        (value) => !texts.some((text) => text.includes(value))
+      );
+    })
+    .toEqual([]);
+}
+
+test("左右の固定点をドラッグすると描画が変化する", async ({ page }) => {
+  const before = await stableCanvasImage(page);
+
+  await drag(page, [115, 90], [60, 120]);
+  const left = await stableCanvasImage(page);
+  expect(left).not.toBe(before);
+
+  await drag(page, [420, 90], [470, 120]);
+  expect(await stableCanvasImage(page)).not.toBe(left);
+});
+
+test("糸がどちらも下向きになる配置では、つり合わないと表示する", async ({
+  page
+}) => {
+  await recordCanvasText(page);
+
+  await drag(page, [115, 90], [115, 240]);
+  await drag(page, [420, 90], [420, 240]);
+  await drag(page, [265, 310], [265, 180]);
+
+  await expectCanvasText(page, ["この配置ではつり合いが成立しません"]);
+});

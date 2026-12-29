@@ -129,3 +129,46 @@ test("ばね定数を変更すると表示が変わる", async ({ page }) => {
   await expect(page.locator("#springConstantDisplay")).toHaveText("50 N/m");
   await expectCanvasToChange(page, before);
 });
+
+/**
+ * canvasに描いた文字を記録するようにして、ページを開き直す。
+ * @param {import("@playwright/test").Page} page - Playwrightのページ
+ */
+async function recordCanvasText(page) {
+  await page.addInitScript(() => {
+    const texts = new Set();
+    Reflect.set(window, "canvasTexts", texts);
+    const fillText = CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText = function record(...args) {
+      texts.add(String(args[0]));
+      return fillText.apply(this, args);
+    };
+  });
+  await page.reload();
+  await expect(page.locator("#loadingSpinner")).toBeHidden({ timeout: 30_000 });
+}
+
+test("ばねを縮めると、変位と F = kx の弾性力を表示する", async ({ page }) => {
+  await recordCanvasText(page);
+
+  // 自然長の先端(280, 281)から80px(20cm)縮める
+  await drag(page, [280, 281], [200, 281]);
+  await page.locator("#toggleModal").click();
+  await page.locator("#springConstantInput").fill("50");
+  await page.evaluate(() => Reflect.get(window, "canvasTexts").clear());
+
+  // 表示中の変位と弾性力の組を読み取り、F = k|x|（k = 50 N/m）を確認する
+  await expect
+    .poll(async () => {
+      const point = await page.evaluate(() =>
+        [...Reflect.get(window, "canvasTexts")].at(-1)
+      );
+      const match = /^\((-?[\d.]+), (-?[\d.]+)\)$/.exec(String(point));
+      if (!match) return null;
+      const [x, force] = [Number(match[1]), Number(match[2])];
+      return (
+        Math.abs(x + 20) < 0.5 && Math.abs(Math.abs(force) - 0.5 * -x) < 0.06
+      );
+    })
+    .toBe(true);
+});
