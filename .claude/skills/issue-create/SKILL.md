@@ -13,7 +13,7 @@ argument-hint: "起票内容（例: 定在波シミュレーションの減衰�
 ## 前提
 
 - `gh` での操作は本スキルの実行者（Claude Code本体）が行います。
-- 本文は日本語で、種類に対応する [.github/ISSUE_TEMPLATE/](../../../.github/ISSUE_TEMPLATE/) のテンプレートの見出し構成に従います。
+- 本文は日本語で、種類に対応する組織共通のテンプレート（[Bicpema/.github](https://github.com/Bicpema/.github/tree/main/.github/ISSUE_TEMPLATE)）の見出し構成に従います。テンプレートは `gh api repos/Bicpema/.github/contents/.github/ISSUE_TEMPLATE/<ファイル名> -H "Accept: application/vnd.github.raw"` で取得します。
 
 | 種類                           | テンプレート                       | Type       |
 | ------------------------------ | ---------------------------------- | ---------- |

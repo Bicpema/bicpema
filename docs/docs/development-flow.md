@@ -18,11 +18,10 @@
 ## Issue の作成
 
 1. [Issues](https://github.com/Bicpema/bicpema/issues) から「New issue」をクリックする
-2. 目的に応じたテンプレートを選択する
+2. 目的に応じたテンプレートを選択する（テンプレートは組織共通の[Bicpema/.github](https://github.com/Bicpema/.github/tree/main/.github/ISSUE_TEMPLATE)で管理します）
     - `general-template.md` — 汎用テンプレート（不具合報告も含む）
     - `simulation-create-template.md` / `simulation-maintenance-template.md` — シミュレーションの新規作成／メンテナンス
     - `article-create-template.md` / `article-maintenance-template.md` — 記事の新規作成／メンテナンス
-    - `copilot-issue.md` — GitHub Copilot Coding Agent への依頼用
 3. タイトルと内容を記入し、適切なラベルを付ける
 
 ## プルリクエストの作成
