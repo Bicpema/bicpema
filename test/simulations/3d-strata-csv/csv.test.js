@@ -1,5 +1,8 @@
 import { describe, it, expect } from "vitest";
-import { parseStrataCsv } from "../../../vite/simulations/3d-strata-csv/ts/csv.js";
+import {
+  parseStrataCsv,
+  validateStrataCsv
+} from "../../../vite/simulations/3d-strata-csv/ts/csv.js";
 
 const HEADER = "地点名,y方向,x方向,上端,下端,岩相";
 
@@ -37,4 +40,25 @@ describe("parseStrataCsv", () => {
       expect(parseStrataCsv(text)).toEqual([]);
     }
   );
+});
+
+describe("validateStrataCsv", () => {
+  it("取り込める内容ならnullを返す", () => {
+    const places = parseStrataCsv(`${HEADER}\nA,35,139,-5,0,砂岩層`);
+
+    expect(validateStrataCsv(places)).toBeNull();
+  });
+
+  it.each([
+    ["", "地点のデータがありません"],
+    ["A,abc,139,0,5,砂岩層", "y方向・x方向"],
+    ["A,35,,0,5,砂岩層", "y方向・x方向"],
+    ["A,35,2000000,0,5,砂岩層", "y方向・x方向"],
+    ["A,35,139,0,20000,砂岩層", "深さは"],
+    ["A,35,139,8,5,砂岩層", "上端の深さが下端の深さより大きい"]
+  ])("不正な行「%s」は理由を返す", (row, message) => {
+    const places = parseStrataCsv(`${HEADER}\n${row}`);
+
+    expect(validateStrataCsv(places)).toContain(message);
+  });
 });

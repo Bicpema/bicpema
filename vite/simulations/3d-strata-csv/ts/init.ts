@@ -13,7 +13,8 @@ import {
   strataRemoveButtonFunction,
   setRadioButtonFunction,
   unitSelectFunction,
-  strataFileInputFunction
+  strataFileInputFunction,
+  manualRangeChangeFunction
 } from "./element-function.js";
 import {
   CAMERA_EYE_X,
@@ -58,6 +59,15 @@ export function elInit(p: p5) {
   state.placeRemoveButton.mousePressed(() => placeRemoveButtonFunction(p));
   state.strataAddButton.mousePressed(() => strataAddButtonFunction(p));
   state.strataRemoveButton.mousePressed(() => strataRemoveButtonFunction());
+  p.select("#widthDirectionInput")!.changed(() =>
+    manualRangeChangeFunction(p, "width")
+  );
+  p.select("#depthDirectionMaxInput")!.changed(() =>
+    manualRangeChangeFunction(p, "zMax")
+  );
+  p.select("#depthDirectionMinInput")!.changed(() =>
+    manualRangeChangeFunction(p, "zMin")
+  );
   state.setRadioButton.option("auto", "自動");
   state.setRadioButton.option("manual", "手動");
   state.setRadioButton.selected("auto");

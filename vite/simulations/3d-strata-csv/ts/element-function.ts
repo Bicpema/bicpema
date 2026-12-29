@@ -3,7 +3,9 @@
 import type p5 from "p5";
 import { state, STRATA_KINDS } from "./state.js";
 import { DOM } from "./class.js";
-import { parseStrataCsv } from "./csv.js";
+import { parseStrataCsv, validateStrataCsv } from "./csv.js";
+import { normalizeValue, normalizeOrderedPair } from "./input.js";
+import { WIDTH_RANGE, DEPTH_RANGE } from "./constants.js";
 import { createLazyImporter } from "@bicpema/lib/utils/lazy-import.js";
 import { getSelectElement } from "@bicpema/lib/utils/dom.js";
 
@@ -451,13 +453,45 @@ export function unitSelectFunction() {
 }
 
 /**
+ * 手動設定の幅・深さの入力が確定したときの処理。許容範囲内へ補正する。
+ * @param p - p5インスタンス
+ * @param edited - 編集した入力欄
+ */
+export function manualRangeChangeFunction(
+  p: p5,
+  edited: "width" | "zMax" | "zMin"
+) {
+  if (edited === "width") {
+    normalizeValue(p.select("#widthDirectionInput")!, WIDTH_RANGE);
+    return;
+  }
+  // 深さの最大値と最小値が同じだと描画できないため、1以上の差を確保する
+  normalizeOrderedPair(
+    p.select("#depthDirectionMinInput")!,
+    p.select("#depthDirectionMaxInput")!,
+    edited === "zMin" ? "lower" : "upper",
+    DEPTH_RANGE,
+    1
+  );
+}
+
+/**
+ * CSVを取り込めない理由を画面に表示する。
+ * @param message - 表示する理由（空文字なら表示を消す）
+ */
+function showCsvError(message: string) {
+  const element = requireElementById("csvError");
+  element.textContent = message;
+  element.hidden = message === "";
+}
+
+/**
  * CSVファイルが選択された時の処理。
  * @param file - p5.jsのファイルオブジェクト
  * @param p - p5インスタンス
  */
 export function strataFileInputFunction(file: p5.File, p: p5) {
   if (file.type === "text") {
-    state.dataInputArr = {};
     // FileReader を使ってバイナリデータを読み込む
     const reader = new FileReader();
     reader.readAsArrayBuffer(file.file); // ArrayBuffer で読み込む
@@ -470,20 +504,25 @@ export function strataFileInputFunction(file: p5.File, p: p5) {
       processCSV(csvText, p);
     });
   } else {
-    // ファイル形式が不正な場合にユーザーへ通知するUIがないため、原因調査用に
-    // ログのみ出力する。
-    // oxlint-disable-next-line no-console -- 上記コメントの理由により意図的な出力
-    console.log("テキストファイルではありません");
+    showCsvError("テキスト形式のCSVファイルを選んでください。");
   }
 }
 
 /**
  * CSVテキストを解析し、地点・地層データとして読み込む。
+ * 取り込めない値がある場合は、登録済みのデータを変えずに理由を表示する。
  * @param csvText - CSVファイルの内容
  * @param p - p5インスタンス
  */
 export function processCSV(csvText: string, p: p5) {
   const places = parseStrataCsv(csvText);
+  const error = validateStrataCsv(places);
+  showCsvError(error ? "CSVを読み込めませんでした。" + error : "");
+  if (error) return;
+  // 登録済みの地点は、入力欄ごと削除してから取り込む
+  while (Object.keys(state.dataInputArr).length > 0) {
+    placeRemoveButtonFunction(p);
+  }
   places.forEach((place, i) => {
     placeAddButtonFunction(p);
     const el = requireElementById("placeNameInput" + (i + 1));
