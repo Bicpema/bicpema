@@ -163,3 +163,21 @@ test("角度0°では再生しても台車が動かない", async ({ page }) => 
 
   expect(await readCartArea(page)).toBe(initial);
 });
+
+for (const [input, expected] of [
+  ["31", "30"],
+  ["-5", "0"],
+  ["", "0"],
+  ["12.7", "12"]
+]) {
+  test(`角度の入力「${input}」は確定時に${expected}へ補正する`, async ({
+    page
+  }) => {
+    await page.locator("#toggleModal").click();
+    const angle = page.locator("#angleInput");
+    await angle.fill(input);
+    await angle.blur();
+
+    await expect(angle).toHaveValue(expected);
+  });
+}

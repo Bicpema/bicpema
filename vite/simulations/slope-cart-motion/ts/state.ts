@@ -23,9 +23,5 @@ export const state = {
   /** 角度入力（p.select()で取得するまではnull） */
   angleInput: null as p5.Element | null,
   /** 記録間隔入力（p.select()で取得するまではnull） */
-  intervalInput: null as p5.Element | null,
-  /** v-tグラフの表示/非表示 */
-  graphVisible: false,
-  /** v-tグラフの記録データ点 */
-  vtData: [] as { x: number; y: number }[]
+  intervalInput: null as p5.Element | null
 };

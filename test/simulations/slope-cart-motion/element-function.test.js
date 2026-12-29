@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import {
   applySettings,
+  onAngleChange,
   onPlayPause
 } from "../../../vite/simulations/slope-cart-motion/ts/element-function.js";
 import { state } from "../../../vite/simulations/slope-cart-motion/ts/state.js";
@@ -17,7 +18,13 @@ function mockButton() {
  * @param {string} value - 入力値
  */
 function mockInput(value) {
-  return { value: () => value };
+  let current = value;
+  return {
+    value: (/** @type {unknown} */ next) => {
+      if (next !== undefined) current = String(next);
+      return current;
+    }
+  };
 }
 
 beforeEach(() => {
@@ -38,12 +45,21 @@ describe("applySettings", () => {
     expect(state.recInterval).toBe(0.2);
     expect(state.tapeMarks).toEqual([]);
   });
+});
 
-  it.each(["-1", "31", ""])("範囲外の角度 '%s' は反映しない", (angle) => {
-    s.angleInput = mockInput(angle);
-    applySettings();
-    expect(state.slopeDeg).toBe(20);
-    expect(s.cart.setAngle).not.toHaveBeenCalled();
+describe("onAngleChange", () => {
+  it.each([
+    ["-1", 0],
+    ["31", 30],
+    ["1000", 30],
+    ["", 0],
+    ["abc", 0],
+    ["12.7", 12],
+    ["30", 30]
+  ])("角度 '%s' は %s° に補正して入力欄へ反映する", (input, expected) => {
+    s.angleInput = mockInput(input);
+    expect(onAngleChange()).toBe(expected);
+    expect(s.angleInput.value()).toBe(String(expected));
   });
 });
 
