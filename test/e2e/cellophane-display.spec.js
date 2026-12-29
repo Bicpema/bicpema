@@ -98,3 +98,18 @@ test("セロハンテープの組を追加すると描画が変化する", async
 
   await expectCanvasToChange(page, before);
 });
+
+test("偏光板の配置を切り替えると描画が変化し、戻すと元に戻る", async ({
+  page
+}) => {
+  const parallel = await stableCanvasImage(page);
+  await page.locator(".js-settings-modal-open").click();
+
+  await page.locator("#polarizerSelect").selectOption("直交ニコル配置");
+  await expectCanvasToChange(page, parallel);
+  await page.locator("#polarizerSelect").selectOption("平行ニコル配置");
+
+  await expect
+    .poll(() => canvasImage(page), { timeout: 30_000 })
+    .toBe(parallel);
+});

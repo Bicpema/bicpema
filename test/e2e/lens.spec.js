@@ -85,3 +85,25 @@ test("物体の種類を切り替えると描画が変化する", async ({ page 
 
   await expectCanvasToChange(page, before);
 });
+
+for (const lens of ["半分の凸レンズ", "縞々のスリットの凸レンズ"]) {
+  test(`${lens}を選ぶと描画が変化し、凸レンズに戻すと元に戻る`, async ({
+    page
+  }) => {
+    const before = await stableCanvasImage(page);
+
+    await page.locator("select").nth(0).selectOption(lens);
+    await expectCanvasToChange(page, before);
+    await page.locator("select").nth(0).selectOption("凸レンズ");
+
+    await expect.poll(() => canvasImage(page)).toBe(before);
+  });
+}
+
+test("物体をLEDにすると描画が変化する", async ({ page }) => {
+  const before = await stableCanvasImage(page);
+
+  await page.locator("select").nth(1).selectOption("LED");
+
+  await expectCanvasToChange(page, before);
+});

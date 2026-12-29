@@ -98,3 +98,28 @@ test("セロハンテープの組を追加すると描画が変化する", async
 
   await expectCanvasToChange(page, before);
 });
+
+test("組がない状態の直交ニコルは黒、平行ニコルは光源の色になる", async ({
+  page
+}) => {
+  const before = page.locator("#beforeColor");
+  const after = page.locator("#afterColor");
+  const background = (/** @type {import("@playwright/test").Locator} */ box) =>
+    box.evaluate((element) => getComputedStyle(element).backgroundColor);
+  await page.locator(".js-settings-modal-open").click();
+
+  await page.locator("#polarizerSelect").selectOption("直交ニコル配置");
+  await expect(after).toHaveCSS("background-color", "rgb(0, 0, 0)", {
+    timeout: 30_000
+  });
+
+  await page.locator("#polarizerSelect").selectOption("平行ニコル配置");
+  await expect
+    .poll(
+      async () => (await background(after)) === (await background(before)),
+      {
+        timeout: 30_000
+      }
+    )
+    .toBe(true);
+});

@@ -137,3 +137,25 @@ for (const [name, selector] of [
     await expectCanvasToChange(page, before);
   });
 }
+
+test("枚数ごとの出射光の色を表示し、枚数を戻すと色も戻る", async ({ page }) => {
+  // 描画が重くGPUのない環境では1回の操作に時間がかかるため、上限を延ばす
+  test.setTimeout(180_000);
+  // 色の変更とその読み取りを1回の評価にまとめ、フレームの待ち時間を減らす
+  const colors = await page.evaluate(() => {
+    const slider = /** @type {HTMLInputElement} */ (
+      document.getElementById("cellophaneCountSlider")
+    );
+    const swatch = /** @type {HTMLElement} */ (
+      document.getElementById("transmittedColor")
+    );
+    return ["1", slider.max, "1"].map((count) => {
+      slider.value = count;
+      slider.dispatchEvent(new Event("input", { bubbles: true }));
+      return swatch.style.background;
+    });
+  });
+
+  expect(colors[1]).not.toBe(colors[0]);
+  expect(colors[2]).toBe(colors[0]);
+});
