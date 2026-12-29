@@ -92,3 +92,51 @@ test("リセットで設定と描画が初期状態に戻る", async ({ page }) 
     .poll(async () => (await captureCanvas(page)).equals(initial))
     .toBe(true);
 });
+
+test("巻数は上限・下限を超えて変化しない", async ({ page }) => {
+  /** @param {string} id - ボタンのid */
+  const clickMany = (id) =>
+    page.evaluate((buttonId) => {
+      for (let i = 0; i < 30; i++) document.getElementById(buttonId)?.click();
+    }, id);
+  const draw = async () => {
+    await page.waitForTimeout(300);
+    return page
+      .locator("#defaultCanvas0")
+      .evaluate((element) =>
+        /** @type {HTMLCanvasElement} */ (element).toDataURL()
+      );
+  };
+
+  for (const id of [
+    "coil1MinusBtn",
+    "coil1PlusBtn",
+    "coil2PlusBtn",
+    "coil2MinusBtn"
+  ]) {
+    // oxlint-disable-next-line no-await-in-loop -- 同じ画面を順に操作する
+    await clickMany(id);
+    // oxlint-disable-next-line no-await-in-loop -- 操作の結果を順に確認する
+    const limit = await draw();
+    // oxlint-disable-next-line no-await-in-loop -- 同じ画面を順に操作する
+    await clickMany(id);
+    // oxlint-disable-next-line no-await-in-loop -- 操作の結果を順に確認する
+    expect(await draw()).toBe(limit);
+  }
+});
+
+test("再生速度を切り替えても再生が続く", async ({ page }) => {
+  const readCanvas = () =>
+    page
+      .locator("#defaultCanvas0")
+      .evaluate((element) =>
+        /** @type {HTMLCanvasElement} */ (element).toDataURL()
+      );
+  await page.locator("#playPauseButton").click();
+  await page.locator("#toggleModal").click();
+
+  await page.locator("#speedFast").check();
+  const before = await readCanvas();
+
+  await expect.poll(readCanvas).not.toBe(before);
+});

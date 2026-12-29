@@ -77,3 +77,42 @@ test("CSVファイルを読み込むと地点が登録され描画が変わる",
     .poll(async () => (await captureCanvas(page)).equals(before))
     .toBe(false);
 });
+
+test("記号を含む地点名でも、選択と編集画面で同じ名前を扱える", async ({
+  page
+}) => {
+  /** @type {string[]} */
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  const name = "A&B<1>#%";
+  await page.locator("input[type=file]").setInputFiles({
+    name: "strata.csv",
+    mimeType: "text/csv",
+    // 末尾に改行がない場合も最終行まで読み込む
+    buffer: Buffer.from(
+      `地点名,y方向,x方向,上端,下端,岩相\n${name},35.6586,139.7454,0,5,砂岩層`
+    )
+  });
+  await page.locator(".data-register-modal-open").click();
+  await page.locator('#dataRegisterModal a[href="#planeDataRegister"]').click();
+  await page.locator("#firstPlaceSelect").selectOption(name);
+  await page
+    .locator('#dataRegisterModal a[href="#placePointDataRegister"]')
+    .click();
+
+  const popupPromise = page.waitForEvent("popup");
+  await page.locator("#placeDataInput1").click();
+  const popup = await popupPromise;
+
+  await expect(popup).toHaveTitle(`${name}のデータを編集`);
+  await expect(popup.locator("#td2Input1")).toHaveValue("5");
+  expect(errors).toEqual([]);
+});
+
+test("スクリーンショットボタンで画像をダウンロードする", async ({ page }) => {
+  const download = page.waitForEvent("download");
+
+  await page.locator("#screenshotButton").click();
+
+  expect((await download).suggestedFilename()).toBe("screenshot.png");
+});

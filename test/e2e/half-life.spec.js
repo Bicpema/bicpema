@@ -84,3 +84,31 @@ test("リセットで経過時間が0に戻る", async ({ page }) => {
     .poll(async () => (await captureCanvas(page)).equals(initial))
     .toBe(true);
 });
+
+test("原子の数を下限・上限まで操作すると、それ以上は変化しない", async ({
+  page
+}) => {
+  /** @param {string} id - ボタンのid */
+  const clickMany = (id) =>
+    page.evaluate((buttonId) => {
+      for (let i = 0; i < 40; i++) document.getElementById(buttonId)?.click();
+    }, id);
+  const canvas = page.locator("#defaultCanvas0");
+  const draw = async () => {
+    await page.waitForTimeout(300);
+    return canvas.evaluate((element) =>
+      /** @type {HTMLCanvasElement} */ (element).toDataURL()
+    );
+  };
+  // 原子の崩壊の順番は乱数で決まるが、経過時間0ではすべて未崩壊のため描画は一致する
+  await clickMany("atomMinusBtn");
+  const min = await draw();
+  await clickMany("atomMinusBtn");
+  expect(await draw()).toBe(min);
+
+  await clickMany("atomPlusBtn");
+  const max = await draw();
+  expect(max).not.toBe(min);
+  await clickMany("atomPlusBtn");
+  expect(await draw()).toBe(max);
+});

@@ -1,3 +1,4 @@
+import { CURRENT_THRESHOLD } from "../../../vite/simulations/magnetic-field-straight/ts/constants.js";
 import { describe, it, expect } from "vitest";
 import {
   computeMagneticFieldStrength,
@@ -41,5 +42,19 @@ describe("computeFieldDirection", () => {
     expect(computeFieldDirection(0)).toBe("none");
     expect(computeFieldDirection(0.05)).toBe("none");
     expect(computeFieldDirection(-0.05)).toBe("none");
+  });
+});
+
+describe("境界値", () => {
+  it("向きの判定は、しきい値ちょうどでは向きなしになる", () => {
+    expect(computeFieldDirection(CURRENT_THRESHOLD)).toBe("none");
+    expect(computeFieldDirection(-CURRENT_THRESHOLD)).toBe("none");
+    expect(computeFieldDirection(CURRENT_THRESHOLD * 2)).toBe(
+      "counterclockwise"
+    );
+  });
+
+  it("距離0では強さが無限大になる（描画では半径0を使わない）", () => {
+    expect(computeMagneticFieldStrength(1, 0)).toBe(Infinity);
   });
 });

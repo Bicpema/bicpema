@@ -3,6 +3,7 @@
 import type p5 from "p5";
 import { state, STRATA_KINDS } from "./state.js";
 import { DOM } from "./class.js";
+import { parseStrataCsv } from "./csv.js";
 import { createLazyImporter } from "@bicpema/lib/utils/lazy-import.js";
 import { getSelectElement } from "@bicpema/lib/utils/dom.js";
 
@@ -99,7 +100,8 @@ export function placeNameInputFunction(p: p5) {
     // oxlint-disable-next-line unicorn/prefer-add-event-listener -- placeRefreshFunction等から繰り返し呼ばれるため、代入で単一ハンドラのみを保つ
     requireElementById("placeDataInput" + (i + 1)).onclick = () => {
       window.open(
-        "/vite/simulations/3d-strata-csv/setWindow.html?" + placeName,
+        "/vite/simulations/3d-strata-csv/setWindow.html?" +
+          encodeURIComponent(placeName),
         "window_name",
         "width=1000,height=500"
       );
@@ -136,7 +138,8 @@ export function placeAddButtonFunction(p: p5) {
   // oxlint-disable-next-line unicorn/prefer-add-event-listener -- placeRefreshFunction等から繰り返し呼ばれるため、代入で単一ハンドラのみを保つ
   requireElementById("placeDataInput" + newPlaceNum).onclick = () => {
     window.open(
-      "/vite/simulations/3d-strata-csv/setWindow.html?" + placeName,
+      "/vite/simulations/3d-strata-csv/setWindow.html?" +
+        encodeURIComponent(placeName),
       "window_name",
       "width=1000,height=500"
     );
@@ -230,8 +233,8 @@ export function strataRemoveButtonFunction() {
 export function firstPlaceSelectFunction(p: p5) {
   const firstPlaceSelect = p.select("#firstPlaceSelect")!;
   const firstPlaceName = requireElementById("firstPlaceName");
-  firstPlaceName.innerHTML = String(firstPlaceSelect.value());
-  let placeName = firstPlaceName.innerHTML;
+  firstPlaceName.textContent = String(firstPlaceSelect.value());
+  let placeName = String(firstPlaceSelect.value());
   for (const key in state.dataInputArr) {
     if (state.dataInputArr[key].name.value() === placeName) {
       placeName = key;
@@ -270,8 +273,8 @@ export function firstPlaceSelectFunction(p: p5) {
 export function secondPlaceSelectFunction(p: p5) {
   const secondPlaceSelect = p.select("#secondPlaceSelect")!;
   const secondPlaceName = requireElementById("secondPlaceName");
-  secondPlaceName.innerHTML = String(secondPlaceSelect.value());
-  let placeName = secondPlaceName.innerHTML;
+  secondPlaceName.textContent = String(secondPlaceSelect.value());
+  let placeName = String(secondPlaceSelect.value());
   for (const key in state.dataInputArr) {
     if (state.dataInputArr[key].name.value() === placeName) {
       placeName = key;
@@ -310,8 +313,8 @@ export function secondPlaceSelectFunction(p: p5) {
 export function thirdPlaceSelectFunction(p: p5) {
   const thirdPlaceSelect = p.select("#thirdPlaceSelect")!;
   const thirdPlaceName = requireElementById("thirdPlaceName");
-  thirdPlaceName.innerHTML = String(thirdPlaceSelect.value());
-  let placeName = thirdPlaceName.innerHTML;
+  thirdPlaceName.textContent = String(thirdPlaceSelect.value());
+  let placeName = String(thirdPlaceSelect.value());
   for (const key in state.dataInputArr) {
     if (state.dataInputArr[key].name.value() === placeName) {
       placeName = key;
@@ -478,45 +481,19 @@ export function strataFileInputFunction(file: p5.File, p: p5) {
  * @param p - p5インスタンス
  */
 export function processCSV(csvText: string, p: p5) {
-  // 改行コードを統一（\r を削除）
-  csvText = csvText.replace(/\r/g, "");
-
-  // CSV を行ごとに分割
-  const rows = csvText.split("\n").map((row) => row.split(","));
-
-  const dataRows = rows.slice(1); // 2行目以降のデータ
-
-  const nameArr: string[] = [];
-  const placeArr: [number[], number[]] = [[], []];
-  const testData: Record<string, (number | string)[][]> = {};
-  let placeNum = 0;
-  for (let i = 0; i < dataRows.length - 1; i++) {
-    const data = dataRows[i];
-    if (!nameArr.includes(data[0]) && data[0] !== "") {
-      placeNum++;
-      nameArr.push(data[0]);
-      placeArr[0].push(parseFloat(data[1]));
-      placeArr[1].push(parseFloat(data[2]));
-      testData["地点" + placeNum] = [];
-    }
-    testData["地点" + placeNum].push([
-      parseFloat(data[3]),
-      parseFloat(data[4]),
-      data[5]
-    ]);
-  }
-  for (let i = 0; i < nameArr.length; i++) {
+  const places = parseStrataCsv(csvText);
+  places.forEach((place, i) => {
     placeAddButtonFunction(p);
     const el = requireElementById("placeNameInput" + (i + 1));
     const pa1 = el.children[0];
     const pl = pa1.children[1] as HTMLInputElement;
-    pl.value = nameArr[i];
+    pl.value = place.name;
     const pa2 = el.children[1];
     const vl = pa2.children;
-    (vl[1] as HTMLInputElement).value = String(placeArr[0][i]);
-    (vl[3] as HTMLInputElement).value = String(placeArr[1][i]);
-    state.dataInputArr["地点" + (i + 1)].layer = testData["地点" + (i + 1)];
-  }
+    (vl[1] as HTMLInputElement).value = String(place.y);
+    (vl[3] as HTMLInputElement).value = String(place.x);
+    state.dataInputArr["地点" + (i + 1)].layer = place.layers;
+  });
   placeNameInputFunction(p);
 }
 

@@ -170,8 +170,8 @@ export function placeRemoveButtonFunction(p: p5) {
 export function firstPlaceSelectFunction(p: p5) {
   const firstPlaceSelect = p.select("#firstPlaceSelect")!;
   const firstPlaceName = requireElementById("firstPlaceName");
-  firstPlaceName.innerHTML = String(firstPlaceSelect.value());
-  let placeName = firstPlaceName.innerHTML;
+  firstPlaceName.textContent = String(firstPlaceSelect.value());
+  let placeName = String(firstPlaceSelect.value());
   for (const key in state.dataInputArr) {
     if (state.dataInputArr[key].name.value() === placeName) {
       placeName = key;
@@ -210,8 +210,8 @@ export function firstPlaceSelectFunction(p: p5) {
 export function secondPlaceSelectFunction(p: p5) {
   const secondPlaceSelect = p.select("#secondPlaceSelect")!;
   const secondPlaceName = requireElementById("secondPlaceName");
-  secondPlaceName.innerHTML = String(secondPlaceSelect.value());
-  let placeName = secondPlaceName.innerHTML;
+  secondPlaceName.textContent = String(secondPlaceSelect.value());
+  let placeName = String(secondPlaceSelect.value());
   for (const key in state.dataInputArr) {
     if (state.dataInputArr[key].name.value() === placeName) {
       placeName = key;
@@ -250,8 +250,8 @@ export function secondPlaceSelectFunction(p: p5) {
 export function thirdPlaceSelectFunction(p: p5) {
   const thirdPlaceSelect = p.select("#thirdPlaceSelect")!;
   const thirdPlaceName = requireElementById("thirdPlaceName");
-  thirdPlaceName.innerHTML = String(thirdPlaceSelect.value());
-  let placeName = thirdPlaceName.innerHTML;
+  thirdPlaceName.textContent = String(thirdPlaceSelect.value());
+  let placeName = String(thirdPlaceSelect.value());
   for (const key in state.dataInputArr) {
     if (state.dataInputArr[key].name.value() === placeName) {
       placeName = key;

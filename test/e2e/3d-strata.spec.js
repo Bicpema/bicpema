@@ -85,3 +85,51 @@ test("全体ボタンで地点の選択と地層の組が解除される", async
   await expect(page.locator(PLACE_HEADERS)).toHaveText(["-", "-", "-"]);
   await expect(page.locator("#strataSelect > tr")).toHaveCount(0);
 });
+
+test("地点の選択と地層の組の追加・削除ができる", async ({ page }) => {
+  /** @type {string[]} */
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  const rows = page.locator("#strataSelect > *");
+  await page.locator(".data-register-modal-open").click();
+  await page.locator('#dataRegisterModal a[href="#planeDataRegister"]').click();
+  const before = await rows.count();
+  for (const id of [
+    "#firstPlaceSelect",
+    "#secondPlaceSelect",
+    "#thirdPlaceSelect"
+  ]) {
+    // oxlint-disable-next-line no-await-in-loop -- 3か所を順に選択する
+    await page.locator(id).selectOption({ index: 1 });
+  }
+
+  await page.locator("#strataAddButton").click();
+  await expect(rows).toHaveCount(before + 1);
+  await page.locator("#strataRemoveButton").click();
+
+  await expect(rows).toHaveCount(before);
+  expect(errors).toEqual([]);
+});
+
+test("記号を含む地点名でも、選択と編集画面で同じ名前を扱える", async ({
+  page
+}) => {
+  /** @type {string[]} */
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  const name = "A&B<1>#%";
+  await page.locator(".data-register-modal-open").click();
+  const input = page.locator("#placeNameInput1 input").first();
+  await input.fill(name);
+  await input.dispatchEvent("input");
+  await page
+    .locator('#dataRegisterModal a[href="#placePointDataRegister"]')
+    .click();
+
+  const popupPromise = page.waitForEvent("popup");
+  await page.locator("#placeDataInput1").click();
+  const popup = await popupPromise;
+
+  await expect(popup).toHaveTitle(`${name}のデータを編集`);
+  expect(errors).toEqual([]);
+});
