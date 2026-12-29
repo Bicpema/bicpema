@@ -152,3 +152,16 @@ test("等時間マーカーの表示を切り替えられる", async ({ page }) 
 
   await expectCanvasChanged(page, shown);
 });
+
+test("範囲外や空欄の入力は、リセット時に範囲内へ補正される", async ({
+  page
+}) => {
+  await page.locator("#toggleModal").click();
+  await page.locator("#initialVelocityInput").fill("");
+  await page.locator("#accelerationInput").fill("99");
+  await page.locator("#settingsModal .js-modal-close").click();
+  await page.locator("#resetButton").click();
+
+  await expect(page.locator("#initialVelocityInput")).toHaveValue("0");
+  await expect(page.locator("#accelerationInput")).toHaveValue("10");
+});

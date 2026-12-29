@@ -32,3 +32,12 @@ export const MARKER_TEXT_SIZE = 12;
 export const INFO_TEXT_SIZE = 18;
 /** 初期設定時のテキストサイズ (px) */
 export const DEFAULT_TEXT_SIZE = 16;
+
+/** 初速度入力の下限 (m/s) */
+export const MIN_INITIAL_VELOCITY_INPUT = 0;
+/** 初速度入力の上限 (m/s) */
+export const MAX_INITIAL_VELOCITY_INPUT = 20;
+/** 加速度入力の下限 (m/s²) */
+export const MIN_ACCELERATION_INPUT = 0;
+/** 加速度入力の上限 (m/s²) */
+export const MAX_ACCELERATION_INPUT = 10;

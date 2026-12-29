@@ -1,6 +1,8 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import {
   onHeightChange,
+  onHeightInput,
+  onDragCoefficientInput,
   onReset,
   onPlayPause
 } from "../../../vite/simulations/free-fall/ts/element-function.js";
@@ -161,5 +163,35 @@ describe("onPlayPause", () => {
     onPlayPause();
 
     expect(getBall().isMoving).toBe(false);
+  });
+});
+
+describe("onHeightInput / onDragCoefficientInput", () => {
+  it.each(["", "2", "101"])(
+    "入力途中の高さ '%s' は書き換えず反映しない",
+    (input) => {
+      state.heightInput.value(input);
+
+      onHeightInput();
+
+      expect(state.heightInput.value()).toBe(input);
+      expect(getBall().height).toBe(50);
+    }
+  );
+
+  it("範囲内の高さは反映する", () => {
+    state.heightInput.value("25");
+
+    onHeightInput();
+
+    expect(getBall().height).toBe(25);
+  });
+
+  it("入力途中の空気抵抗係数の空欄は書き換えない", () => {
+    state.dragCoefficientInput.value("");
+
+    onDragCoefficientInput();
+
+    expect(state.dragCoefficientInput.value()).toBe("");
   });
 });

@@ -182,11 +182,11 @@ export class Car {
     p.textAlign(p.RIGHT, p.TOP);
     p.textSize(INFO_TEXT_SIZE);
     const rightX = 980;
-    p.text(`時間: ${this.time.toFixed(2)} s`, rightX, 20);
-    p.text(`位置: ${this.position.toFixed(2)} m`, rightX, 50);
-    p.text(`速度: ${this.velocity.toFixed(2)} m/s`, rightX, 80);
-    p.text(`加速度: ${this.acceleration.toFixed(1)} m/s²`, rightX, 110);
-    p.text(`初速度: ${this.initialVelocity.toFixed(1)} m/s`, rightX, 140);
+    p.text(`時間: ${this.time.toFixed(2)} s`, rightX, 80);
+    p.text(`位置: ${this.position.toFixed(2)} m`, rightX, 110);
+    p.text(`速度: ${this.velocity.toFixed(2)} m/s`, rightX, 140);
+    p.text(`加速度: ${this.acceleration.toFixed(1)} m/s²`, rightX, 170);
+    p.text(`初速度: ${this.initialVelocity.toFixed(1)} m/s`, rightX, 200);
   }
 
   /**

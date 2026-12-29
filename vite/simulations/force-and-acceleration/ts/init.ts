@@ -2,7 +2,12 @@
 
 import { state } from "./state.js";
 import { Cart } from "./class.js";
-import { onMassChange, onReset, onClearMax } from "./element-function.js";
+import {
+  onMassChange,
+  onMassInput,
+  onReset,
+  onClearMax
+} from "./element-function.js";
 import { INITIAL_CART_X } from "./constants.js";
 import { initModal } from "@bicpema/lib/ui/modal.js";
 import { bindResetControl } from "@bicpema/lib/ui/play-controls.js";
@@ -38,7 +43,8 @@ export function elementSelectInit(p: p5) {
  */
 export function elementPositionInit(p: p5) {
   // elementSelectInit()で取得済みのため呼び出し時点でnullになりえない
-  state.massInput!.input(onMassChange);
+  state.massInput!.input(() => onMassInput());
+  state.massInput!.changed(() => onMassChange());
   bindResetControl(p, { resetSelector: "#resetButton", onReset });
   if (state.clearMaxButton) state.clearMaxButton.mousePressed(onClearMax);
 

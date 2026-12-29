@@ -1,7 +1,9 @@
 import { state } from "./state.js";
 import {
   onHeightChange,
+  onHeightInput,
   onInitialVelocityChange,
+  onInitialVelocityInput,
   onReset,
   onPlayPause
 } from "./element-function.js";
@@ -19,8 +21,10 @@ export const FPS = 30;
 export function elCreate(p: p5) {
   state.heightInput = p.select("#heightInput");
   state.initialVelocityInput = p.select("#initialVelocityInput");
-  state.heightInput!.input(() => onHeightChange());
-  state.initialVelocityInput!.input(() => onInitialVelocityChange());
+  state.heightInput!.input(() => onHeightInput());
+  state.heightInput!.changed(() => onHeightChange());
+  state.initialVelocityInput!.input(() => onInitialVelocityInput());
+  state.initialVelocityInput!.changed(() => onInitialVelocityChange());
 
   const { toggleButton, resetButton } = bindToggleControls(p, {
     toggleSelector: "#playPauseButton",
