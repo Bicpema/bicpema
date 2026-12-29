@@ -91,9 +91,11 @@ export function placeNameInputFunction(p: p5) {
     let placeName = state.dataInputArr[place].name.value();
     if (placeName === "") {
       placeName = place;
-      state.dataInputArr[place].edit.html("地点" + (i + 1) + "のデータを編集");
+      state.dataInputArr[place].edit.elt.textContent =
+        "地点" + (i + 1) + "のデータを編集";
     } else {
-      state.dataInputArr[place].edit.html(placeName + "のデータを編集");
+      state.dataInputArr[place].edit.elt.textContent =
+        placeName + "のデータを編集";
     }
     /** 地点データ編集用の子ウィンドウを開く。 */
     // oxlint-disable-next-line unicorn/prefer-add-event-listener -- placeRefreshFunction等から繰り返し呼ばれるため、代入で単一ハンドラのみを保つ

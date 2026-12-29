@@ -133,3 +133,18 @@ test("記号を含む地点名でも、選択と編集画面で同じ名前を�
   await expect(popup).toHaveTitle(`${name}のデータを編集`);
   expect(errors).toEqual([]);
 });
+
+test("地点名に含まれるHTMLは解釈せず、文字のまま表示する", async ({ page }) => {
+  const name = "<b>地点</b>";
+  await page.locator(".data-register-modal-open").click();
+  const input = page.locator("#placeNameInput1 input").first();
+  await input.fill(name);
+  await input.dispatchEvent("input");
+
+  const button = page.locator("#placeDataInput1");
+  await expect(button).toHaveText(`${name}のデータを編集`);
+  await expect(button.locator("b")).toHaveCount(0);
+  await expect(
+    page.locator("#firstPlaceSelect option", { hasText: name })
+  ).toHaveCount(1);
+});
