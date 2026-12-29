@@ -1,4 +1,5 @@
 // constants.js は本シミュレーション内で共有する定数を管理するファイルです。
+import type { InputRange } from "./input.js";
 
 /** 標準のframeRate */
 export const FPS = 60;
@@ -53,3 +54,22 @@ export const GRAPH_LABEL_FONT_SIZE = 16;
 export const GRAPH_TITLE_FONT_SIZE = 20;
 /** グラフの目盛りラベルのフォントサイズ */
 export const GRAPH_TICK_FONT_SIZE = 14;
+
+/** セロハンの組ごとの枚数の許容範囲 */
+export const SHEET_COUNT_RANGE: InputRange = {
+  min: 1,
+  max: 100,
+  initial: 1,
+  integer: true
+};
+
+/** セロハンの回転角の許容範囲 (°) */
+export const ROTATE_ANGLE_RANGE: InputRange = {
+  min: -360,
+  max: 360,
+  initial: 1,
+  fallback: 0
+};
+
+/** 光路差の許容範囲 (nm) */
+export const OPD_RANGE: InputRange = { min: 0, max: 2000, initial: 250 };
