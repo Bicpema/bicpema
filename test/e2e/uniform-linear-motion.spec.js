@@ -184,3 +184,21 @@ for (const { name, selector } of [
       .toBe(false);
   });
 }
+
+for (const { input, expected } of [
+  { input: "99", expected: "20" },
+  { input: "", expected: "1" }
+]) {
+  test(`速度に「${input}」を入力すると${expected}に補正される`, async ({
+    page
+  }) => {
+    const field = page.locator("#yellowCarSpeedInput");
+
+    await operateSetting(page, async () => {
+      await field.fill(input);
+      await field.blur();
+    });
+
+    await expect(field).toHaveValue(expected);
+  });
+}

@@ -61,6 +61,19 @@ export function elCreate(p: p5) {
 }
 
 /**
+ * 速度の入力欄の値を読み取る。空欄や範囲外の値は1〜20へ補正する。
+ * @param input - 入力欄
+ * @returns 補正後の速度
+ */
+function commitSpeed(input: p5.Element) {
+  const number = parseFloat(String(input.value()));
+  if (number >= 1 && number <= 20) return number;
+  const clamped = number > 20 ? 20 : 1;
+  input.value(clamped);
+  return clamped;
+}
+
+/**
  * DOM要素の動的に変化する設定を行う。
  * @param p - p5インスタンス
  */
@@ -98,8 +111,8 @@ export function initValue(p: p5) {
   const redInput = p.select("#redCarSpeedInput");
   if (!yellowInput || !redInput) return;
 
-  const YELLOW_CAR_SPEED = parseFloat(String(yellowInput.value()));
-  const RED_CAR_SPEED = parseFloat(String(redInput.value()));
+  const YELLOW_CAR_SPEED = commitSpeed(yellowInput);
+  const RED_CAR_SPEED = commitSpeed(redInput);
   const minSpeed = Math.min(YELLOW_CAR_SPEED, RED_CAR_SPEED);
   let carNum = DEFAULT_SIMULATION_DURATION;
   if (

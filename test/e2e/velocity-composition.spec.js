@@ -130,3 +130,43 @@ test("船の速度のスライダーが向きとともに表示に反映され�
   await fillSetting(page, "#boatSpeedInput", "2.5");
   await expect(value).toHaveText("2.5 m/s ← 下流");
 });
+
+/**
+ * 船体の色の画素を調べ、船の左端の位置を返す。川の流れは動き続けるため、船の位置だけを比べる。
+ * @param {import("@playwright/test").Page} page - Playwrightのページ
+ * @returns {Promise<number>} 船の左端のx座標（画素）
+ */
+function readBoatX(page) {
+  return page.locator("#defaultCanvas0").evaluate((element) => {
+    const canvas = /** @type {HTMLCanvasElement} */ (element);
+    const context = canvas.getContext("2d");
+    if (!context) return -1;
+    // 船体の中ほど（高さの約29%）の1行を調べる
+    const row = context.getImageData(
+      0,
+      Math.round(canvas.height * 0.29),
+      canvas.width,
+      1
+    ).data;
+    for (let x = 0; x < canvas.width; x++) {
+      const [r, g, b] = row.slice(x * 4, x * 4 + 3);
+      if (r < 100 && g < 110 && b < 130) return x;
+    }
+    return -1;
+  });
+}
+
+test("船の速度が川の流れと逆向きで同じ大きさのとき、再生中でも船は動かない", async ({
+  page
+}) => {
+  await fillSetting(page, "#riverSpeedInput", "3");
+  await fillSetting(page, "#boatSpeedInput", "-3");
+  await page.locator("#resetButton").click();
+  const initial = await readBoatX(page);
+  expect(initial).toBeGreaterThan(0);
+
+  await page.locator("#playPauseButton").click();
+  await page.waitForTimeout(1000);
+
+  expect(await readBoatX(page)).toBe(initial);
+});

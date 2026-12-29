@@ -133,3 +133,16 @@ test("設定の変更はリセット後に情報パネルへ反映される", as
   await expect(page.locator("#info-F")).toHaveText("10");
   await expect(page.locator("#info-ke0")).toHaveText("6.750");
 });
+
+test("空欄や範囲外の入力は、リセット時に範囲内へ補正される", async ({
+  page
+}) => {
+  await fillSetting(page, "#massInput", "");
+  await fillSetting(page, "#velocityInput", "99");
+  await fillSetting(page, "#forceInput", "0");
+  await page.locator("#resetButton").click();
+
+  await expect(page.locator("#info-mass")).toHaveText("0.1");
+  await expect(page.locator("#info-v0")).toHaveText("3.0");
+  await expect(page.locator("#info-F")).toHaveText("1");
+});
