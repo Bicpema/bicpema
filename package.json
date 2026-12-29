@@ -37,7 +37,7 @@
     "cspell": "^10.7.0",
     "eslint-plugin-jsdoc": "^65.4.2",
     "eslint-plugin-tsdoc": "^0.5.4",
-    "markdownlint-cli2": "^0.24.0",
+    "markdownlint-cli2": "^0.25.0",
     "oxlint": "^1.90.0",
     "playwright": "^1.63.0",
     "prettier": "3.10.3",
