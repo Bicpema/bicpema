@@ -41,3 +41,18 @@ test("接触させると温度が変化し、接触前に戻すと初期状態�
   await page.locator("#contactNo").check();
   await expect.poll(() => canvasImage(page)).toBe(initial);
 });
+
+test("接触中に画面サイズを変更しても、温度は初期値に戻らない", async ({
+  page
+}) => {
+  const initial = await canvasImage(page);
+  await page.locator("#contactYes").check();
+  await expect.poll(() => canvasImage(page)).not.toBe(initial);
+  const size = page.viewportSize() ?? { width: 1280, height: 720 };
+
+  await page.setViewportSize({ width: 800, height: 600 });
+  await page.setViewportSize(size);
+
+  await expect(page.locator("#contactYes")).toBeChecked();
+  await expect.poll(() => canvasImage(page)).not.toBe(initial);
+});
