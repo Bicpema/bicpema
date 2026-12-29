@@ -81,7 +81,7 @@ test("再生中は車が動き、一時停止で止まる", async ({ page }) => 
   await expectCanvasChanged(page, initial);
 
   await button.click();
-  await expect(button).toHaveText("再開");
+  await expect(button).toHaveText("▶ 再開");
   await expectCanvasStill(page);
 });
 

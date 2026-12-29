@@ -16,31 +16,14 @@
       </div>
 
       <div id="graphButtonParent">
-        <button
-          type="button"
-          class="rounded bg-neutral-600 px-3 py-2 text-white hover:bg-neutral-500"
-          id="graphButton"
-        >
+        <button type="button" class="btn-neutral btn-floating" id="graphButton">
           グラフの切り替え
         </button>
       </div>
 
-      <div id="motionControls" class="fixed bottom-0 left-0 z-[1100]">
-        <button
-          type="button"
-          class="m-1 rounded bg-green-600 px-3 py-2 text-white hover:bg-green-500"
-          id="playButton"
-        >
-          一時停止
-        </button>
-        <button
-          type="button"
-          class="m-1 rounded bg-neutral-600 px-3 py-2 text-white hover:bg-neutral-500"
-          id="resetButton"
-        >
-          リセット
-        </button>
-      </div>
+      <bicpema-play-controls
+        class="fixed bottom-1 left-1 z-[1100] flex gap-2"
+      ></bicpema-play-controls>
 
       <bicpema-settings-button
         class="fixed top-[72px] right-4 z-[1100]"
@@ -50,7 +33,7 @@
         <div>
           <div class="mb-4 flex items-center gap-2" id="scaleCheckBoxParent">
             <input
-              class="h-4 w-4 accent-blue-600"
+              class="form-check"
               type="checkbox"
               id="scaleCheckBox"
               checked
@@ -59,47 +42,37 @@
               >スケールの表示・非表示</label
             >
           </div>
-          <div class="mb-3 mt-3 flex">
-            <span
-              class="inline-flex items-center whitespace-nowrap rounded-l border border-r-0 border-neutral-300 bg-neutral-100 px-3 text-sm text-neutral-700"
-              id="yellowCarSpeedLabel"
+          <div class="mb-3 mt-3 input-group">
+            <span class="input-group-text" id="yellowCarSpeedLabel"
               >黄色い車の速度</span
             >
             <input
               type="number"
               min="1"
               max="20"
-              class="min-w-0 flex-1 border border-neutral-300 bg-white px-3 py-1.5 text-neutral-900"
+              class="form-control"
               placeholder="cm/s"
               aria-describedby="yellowCarSpeedLabel"
               id="yellowCarSpeedInput"
               value="3"
             />
-            <span
-              class="inline-flex items-center whitespace-nowrap rounded-r border border-l-0 border-neutral-300 bg-neutral-100 px-3 text-sm text-neutral-700"
-              >cm/s</span
-            >
+            <span class="input-group-text">cm/s</span>
           </div>
-          <div class="mb-3 mt-3 flex">
-            <span
-              class="inline-flex items-center whitespace-nowrap rounded-l border border-r-0 border-neutral-300 bg-neutral-100 px-3 text-sm text-neutral-700"
-              id="redCarSpeedLabel"
+          <div class="mb-3 mt-3 input-group">
+            <span class="input-group-text" id="redCarSpeedLabel"
               >赤い車の速度</span
             >
             <input
               type="number"
               min="1"
               max="20"
-              class="min-w-0 flex-1 border border-neutral-300 bg-white px-3 py-1.5 text-neutral-900"
+              class="form-control"
               placeholder="cm/s"
               aria-describedby="redCarSpeedLabel"
               id="redCarSpeedInput"
               value="2"
             />
-            <span
-              class="inline-flex items-center whitespace-nowrap rounded-r border border-l-0 border-neutral-300 bg-neutral-100 px-3 text-sm text-neutral-700"
-              >cm/s</span
-            >
+            <span class="input-group-text">cm/s</span>
           </div>
         </div>
       </bicpema-settings-modal>

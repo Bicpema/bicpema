@@ -17,7 +17,7 @@ export function onReset() {
 export function onPlayPause() {
   if (state.car!.isMoving) {
     state.car!.stop();
-    state.playPauseButton!.html("再開");
+    state.playPauseButton!.html("▶ 再開");
   } else {
     state.car!.start();
     state.playPauseButton!.html("⏸ 一時停止");

@@ -14,21 +14,8 @@
     </div>
 
     <!-- 左下: 開始/一時停止 + リセット ボタン -->
-    <div id="toggleBtnWrapper" class="flex gap-2">
-      <button
-        type="button"
-        class="rounded bg-blue-600 px-3 py-2 text-white hover:bg-blue-500"
-        id="toggleBtn"
-      >
-        開始
-      </button>
-      <button
-        type="button"
-        class="rounded bg-neutral-600 px-3 py-2 text-white hover:bg-neutral-500"
-        id="resetBtn"
-      >
-        リセット
-      </button>
+    <div id="toggleBtnWrapper">
+      <bicpema-play-controls class="flex gap-2.5"></bicpema-play-controls>
     </div>
 
     <!-- 右上: 設定ボタン -->
@@ -44,7 +31,7 @@
       <div class="mb-2 font-bold">物質の選択</div>
       <div class="mb-2 flex items-center gap-2">
         <input
-          class="h-4 w-4 accent-blue-600"
+          class="form-check"
           type="radio"
           name="material"
           id="mat5730"
@@ -55,7 +42,7 @@
       </div>
       <div class="mb-2 flex items-center gap-2">
         <input
-          class="h-4 w-4 accent-blue-600"
+          class="form-check"
           type="radio"
           name="material"
           id="mat8"
@@ -65,7 +52,7 @@
       </div>
       <div class="mb-4 flex items-center gap-2">
         <input
-          class="h-4 w-4 accent-blue-600"
+          class="form-check"
           type="radio"
           name="material"
           id="mat30"
@@ -75,16 +62,10 @@
       </div>
       <div class="flex items-center gap-2">
         <span>原子数:</span>
-        <button
-          class="rounded bg-amber-500 px-2 py-1 text-sm text-neutral-900 hover:bg-amber-400"
-          id="atomPlusBtn"
-        >
+        <button class="btn-neutral px-2 py-1 text-sm" id="atomPlusBtn">
           ＋
         </button>
-        <button
-          class="rounded bg-cyan-600 px-2 py-1 text-sm text-white hover:bg-cyan-500"
-          id="atomMinusBtn"
-        >
+        <button class="btn-neutral px-2 py-1 text-sm" id="atomMinusBtn">
           ー
         </button>
       </div>

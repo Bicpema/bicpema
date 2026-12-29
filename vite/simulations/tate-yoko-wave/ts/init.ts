@@ -16,21 +16,17 @@ export function settingInit(p: p5) {
  */
 export function elementSelectInit(p: p5) {
   const { toggleButton } = bindToggleControls(p, {
-    toggleSelector: "#moveBtn",
-    resetSelector: "#resetBtn",
+    toggleSelector: "#playPauseButton",
+    resetSelector: "#resetButton",
     /** 波の再生・一時停止を切り替え、ボタンの表示と色を更新する。 */
     onToggle: () => {
       const moveBtn = toggleButton?.elt;
       state.running = !state.running;
       if (!moveBtn) return;
       if (!state.running) {
-        moveBtn.textContent = "開始";
-        moveBtn.classList.remove("bg-red-600", "hover:bg-red-500");
-        moveBtn.classList.add("bg-blue-600", "hover:bg-blue-500");
+        moveBtn.textContent = "▶ 開始";
       } else {
-        moveBtn.textContent = "一時停止";
-        moveBtn.classList.remove("bg-blue-600", "hover:bg-blue-500");
-        moveBtn.classList.add("bg-red-600", "hover:bg-red-500");
+        moveBtn.textContent = "⏸ 一時停止";
       }
     },
     /** 時刻を0に戻して一時停止し、ボタンを開始表示に戻す。 */
@@ -39,9 +35,7 @@ export function elementSelectInit(p: p5) {
       state.t = 0;
       state.running = false;
       if (!moveBtn) return;
-      moveBtn.textContent = "開始";
-      moveBtn.classList.remove("bg-red-600", "hover:bg-red-500");
-      moveBtn.classList.add("bg-blue-600", "hover:bg-blue-500");
+      moveBtn.textContent = "▶ 開始";
     }
   });
 }

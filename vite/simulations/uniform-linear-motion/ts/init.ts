@@ -28,7 +28,7 @@ export function imgInit() {
  */
 function onReset(p: p5) {
   state.isPlaying = true;
-  state.playButton!.html("一時停止");
+  state.playButton!.html("⏸ 一時停止");
   initValue(p);
 }
 
@@ -46,13 +46,15 @@ export function elCreate(p: p5) {
   p.select("#graphButton")!.mousePressed(() => graphButtonFunction());
 
   const { toggleButton } = bindToggleControls(p, {
-    toggleSelector: "#playButton",
+    toggleSelector: "#playPauseButton",
     resetSelector: "#resetButton",
     onToggle: onPlayPause,
     /** リセット処理を実行する。 */
     onReset: () => onReset(p)
   });
   state.playButton = toggleButton;
+  // 読み込み直後から再生するため、タグの初期表示を差し替える
+  state.playButton?.html("⏸ 一時停止");
 
   p.select("#yellowCarSpeedInput")!.changed(() => initValue(p));
   p.select("#redCarSpeedInput")!.changed(() => initValue(p));

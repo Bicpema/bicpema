@@ -114,9 +114,7 @@ export function elementPositionInit(p: p5) {
       state.usableHeight * CONTROL_PANEL_HEIGHT_RATIO
     )
     .position(0, p.height)
-    .addClass(
-      "cursor-pointer rounded border border-blue-600 bg-white text-blue-600 hover:bg-blue-50"
-    )
+    .addClass("btn-outline-primary cursor-pointer p-0")
     .parent(state.backgroundDiv!);
   state
     .stopButton!.size(
@@ -124,9 +122,7 @@ export function elementPositionInit(p: p5) {
       state.usableHeight * CONTROL_PANEL_HEIGHT_RATIO
     )
     .position(0, p.height)
-    .addClass(
-      "cursor-pointer rounded border border-red-600 bg-white text-red-600 hover:bg-red-50"
-    )
+    .addClass("btn-outline-primary cursor-pointer p-0")
     .parent(state.backgroundDiv!);
   state
     .resetButton!.size(
@@ -134,9 +130,7 @@ export function elementPositionInit(p: p5) {
       state.usableHeight * CONTROL_PANEL_HEIGHT_RATIO
     )
     .position(p.windowWidth / BUTTON_COLUMN_DIVISOR, p.height)
-    .addClass(
-      "cursor-pointer rounded border border-neutral-400 bg-white text-neutral-700 hover:bg-neutral-100"
-    )
+    .addClass("btn-outline-neutral cursor-pointer p-0")
     .parent(state.backgroundDiv!);
   state
     .ballExpla1!.size(
@@ -148,7 +142,7 @@ export function elementPositionInit(p: p5) {
       p.height + state.usableHeight / CONTROL_ROW_DIVISOR
     )
     .addClass(
-      "rounded border border-neutral-300 bg-neutral-50 text-neutral-900"
+      "rounded-bicpema-sm border border-bicpema-border-input bg-bicpema-surface-hover text-bicpema-on-surface"
     )
     .parent(state.backgroundDiv!);
   state
@@ -161,7 +155,7 @@ export function elementPositionInit(p: p5) {
       p.height + (2 * state.usableHeight) / CONTROL_ROW_DIVISOR
     )
     .addClass(
-      "rounded border border-neutral-300 bg-neutral-50 text-neutral-900"
+      "rounded-bicpema-sm border border-bicpema-border-input bg-bicpema-surface-hover text-bicpema-on-surface"
     )
     .parent(state.backgroundDiv!);
   state
@@ -171,7 +165,7 @@ export function elementPositionInit(p: p5) {
     )
     .position((3 * p.windowWidth) / BUTTON_COLUMN_DIVISOR, p.height)
     .addClass(
-      "rounded border border-neutral-300 bg-neutral-50 text-neutral-900"
+      "rounded-bicpema-sm border border-bicpema-border-input bg-bicpema-surface-hover text-bicpema-on-surface"
     )
     .parent(state.backgroundDiv!);
   state
@@ -184,7 +178,7 @@ export function elementPositionInit(p: p5) {
       p.height + state.usableHeight / CONTROL_ROW_DIVISOR
     )
     .addClass(
-      "rounded border border-neutral-300 bg-neutral-50 text-neutral-900"
+      "rounded-bicpema-sm border border-bicpema-border-input bg-bicpema-surface-hover text-bicpema-on-surface"
     )
     .attribute("step", String(SPEED_INPUT_STEP))
     .parent(state.backgroundDiv!);
@@ -198,7 +192,7 @@ export function elementPositionInit(p: p5) {
       p.height + (2 * state.usableHeight) / CONTROL_ROW_DIVISOR
     )
     .addClass(
-      "rounded border border-neutral-300 bg-neutral-50 text-neutral-900"
+      "rounded-bicpema-sm border border-bicpema-border-input bg-bicpema-surface-hover text-bicpema-on-surface"
     )
     .parent(state.backgroundDiv!);
   state
@@ -208,7 +202,7 @@ export function elementPositionInit(p: p5) {
     )
     .position((4 * p.windowWidth) / BUTTON_COLUMN_DIVISOR, p.height)
     .addClass(
-      "rounded border border-neutral-300 bg-neutral-50 text-neutral-900"
+      "rounded-bicpema-sm border border-bicpema-border-input bg-bicpema-surface-hover text-bicpema-on-surface"
     )
     .parent(state.backgroundDiv!);
   state
@@ -221,7 +215,7 @@ export function elementPositionInit(p: p5) {
       p.height + state.usableHeight / CONTROL_ROW_DIVISOR
     )
     .addClass(
-      "rounded border border-neutral-300 bg-neutral-50 text-neutral-900"
+      "rounded-bicpema-sm border border-bicpema-border-input bg-bicpema-surface-hover text-bicpema-on-surface"
     )
     .parent(state.backgroundDiv!);
   state
@@ -234,7 +228,7 @@ export function elementPositionInit(p: p5) {
       p.height + (2 * state.usableHeight) / CONTROL_ROW_DIVISOR
     )
     .addClass(
-      "rounded border border-neutral-300 bg-neutral-50 text-neutral-900"
+      "rounded-bicpema-sm border border-bicpema-border-input bg-bicpema-surface-hover text-bicpema-on-surface"
     )
     .parent(state.backgroundDiv!);
   state
@@ -244,7 +238,7 @@ export function elementPositionInit(p: p5) {
     )
     .position((5 * p.windowWidth) / BUTTON_COLUMN_DIVISOR, p.height)
     .addClass(
-      "rounded border border-neutral-300 bg-neutral-50 text-neutral-900"
+      "rounded-bicpema-sm border border-bicpema-border-input bg-bicpema-surface-hover text-bicpema-on-surface"
     )
     .parent(state.backgroundDiv!);
   state
@@ -257,7 +251,7 @@ export function elementPositionInit(p: p5) {
       p.height + state.usableHeight / CONTROL_ROW_DIVISOR
     )
     .addClass(
-      "rounded border border-neutral-300 bg-neutral-50 text-neutral-900"
+      "rounded-bicpema-sm border border-bicpema-border-input bg-bicpema-surface-hover text-bicpema-on-surface"
     )
     .parent(state.backgroundDiv!);
   state
@@ -270,7 +264,7 @@ export function elementPositionInit(p: p5) {
       p.height + (2 * state.usableHeight) / CONTROL_ROW_DIVISOR
     )
     .addClass(
-      "rounded border border-neutral-300 bg-neutral-50 text-neutral-900"
+      "rounded-bicpema-sm border border-bicpema-border-input bg-bicpema-surface-hover text-bicpema-on-surface"
     )
     .parent(state.backgroundDiv!);
   state
@@ -280,7 +274,7 @@ export function elementPositionInit(p: p5) {
     )
     .position((6 * p.windowWidth) / BUTTON_COLUMN_DIVISOR, p.height)
     .addClass(
-      "rounded border border-neutral-300 bg-neutral-50 text-neutral-900"
+      "rounded-bicpema-sm border border-bicpema-border-input bg-bicpema-surface-hover text-bicpema-on-surface"
     )
     .parent(state.backgroundDiv!);
   state
@@ -293,7 +287,7 @@ export function elementPositionInit(p: p5) {
       p.height + state.usableHeight / CONTROL_ROW_DIVISOR
     )
     .addClass(
-      "rounded border border-neutral-300 bg-neutral-50 text-neutral-900"
+      "rounded-bicpema-sm border border-bicpema-border-input bg-bicpema-surface-hover text-bicpema-on-surface"
     )
     .parent(state.backgroundDiv!);
   state
@@ -306,7 +300,7 @@ export function elementPositionInit(p: p5) {
       p.height + (2 * state.usableHeight) / CONTROL_ROW_DIVISOR
     )
     .addClass(
-      "rounded border border-neutral-300 bg-neutral-50 text-neutral-900"
+      "rounded-bicpema-sm border border-bicpema-border-input bg-bicpema-surface-hover text-bicpema-on-surface"
     )
     .parent(state.backgroundDiv!);
   state
@@ -316,7 +310,7 @@ export function elementPositionInit(p: p5) {
     )
     .position((7 * p.windowWidth) / BUTTON_COLUMN_DIVISOR, p.height)
     .addClass(
-      "rounded border border-neutral-300 bg-neutral-50 text-neutral-900"
+      "rounded-bicpema-sm border border-bicpema-border-input bg-bicpema-surface-hover text-bicpema-on-surface"
     )
     .parent(state.backgroundDiv!);
   state
@@ -329,7 +323,7 @@ export function elementPositionInit(p: p5) {
       p.height + state.usableHeight / CONTROL_ROW_DIVISOR
     )
     .addClass(
-      "rounded border border-neutral-300 bg-neutral-50 text-neutral-900"
+      "rounded-bicpema-sm border border-bicpema-border-input bg-bicpema-surface-hover text-bicpema-on-surface"
     )
     .parent(state.backgroundDiv!);
   state
@@ -342,7 +336,7 @@ export function elementPositionInit(p: p5) {
       p.height + (2 * state.usableHeight) / CONTROL_ROW_DIVISOR
     )
     .addClass(
-      "rounded border border-neutral-300 bg-neutral-50 text-neutral-900"
+      "rounded-bicpema-sm border border-bicpema-border-input bg-bicpema-surface-hover text-bicpema-on-surface"
     )
     .parent(state.backgroundDiv!);
 }

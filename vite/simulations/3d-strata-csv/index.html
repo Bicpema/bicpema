@@ -16,26 +16,26 @@
       <!-- ボタン要素 -->
       <div id="buttonParent">
         <button
-          class="legend-offcanvas-open rounded-full bg-blue-600 px-3 py-2 text-white hover:bg-blue-500"
+          class="legend-offcanvas-open btn-primary rounded-full py-2"
           type="button"
         >
           凡例の表示
         </button>
         <button
-          class="rounded-full bg-blue-600 px-3 py-2 text-white hover:bg-blue-500"
+          class="btn-primary rounded-full py-2"
           type="button"
           id="screenshotButton"
         >
           スクリーンショット
         </button>
         <button
-          class="data-register-modal-open rounded-full bg-blue-600 px-3 py-2 text-white hover:bg-blue-500"
+          class="data-register-modal-open btn-primary rounded-full py-2"
           type="button"
         >
           データの登録
         </button>
         <button
-          class="csv-example-modal-open rounded-full bg-blue-600 px-3 py-2 text-white hover:bg-blue-500"
+          class="csv-example-modal-open btn-primary rounded-full py-2"
           type="button"
         >
           CSVの例を見る
@@ -57,7 +57,7 @@
           <p class="m-0 font-semibold" id="legendOffCanvasLabel">凡例</p>
           <button
             type="button"
-            class="offcanvas-close text-xl leading-none text-neutral-500 hover:text-neutral-700"
+            class="offcanvas-close modal-close-icon"
             aria-label="Close"
           >
             &times;
@@ -139,7 +139,7 @@
           </div>
           <div class="overflow-y-auto p-4">
             <div
-              class="mb-4 flex items-center gap-2 rounded border border-blue-200 bg-blue-50 p-3 text-blue-900"
+              class="mb-4 flex items-center gap-2 rounded border border-bicpema-primary bg-bicpema-surface-hover p-3 text-bicpema-on-surface"
               role="alert"
             >
               <div>
@@ -189,24 +189,18 @@
                   <div id="setRadioParent"></div>
                   <div id="setDepthParent">
                     <h3 class="mt-4">深さ方向(下方向が正)</h3>
-                    <div class="flex">
-                      <span
-                        class="inline-flex items-center whitespace-nowrap rounded-l border border-r-0 border-neutral-300 bg-neutral-100 px-3 text-sm text-neutral-700"
-                        >最大値</span
-                      >
+                    <div class="input-group">
+                      <span class="input-group-text">最大値</span>
                       <input
                         type="number"
-                        class="w-full border border-neutral-300 bg-white px-3 py-1.5 text-neutral-900"
+                        class="form-control"
                         id="depthDirectionMaxInput"
                         disabled
                       />
-                      <span
-                        class="inline-flex items-center whitespace-nowrap border border-x-0 border-neutral-300 bg-neutral-100 px-3 text-sm text-neutral-700"
-                        >最小値</span
-                      >
+                      <span class="input-group-text">最小値</span>
                       <input
                         type="number"
-                        class="w-full rounded-r border border-neutral-300 bg-white px-3 py-1.5 text-neutral-900"
+                        class="form-control"
                         id="depthDirectionMinInput"
                         disabled
                       />
@@ -214,14 +208,11 @@
                   </div>
                   <div id="setWidthParent" hidden>
                     <h3 class="mt-4">幅方向</h3>
-                    <div class="flex">
-                      <span
-                        class="inline-flex items-center whitespace-nowrap rounded-l border border-r-0 border-neutral-300 bg-neutral-100 px-3 text-sm text-neutral-700"
-                        >幅方向の長さ</span
-                      >
+                    <div class="input-group">
+                      <span class="input-group-text">幅方向の長さ</span>
                       <input
                         type="number"
-                        class="w-full rounded-r border border-neutral-300 bg-white px-3 py-1.5 text-neutral-900"
+                        class="form-control"
                         id="widthDirectionInput"
                         disabled
                       />
@@ -231,14 +222,11 @@
               </div>
               <div class="hidden" id="placePointNameRegister">
                 <div class="container mt-4">
-                  <button
-                    class="mb-2 rounded border border-blue-600 bg-white px-3 py-1.5 text-blue-600 hover:bg-blue-50"
-                    id="placeAddButton"
-                  >
+                  <button class="mb-2 btn-outline-primary" id="placeAddButton">
                     追加
                   </button>
                   <button
-                    class="mb-2 rounded border border-red-600 bg-white px-3 py-1.5 text-red-600 hover:bg-red-50"
+                    class="mb-2 btn-outline-danger"
                     id="placeRemoveButton"
                   >
                     削除
@@ -311,13 +299,13 @@
                   <div class="container border-t border-neutral-200">
                     <h2 class="mt-2">表示する地層の組み合わせ</h2>
                     <button
-                      class="mb-2 rounded border border-blue-600 bg-white px-3 py-1.5 text-blue-600 hover:bg-blue-50"
+                      class="mb-2 btn-outline-primary"
                       id="strataAddButton"
                     >
                       追加
                     </button>
                     <button
-                      class="mb-2 rounded border border-red-600 bg-white px-3 py-1.5 text-red-600 hover:bg-red-50"
+                      class="mb-2 btn-outline-danger"
                       id="strataRemoveButton"
                     >
                       削除
@@ -394,7 +382,7 @@
             </h1>
             <button
               type="button"
-              class="csv-example-modal-close text-xl leading-none text-neutral-500 hover:text-neutral-700"
+              class="csv-example-modal-close modal-close-icon"
               aria-label="Close"
             >
               &times;
@@ -402,7 +390,7 @@
           </div>
           <div class="overflow-y-auto p-4">
             <div
-              class="mb-4 flex items-center gap-2 rounded border border-blue-200 bg-blue-50 p-3 text-blue-900"
+              class="mb-4 flex items-center gap-2 rounded border border-bicpema-primary bg-bicpema-surface-hover p-3 text-bicpema-on-surface"
               role="alert"
             >
               <div>
@@ -541,7 +529,7 @@
           <div class="flex justify-end border-t border-neutral-200 p-4">
             <button
               type="button"
-              class="csv-example-modal-close rounded border border-neutral-400 px-3 py-1.5 hover:bg-neutral-100"
+              class="csv-example-modal-close modal-close-outline"
             >
               閉じる
             </button>

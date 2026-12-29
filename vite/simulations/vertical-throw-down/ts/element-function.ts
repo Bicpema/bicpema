@@ -68,7 +68,7 @@ export function onReset() {
 export function onPlayPause() {
   if (state.ball!.isMoving) {
     state.ball!.stop();
-    state.playPauseButton!.html("再開");
+    state.playPauseButton!.html("▶ 再開");
   } else {
     if (state.ball!.height <= GROUND_LEVEL_HEIGHT) {
       state.ball!.reset(
@@ -77,6 +77,6 @@ export function onPlayPause() {
       );
     }
     state.ball!.start();
-    state.playPauseButton!.html("一時停止");
+    state.playPauseButton!.html("⏸ 一時停止");
   }
 }

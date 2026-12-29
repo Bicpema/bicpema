@@ -25,17 +25,11 @@
           <div class="mb-3">
             <span class="mb-1 block text-sm">倍振動数</span>
             <div class="flex items-center gap-2">
-              <button
-                class="rounded bg-blue-600 px-2 py-1 text-sm text-white hover:bg-blue-500"
-                id="mnMinusBtn"
-              >
+              <button class="btn-neutral px-2 py-1 text-sm" id="mnMinusBtn">
                 －
               </button>
               <strong id="mnDisplay" class="mx-1">1</strong>
-              <button
-                class="rounded bg-amber-500 px-2 py-1 text-sm text-neutral-900 hover:bg-amber-400"
-                id="mnPlusBtn"
-              >
+              <button class="btn-neutral px-2 py-1 text-sm" id="mnPlusBtn">
                 ＋
               </button>
             </div>
@@ -43,17 +37,11 @@
           <div class="mb-4">
             <span class="mb-1 block text-sm">管の長さ</span>
             <div class="flex items-center gap-2">
-              <button
-                class="rounded bg-blue-600 px-2 py-1 text-sm text-white hover:bg-blue-500"
-                id="lminusBtn"
-              >
+              <button class="btn-neutral px-2 py-1 text-sm" id="lminusBtn">
                 －
               </button>
               <strong id="lDisplay" class="mx-1">400</strong>
-              <button
-                class="rounded bg-amber-500 px-2 py-1 text-sm text-neutral-900 hover:bg-amber-400"
-                id="lplusBtn"
-              >
+              <button class="btn-neutral px-2 py-1 text-sm" id="lplusBtn">
                 ＋
               </button>
             </div>
@@ -61,20 +49,7 @@
         </bicpema-settings-modal>
 
         <!-- 左下: 再生/一時停止・リセット -->
-        <div class="absolute bottom-0 start-0 z-[1000] m-3 flex gap-2">
-          <button
-            id="playPauseButton"
-            class="rounded bg-green-600 px-4 py-2 text-white hover:bg-green-500"
-          >
-            ▶ 開始
-          </button>
-          <button
-            id="resetButton"
-            class="rounded bg-neutral-600 px-4 py-2 text-white hover:bg-neutral-500"
-          >
-            🔄 リセット
-          </button>
-        </div>
+        <bicpema-play-controls></bicpema-play-controls>
 
         <!-- 右上: 設定ボタン -->
         <bicpema-settings-button id="toggleModal"></bicpema-settings-button>

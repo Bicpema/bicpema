@@ -157,37 +157,31 @@ export function buttonSettings(p: p5) {
   state
     .startButton!.size(buttonWidth, controlHeight)
     .position(0, controlTop)
-    .addClass(
-      "cursor-pointer rounded border border-blue-600 bg-white text-blue-600 hover:bg-blue-50"
-    )
+    .addClass("btn-outline-primary cursor-pointer p-0")
     .parent(state.backgroundDiv!);
   state
     .stopButton!.size(buttonWidth, controlHeight)
     .position(0, controlTop)
-    .addClass(
-      "cursor-pointer rounded border border-red-600 bg-white text-red-600 hover:bg-red-50"
-    )
+    .addClass("btn-outline-primary cursor-pointer p-0")
     .parent(state.backgroundDiv!);
   state
     .resetButton!.size(buttonWidth, controlHeight)
     .position(buttonWidth, controlTop)
-    .addClass(
-      "cursor-pointer rounded border border-neutral-400 bg-white text-neutral-700 hover:bg-neutral-100"
-    )
+    .addClass("btn-outline-neutral cursor-pointer p-0")
     .parent(state.backgroundDiv!);
   state
     .slopeAngleButtonLabel!.size(buttonWidth, controlHeight)
     .position(2 * buttonWidth, controlTop)
     .parent(state.backgroundDiv!)
     .addClass(
-      "rounded border border-neutral-300 bg-neutral-50 text-neutral-900"
+      "rounded-bicpema-sm border border-bicpema-border-input bg-bicpema-surface-hover text-bicpema-on-surface"
     );
   state
     .slopeAngleButton!.size(buttonWidth, controlHeight)
     .position(3 * buttonWidth, controlTop)
     .parent(state.backgroundDiv!)
     .addClass(
-      "rounded border border-neutral-300 bg-neutral-50 text-neutral-900"
+      "rounded-bicpema-sm border border-bicpema-border-input bg-bicpema-surface-hover text-bicpema-on-surface"
     )
     .attribute("min", String(SLOPE_ANGLE_MIN))
     .attribute("max", String(SLOPE_ANGLE_MAX))
@@ -197,14 +191,14 @@ export function buttonSettings(p: p5) {
     .position(4 * buttonWidth, controlTop)
     .parent(state.backgroundDiv!)
     .addClass(
-      "rounded border border-neutral-300 bg-neutral-50 text-neutral-900"
+      "rounded-bicpema-sm border border-bicpema-border-input bg-bicpema-surface-hover text-bicpema-on-surface"
     );
   state
     .weightButton!.size(buttonWidth, controlHeight)
     .position(5 * buttonWidth, controlTop)
     .parent(state.backgroundDiv!)
     .addClass(
-      "rounded border border-neutral-300 bg-neutral-50 text-neutral-900"
+      "rounded-bicpema-sm border border-bicpema-border-input bg-bicpema-surface-hover text-bicpema-on-surface"
     )
     .attribute("min", String(WEIGHT_MIN))
     .attribute("max", String(WEIGHT_MAX))
@@ -214,14 +208,14 @@ export function buttonSettings(p: p5) {
     .position(6 * buttonWidth, controlTop)
     .parent(state.backgroundDiv!)
     .addClass(
-      "rounded border border-neutral-300 bg-neutral-50 text-neutral-900"
+      "rounded-bicpema-sm border border-bicpema-border-input bg-bicpema-surface-hover text-bicpema-on-surface"
     );
   state
     .gravityButton!.size(buttonWidth, controlHeight)
     .position(7 * buttonWidth, controlTop)
     .parent(state.backgroundDiv!)
     .addClass(
-      "rounded border border-neutral-300 bg-neutral-50 text-neutral-900"
+      "rounded-bicpema-sm border border-bicpema-border-input bg-bicpema-surface-hover text-bicpema-on-surface"
     )
     .attribute("min", String(GRAVITY_MIN))
     .attribute("max", String(GRAVITY_MAX))
@@ -229,21 +223,15 @@ export function buttonSettings(p: p5) {
   state
     .sortButton1!.size(buttonWidth, controlHeight)
     .position(p.width - 3 * buttonWidth, NAV_HEIGHT)
-    .addClass(
-      "cursor-pointer rounded border border-neutral-400 bg-white text-neutral-700 hover:bg-neutral-100"
-    );
+    .addClass("btn-outline-neutral cursor-pointer p-0");
   state
     .sortButton2!.size(buttonWidth, controlHeight)
     .position(p.width - 2 * buttonWidth, NAV_HEIGHT)
-    .addClass(
-      "cursor-pointer rounded border border-neutral-400 bg-white text-neutral-700 hover:bg-neutral-100"
-    );
+    .addClass("btn-outline-neutral cursor-pointer p-0");
   state
     .sortButton3!.size(buttonWidth, controlHeight)
     .position(p.width - buttonWidth, NAV_HEIGHT)
-    .addClass(
-      "cursor-pointer rounded border border-neutral-400 bg-white text-neutral-700 hover:bg-neutral-100"
-    );
+    .addClass("btn-outline-neutral cursor-pointer p-0");
 }
 
 /**

@@ -77,11 +77,11 @@ test("再生中はボールが動き、一時停止で止まる", async ({ page 
   const initial = await captureCanvas(page);
 
   await button.click();
-  await expect(button).toHaveText("一時停止");
+  await expect(button).toHaveText("⏸ 一時停止");
   await expectCanvasChanged(page, initial);
 
   await button.click();
-  await expect(button).toHaveText("再開");
+  await expect(button).toHaveText("▶ 再開");
   await expectCanvasStill(page);
 });
 

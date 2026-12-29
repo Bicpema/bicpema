@@ -27,22 +27,22 @@ test("シミュレーションページが正常に表示される", async ({ pa
 test("一時停止/再開ボタンの操作でサイクルの停止と再開が切り替わる", async ({
   page
 }) => {
-  const playButton = page.locator("#playButton");
-  await expect(playButton).toHaveText("一時停止");
+  const playButton = page.locator("#playPauseButton");
+  await expect(playButton).toHaveText("⏸ 一時停止");
 
   await playButton.click();
-  await expect(playButton).toHaveText("再開");
+  await expect(playButton).toHaveText("▶ 再開");
   const paused = await canvasImage(page);
   await page.waitForTimeout(500);
   expect(await canvasImage(page)).toBe(paused);
 
   await playButton.click();
-  await expect(playButton).toHaveText("一時停止");
+  await expect(playButton).toHaveText("⏸ 一時停止");
   await expect.poll(() => canvasImage(page)).not.toBe(paused);
 });
 
 test("一時停止中のリセット操作で初期状態から再生される", async ({ page }) => {
-  const playButton = page.locator("#playButton");
+  const playButton = page.locator("#playPauseButton");
   // サイクルを進めてから一時停止する
   await page.waitForTimeout(1000);
   await playButton.click();
@@ -50,6 +50,6 @@ test("一時停止中のリセット操作で初期状態から再生される",
 
   await page.locator("#resetButton").click();
 
-  await expect(playButton).toHaveText("一時停止");
+  await expect(playButton).toHaveText("⏸ 一時停止");
   await expect.poll(() => canvasImage(page)).not.toBe(paused);
 });

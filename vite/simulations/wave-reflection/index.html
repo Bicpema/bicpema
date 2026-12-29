@@ -29,26 +29,9 @@
       </div>
 
       <!-- 左下ボタンエリア -->
-      <div class="absolute bottom-0 start-0 m-3 flex gap-2">
-        <button
-          class="rounded bg-blue-600 px-3 py-2 text-white hover:bg-blue-500"
-          id="moveBtn"
-        >
-          開始
-        </button>
-        <button
-          class="rounded bg-amber-500 px-3 py-2 text-neutral-900 hover:bg-amber-400"
-          id="modeBtn"
-        >
-          自由端
-        </button>
-        <button
-          class="rounded bg-neutral-600 px-3 py-2 text-white hover:bg-neutral-500"
-          id="resetBtn"
-        >
-          リセット
-        </button>
-      </div>
+      <bicpema-play-controls>
+        <button class="btn-neutral btn-floating" id="modeBtn">自由端</button>
+      </bicpema-play-controls>
     </div>
 
     <!-- ローディングスピナー（p5.jsの初回draw()実行時にts/index.tsで非表示にします） -->

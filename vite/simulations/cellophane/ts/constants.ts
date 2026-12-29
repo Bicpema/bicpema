@@ -77,18 +77,13 @@ export const GREEN_COLOR = [0, 255, 0] as const;
  */
 export const BLUE_COLOR = [0, 0, 255] as const;
 
-// ボタンの色をJS側で動的に切り替えるため、Bootstrapのbtn-*相当の
-// スタイルをTailwindユーティリティクラスの文字列として定義しておく。
-// addClass/removeClassは常にこの定数を使うことで、確実に対応する
-// クラスの追加・削除ができるようにする。
-export const BTN_PRIMARY =
-  "rounded bg-blue-600 px-3 py-2 text-white hover:bg-blue-500";
-export const BTN_DANGER =
-  "rounded bg-red-600 px-3 py-2 text-white hover:bg-red-500";
-export const BTN_SECONDARY =
-  "rounded bg-neutral-600 px-3 py-2 text-white hover:bg-neutral-500";
-export const BTN_SUCCESS =
-  "rounded bg-green-600 px-3 py-2 text-white hover:bg-green-500";
+// 光の三原色の表示切り替えボタンは、表示中かどうかをJS側で色を入れ替えて示す。
+// 光の色そのものを表すため、共通の配色（.btn-*）は使わない。
+export const BTN_RED = "bg-red-600 hover:bg-red-500";
+export const BTN_GREEN = "bg-green-600 hover:bg-green-500";
+export const BTN_BLUE = "bg-blue-600 hover:bg-blue-500";
+export const BTN_OFF =
+  "bg-bicpema-button-neutral hover:bg-bicpema-button-neutral-hover";
 
 /**
  * ボタンの見た目（色）を切り替える。
