@@ -77,3 +77,56 @@ for (const [name, inputId, valueId, value, label] of [
     await expectCanvasToChange(page, before);
   });
 }
+
+/**
+ * canvasに描いた文字を記録するようにして、ページを開き直す。
+ * @param {import("@playwright/test").Page} page - Playwrightのページ
+ */
+async function recordCanvasText(page) {
+  await page.addInitScript(() => {
+    const texts = new Set();
+    Reflect.set(window, "canvasTexts", texts);
+    const fillText = CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText = function record(...args) {
+      texts.add(String(args[0]));
+      return fillText.apply(this, args);
+    };
+  });
+  await page.reload();
+  await expect(page.locator("#loadingSpinner")).toBeHidden({ timeout: 30_000 });
+}
+
+/**
+ * これから描かれる文字の中に、指定した文字がすべて現れることを確認する。
+ * @param {import("@playwright/test").Page} page - Playwrightのページ
+ * @param {string[]} expected - 期待する文字
+ */
+async function expectCanvasText(page, expected) {
+  await page.evaluate(() => Reflect.get(window, "canvasTexts").clear());
+  await expect
+    .poll(async () => {
+      const texts = await page.evaluate(() =>
+        [...Reflect.get(window, "canvasTexts")].join("\n").split("\n")
+      );
+      return expected.filter(
+        (value) => !texts.some((text) => text.includes(value))
+      );
+    })
+    .toEqual([]);
+}
+
+for (const { mass, angle, values } of [
+  { mass: "10", angle: "30", values: ["98.0", "49.0", "84.9"] },
+  { mass: "1", angle: "0", values: ["9.8", "0.0"] },
+  { mass: "30", angle: "80", values: ["294.0", "289.5", "51.1"] }
+]) {
+  test(`質量${mass}kg・角度${angle}°の分力を表示する`, async ({ page }) => {
+    await recordCanvasText(page);
+    await page.locator("#toggleModal").click();
+
+    await page.locator("#massInput").fill(mass);
+    await page.locator("#slopeAngleInput").fill(angle);
+
+    await expectCanvasText(page, values);
+  });
+}

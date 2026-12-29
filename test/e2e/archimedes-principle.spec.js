@@ -118,3 +118,21 @@ test("円柱をドラッグして沈め、リセットで戻せる", async ({ pa
   await page.locator("#resetButton").click();
   await expectCanvasToBe(page, before);
 });
+
+test("密度1.0の円柱は全体が水中になり、リセットしても密度は保たれる", async ({
+  page
+}) => {
+  await page.locator("#settingsButton").click();
+  await page.locator("#densitySlider").fill("0.5");
+  await page.locator("#densitySlider").fill("1");
+  await expect(page.locator("#submergedRatioLabel")).toHaveText(
+    "水中体積比: 100%",
+    { timeout: 30_000 }
+  );
+
+  await page.locator("#simulationSettingModal .js-modal-close").first().click();
+  await page.locator("#resetButton").click();
+
+  await expect(page.locator("#densitySlider")).toHaveValue("1");
+  await expect(page.locator("#densityValue")).toHaveText("1.00");
+});

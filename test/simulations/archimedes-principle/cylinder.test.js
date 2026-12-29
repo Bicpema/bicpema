@@ -108,3 +108,15 @@ describe("Cylinder.isOver", () => {
     expect(cylinder.isOver(500, 500)).toBe(false);
   });
 });
+
+describe("密度の上下限", () => {
+  it.each([0.1, 2])(
+    "密度%sでも位置は有限で水槽の底より下へ出ない",
+    (density) => {
+      const cylinder = new Cylinder(0, 200, 60, 100, density);
+      for (let i = 0; i < 600; i++) cylinder.update(100, 400);
+      expect(Number.isFinite(cylinder.cy)).toBe(true);
+      expect(cylinder.cy).toBeLessThanOrEqual(400);
+    }
+  );
+});

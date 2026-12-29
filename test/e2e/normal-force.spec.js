@@ -109,3 +109,20 @@ for (const [name, index, value] of /** @type {const} */ ([
     await expectCanvasToChange(page, before);
   });
 }
+
+test("入力欄が空欄や範囲外でも例外を出さずに再生できる", async ({ page }) => {
+  /** @type {string[]} */
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  const inputs = page.locator('input[type="number"]');
+  await inputs.nth(0).fill("");
+  await inputs.nth(1).fill("-1");
+  await inputs.nth(2).fill("");
+
+  // 重力加速度が空欄（0扱い）の場合は物体が動かないため、状態の切り替えと例外の有無を確認する
+  await page.locator("#startButton").click();
+  await expect(page.locator("#stopButton")).toBeVisible();
+  await stableCanvasImage(page);
+
+  expect(errors).toEqual([]);
+});

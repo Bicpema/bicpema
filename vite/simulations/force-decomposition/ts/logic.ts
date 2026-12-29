@@ -280,7 +280,7 @@ export function handleDrag(p: p5, MAX_FORCE: number) {
   let angleDeg = (angleRad * 180) / Math.PI;
   if (angleDeg < 0) angleDeg += 360;
   state.forceAngle = angleDeg;
-  state.forceMag = len / FORCE_SCALE;
+  state.forceMag = Math.min(len / FORCE_SCALE, MAX_FORCE);
 
   // UIスライダー更新
   if (state.magnitudeInput) state.magnitudeInput.value(state.forceMag);

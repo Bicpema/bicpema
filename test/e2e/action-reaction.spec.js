@@ -164,3 +164,16 @@ test("重力加速度を変更すると表示が変わる", async ({ page }) => 
   await expect(page.locator("#gravityDisplay")).toHaveText("15.0");
   await expectCanvasToChange(page, before);
 });
+
+test("本は5冊を超えて追加できない", async ({ page }) => {
+  // 初期の1冊に4冊を足して上限にする
+  await drag(page, [912, 185], [395, 150]);
+  await drag(page, [912, 185], [395, 150]);
+  await drag(page, [912, 185], [395, 150]);
+  await drag(page, [912, 185], [395, 150]);
+  const full = await stableCanvasImage(page);
+
+  await drag(page, [912, 185], [395, 150]);
+
+  await expectCanvasToBe(page, full);
+});
