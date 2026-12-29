@@ -1,5 +1,6 @@
 // init.jsは初期処理専用のファイルです。
 
+import { normalizeValue } from "./input.js";
 import type p5 from "p5";
 import { initModal } from "@bicpema/lib/ui/modal.js";
 import { state } from "./state.js";
@@ -17,7 +18,8 @@ import {
   INITIAL_PIXEL_COLOR,
   TAPE_WIDTH_SLIDER_MIN,
   TAPE_WIDTH_SLIDER_MAX,
-  TAPE_WIDTH_SLIDER_DEFAULT
+  TAPE_WIDTH_SLIDER_DEFAULT,
+  OPD_RANGE
 } from "./constants.js";
 
 // FPSは draw()から毎フレーム呼び出される prenormal() 内から
@@ -52,6 +54,7 @@ export function elCreate(p: p5) {
   state.cellophaneAddButton = p.select("#cellophaneAddButton");
   state.cellophaneRemoveButton = p.select("#cellophaneRemoveButton");
   state.opdInput = p.select("#opdInput");
+  state.opdInput!.changed(() => normalizeValue(state.opdInput!, OPD_RANGE));
 }
 
 /**

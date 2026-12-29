@@ -1,5 +1,6 @@
 // color-calculation.jsは偏光板・セロハンを透過した光の色の計算専用のファイルです。
 
+import { readValue } from "./input.js";
 import { createLazyImporter } from "@bicpema/lib/utils/lazy-import.js";
 import { state } from "./state.js";
 import { computePhaseRetardation } from "./physics.js";
@@ -13,7 +14,10 @@ import {
   SRGB_GAMMA_SCALE,
   SRGB_GAMMA_EXPONENT,
   SRGB_GAMMA_OFFSET,
-  DEFAULT_GRAY
+  DEFAULT_GRAY,
+  SHEET_COUNT_RANGE,
+  ROTATE_ANGLE_RANGE,
+  OPD_RANGE
 } from "./constants.js";
 import { r_theta, mai_r_theta, jhons } from "./jones-matrix.js";
 
@@ -113,7 +117,7 @@ export function afterColorCalculate(p: p5) {
 
     // 計算には1組目のセロハンを基準とした相対角度を使う
     const referenceAngle = p.select("#rotateInput-1")!;
-    const a = p.radians(-Number(referenceAngle.value())); // 一組目のセロハンに対する偏光板一枚目の相対的な回転角
+    const a = p.radians(-readValue(referenceAngle, ROTATE_ANGLE_RANGE)); // 一組目のセロハンに対する偏光板一枚目の相対的な回転角
     const firstCellophaneNum = p.select("#numInput-1")!; // セロハン1組目の枚数
     state.E_1 = [[-p.sin(a)], [p.cos(a)]];
 
@@ -122,8 +126,8 @@ export function afterColorCalculate(p: p5) {
       const l = i;
       const delta = computePhaseRetardation(
         state.dArr[i - WAVELENGTH_MIN],
-        Number(firstCellophaneNum.value()),
-        Number(state.opdInput!.value()),
+        readValue(firstCellophaneNum, SHEET_COUNT_RANGE),
+        readValue(state.opdInput!, OPD_RANGE),
         l
       );
       const cello = [
@@ -138,8 +142,8 @@ export function afterColorCalculate(p: p5) {
           const otherCellophaneNum = p.select("#numInput-" + n)!;
           const loopDelta = computePhaseRetardation(
             state.dArr[i - WAVELENGTH_MIN],
-            Number(otherCellophaneNum.value()),
-            Number(state.opdInput!.value()),
+            readValue(otherCellophaneNum, SHEET_COUNT_RANGE),
+            readValue(state.opdInput!, OPD_RANGE),
             l
           );
           const loopCello = [
@@ -148,7 +152,8 @@ export function afterColorCalculate(p: p5) {
           ];
           const targetAngle = p.select("#rotateInput-" + n)!;
           const b = p.radians(
-            Number(targetAngle.value()) - Number(referenceAngle.value())
+            readValue(targetAngle, ROTATE_ANGLE_RANGE) -
+              readValue(referenceAngle, ROTATE_ANGLE_RANGE)
           );
           state.E_2 = math!.multiply(
             r_theta(p, b),
@@ -162,10 +167,10 @@ export function afterColorCalculate(p: p5) {
 
       let c;
       if (state.polarizerSelect!.value() === "平行ニコル配置") {
-        c = p.radians(-Number(referenceAngle.value()));
+        c = p.radians(-readValue(referenceAngle, ROTATE_ANGLE_RANGE));
       } else if (state.polarizerSelect!.value() === "直交ニコル配置") {
         c =
-          p.radians(-Number(referenceAngle.value())) -
+          p.radians(-readValue(referenceAngle, ROTATE_ANGLE_RANGE)) -
           p.radians(CROSSED_POLARIZER_OFFSET_DEG);
       }
 
@@ -244,7 +249,7 @@ export function afterColorCalculate1(p: p5) {
   if (state.colabNum >= 1) {
     // 計算には1組目のセロハンを基準とした相対角度を使う
     const referenceAngle = p.select("#rotateInput-1")!;
-    const a = p.radians(-Number(referenceAngle.value())); // 一組目のセロハンに対する偏光板一枚目の相対的な回転角
+    const a = p.radians(-readValue(referenceAngle, ROTATE_ANGLE_RANGE)); // 一組目のセロハンに対する偏光板一枚目の相対的な回転角
     const firstCellophaneNum = p.select("#numInput-1")!; // セロハン1組目の枚数
     state.E_1 = [[-p.sin(a)], [p.cos(a)]];
 
@@ -253,8 +258,8 @@ export function afterColorCalculate1(p: p5) {
       const l = i;
       const delta = computePhaseRetardation(
         state.dArr[i - WAVELENGTH_MIN],
-        Number(firstCellophaneNum.value()),
-        Number(state.opdInput!.value()),
+        readValue(firstCellophaneNum, SHEET_COUNT_RANGE),
+        readValue(state.opdInput!, OPD_RANGE),
         l
       );
       const cello = [
@@ -264,10 +269,10 @@ export function afterColorCalculate1(p: p5) {
       state.E_2 = math!.multiply(cello, state.E_1);
       let c;
       if (state.polarizerSelect!.value() === "平行ニコル配置") {
-        c = p.radians(-Number(referenceAngle.value()));
+        c = p.radians(-readValue(referenceAngle, ROTATE_ANGLE_RANGE));
       } else if (state.polarizerSelect!.value() === "直交ニコル配置") {
         c =
-          p.radians(-Number(referenceAngle.value())) -
+          p.radians(-readValue(referenceAngle, ROTATE_ANGLE_RANGE)) -
           p.radians(CROSSED_POLARIZER_OFFSET_DEG);
       }
 
@@ -364,7 +369,7 @@ export function afterColorCalculates(p: p5, binaryString: string) {
     //colabNum2: 00,01
     // 計算には1組目のセロハンを基準とした相対角度を使う
     referenceAngle = p.select("#rotateInput-1")!;
-    a = p.radians(-Number(referenceAngle.value())); // 一組目のセロハンに対する偏光板一枚目の相対的な回転角
+    a = p.radians(-readValue(referenceAngle, ROTATE_ANGLE_RANGE)); // 一組目のセロハンに対する偏光板一枚目の相対的な回転角
     firstCellophaneNum = p.select("#numInput-1")!; // セロハン1組目の枚数
     state.E_1 = [[-p.sin(a)], [p.cos(a)]];
     numStart = 1;
@@ -389,7 +394,7 @@ export function afterColorCalculates(p: p5, binaryString: string) {
     if (numStart !== 0) {
       const numS = numStart + 1;
       referenceAngle = p.select("#rotateInput-" + numS)!;
-      a = p.radians(-Number(referenceAngle.value())); // 一組目のセロハンに対する偏光板一枚目の相対的な回転角
+      a = p.radians(-readValue(referenceAngle, ROTATE_ANGLE_RANGE)); // 一組目のセロハンに対する偏光板一枚目の相対的な回転角
       firstCellophaneNum = p.select("#numInput-" + numS)!; // セロハン1組目の枚数
       state.E_1 = [[-p.sin(a)], [p.cos(a)]];
     }
@@ -401,8 +406,8 @@ export function afterColorCalculates(p: p5, binaryString: string) {
       const l = i;
       const delta = computePhaseRetardation(
         state.dArr[i - WAVELENGTH_MIN],
-        Number(firstCellophaneNum!.value()),
-        Number(state.opdInput!.value()),
+        readValue(firstCellophaneNum!, SHEET_COUNT_RANGE),
+        readValue(state.opdInput!, OPD_RANGE),
         l
       ); //2024.6.22 firstCellophaneの値をvalueで数値化しないとだめだった!
       const cello = [
@@ -418,8 +423,8 @@ export function afterColorCalculates(p: p5, binaryString: string) {
           const otherCellophaneNum = p.select("#numInput-" + n)!;
           const loopDelta = computePhaseRetardation(
             state.dArr[i - WAVELENGTH_MIN],
-            Number(otherCellophaneNum.value()),
-            Number(state.opdInput!.value()),
+            readValue(otherCellophaneNum, SHEET_COUNT_RANGE),
+            readValue(state.opdInput!, OPD_RANGE),
             l
           );
           const loopCello = [
@@ -428,7 +433,8 @@ export function afterColorCalculates(p: p5, binaryString: string) {
           ];
           const targetAngle = p.select("#rotateInput-" + n)!;
           const b = p.radians(
-            Number(targetAngle.value()) - Number(referenceAngle!.value())
+            readValue(targetAngle, ROTATE_ANGLE_RANGE) -
+              readValue(referenceAngle!, ROTATE_ANGLE_RANGE)
           );
           if (bit[j] === 0) {
             state.E_2 = math!.multiply(
@@ -447,8 +453,8 @@ export function afterColorCalculates(p: p5, binaryString: string) {
           const otherCellophaneNum = p.select("#numInput-" + num)!;
           const loopDelta = computePhaseRetardation(
             state.dArr[i - WAVELENGTH_MIN],
-            Number(otherCellophaneNum.value()),
-            Number(state.opdInput!.value()),
+            readValue(otherCellophaneNum, SHEET_COUNT_RANGE),
+            readValue(state.opdInput!, OPD_RANGE),
             l
           );
           const loopCello = [
@@ -457,7 +463,8 @@ export function afterColorCalculates(p: p5, binaryString: string) {
           ];
           const targetAngle = p.select("#rotateInput-" + num)!;
           const b = p.radians(
-            Number(targetAngle.value()) - Number(referenceAngle!.value())
+            readValue(targetAngle, ROTATE_ANGLE_RANGE) -
+              readValue(referenceAngle!, ROTATE_ANGLE_RANGE)
           ); //2024.6.21 いや,こっちでダメ?!
           if (bit[k] === 0) {
             state.E_2 = math!.multiply(
@@ -473,10 +480,10 @@ export function afterColorCalculates(p: p5, binaryString: string) {
 
       let c;
       if (state.polarizerSelect!.value() === "平行ニコル配置") {
-        c = p.radians(-Number(referenceAngle!.value()));
+        c = p.radians(-readValue(referenceAngle!, ROTATE_ANGLE_RANGE));
       } else if (state.polarizerSelect!.value() === "直交ニコル配置") {
         c =
-          p.radians(-Number(referenceAngle!.value())) -
+          p.radians(-readValue(referenceAngle!, ROTATE_ANGLE_RANGE)) -
           p.radians(CROSSED_POLARIZER_OFFSET_DEG);
       }
 

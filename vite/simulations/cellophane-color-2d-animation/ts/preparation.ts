@@ -1,12 +1,16 @@
 // preparation.jsは色計算の前準備(配列・背景画像・テープ幅・組数の設定)専用のファイルです。
 
+import { readValue } from "./input.js";
 import { state } from "./state.js";
 import {
   FPS,
   STAGE_SIZE,
   STAGE_HALF_SIZE,
   SHEET_Z_OFFSET,
-  BLANK_IMAGE_GRAY_LEVEL
+  BLANK_IMAGE_GRAY_LEVEL,
+  SHEET_COUNT_RANGE,
+  ROTATE_ANGLE_RANGE,
+  OPD_RANGE
 } from "./constants.js";
 import { drawHorse } from "@bicpema/lib/components/horse.js";
 import {
@@ -144,12 +148,12 @@ export function colabNum1_normal(p: p5) {
     const rotateInput = p.select("#rotateInput-" + num)!;
     createCellophane(
       p,
-      Number(numInput.value()),
-      Number(rotateInput.value()),
+      readValue(numInput, SHEET_COUNT_RANGE),
+      readValue(rotateInput, ROTATE_ANGLE_RANGE),
       z,
       state.angle_1!
     );
-    z += parseInt(String(numInput.value()), 10);
+    z += readValue(numInput, SHEET_COUNT_RANGE);
     //tape1枚のみに色を塗る
     afterColorCalculate1(p);
     drawTape_1(
@@ -157,7 +161,7 @@ export function colabNum1_normal(p: p5) {
       state.rAfter1,
       state.gAfter1,
       state.bAfter1,
-      Number(rotateInput.value())
+      readValue(rotateInput, ROTATE_ANGLE_RANGE)
     );
     state.img!.updatePixels();
   }
@@ -196,14 +200,15 @@ export function colabNum2_normal(p: p5) {
     let check = 0;
     for (let n = 1; n <= state.colabNum!; n++) {
       //1でなく2では..?
-      const numInputValue = parseInt(
-        String(p.select("#numInput-" + n)!.value()),
-        10
+      const numInputValue = readValue(
+        p.select("#numInput-" + n)!,
+        SHEET_COUNT_RANGE
       ); // 数値型に変換
-      const rotateInputValue = parseFloat(
-        String(p.select("#rotateInput-" + n)!.value())
+      const rotateInputValue = readValue(
+        p.select("#rotateInput-" + n)!,
+        ROTATE_ANGLE_RANGE
       ); // 数値型に変換
-      const optInputValue = state.opdInput!.value(); // 数値型に変換
+      const optInputValue = readValue(state.opdInput!, OPD_RANGE); // 数値型に変換
       const nowpolarizer = state.polarizerSelect!.value();
       if (numInputValue !== state.last_otherCellophaneNums[n - 2]) {
         check++;
@@ -297,13 +302,13 @@ export function colabNum2_normal(p: p5) {
           const rotateInput = p.select("#rotateInput-" + num)!;
           createCellophane(
             p,
-            Number(numInput.value()),
-            Number(rotateInput.value()),
+            readValue(numInput, SHEET_COUNT_RANGE),
+            readValue(rotateInput, ROTATE_ANGLE_RANGE),
             z,
             state.angle_1!
           );
-          z += parseInt(String(numInput.value()), 10);
-          state.tape_angle![i] = Number(rotateInput.value()); //テープの全角度を収納する
+          z += readValue(numInput, SHEET_COUNT_RANGE);
+          state.tape_angle![i] = readValue(rotateInput, ROTATE_ANGLE_RANGE); //テープの全角度を収納する
         }
         drawTapes(
           p,
@@ -327,7 +332,7 @@ export function numInputFunction(p: p5) {
   for (let i = 0; i < state.colabNum!; i++) {
     const num = i + 1;
     const numInput = p.select("#numInput-" + num)!;
-    state.cellophaneNum += p.int(numInput.value());
+    state.cellophaneNum += readValue(numInput, SHEET_COUNT_RANGE);
   }
   return state.cellophaneNum;
 }

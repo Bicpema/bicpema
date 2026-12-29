@@ -1,10 +1,12 @@
 // logic.jsはシミュレーションの描画処理の入口専用のファイルです。
 
+import { readValue } from "./input.js";
 import { state } from "./state.js";
 import {
   CELLOPHANE_RADIUS,
   GUIDE_LINE_Z_OFFSET,
-  GUIDE_LINE_HALF_LENGTH
+  GUIDE_LINE_HALF_LENGTH,
+  ROTATE_ANGLE_RANGE
 } from "./constants.js";
 import {
   prenormal,
@@ -67,7 +69,7 @@ function checked(p: p5) {
     const num = i + 1;
     const rotateInput = p.select("#rotateInput-" + num)!;
     p.push();
-    p.rotateZ((Number(rotateInput.value()) * p.PI) / 180);
+    p.rotateZ((readValue(rotateInput, ROTATE_ANGLE_RANGE) * p.PI) / 180);
     p.stroke(0, 0, 0); //2024.6.14 透明度を50から20へ変更 (157, 204, 224, 0)
     p.push();
     p.translate(0, 0, GUIDE_LINE_Z_OFFSET);

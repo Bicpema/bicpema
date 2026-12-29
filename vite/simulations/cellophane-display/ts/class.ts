@@ -1,5 +1,8 @@
 // class.js はセロハンの組ごとの入力DOM要素を管理するCellophaneクラス管理専用のファイルです。
 
+import { normalizeValue, type InputRange } from "./input.js";
+import { SHEET_COUNT_RANGE, ROTATE_ANGLE_RANGE } from "./constants.js";
+
 /**
  * 1組分のセロハンの枚数・回転角の入力欄を生成するクラス。
  * 光路差は全組で共有する#opdInputを使用するため、ここでは生成しない。
@@ -22,17 +25,31 @@ export class Cellophane {
     p.createSpan(this.number + "組目の枚数")
       .parent(inputGroup)
       .class("input-group-text");
-    p.createInput("1", "number")
+    createSettingInput(p, SHEET_COUNT_RANGE)
       .parent(inputGroup)
       .class("form-control")
-      .attribute("min", "1")
       .id("numInput-" + this.number);
     p.createSpan(this.number + "組目の回転角")
       .parent(inputGroup)
       .class("input-group-text");
-    p.createInput("1", "number")
+    createSettingInput(p, ROTATE_ANGLE_RANGE)
       .parent(inputGroup)
       .class("form-control")
       .id("rotateInput-" + this.number);
   }
+}
+
+/**
+ * 許容範囲を設定した数値の入力欄を生成する。確定した値は範囲内へ補正する。
+ * @param p - p5インスタンス
+ * @param range - 許容範囲
+ * @returns 生成した入力欄
+ */
+function createSettingInput(p: p5, range: InputRange) {
+  const input = p
+    .createInput(String(range.initial), "number")
+    .attribute("min", String(range.min))
+    .attribute("max", String(range.max));
+  input.changed(() => normalizeValue(input, range));
+  return input;
 }

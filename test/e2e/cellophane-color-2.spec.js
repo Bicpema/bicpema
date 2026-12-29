@@ -123,3 +123,23 @@ test("組がない状態の直交ニコルは黒、平行ニコルは光源の�
     )
     .toBe(true);
 });
+
+for (const [selector, value, expected] of [
+  ["#numInput-1", "", "1"],
+  ["#numInput-1", "100000", "100"],
+  ["#numInput-1", "2.7", "2"],
+  ["#rotateInput-1", "999", "360"],
+  ["#opdInput-1", "-1", "0"]
+]) {
+  test(`${selector}の入力「${value}」は確定時に${expected}へ補正する`, async ({
+    page
+  }) => {
+    await page.locator(".js-settings-modal-open").click();
+    await page.locator("#cellophaneAddButton").click();
+    const input = page.locator(selector);
+    await input.fill(value);
+    await input.blur();
+
+    await expect(input).toHaveValue(expected);
+  });
+}
