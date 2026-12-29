@@ -9,7 +9,6 @@ bicpema/
 ├── .claude/                  # Claude Code / GitHub Copilot Coding Agent 共通のスキル定義
 │   └── skills/                # ワークフロースキル定義
 ├── .github/                  # GitHub 関連設定
-│   ├── ISSUE_TEMPLATE/       # Issue テンプレート
 │   ├── workflows/            # GitHub Actions ワークフロー
 │   ├── dependabot.yml        # Dependabot 設定
 │   └── release.yml           # リリースノートのカテゴリ設定
