@@ -135,3 +135,31 @@ test("記録間隔を変更すると描画が変わる", async ({ page }) => {
 
   await expectCanvasChanged(page, before);
 });
+
+/**
+ * 経過時間と記録テープを除いた、台車が描かれる範囲の描画内容を取得する。
+ * @param {import("@playwright/test").Page} page - Playwrightのページ
+ * @returns {Promise<string>} data URL
+ */
+function readCartArea(page) {
+  return page.locator(CANVAS).evaluate((element) => {
+    const canvas = /** @type {HTMLCanvasElement} */ (element);
+    const cropped = document.createElement("canvas");
+    cropped.width = canvas.width;
+    cropped.height = Math.round(canvas.height * 0.14);
+    cropped
+      .getContext("2d")
+      ?.drawImage(canvas, 0, -Math.round(canvas.height * 0.56));
+    return cropped.toDataURL();
+  });
+}
+
+test("角度0°では再生しても台車が動かない", async ({ page }) => {
+  await fillSetting(page, "#angleInput", "0");
+  await page.locator("#playPauseButton").click();
+  await page.waitForTimeout(500);
+  const initial = await readCartArea(page);
+  await page.waitForTimeout(1000);
+
+  expect(await readCartArea(page)).toBe(initial);
+});

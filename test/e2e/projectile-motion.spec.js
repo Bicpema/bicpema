@@ -48,16 +48,6 @@ async function expectCanvasStill(page) {
   expect((await captureCanvas(page)).equals(image)).toBe(true);
 }
 
-/**
- * 操作パネルの数値入力欄を返す。入力欄にidがないため生成順で指定する。
- * 順序は速度・角度・質量・高さ・空気抵抗係数で、それぞれ赤玉・青玉の順。
- * @param {import("@playwright/test").Page} page - Playwrightのページ
- * @param {number} index - 生成順の番号
- */
-function numberInput(page, index) {
-  return page.locator("#p5Canvas input[type=number]").nth(index);
-}
-
 test.beforeEach(async ({ page }) => {
   await page.goto(PATH);
   await expect(page.locator("#loadingSpinner")).toBeHidden();
@@ -99,14 +89,14 @@ test("リセットで描画が初期状態に戻る", async ({ page }) => {
   await expectCanvasRestored(page, initial);
 });
 
-for (const { name, index } of [
-  { name: "赤玉の高さ", index: 6 },
-  { name: "青玉の高さ", index: 7 }
+for (const { name, id } of [
+  { name: "赤玉の高さ", id: "heightInput1" },
+  { name: "青玉の高さ", id: "heightInput2" }
 ]) {
   test(`${name}を変更すると描画が変わる`, async ({ page }) => {
     const before = await captureCanvas(page);
 
-    await numberInput(page, index).fill("200");
+    await page.locator(`#${id}`).fill("200");
 
     await expectCanvasChanged(page, before);
   });
@@ -123,8 +113,47 @@ test("赤玉の角度を変更すると軌跡が変わる", async ({ page }) => 
   const before = await run();
   await page.locator("#resetButton").click();
 
-  await numberInput(page, 2).fill("80");
+  await page.locator("#angleInput1").fill("80");
   const after = await run();
 
   expect(after.equals(before)).toBe(false);
+});
+
+for (const { name, id, value } of [
+  { name: "速さ", id: "speedInput1", value: "60" },
+  { name: "重さ", id: "weightInput1", value: "50" },
+  { name: "空気抵抗係数", id: "dragInput1", value: "5" }
+]) {
+  test(`${name}を変更して再生すると軌跡が変わる`, async ({ page }) => {
+    // 空気抵抗がある状態で比べると、重さの違いも軌跡に現れる
+    await page.locator("#dragInput1").fill("1");
+    const run = async () => {
+      await page.locator("#startButton").click();
+      await page.waitForTimeout(1000);
+      await page.locator("#stopButton").click();
+      return captureCanvas(page);
+    };
+    const before = await run();
+
+    await page.locator("#resetButton").click();
+    await page.locator(`#${id}`).fill(value);
+    const after = await run();
+
+    expect(after.equals(before)).toBe(false);
+  });
+}
+
+test("空欄の入力があっても例外を出さずに再生できる", async ({ page }) => {
+  /** @type {string[]} */
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.locator("#speedInput1").fill("");
+  await page.locator("#weightInput1").fill("");
+  await page.locator("#dragInput1").fill("");
+  const initial = await captureCanvas(page);
+
+  await page.locator("#startButton").click();
+
+  await expectCanvasChanged(page, initial);
+  expect(errors).toEqual([]);
 });

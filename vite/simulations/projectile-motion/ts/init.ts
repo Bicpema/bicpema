@@ -81,19 +81,29 @@ export function elementSelectInit(p: p5) {
   state.ballExpla2 = p.createElement("label", "青玉");
   state.speedExpla = p.createElement("label", "速度 (m/s)");
   state.speedButton1 = p.createInput(String(DEFAULT_SPEED), "number");
+  state.speedButton1!.id("speedInput1");
   state.speedButton2 = p.createInput(String(DEFAULT_SPEED), "number");
+  state.speedButton2!.id("speedInput2");
   state.angleExpla = p.createElement("label", "角度 (°)");
   state.angleButton1 = p.createInput(String(DEFAULT_ANGLE_1), "number");
+  state.angleButton1!.id("angleInput1");
   state.angleButton2 = p.createInput(String(DEFAULT_ANGLE_2), "number");
+  state.angleButton2!.id("angleInput2");
   state.weightExpla = p.createElement("label", "質量 (kg)");
   state.weightButton1 = p.createInput(String(DEFAULT_WEIGHT), "number");
+  state.weightButton1!.id("weightInput1");
   state.weightButton2 = p.createInput(String(DEFAULT_WEIGHT), "number");
+  state.weightButton2!.id("weightInput2");
   state.heightExpla = p.createElement("label", "高さ (m)");
   state.heightButton1 = p.createInput(String(0), "number");
+  state.heightButton1!.id("heightInput1");
   state.heightButton2 = p.createInput(String(0), "number");
+  state.heightButton2!.id("heightInput2");
   state.konstantExpla = p.createElement("label", "空気抵抗係数");
   state.konstantButton1 = p.createInput(String(0), "number");
+  state.konstantButton1!.id("dragInput1");
   state.konstantButton2 = p.createInput(String(0), "number");
+  state.konstantButton2!.id("dragInput2");
 }
 
 /**
