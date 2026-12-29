@@ -15,6 +15,22 @@ const canvasImage = (page) =>
       /** @type {HTMLCanvasElement} */ (canvas).toDataURL()
     );
 
+/**
+ * 描画が変化しなくなるまで待ち、その時点の描画内容を返す。
+ * @param {import("@playwright/test").Page} page
+ */
+async function stableCanvasImage(page) {
+  let previous = await canvasImage(page);
+  await expect(async () => {
+    await page.waitForTimeout(300);
+    const current = await canvasImage(page);
+    const isStable = current === previous;
+    previous = current;
+    expect(isStable).toBe(true);
+  }).toPass();
+  return previous;
+}
+
 test.beforeEach(async ({ page }) => {
   // 分子を静止させ、設定による変化だけが描画に現れるようにする
   await page.addInitScript(() => {
@@ -53,4 +69,18 @@ test("加えた熱量を変更すると表示が変わり、リセットで初�
   await expect(page.locator("#q0")).toBeChecked();
   // ピストンは徐々に初期位置へ戻るため、描画が一致するまで待つ
   await expect.poll(() => canvasImage(page), { timeout: 15_000 }).toBe(initial);
+});
+
+test("最大の熱量から小さい熱量に変えると、直接選んだ場合と同じ表示になる", async ({
+  page
+}) => {
+  await page.locator("#toggleModal").click();
+  await page.locator("#q1").check();
+  const direct = await stableCanvasImage(page);
+
+  await page.locator("#q5").check();
+  await expect.poll(() => canvasImage(page)).not.toBe(direct);
+  await page.locator("#q1").check();
+
+  await expect.poll(() => canvasImage(page), { timeout: 30_000 }).toBe(direct);
 });
