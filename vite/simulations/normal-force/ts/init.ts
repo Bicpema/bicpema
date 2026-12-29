@@ -18,6 +18,14 @@ import {
   GRAVITY_MAX
 } from "./state.js";
 import { Material } from "./class.js";
+import {
+  onSlopeAngleInput,
+  onSlopeAngleChange,
+  onWeightInput,
+  onWeightChange,
+  onGravityInput,
+  onGravityChange
+} from "./element-function.js";
 import { bindStartStopControls } from "@bicpema/lib/ui/play-controls.js";
 
 /**
@@ -94,6 +102,12 @@ export function buttonCreation(
   state.weightButton = p.createInput(String(DEFAULT_WEIGHT), "number");
   state.gravityButtonLabel = p.createElement("label", "重力加速度 (m/s²)");
   state.gravityButton = p.createInput(String(DEFAULT_GRAVITY), "number");
+  state.slopeAngleButton.input(onSlopeAngleInput);
+  state.slopeAngleButton.changed(onSlopeAngleChange);
+  state.weightButton.input(onWeightInput);
+  state.weightButton.changed(onWeightChange);
+  state.gravityButton.input(onGravityInput);
+  state.gravityButton.changed(onGravityChange);
   state.sortButton1 = p.createButton(String(1)).mousePressed(sortButtonAction1);
   state.sortButton2 = p.createButton(String(2)).mousePressed(sortButtonAction2);
   state.sortButton3 = p.createButton(String(3)).mousePressed(sortButtonAction3);
@@ -104,7 +118,7 @@ export function buttonCreation(
  * @param p - p5インスタンス
  */
 export function materialSet(p: p5) {
-  state.material = new Material(p, Number(state.weightButton!.value()), 1);
+  state.material = new Material(p, state.weight, 1);
 }
 
 /**

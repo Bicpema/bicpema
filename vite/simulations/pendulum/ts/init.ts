@@ -10,7 +10,8 @@ import {
   onStopClick,
   onResetClick,
   onGridClick,
-  onInputChange
+  onInputChange,
+  onInputConfirm
 } from "./element-function.js";
 import {
   GRAVITY,
@@ -48,9 +49,13 @@ export function elCreate(p: p5) {
 
   state.gridButton!.mousePressed(onGridClick);
   state.leftAngleInput!.input(onInputChange);
+  state.leftAngleInput!.changed(onInputConfirm);
   state.leftLengthInput!.input(onInputChange);
+  state.leftLengthInput!.changed(onInputConfirm);
   state.rightAngleInput!.input(onInputChange);
+  state.rightAngleInput!.changed(onInputConfirm);
   state.rightLengthInput!.input(onInputChange);
+  state.rightLengthInput!.changed(onInputConfirm);
 
   initModal({
     openSelectors: ".js-settings-modal-open",

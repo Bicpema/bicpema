@@ -56,6 +56,12 @@ export const state = {
   sortButton2: null as p5.Element | null,
   /** 表示パターン切り替えボタン3（p.select()で取得するまではnull） */
   sortButton3: null as p5.Element | null,
+  /** 計算に使う坂の角度[°]（検証済みの値） */
+  slopeAngle: DEFAULT_SLOPE_ANGLE,
+  /** 計算に使う質量[kg]（検証済みの値） */
+  weight: DEFAULT_WEIGHT,
+  /** 計算に使う重力加速度[m/s^2]（検証済みの値） */
+  gravity: DEFAULT_GRAVITY,
   /** 経過フレーム数（累積カウンタ） */
   count: 0,
   /** 坂の幅（px） */

@@ -5,7 +5,8 @@ import {
   startButtonFunction,
   stopButtonFunction,
   resetButtonAction,
-  onSpeedInputChange
+  onSpeedInput,
+  onSpeedChange
 } from "./element-function.js";
 import { initModal } from "@bicpema/lib/ui/modal.js";
 import { bindStartStopControls } from "@bicpema/lib/ui/play-controls.js";
@@ -39,7 +40,9 @@ export function elCreate(p: p5) {
     modalSelector: "#settingsModal",
     closeSelectors: "#settingsModal .js-modal-close"
   });
-  p.select("#speedInput")!.input(onSpeedInputChange);
+  const speedInput = p.select("#speedInput")!;
+  speedInput.input(() => onSpeedInput(speedInput));
+  speedInput.changed(() => onSpeedChange(speedInput));
 }
 
 /**

@@ -98,7 +98,12 @@ for (const { id, value } of [
     const before = await run();
 
     await page.locator(".js-settings-modal-open").click();
-    await page.locator(`#${id}`).fill(value);
+    const input = page.locator(`#${id}`);
+    if (id.startsWith("combi")) {
+      await input.selectOption(value);
+    } else {
+      await input.fill(value);
+    }
     await page.locator(".js-modal-close").first().click();
     const after = await run();
 
@@ -123,4 +128,29 @@ test("停止で描画が止まり、リセットで初期状態に戻る", async
   await expect
     .poll(async () => (await readCanvas(page)) === initial)
     .toBe(true);
+});
+
+for (const [selector, value, expected] of [
+  ["#konstantButton1", "", "0.1"],
+  ["#weightButton1", "-2", "0.1"],
+  ["#amplitudeButton2", "999", "200"]
+]) {
+  test(`${selector}の入力「${value}」は確定時に${expected}へ補正する`, async ({
+    page
+  }) => {
+    await page.locator(".js-settings-modal-open").click();
+    const input = page.locator(selector);
+    await input.fill(value);
+    await input.blur();
+
+    await expect(input).toHaveValue(expected);
+  });
+}
+
+test("組み合わせは定義された値だけを選べる", async ({ page }) => {
+  await expect(page.locator("#combiButton1 option")).toHaveText([
+    "1: 単独",
+    "2: 並列",
+    "3: 直列"
+  ]);
 });

@@ -119,10 +119,26 @@ test("入力欄が空欄や範囲外でも例外を出さずに再生できる",
   await inputs.nth(1).fill("-1");
   await inputs.nth(2).fill("");
 
-  // 重力加速度が空欄（0扱い）の場合は物体が動かないため、状態の切り替えと例外の有無を確認する
+  // 重力加速度が空欄の場合の扱いによらず、状態の切り替えと例外の有無を確認する
   await page.locator("#startButton").click();
   await expect(page.locator("#stopButton")).toBeVisible();
   await stableCanvasImage(page);
 
   expect(errors).toEqual([]);
 });
+
+for (const [selector, value, expected] of [
+  ['input[type="number"] >> nth=0', "120", "89.9"],
+  ['input[type="number"] >> nth=1', "-5", "0"],
+  ['input[type="number"] >> nth=2', "", "0"]
+]) {
+  test(`${selector}の入力「${value}」は確定時に${expected}へ補正する`, async ({
+    page
+  }) => {
+    const input = page.locator(selector);
+    await input.fill(value);
+    await input.blur();
+
+    await expect(input).toHaveValue(expected);
+  });
+}

@@ -14,7 +14,7 @@ export function calculate(p: p5) {
   state.material!.materialY =
     state.groundHeight -
     ((5 * p.width) / 6 - state.material!.materialX) *
-      p.tan(p.radians(Number(state.slopeAngleButton!.value())));
+      p.tan(p.radians(state.slopeAngle));
 }
 
 /**
@@ -27,9 +27,7 @@ export function slope(p: p5) {
   // buttonCreation()で生成済みのため呼び出し時点でnullになりえない
   p.triangle(
     state.referencePoint,
-    state.groundHeight -
-      state.slopeWidth *
-        p.tan(p.radians(Number(state.slopeAngleButton!.value()))),
+    state.groundHeight - state.slopeWidth * p.tan(p.radians(state.slopeAngle)),
     state.referencePoint,
     state.groundHeight,
     state.referencePoint + state.slopeWidth,
@@ -38,7 +36,7 @@ export function slope(p: p5) {
   p.fill(0);
   p.strokeWeight(2);
   p.text(
-    p.nf(Number(state.slopeAngleButton!.value()), 1, 1),
+    p.nf(state.slopeAngle, 1, 1),
     state.referencePoint + state.slopeWidth - state.slopeWidth / 10,
     state.groundHeight - 5
   );
@@ -50,20 +48,16 @@ export function slope(p: p5) {
     state.slopeWidth / 10,
     state.slopeWidth / 10,
     p.PI,
-    p.PI + p.radians(Number(state.slopeAngleButton!.value()))
+    p.PI + p.radians(state.slopeAngle)
   );
   p.line(
     state.referencePoint + state.slopeWidth,
     state.groundHeight,
     state.referencePoint +
       state.slopeWidth +
-      2 *
-        state.materialHeight *
-        p.sin(p.radians(Number(state.slopeAngleButton!.value()))),
+      2 * state.materialHeight * p.sin(p.radians(state.slopeAngle)),
     state.groundHeight -
-      2 *
-        state.materialHeight *
-        p.cos(p.radians(Number(state.slopeAngleButton!.value())))
+      2 * state.materialHeight * p.cos(p.radians(state.slopeAngle))
   );
 }
 
@@ -75,6 +69,6 @@ export function drawSimulation(p: p5) {
   p.background(255);
   slope(p);
   calculate(p);
-  state.material!.materialWeight = Number(state.weightButton!.value());
+  state.material!.materialWeight = state.weight;
   state.material!._draw(p);
 }

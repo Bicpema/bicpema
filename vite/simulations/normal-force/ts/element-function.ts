@@ -2,6 +2,8 @@
 
 import { state } from "./state.js";
 import { initSettings, materialSet } from "./init.js";
+import { readValidValue, normalizeValue } from "./input.js";
+import { SLOPE_ANGLE_RANGE, WEIGHT_RANGE, GRAVITY_RANGE } from "./constants.js";
 
 // これらのハンドラーはinitSettings()でのイベント登録以降にのみ呼ばれるため、
 // state.material / state.startButton / state.stopButtonはnullになりえない。
@@ -47,4 +49,37 @@ export function resetButtonAction(p: p5) {
   state.resetCount = true;
   state.startButton!.show();
   state.stopButton!.hide();
+}
+
+/** 坂の角度の入力中の処理。範囲内の値だけを反映する。 */
+export function onSlopeAngleInput() {
+  const value = readValidValue(state.slopeAngleButton!, SLOPE_ANGLE_RANGE);
+  if (value !== null) state.slopeAngle = value;
+}
+
+/** 坂の角度が確定したときの処理。許容範囲内へ補正する。 */
+export function onSlopeAngleChange() {
+  state.slopeAngle = normalizeValue(state.slopeAngleButton!, SLOPE_ANGLE_RANGE);
+}
+
+/** 質量の入力中の処理。範囲内の値だけを反映する。 */
+export function onWeightInput() {
+  const value = readValidValue(state.weightButton!, WEIGHT_RANGE);
+  if (value !== null) state.weight = value;
+}
+
+/** 質量が確定したときの処理。許容範囲内へ補正する。 */
+export function onWeightChange() {
+  state.weight = normalizeValue(state.weightButton!, WEIGHT_RANGE);
+}
+
+/** 重力加速度の入力中の処理。範囲内の値だけを反映する。 */
+export function onGravityInput() {
+  const value = readValidValue(state.gravityButton!, GRAVITY_RANGE);
+  if (value !== null) state.gravity = value;
+}
+
+/** 重力加速度が確定したときの処理。許容範囲内へ補正する。 */
+export function onGravityChange() {
+  state.gravity = normalizeValue(state.gravityButton!, GRAVITY_RANGE);
 }

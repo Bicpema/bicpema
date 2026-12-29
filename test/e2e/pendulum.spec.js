@@ -92,3 +92,21 @@ for (const id of ["leftLengthInput", "rightAngleInput", "rightLengthInput"]) {
     await expect.poll(() => readCanvas(page)).not.toBe(initial);
   });
 }
+
+for (const [selector, value, expected] of [
+  ["#leftAngleInput", "180", "90"],
+  ["#rightAngleInput", "", "0"],
+  ["#leftLengthInput", "0", "1"],
+  ["#rightLengthInput", "100", "20"]
+]) {
+  test(`${selector}の入力「${value}」は確定時に${expected}へ補正する`, async ({
+    page
+  }) => {
+    await page.locator(".js-settings-modal-open").click();
+    const input = page.locator(selector);
+    await input.fill(value);
+    await input.blur();
+
+    await expect(input).toHaveValue(expected);
+  });
+}

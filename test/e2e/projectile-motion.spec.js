@@ -157,3 +157,20 @@ test("空欄の入力があっても例外を出さずに再生できる", async
   await expectCanvasChanged(page, initial);
   expect(errors).toEqual([]);
 });
+
+for (const [selector, value, expected] of [
+  ["#speedInput1", "", "0"],
+  ["#angleInput1", "120", "90"],
+  ["#weightInput2", "0", "0.1"],
+  ["#dragInput2", "-1", "0"]
+]) {
+  test(`${selector}の入力「${value}」は確定時に${expected}へ補正する`, async ({
+    page
+  }) => {
+    const input = page.locator(selector);
+    await input.fill(value);
+    await input.blur();
+
+    await expect(input).toHaveValue(expected);
+  });
+}

@@ -1,5 +1,6 @@
 // constants.ts は本シミュレーション内で共有する定数を管理するファイルです。
 import { SOUND_SPEED_IN_AIR } from "@bicpema/lib/physics/constants.js";
+import type { InputRange } from "./input.js";
 
 /** フレームレート */
 export const FPS = 60;
@@ -19,3 +20,5 @@ export const MAJOR_GRID_INTERVAL = 100;
 export const MAJOR_GRID_STROKE_WEIGHT = 2;
 /** 細いグリッド線の太さ */
 export const MINOR_GRID_STROKE_WEIGHT = 1;
+/** 音源の速度の許容範囲 (m/s) */
+export const SPEED_RANGE: InputRange = { min: 0, max: 1000 };
