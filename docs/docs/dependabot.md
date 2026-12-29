@@ -20,6 +20,7 @@ updates:
           default-days: 7
       labels:
           - "依存関係"
+          - "npm"
 
     # GitHub Actions の依存関係
     - package-ecosystem: "github-actions"
@@ -50,6 +51,7 @@ updates:
           default-days: 7
       labels:
           - "依存関係"
+          - "pip"
 ```
 
 | 項目                             | 設定値 |
