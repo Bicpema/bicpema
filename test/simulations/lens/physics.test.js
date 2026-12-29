@@ -74,3 +74,15 @@ describe("computeMagnification", () => {
     expect(computeMagnification(5, 10)).toBe(0.5);
   });
 });
+
+describe("境界値", () => {
+  it("焦点距離や物体距離が0なら像の距離は0になる", () => {
+    expect(computeConvexLensImageDistance(100, 0)).toBeCloseTo(0);
+    expect(computeConvexLensImageDistance(0, 100)).toBeCloseTo(0);
+    expect(computeConcaveLensImageDistance(0, 100)).toBeCloseTo(0);
+  });
+
+  it("物体が焦点上にある凸レンズは像ができない（無限遠）", () => {
+    expect(computeConvexLensImageDistance(100, 100)).toBe(Infinity);
+  });
+});
