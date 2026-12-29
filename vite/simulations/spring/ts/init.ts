@@ -4,7 +4,11 @@ import p5 from "p5";
 import { state, FPS } from "./state.js";
 import { Spring } from "./class.js";
 import { initCharts } from "./logic.js";
-import { moveButtonAction, resetButtonAction } from "./element-function.js";
+import {
+  moveButtonAction,
+  resetButtonAction,
+  normalizeInputs
+} from "./element-function.js";
 import { initModal } from "@bicpema/lib/ui/modal.js";
 import { bindStartStopControls } from "@bicpema/lib/ui/play-controls.js";
 
@@ -39,6 +43,16 @@ export function elCreate(p: p5) {
   state.combiInput2 = p.select("#combiButton2");
   state.weightInput2 = p.select("#weightButton2");
   state.amplitudeInput2 = p.select("#amplitudeButton2");
+  for (const input of [
+    state.konstantInput1,
+    state.weightInput1,
+    state.amplitudeInput1,
+    state.konstantInput2,
+    state.weightInput2,
+    state.amplitudeInput2
+  ]) {
+    input!.changed(normalizeInputs);
+  }
 
   state.graph1 = p.createElement("div");
   state.graph2 = p.createElement("div");
@@ -84,6 +98,7 @@ export function initValue(p: p5) {
   state.clickedCount = false;
   state.count = 0;
   p.frameRate(FPS);
+  normalizeInputs();
   state.spring1 = new Spring(
     state.konstantInput1!.value(),
     state.weightInput1!.value(),

@@ -3,6 +3,12 @@
 import p5 from "p5";
 import { state } from "./state.js";
 import { initValue } from "./init.js";
+import { normalizeValue } from "./input.js";
+import {
+  SPRING_CONSTANT_RANGE,
+  MASS_RANGE,
+  AMPLITUDE_RANGE
+} from "./constants.js";
 
 /**
  * 開始/一時停止ボタンが押されたときの処理。
@@ -18,4 +24,21 @@ export function moveButtonAction() {
  */
 export function resetButtonAction(p: p5) {
   initValue(p);
+}
+
+/**
+ * ばねの入力欄を許容範囲内へ補正する。
+ * 値は、次にリセットしたときに反映する。
+ */
+export function normalizeInputs() {
+  // elCreate()で取得済みのため呼び出し時点でnullになりえない
+  for (const input of [state.konstantInput1!, state.konstantInput2!]) {
+    normalizeValue(input, SPRING_CONSTANT_RANGE);
+  }
+  for (const input of [state.weightInput1!, state.weightInput2!]) {
+    normalizeValue(input, MASS_RANGE);
+  }
+  for (const input of [state.amplitudeInput1!, state.amplitudeInput2!]) {
+    normalizeValue(input, AMPLITUDE_RANGE);
+  }
 }

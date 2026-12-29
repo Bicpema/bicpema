@@ -31,20 +31,20 @@ function arrow(
       b,
       a +
         (state.minimumUnit / 2) *
-          (p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-            p.cos(p.radians(Number(state.slopeAngleButton!.value())))),
+          (p.sin(p.radians(state.slopeAngle)) -
+            p.cos(p.radians(state.slopeAngle))),
       b -
         (state.minimumUnit / 2) *
-          (p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-            p.sin(p.radians(Number(state.slopeAngleButton!.value())))),
+          (p.cos(p.radians(state.slopeAngle)) +
+            p.sin(p.radians(state.slopeAngle))),
       a +
         (state.minimumUnit / 2) *
-          (p.sin(p.radians(Number(state.slopeAngleButton!.value()))) +
-            p.cos(p.radians(Number(state.slopeAngleButton!.value())))),
+          (p.sin(p.radians(state.slopeAngle)) +
+            p.cos(p.radians(state.slopeAngle))),
       b +
         (state.minimumUnit / 2) *
-          (-p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-            p.sin(p.radians(Number(state.slopeAngleButton!.value()))))
+          (-p.cos(p.radians(state.slopeAngle)) +
+            p.sin(p.radians(state.slopeAngle)))
     );
   } else if (n === "horizontal") {
     p.triangle(
@@ -52,20 +52,20 @@ function arrow(
       b,
       a -
         (state.minimumUnit / 2) *
-          (p.sin(p.radians(Number(state.slopeAngleButton!.value()))) +
-            p.cos(p.radians(Number(state.slopeAngleButton!.value())))),
+          (p.sin(p.radians(state.slopeAngle)) +
+            p.cos(p.radians(state.slopeAngle))),
       b +
         (state.minimumUnit / 2) *
-          (p.cos(p.radians(Number(state.slopeAngleButton!.value()))) -
-            p.sin(p.radians(Number(state.slopeAngleButton!.value())))),
+          (p.cos(p.radians(state.slopeAngle)) -
+            p.sin(p.radians(state.slopeAngle))),
       a -
         (state.minimumUnit / 2) *
-          (-p.sin(p.radians(Number(state.slopeAngleButton!.value()))) +
-            p.cos(p.radians(Number(state.slopeAngleButton!.value())))),
+          (-p.sin(p.radians(state.slopeAngle)) +
+            p.cos(p.radians(state.slopeAngle))),
       b -
         (state.minimumUnit / 2) *
-          (p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-            p.sin(p.radians(Number(state.slopeAngleButton!.value()))))
+          (p.cos(p.radians(state.slopeAngle)) +
+            p.sin(p.radians(state.slopeAngle)))
     );
   } else if (n === "normal") {
     p.triangle(
@@ -73,20 +73,20 @@ function arrow(
       b,
       a -
         (state.minimumUnit / 2) *
-          (p.sin(p.radians(Number(state.slopeAngleButton!.value()))) +
-            p.cos(p.radians(Number(state.slopeAngleButton!.value())))),
+          (p.sin(p.radians(state.slopeAngle)) +
+            p.cos(p.radians(state.slopeAngle))),
       b +
         (state.minimumUnit / 2) *
-          (p.cos(p.radians(Number(state.slopeAngleButton!.value()))) -
-            p.sin(p.radians(Number(state.slopeAngleButton!.value())))),
+          (p.cos(p.radians(state.slopeAngle)) -
+            p.sin(p.radians(state.slopeAngle))),
       a +
         (state.minimumUnit / 2) *
-          (p.cos(p.radians(Number(state.slopeAngleButton!.value()))) -
-            p.sin(p.radians(Number(state.slopeAngleButton!.value())))),
+          (p.cos(p.radians(state.slopeAngle)) -
+            p.sin(p.radians(state.slopeAngle))),
       b +
         (state.minimumUnit / 2) *
-          (p.sin(p.radians(Number(state.slopeAngleButton!.value()))) +
-            p.cos(p.radians(Number(state.slopeAngleButton!.value()))))
+          (p.sin(p.radians(state.slopeAngle)) +
+            p.cos(p.radians(state.slopeAngle)))
     );
   }
 }
@@ -130,57 +130,37 @@ function rectMaterial(p: p5, a: number, b: number, sort: number, w: number) {
   p.quad(
     a,
     b,
+    a + state.materialHeight * p.sin(p.radians(state.slopeAngle)),
+    b - state.materialHeight * p.cos(p.radians(state.slopeAngle)),
     a +
-      state.materialHeight *
-        p.sin(p.radians(Number(state.slopeAngleButton!.value()))),
-    b -
-      state.materialHeight *
-        p.cos(p.radians(Number(state.slopeAngleButton!.value()))),
-    a +
-      state.materialWidth *
-        p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-      state.materialHeight *
-        p.sin(p.radians(Number(state.slopeAngleButton!.value()))),
+      state.materialWidth * p.cos(p.radians(state.slopeAngle)) +
+      state.materialHeight * p.sin(p.radians(state.slopeAngle)),
     b +
-      state.materialWidth *
-        p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-      state.materialHeight *
-        p.cos(p.radians(Number(state.slopeAngleButton!.value()))),
-    a +
-      state.materialWidth *
-        p.cos(p.radians(Number(state.slopeAngleButton!.value()))),
-    b +
-      state.materialWidth *
-        p.sin(p.radians(Number(state.slopeAngleButton!.value())))
+      state.materialWidth * p.sin(p.radians(state.slopeAngle)) -
+      state.materialHeight * p.cos(p.radians(state.slopeAngle)),
+    a + state.materialWidth * p.cos(p.radians(state.slopeAngle)),
+    b + state.materialWidth * p.sin(p.radians(state.slopeAngle))
   );
   p.fill(0);
-  const ARROW_LENGTH = w * Number(state.gravityButton!.value());
+  const ARROW_LENGTH = w * state.gravity;
   if (sort === 1) {
     dashedLine(
       p,
       a +
-        (state.materialWidth *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-          state.materialHeight *
-            p.sin(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.cos(p.radians(state.slopeAngle)) +
+          state.materialHeight * p.sin(p.radians(state.slopeAngle))) /
           2,
       b +
-        (state.materialWidth *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-          state.materialHeight *
-            p.cos(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.sin(p.radians(state.slopeAngle)) -
+          state.materialHeight * p.cos(p.radians(state.slopeAngle))) /
           2,
       a +
-        (state.materialWidth *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-          state.materialHeight *
-            p.sin(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.cos(p.radians(state.slopeAngle)) +
+          state.materialHeight * p.sin(p.radians(state.slopeAngle))) /
           2,
       b +
-        (state.materialWidth *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-          state.materialHeight *
-            p.cos(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.sin(p.radians(state.slopeAngle)) -
+          state.materialHeight * p.cos(p.radians(state.slopeAngle))) /
           2 +
         ARROW_LENGTH,
       1
@@ -188,16 +168,12 @@ function rectMaterial(p: p5, a: number, b: number, sort: number, w: number) {
     arrow(
       p,
       a +
-        (state.materialWidth *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-          state.materialHeight *
-            p.sin(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.cos(p.radians(state.slopeAngle)) +
+          state.materialHeight * p.sin(p.radians(state.slopeAngle))) /
           2,
       b +
-        (state.materialWidth *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-          state.materialHeight *
-            p.cos(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.sin(p.radians(state.slopeAngle)) -
+          state.materialHeight * p.cos(p.radians(state.slopeAngle))) /
           2 +
         ARROW_LENGTH,
       "gravity"
@@ -205,173 +181,127 @@ function rectMaterial(p: p5, a: number, b: number, sort: number, w: number) {
     dashedLine(
       p,
       a +
-        (state.materialWidth *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-          state.materialHeight *
-            p.sin(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.cos(p.radians(state.slopeAngle)) +
+          state.materialHeight * p.sin(p.radians(state.slopeAngle))) /
           2,
       b +
-        (state.materialWidth *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-          state.materialHeight *
-            p.cos(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.sin(p.radians(state.slopeAngle)) -
+          state.materialHeight * p.cos(p.radians(state.slopeAngle))) /
           2 +
         ARROW_LENGTH,
       a +
-        (state.materialWidth *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-          state.materialHeight *
-            p.sin(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.cos(p.radians(state.slopeAngle)) +
+          state.materialHeight * p.sin(p.radians(state.slopeAngle))) /
           2 -
         ARROW_LENGTH *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))),
+          p.sin(p.radians(state.slopeAngle)) *
+          p.cos(p.radians(state.slopeAngle)),
       b +
-        (state.materialWidth *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-          state.materialHeight *
-            p.cos(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.sin(p.radians(state.slopeAngle)) -
+          state.materialHeight * p.cos(p.radians(state.slopeAngle))) /
           2 +
-        ARROW_LENGTH *
-          p.sq(p.cos(p.radians(Number(state.slopeAngleButton!.value())))),
+        ARROW_LENGTH * p.sq(p.cos(p.radians(state.slopeAngle))),
       1
     );
     dashedLine(
       p,
       a +
-        (state.materialWidth *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-          state.materialHeight *
-            p.sin(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.cos(p.radians(state.slopeAngle)) +
+          state.materialHeight * p.sin(p.radians(state.slopeAngle))) /
           2,
       b +
-        (state.materialWidth *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-          state.materialHeight *
-            p.cos(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.sin(p.radians(state.slopeAngle)) -
+          state.materialHeight * p.cos(p.radians(state.slopeAngle))) /
           2 +
         ARROW_LENGTH,
       a +
-        (state.materialWidth *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-          state.materialHeight *
-            p.sin(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.cos(p.radians(state.slopeAngle)) +
+          state.materialHeight * p.sin(p.radians(state.slopeAngle))) /
           2 +
         ARROW_LENGTH *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))),
+          p.sin(p.radians(state.slopeAngle)) *
+          p.cos(p.radians(state.slopeAngle)),
       b +
-        (state.materialWidth *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-          state.materialHeight *
-            p.cos(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.sin(p.radians(state.slopeAngle)) -
+          state.materialHeight * p.cos(p.radians(state.slopeAngle))) /
           2 +
-        ARROW_LENGTH *
-          p.sq(p.sin(p.radians(Number(state.slopeAngleButton!.value())))),
+        ARROW_LENGTH * p.sq(p.sin(p.radians(state.slopeAngle))),
       1
     );
     p.line(
       a +
-        (state.materialWidth *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-          state.materialHeight *
-            p.sin(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.cos(p.radians(state.slopeAngle)) +
+          state.materialHeight * p.sin(p.radians(state.slopeAngle))) /
           2,
       b +
-        (state.materialWidth *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-          state.materialHeight *
-            p.cos(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.sin(p.radians(state.slopeAngle)) -
+          state.materialHeight * p.cos(p.radians(state.slopeAngle))) /
           2,
       a +
-        (state.materialWidth *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-          state.materialHeight *
-            p.sin(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.cos(p.radians(state.slopeAngle)) +
+          state.materialHeight * p.sin(p.radians(state.slopeAngle))) /
           2 -
         ARROW_LENGTH *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))),
+          p.sin(p.radians(state.slopeAngle)) *
+          p.cos(p.radians(state.slopeAngle)),
       b +
-        (state.materialWidth *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-          state.materialHeight *
-            p.cos(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.sin(p.radians(state.slopeAngle)) -
+          state.materialHeight * p.cos(p.radians(state.slopeAngle))) /
           2 +
-        ARROW_LENGTH *
-          p.sq(p.cos(p.radians(Number(state.slopeAngleButton!.value()))))
+        ARROW_LENGTH * p.sq(p.cos(p.radians(state.slopeAngle)))
     );
     arrow(
       p,
       a +
-        (state.materialWidth *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-          state.materialHeight *
-            p.sin(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.cos(p.radians(state.slopeAngle)) +
+          state.materialHeight * p.sin(p.radians(state.slopeAngle))) /
           2 -
         ARROW_LENGTH *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))),
+          p.sin(p.radians(state.slopeAngle)) *
+          p.cos(p.radians(state.slopeAngle)),
       b +
-        (state.materialWidth *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-          state.materialHeight *
-            p.cos(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.sin(p.radians(state.slopeAngle)) -
+          state.materialHeight * p.cos(p.radians(state.slopeAngle))) /
           2 +
-        ARROW_LENGTH *
-          p.sq(p.cos(p.radians(Number(state.slopeAngleButton!.value())))),
+        ARROW_LENGTH * p.sq(p.cos(p.radians(state.slopeAngle))),
       "vertical"
     );
     p.line(
       a +
-        (state.materialWidth *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-          state.materialHeight *
-            p.sin(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.cos(p.radians(state.slopeAngle)) +
+          state.materialHeight * p.sin(p.radians(state.slopeAngle))) /
           2,
       b +
-        (state.materialWidth *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-          state.materialHeight *
-            p.cos(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.sin(p.radians(state.slopeAngle)) -
+          state.materialHeight * p.cos(p.radians(state.slopeAngle))) /
           2,
       a +
-        (state.materialWidth *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-          state.materialHeight *
-            p.sin(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.cos(p.radians(state.slopeAngle)) +
+          state.materialHeight * p.sin(p.radians(state.slopeAngle))) /
           2 +
         ARROW_LENGTH *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))),
+          p.sin(p.radians(state.slopeAngle)) *
+          p.cos(p.radians(state.slopeAngle)),
       b +
-        (state.materialWidth *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-          state.materialHeight *
-            p.cos(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.sin(p.radians(state.slopeAngle)) -
+          state.materialHeight * p.cos(p.radians(state.slopeAngle))) /
           2 +
-        ARROW_LENGTH *
-          p.sq(p.sin(p.radians(Number(state.slopeAngleButton!.value()))))
+        ARROW_LENGTH * p.sq(p.sin(p.radians(state.slopeAngle)))
     );
     arrow(
       p,
       a +
-        (state.materialWidth *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-          state.materialHeight *
-            p.sin(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.cos(p.radians(state.slopeAngle)) +
+          state.materialHeight * p.sin(p.radians(state.slopeAngle))) /
           2 +
         ARROW_LENGTH *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))),
+          p.sin(p.radians(state.slopeAngle)) *
+          p.cos(p.radians(state.slopeAngle)),
       b +
-        (state.materialWidth *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-          state.materialHeight *
-            p.cos(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.sin(p.radians(state.slopeAngle)) -
+          state.materialHeight * p.cos(p.radians(state.slopeAngle))) /
           2 +
-        ARROW_LENGTH *
-          p.sq(p.sin(p.radians(Number(state.slopeAngleButton!.value())))),
+        ARROW_LENGTH * p.sq(p.sin(p.radians(state.slopeAngle))),
       "horizontal"
     );
   }
@@ -379,151 +309,111 @@ function rectMaterial(p: p5, a: number, b: number, sort: number, w: number) {
     dashedLine(
       p,
       a +
-        (state.materialWidth *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-          state.materialHeight *
-            p.sin(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.cos(p.radians(state.slopeAngle)) +
+          state.materialHeight * p.sin(p.radians(state.slopeAngle))) /
           2,
       b +
-        (state.materialWidth *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-          state.materialHeight *
-            p.cos(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.sin(p.radians(state.slopeAngle)) -
+          state.materialHeight * p.cos(p.radians(state.slopeAngle))) /
           2,
       a +
-        (state.materialWidth *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-          state.materialHeight *
-            p.sin(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.cos(p.radians(state.slopeAngle)) +
+          state.materialHeight * p.sin(p.radians(state.slopeAngle))) /
           2 -
         ARROW_LENGTH *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))),
+          p.sin(p.radians(state.slopeAngle)) *
+          p.cos(p.radians(state.slopeAngle)),
       b +
-        (state.materialWidth *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-          state.materialHeight *
-            p.cos(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.sin(p.radians(state.slopeAngle)) -
+          state.materialHeight * p.cos(p.radians(state.slopeAngle))) /
           2 +
-        ARROW_LENGTH *
-          p.sq(p.cos(p.radians(Number(state.slopeAngleButton!.value())))),
+        ARROW_LENGTH * p.sq(p.cos(p.radians(state.slopeAngle))),
       1
     );
     dashedLine(
       p,
       a +
-        (state.materialWidth *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-          state.materialHeight *
-            p.sin(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.cos(p.radians(state.slopeAngle)) +
+          state.materialHeight * p.sin(p.radians(state.slopeAngle))) /
           2,
       b +
-        (state.materialWidth *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-          state.materialHeight *
-            p.cos(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.sin(p.radians(state.slopeAngle)) -
+          state.materialHeight * p.cos(p.radians(state.slopeAngle))) /
           2,
       a +
-        (state.materialWidth *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-          state.materialHeight *
-            p.sin(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.cos(p.radians(state.slopeAngle)) +
+          state.materialHeight * p.sin(p.radians(state.slopeAngle))) /
           2 +
         ARROW_LENGTH *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))),
+          p.sin(p.radians(state.slopeAngle)) *
+          p.cos(p.radians(state.slopeAngle)),
       b +
-        (state.materialWidth *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-          state.materialHeight *
-            p.cos(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.sin(p.radians(state.slopeAngle)) -
+          state.materialHeight * p.cos(p.radians(state.slopeAngle))) /
           2 +
-        ARROW_LENGTH *
-          p.sq(p.sin(p.radians(Number(state.slopeAngleButton!.value())))),
+        ARROW_LENGTH * p.sq(p.sin(p.radians(state.slopeAngle))),
       1
     );
     arrow(
       p,
       a +
-        (state.materialWidth *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-          state.materialHeight *
-            p.sin(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.cos(p.radians(state.slopeAngle)) +
+          state.materialHeight * p.sin(p.radians(state.slopeAngle))) /
           2 +
         ARROW_LENGTH *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))),
+          p.sin(p.radians(state.slopeAngle)) *
+          p.cos(p.radians(state.slopeAngle)),
       b +
-        (state.materialWidth *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-          state.materialHeight *
-            p.cos(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.sin(p.radians(state.slopeAngle)) -
+          state.materialHeight * p.cos(p.radians(state.slopeAngle))) /
           2 +
-        ARROW_LENGTH *
-          p.sq(p.sin(p.radians(Number(state.slopeAngleButton!.value())))),
+        ARROW_LENGTH * p.sq(p.sin(p.radians(state.slopeAngle))),
       "horizontal"
     );
     arrow(
       p,
       a +
-        (state.materialWidth *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-          state.materialHeight *
-            p.sin(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.cos(p.radians(state.slopeAngle)) +
+          state.materialHeight * p.sin(p.radians(state.slopeAngle))) /
           2 -
         ARROW_LENGTH *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))),
+          p.sin(p.radians(state.slopeAngle)) *
+          p.cos(p.radians(state.slopeAngle)),
       b +
-        (state.materialWidth *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-          state.materialHeight *
-            p.cos(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.sin(p.radians(state.slopeAngle)) -
+          state.materialHeight * p.cos(p.radians(state.slopeAngle))) /
           2 +
-        ARROW_LENGTH *
-          p.sq(p.cos(p.radians(Number(state.slopeAngleButton!.value())))),
+        ARROW_LENGTH * p.sq(p.cos(p.radians(state.slopeAngle))),
       "vertical"
     );
     p.line(
       a +
-        (state.materialWidth *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-          state.materialHeight *
-            p.sin(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.cos(p.radians(state.slopeAngle)) +
+          state.materialHeight * p.sin(p.radians(state.slopeAngle))) /
           2,
       b +
-        (state.materialWidth *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-          state.materialHeight *
-            p.cos(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.sin(p.radians(state.slopeAngle)) -
+          state.materialHeight * p.cos(p.radians(state.slopeAngle))) /
           2,
       a +
-        (state.materialWidth *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-          state.materialHeight *
-            p.sin(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.cos(p.radians(state.slopeAngle)) +
+          state.materialHeight * p.sin(p.radians(state.slopeAngle))) /
           2,
       b +
-        (state.materialWidth *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-          state.materialHeight *
-            p.cos(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.sin(p.radians(state.slopeAngle)) -
+          state.materialHeight * p.cos(p.radians(state.slopeAngle))) /
           2 +
         ARROW_LENGTH
     );
     arrow(
       p,
       a +
-        (state.materialWidth *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-          state.materialHeight *
-            p.sin(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.cos(p.radians(state.slopeAngle)) +
+          state.materialHeight * p.sin(p.radians(state.slopeAngle))) /
           2,
       b +
-        (state.materialWidth *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-          state.materialHeight *
-            p.cos(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.sin(p.radians(state.slopeAngle)) -
+          state.materialHeight * p.cos(p.radians(state.slopeAngle))) /
           2 +
         ARROW_LENGTH,
       "gravity"
@@ -531,113 +421,83 @@ function rectMaterial(p: p5, a: number, b: number, sort: number, w: number) {
     dashedLine(
       p,
       a +
-        (state.materialWidth *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-          state.materialHeight *
-            p.sin(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.cos(p.radians(state.slopeAngle)) +
+          state.materialHeight * p.sin(p.radians(state.slopeAngle))) /
           2,
       b +
-        (state.materialWidth *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-          state.materialHeight *
-            p.cos(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.sin(p.radians(state.slopeAngle)) -
+          state.materialHeight * p.cos(p.radians(state.slopeAngle))) /
           2 +
         ARROW_LENGTH,
       a +
-        (state.materialWidth *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-          state.materialHeight *
-            p.sin(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.cos(p.radians(state.slopeAngle)) +
+          state.materialHeight * p.sin(p.radians(state.slopeAngle))) /
           2 -
         ARROW_LENGTH *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))),
+          p.sin(p.radians(state.slopeAngle)) *
+          p.cos(p.radians(state.slopeAngle)),
       b +
-        (state.materialWidth *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-          state.materialHeight *
-            p.cos(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.sin(p.radians(state.slopeAngle)) -
+          state.materialHeight * p.cos(p.radians(state.slopeAngle))) /
           2 +
-        ARROW_LENGTH *
-          p.sq(p.cos(p.radians(Number(state.slopeAngleButton!.value())))),
+        ARROW_LENGTH * p.sq(p.cos(p.radians(state.slopeAngle))),
       1
     );
     dashedLine(
       p,
       a +
-        (state.materialWidth *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-          state.materialHeight *
-            p.sin(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.cos(p.radians(state.slopeAngle)) +
+          state.materialHeight * p.sin(p.radians(state.slopeAngle))) /
           2,
       b +
-        (state.materialWidth *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-          state.materialHeight *
-            p.cos(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.sin(p.radians(state.slopeAngle)) -
+          state.materialHeight * p.cos(p.radians(state.slopeAngle))) /
           2 +
         ARROW_LENGTH,
       a +
-        (state.materialWidth *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-          state.materialHeight *
-            p.sin(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.cos(p.radians(state.slopeAngle)) +
+          state.materialHeight * p.sin(p.radians(state.slopeAngle))) /
           2 +
         ARROW_LENGTH *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))),
+          p.sin(p.radians(state.slopeAngle)) *
+          p.cos(p.radians(state.slopeAngle)),
       b +
-        (state.materialWidth *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-          state.materialHeight *
-            p.cos(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.sin(p.radians(state.slopeAngle)) -
+          state.materialHeight * p.cos(p.radians(state.slopeAngle))) /
           2 +
-        ARROW_LENGTH *
-          p.sq(p.sin(p.radians(Number(state.slopeAngleButton!.value())))),
+        ARROW_LENGTH * p.sq(p.sin(p.radians(state.slopeAngle))),
       1
     );
   }
   if (sort === 3) {
     p.line(
       a +
-        (state.materialWidth *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-          state.materialHeight *
-            p.sin(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.cos(p.radians(state.slopeAngle)) +
+          state.materialHeight * p.sin(p.radians(state.slopeAngle))) /
           2,
       b +
-        (state.materialWidth *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-          state.materialHeight *
-            p.cos(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.sin(p.radians(state.slopeAngle)) -
+          state.materialHeight * p.cos(p.radians(state.slopeAngle))) /
           2,
       a +
-        (state.materialWidth *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-          state.materialHeight *
-            p.sin(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.cos(p.radians(state.slopeAngle)) +
+          state.materialHeight * p.sin(p.radians(state.slopeAngle))) /
           2,
       b +
-        (state.materialWidth *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-          state.materialHeight *
-            p.cos(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.sin(p.radians(state.slopeAngle)) -
+          state.materialHeight * p.cos(p.radians(state.slopeAngle))) /
           2 +
         ARROW_LENGTH
     );
     arrow(
       p,
       a +
-        (state.materialWidth *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-          state.materialHeight *
-            p.sin(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.cos(p.radians(state.slopeAngle)) +
+          state.materialHeight * p.sin(p.radians(state.slopeAngle))) /
           2,
       b +
-        (state.materialWidth *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-          state.materialHeight *
-            p.cos(p.radians(Number(state.slopeAngleButton!.value())))) /
+        (state.materialWidth * p.sin(p.radians(state.slopeAngle)) -
+          state.materialHeight * p.cos(p.radians(state.slopeAngle))) /
           2 +
         ARROW_LENGTH,
       "gravity"
@@ -647,78 +507,52 @@ function rectMaterial(p: p5, a: number, b: number, sort: number, w: number) {
   p.fill(255, 0, 0);
   p.line(
     a +
-      (state.materialWidth *
-        p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-        state.materialHeight *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value())))) /
+      (state.materialWidth * p.cos(p.radians(state.slopeAngle)) +
+        state.materialHeight * p.sin(p.radians(state.slopeAngle))) /
         2 -
-      (state.materialHeight / 2) *
-        p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-      (state.minimumUnit / 2) *
-        p.cos(p.radians(Number(state.slopeAngleButton!.value()))),
+      (state.materialHeight / 2) * p.sin(p.radians(state.slopeAngle)) -
+      (state.minimumUnit / 2) * p.cos(p.radians(state.slopeAngle)),
     b +
-      (state.materialWidth *
-        p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-        state.materialHeight *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value())))) /
+      (state.materialWidth * p.sin(p.radians(state.slopeAngle)) -
+        state.materialHeight * p.cos(p.radians(state.slopeAngle))) /
         2 +
-      (state.materialHeight / 2) *
-        p.cos(p.radians(Number(state.slopeAngleButton!.value()))) -
-      (state.minimumUnit / 2) *
-        p.sin(p.radians(Number(state.slopeAngleButton!.value()))),
+      (state.materialHeight / 2) * p.cos(p.radians(state.slopeAngle)) -
+      (state.minimumUnit / 2) * p.sin(p.radians(state.slopeAngle)),
     a +
-      (state.materialWidth *
-        p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-        state.materialHeight *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value())))) /
+      (state.materialWidth * p.cos(p.radians(state.slopeAngle)) +
+        state.materialHeight * p.sin(p.radians(state.slopeAngle))) /
         2 -
-      (state.materialHeight / 2) *
-        p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-      (state.minimumUnit / 2) *
-        p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
+      (state.materialHeight / 2) * p.sin(p.radians(state.slopeAngle)) -
+      (state.minimumUnit / 2) * p.cos(p.radians(state.slopeAngle)) +
       ARROW_LENGTH *
-        p.cos(p.radians(Number(state.slopeAngleButton!.value()))) *
-        p.sin(p.radians(Number(state.slopeAngleButton!.value()))),
+        p.cos(p.radians(state.slopeAngle)) *
+        p.sin(p.radians(state.slopeAngle)),
     b +
-      (state.materialWidth *
-        p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-        state.materialHeight *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value())))) /
+      (state.materialWidth * p.sin(p.radians(state.slopeAngle)) -
+        state.materialHeight * p.cos(p.radians(state.slopeAngle))) /
         2 +
-      (state.materialHeight / 2) *
-        p.cos(p.radians(Number(state.slopeAngleButton!.value()))) -
-      (state.minimumUnit / 2) *
-        p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-      ARROW_LENGTH *
-        p.sq(p.cos(p.radians(Number(state.slopeAngleButton!.value()))))
+      (state.materialHeight / 2) * p.cos(p.radians(state.slopeAngle)) -
+      (state.minimumUnit / 2) * p.sin(p.radians(state.slopeAngle)) -
+      ARROW_LENGTH * p.sq(p.cos(p.radians(state.slopeAngle)))
   );
   arrow(
     p,
     a +
-      (state.materialWidth *
-        p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
-        state.materialHeight *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value())))) /
+      (state.materialWidth * p.cos(p.radians(state.slopeAngle)) +
+        state.materialHeight * p.sin(p.radians(state.slopeAngle))) /
         2 -
-      (state.materialHeight / 2) *
-        p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-      (state.minimumUnit / 2) *
-        p.cos(p.radians(Number(state.slopeAngleButton!.value()))) +
+      (state.materialHeight / 2) * p.sin(p.radians(state.slopeAngle)) -
+      (state.minimumUnit / 2) * p.cos(p.radians(state.slopeAngle)) +
       ARROW_LENGTH *
-        p.cos(p.radians(Number(state.slopeAngleButton!.value()))) *
-        p.sin(p.radians(Number(state.slopeAngleButton!.value()))),
+        p.cos(p.radians(state.slopeAngle)) *
+        p.sin(p.radians(state.slopeAngle)),
     b +
-      (state.materialWidth *
-        p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-        state.materialHeight *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value())))) /
+      (state.materialWidth * p.sin(p.radians(state.slopeAngle)) -
+        state.materialHeight * p.cos(p.radians(state.slopeAngle))) /
         2 +
-      (state.materialHeight / 2) *
-        p.cos(p.radians(Number(state.slopeAngleButton!.value()))) -
-      (state.minimumUnit / 2) *
-        p.sin(p.radians(Number(state.slopeAngleButton!.value()))) -
-      ARROW_LENGTH *
-        p.sq(p.cos(p.radians(Number(state.slopeAngleButton!.value())))),
+      (state.materialHeight / 2) * p.cos(p.radians(state.slopeAngle)) -
+      (state.minimumUnit / 2) * p.sin(p.radians(state.slopeAngle)) -
+      ARROW_LENGTH * p.sq(p.cos(p.radians(state.slopeAngle))),
     "normal"
   );
 }
@@ -741,8 +575,7 @@ export class Material {
     this.materialX = state.referencePoint;
     this.materialY =
       state.groundHeight -
-      state.slopeWidth *
-        p.tan(p.radians(Number(state.slopeAngleButton!.value())));
+      state.slopeWidth * p.tan(p.radians(state.slopeAngle));
     this.materialWeight = m_w;
     this.sort = s;
   }
@@ -754,8 +587,8 @@ export class Material {
   _draw(p: p5) {
     if (state.clickedCount === true) {
       const { dx, dy } = computeSlideDisplacement(
-        Number(state.gravityButton!.value()),
-        Number(state.slopeAngleButton!.value()),
+        state.gravity,
+        state.slopeAngle,
         state.count
       );
       this.materialX += dx;
@@ -765,18 +598,15 @@ export class Material {
       this.materialX >=
       state.referencePoint +
         state.slopeWidth -
-        state.materialWidth *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value())))
+        state.materialWidth * p.cos(p.radians(state.slopeAngle))
     ) {
       this.materialX =
         state.referencePoint +
         state.slopeWidth -
-        state.materialWidth *
-          p.cos(p.radians(Number(state.slopeAngleButton!.value())));
+        state.materialWidth * p.cos(p.radians(state.slopeAngle));
       this.materialY =
         state.groundHeight -
-        state.materialWidth *
-          p.sin(p.radians(Number(state.slopeAngleButton!.value())));
+        state.materialWidth * p.sin(p.radians(state.slopeAngle));
     }
     rectMaterial(
       p,

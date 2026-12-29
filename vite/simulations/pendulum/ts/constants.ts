@@ -1,6 +1,7 @@
 // constants.ts は本シミュレーション内で共有する定数を管理するファイルです。
 
 import { GRAVITY_ACCELERATION } from "@bicpema/lib/physics/constants.js";
+import type { InputRange } from "./input.js";
 
 /** 重力加速度 (m/s^2) */
 export const GRAVITY = GRAVITY_ACCELERATION;
@@ -38,3 +39,7 @@ export const BACKGROUND_STROKE_ALPHA = 100;
 export const PANEL_BORDER_STROKE_WEIGHT = 5;
 /** 残像表示の透明度 */
 export const AFTERIMAGE_ALPHA = 150;
+/** 振れ角度の許容範囲（度） */
+export const ANGLE_RANGE: InputRange = { min: -90, max: 90, fallback: 0 };
+/** 紐の長さの許容範囲（cm） */
+export const LENGTH_RANGE: InputRange = { min: 1, max: 20 };

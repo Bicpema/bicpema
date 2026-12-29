@@ -56,6 +56,7 @@ test("範囲外の音源の速度を入力すると最大値に補正される",
   const speedInput = page.locator("#speedInput");
 
   await speedInput.fill("5000");
+  await speedInput.blur();
   await expect(speedInput).toHaveValue("1000");
 });
 
@@ -98,6 +99,7 @@ test("負の速さは0に補正され、音速を超えても再生できる", a
   const speedInput = page.locator("#speedInput");
 
   await speedInput.fill("-5");
+  await speedInput.blur();
   await expect(speedInput).toHaveValue("0");
   await speedInput.fill("500");
   await page.locator(".js-modal-close").first().click();
@@ -106,3 +108,20 @@ test("負の速さは0に補正され、音速を超えても再生できる", a
 
   expect(errors).toEqual([]);
 });
+
+for (const [selector, value, expected] of [
+  ["#speedInput", "", "0"],
+  ["#speedInput", "1200", "1000"],
+  ["#speedInput", "-5", "0"]
+]) {
+  test(`${selector}の入力「${value}」は確定時に${expected}へ補正する`, async ({
+    page
+  }) => {
+    await page.locator("#settingsButton").click();
+    const input = page.locator(selector);
+    await input.fill(value);
+    await input.blur();
+
+    await expect(input).toHaveValue(expected);
+  });
+}
