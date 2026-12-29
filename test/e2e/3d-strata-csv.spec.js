@@ -116,3 +116,22 @@ test("スクリーンショットボタンで画像をダウンロードする",
 
   expect((await download).suggestedFilename()).toBe("screenshot.png");
 });
+
+test("地点名に含まれるHTMLは解釈せず、文字のまま表示する", async ({ page }) => {
+  const name = "<b>地点</b>";
+  await page.locator("input[type=file]").setInputFiles({
+    name: "strata.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from(
+      `地点名,y方向,x方向,上端,下端,岩相\n${name},35.6586,139.7454,0,5,砂岩層\n`
+    )
+  });
+  await page.locator(".data-register-modal-open").click();
+
+  const button = page.locator("#placeDataInput1");
+  await expect(button).toHaveText(`${name}のデータを編集`);
+  await expect(button.locator("b")).toHaveCount(0);
+  await expect(
+    page.locator("#firstPlaceSelect option", { hasText: name })
+  ).toHaveCount(1);
+});
