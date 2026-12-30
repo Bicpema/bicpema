@@ -12,6 +12,11 @@ const outDir = resolve(import.meta.dirname, "static/vite");
 export default defineConfig({
   root,
   base: "/vite",
+  resolve: {
+    // @bicpema/libをローカルのソースに差し替えた場合に、lib側のnode_modulesが
+    // 別モジュールとして解決され、chart.jsが二重にバンドルされるのを防ぐ
+    dedupe: ["chart.js"]
+  },
   build: {
     outDir,
     emptyOutDir: true,
