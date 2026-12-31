@@ -10,6 +10,12 @@ vi.mock("@bicpema/lib/utils/dom.js", () => ({
   getCheckedRadioValue: (/** @type {string} */ name) => radios.get(name) ?? null
 }));
 
+// グラフの描画はこのテストの対象外のため、Chart.jsとDOMに依存するモジュールを差し替える
+vi.mock(
+  "../../../vite/simulations/visualization-of-heat-transfer/ts/graph.js",
+  () => ({ updateTemperatureGraph: () => undefined })
+);
+
 /**
  * 指定した値以外の呼び出しを何もしない関数にしたp5のモック
  * @param {Record<string, any>} values - 使う値と関数
@@ -46,7 +52,9 @@ beforeEach(() => {
 
 describe("接触中の温度", () => {
   it("2物体の温度は平衡温度に近づく", () => {
-    for (let i = 0; i < 3000; i++) drawSimulation(p);
+    // 温度は経過時間だけで決まるため、十分に時間が経過した直前から1回進める
+    state.t = 2999;
+    drawSimulation(p);
 
     expect(state.Thot).toBeCloseTo(state.Teq, 0);
     expect(state.Tcold).toBeCloseTo(state.Teq, 0);
