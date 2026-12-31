@@ -3,6 +3,7 @@ title: "電車の加速と減速"
 description: "本教材は電車の加速・減速を、電車の動きと速さ-時間（v-t）図を同時に見ながら観察するためのシミュレーション教材です。"
 author: "kenji"
 date: "2026-10-17"
+image: "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/thumbnail%2Ftrain-acceleration.png?alt=media&token=4a95975f-40d4-410a-8740-03a7e3a72997"
 tags: ["物理", "力学", "高校", "等加速度直線運動", "v-t図"]
 categories: ["力学"]
 series: ["力学入門"]
