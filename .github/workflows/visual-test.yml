@@ -1,0 +1,61 @@
+---
+name: シミュレーションの画像比較テスト（Playwright）
+
+"on":
+  pull_request:
+  # 基準画像を作り直す場合に手動で実行する
+  workflow_dispatch:
+    inputs:
+      update-snapshots:
+        description: 基準画像を作り直してアーティファクトに保存する
+        type: boolean
+        default: true
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  visual-test:
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    # 描画を固定するため、package.jsonの@playwright/testと同じバージョンのイメージを使う
+    container:
+      # yamllint disable-line rule:line-length
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+    steps:
+      - name: リポジトリのチェックアウト
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Node.jsのセットアップと依存パッケージのインストール
+        uses: ./.github/actions/setup-node-deps
+        with:
+          cache: "false"
+
+      - name: 画像比較テスト
+        if: ${{ !inputs.update-snapshots }}
+        run: npm run test:visual
+
+      - name: 基準画像の作成
+        if: ${{ inputs.update-snapshots }}
+        run: npm run test:visual -- --update-snapshots=all
+
+      # 基準画像がないテストは実行時の画像が書き出されるため、失敗した場合もアップロードする
+      - name: 基準画像のアップロード
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: visual-snapshots
+          path: test/e2e/visual/__screenshots__/
+          retention-days: 7
+
+      - name: テストレポートのアップロード
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: visual-test-report
+          path: playwright-report/
+          retention-days: 7
