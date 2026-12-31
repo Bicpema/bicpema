@@ -30,6 +30,8 @@ const GROUND_Y = 390;
 const TAPE_CY = 480;
 /** 記録テープの高さ */
 const TAPE_H = 55;
+/** 見出し（テープ名・記録間隔）のy座標。目盛り線と重ならないようテープの上側に置く */
+const TAPE_HEADER_Y = TAPE_CY - TAPE_H / 2 - 10;
 /** テープの目盛り原点x（斜面左端と一致させる） */
 const TAPE_ORIGIN_X = SLOPE_LX;
 /** 記録テープの左端x座標 */
@@ -256,17 +258,13 @@ export function drawRecordingTape(p: p5, marks: number[], recInterval: number) {
   p.noStroke();
   p.textAlign(p.LEFT, p.CENTER);
   p.textSize(13);
-  p.text("記録テープ", TAPE_LX + 10, TAPE_CY - TAPE_H / 2 + 12);
+  p.text("記録テープ", TAPE_LX + 10, TAPE_HEADER_Y);
 
   // 記録間隔の表示
   p.textAlign(p.RIGHT, p.CENTER);
   p.textSize(11);
   p.fill(130);
-  p.text(
-    "記録間隔 " + recInterval + " s",
-    TAPE_RX - 10,
-    TAPE_CY - TAPE_H / 2 + 12
-  );
+  p.text("記録間隔 " + recInterval + " s", TAPE_RX - 10, TAPE_HEADER_Y);
 
   // 始点ライン
   p.stroke(80);
