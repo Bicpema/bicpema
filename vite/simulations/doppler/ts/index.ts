@@ -6,6 +6,8 @@ import "../../../css/tailwind.css";
 import { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.js";
 import { settingInit, elCreate, initValue } from "./init.js";
 import { drawSimulation } from "./logic.js";
+import { syncLoop } from "./loop.js";
+import { onFontsLoaded } from "@bicpema/lib/utils/font.js";
 
 /**
  * シミュレーションのスケッチを定義する。
@@ -20,6 +22,9 @@ const sketch = (p: p5) => {
     settingInit(p);
     elCreate(p);
     initValue(p);
+    // 停止中はフォントの読み込みが終わっても描き直されないため、明示的に描き直す
+    onFontsLoaded(() => syncLoop(p));
+    syncLoop(p);
   };
 
   let isFirstDraw = true;
@@ -38,6 +43,7 @@ const sketch = (p: p5) => {
   p.windowResized = () => {
     canvasController.resizeCanvas(p);
     initValue(p);
+    syncLoop(p);
   };
 };
 

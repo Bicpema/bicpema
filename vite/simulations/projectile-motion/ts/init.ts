@@ -11,6 +11,7 @@ import {
   HEIGHT_RANGE,
   DRAG_RANGE
 } from "./constants.js";
+import { syncLoop } from "./loop.js";
 
 /** ヘッダーの高さ[px] */
 export const NAV_HEIGHT = 60;
@@ -115,27 +116,32 @@ export function elementSelectInit(p: p5) {
   state.konstantButton2 = p.createInput(String(0), "number");
   state.konstantButton2.id("dragInput2");
 
-  setInputRange(state.speedButton1, SPEED_RANGE);
-  setInputRange(state.speedButton2, SPEED_RANGE);
-  setInputRange(state.angleButton1, ANGLE_RANGE);
-  setInputRange(state.angleButton2, ANGLE_RANGE);
-  setInputRange(state.weightButton1, WEIGHT_RANGE);
-  setInputRange(state.weightButton2, WEIGHT_RANGE);
-  setInputRange(state.heightButton1, HEIGHT_RANGE);
-  setInputRange(state.heightButton2, HEIGHT_RANGE);
-  setInputRange(state.konstantButton1, DRAG_RANGE);
-  setInputRange(state.konstantButton2, DRAG_RANGE);
+  setInputRange(p, state.speedButton1, SPEED_RANGE);
+  setInputRange(p, state.speedButton2, SPEED_RANGE);
+  setInputRange(p, state.angleButton1, ANGLE_RANGE);
+  setInputRange(p, state.angleButton2, ANGLE_RANGE);
+  setInputRange(p, state.weightButton1, WEIGHT_RANGE);
+  setInputRange(p, state.weightButton2, WEIGHT_RANGE);
+  setInputRange(p, state.heightButton1, HEIGHT_RANGE);
+  setInputRange(p, state.heightButton2, HEIGHT_RANGE);
+  setInputRange(p, state.konstantButton1, DRAG_RANGE);
+  setInputRange(p, state.konstantButton2, DRAG_RANGE);
 }
 
 /**
- * 入力欄に許容範囲を設定し、確定時に範囲内へ補正する。
+ * 入力欄に許容範囲を設定し、確定時に範囲内へ補正する。入力と確定のたびに描き直す。
+ * @param p - p5インスタンス
  * @param input - 入力欄
  * @param range - 許容範囲
  */
-function setInputRange(input: p5.Element, range: InputRange) {
+function setInputRange(p: p5, input: p5.Element, range: InputRange) {
   input.attribute("min", String(range.min));
   input.attribute("max", String(range.max));
-  input.changed(() => normalizeValue(input, range));
+  input.input(() => syncLoop(p));
+  input.changed(() => {
+    normalizeValue(input, range);
+    syncLoop(p);
+  });
 }
 
 /**
