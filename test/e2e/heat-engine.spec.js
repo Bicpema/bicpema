@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { stableCanvasImage } from "./helpers/canvas.js";
 
 const PATH = "/vite/simulations/heat-engine/";
 // p5.jsが生成するメインキャンバスのid
@@ -32,7 +33,7 @@ test("一時停止/再開ボタンの操作でサイクルの停止と再開が�
 
   await playButton.click();
   await expect(playButton).toHaveText("再開");
-  const paused = await canvasImage(page);
+  const paused = await stableCanvasImage(page, () => canvasImage(page));
   await page.waitForTimeout(500);
   expect(await canvasImage(page)).toBe(paused);
 
@@ -46,7 +47,7 @@ test("一時停止中のリセット操作で初期状態から再生される",
   // サイクルを進めてから一時停止する
   await page.waitForTimeout(1000);
   await playButton.click();
-  const paused = await canvasImage(page);
+  const paused = await stableCanvasImage(page, () => canvasImage(page));
 
   await page.locator("#resetButton").click();
 

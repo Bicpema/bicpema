@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { stableCanvasImage } from "./helpers/canvas.js";
 
 const PATH = "/vite/simulations/conservation-of-heat-and-specific-heat/";
 // p5.jsが生成するメインキャンバスのid
@@ -17,6 +18,20 @@ const canvasImage = (page) =>
         .join()
     );
 
+/**
+ * グラフの生成を待ち、描画が変化しなくなった時点の描画内容を返す。
+ * グラフは非同期で生成するため、待たずに取得すると空のcanvasになることがある。
+ * @param {import("@playwright/test").Page} page
+ */
+const initialImage = async (page) => {
+  // Chart.jsはグラフを生成するときにcanvasへstyleを設定する
+  await expect(page.locator("#temperatureGraph")).toHaveAttribute(
+    "style",
+    /height/
+  );
+  return stableCanvasImage(page, () => canvasImage(page));
+};
+
 test.beforeEach(async ({ page }) => {
   await page.goto(PATH);
   await expect(page.locator("#loadingSpinner")).toBeHidden();
@@ -29,7 +44,7 @@ test("シミュレーションページが正常に表示される", async ({ pa
 test("接触させると温度が変化し、接触前に戻すと初期状態になる", async ({
   page
 }) => {
-  const initial = await canvasImage(page);
+  const initial = await initialImage(page);
 
   await page.locator("#contactYes").check();
   await expect.poll(() => canvasImage(page)).not.toBe(initial);
@@ -41,7 +56,7 @@ test("接触させると温度が変化し、接触前に戻すと初期状態�
 });
 
 test("物質Aの種類を変更すると表示が変わる", async ({ page }) => {
-  const initial = await canvasImage(page);
+  const initial = await initialImage(page);
 
   await page.locator("#matCu").check();
 
@@ -49,7 +64,7 @@ test("物質Aの種類を変更すると表示が変わる", async ({ page }) =>
 });
 
 test("物質Aの質量を変更すると表示が変わる", async ({ page }) => {
-  const initial = await canvasImage(page);
+  const initial = await initialImage(page);
 
   await page.locator("#massHeavy").check();
 

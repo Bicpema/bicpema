@@ -161,13 +161,16 @@ test("ばねを縮めると、変位と F = kx の弾性力を表示する", asy
   await page.locator("#springConstantInput").fill("50");
   await page.evaluate(() => Reflect.get(window, "canvasTexts").clear());
 
-  // 表示中の変位と弾性力の組を読み取り、F = k|x|（k = 50 N/m）を確認する
+  // 表示中の変位と弾性力の組を読み取り、F = k|x|（k = 50 N/m）を確認する。
+  // グラフとp5のどちらが先に文字を描くかは決まらないため、記録順に依存せず座標の形式で探す
   await expect
     .poll(async () => {
-      const point = await page.evaluate(() =>
-        [...Reflect.get(window, "canvasTexts")].at(-1)
-      );
-      const match = /^\((-?[\d.]+), (-?[\d.]+)\)$/.exec(String(point));
+      const texts = await page.evaluate(() => [
+        ...Reflect.get(window, "canvasTexts")
+      ]);
+      const match = texts
+        .map((text) => /^\((-?[\d.]+), (-?[\d.]+)\)$/.exec(text))
+        .findLast(Boolean);
       if (!match) return null;
       const [x, force] = [Number(match[1]), Number(match[2])];
       return (

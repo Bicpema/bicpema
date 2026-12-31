@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { stableCanvasImage } from "./helpers/canvas.js";
 
 const PATH = "/vite/simulations/air-column/";
 const CANVAS = "#defaultCanvas0";
@@ -30,7 +31,7 @@ test("開始で定在波が振動し、一時停止で止まり、リセット�
   page
 }) => {
   const button = page.locator("#playPauseButton");
-  const initial = await readCanvas(page);
+  const initial = await stableCanvasImage(page, () => readCanvas(page));
   await expect(button).toHaveText("開始");
 
   await button.click();
@@ -62,7 +63,7 @@ test("設定パネルの開閉ができる", async ({ page }) => {
 
 test("閉管の倍振動数は1から9までの奇数で変化する", async ({ page }) => {
   const display = page.locator("#mnDisplay");
-  const initial = await readCanvas(page);
+  const initial = await stableCanvasImage(page, () => readCanvas(page));
   await page.locator("#toggleModal").click();
 
   await page.locator("#mnPlusBtn").click();
@@ -80,7 +81,7 @@ test("開管では倍振動数が1ずつ変化し、閉管に戻すと奇数に�
   page
 }) => {
   const display = page.locator("#mnDisplay");
-  const initial = await readCanvas(page);
+  const initial = await stableCanvasImage(page, () => readCanvas(page));
   await page.locator("#toggleModal").click();
 
   await page.locator("#typeSelect").selectOption("open");
@@ -94,7 +95,7 @@ test("開管では倍振動数が1ずつ変化し、閉管に戻すと奇数に�
 
 test("管の長さは200から600の範囲で変化する", async ({ page }) => {
   const display = page.locator("#lDisplay");
-  const initial = await readCanvas(page);
+  const initial = await stableCanvasImage(page, () => readCanvas(page));
   await page.locator("#toggleModal").click();
 
   await page.locator("#lplusBtn").click();
@@ -111,7 +112,7 @@ test("管の長さは200から600の範囲で変化する", async ({ page }) => 
 test("設定を変えた後のリセットで、管の種類・倍振動数・長さが初期値に戻る", async ({
   page
 }) => {
-  const initial = await readCanvas(page);
+  const initial = await stableCanvasImage(page, () => readCanvas(page));
   await page.locator("#toggleModal").click();
   await page.locator("#typeSelect").selectOption("open");
   await page.locator("#mnPlusBtn").click();
