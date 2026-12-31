@@ -1,53 +1,17 @@
-import { test, expect } from "@playwright/test";
-import { CANVAS } from "./helpers/canvas.js";
+import { openSimulation, test } from "./helpers/flow.js";
 
-const PATH = "/vite/simulations/specific-heat-and-heat-capacity/";
+test("2つの物質の種類と質量を変えられる", async ({ page }) => {
+  const sim = await openSimulation(page, "specific-heat-and-heat-capacity");
 
-/**
- * キャンバスの描画内容を取得する。重なっているDOM要素の影響を受けないようにする。
- * @param {import("@playwright/test").Page} page
- */
-const canvasImage = (page) =>
-  page
-    .locator(CANVAS)
-    .evaluate((canvas) =>
-      /** @type {HTMLCanvasElement} */ (canvas).toDataURL()
-    );
-
-test.beforeEach(async ({ page }) => {
-  await page.goto(PATH);
-  await expect(page.locator("#loadingSpinner")).toBeHidden();
+  await sim.openPanel();
+  for (const [selector, value] of [
+    ["#materialSelectA", "2"],
+    ["#massSelectA", "0"],
+    ["#materialSelectB", "4"],
+    ["#massSelectB", "1"]
+  ]) {
+    // oxlint-disable-next-line no-await-in-loop -- 同じ画面を順に操作する
+    await sim.expectChange(() => page.locator(selector).selectOption(value));
+  }
+  await sim.closePanel();
 });
-
-test("シミュレーションページが正常に表示される", async ({ page }) => {
-  await expect(page.locator(CANVAS)).toBeVisible();
-});
-
-test("設定パネルの開閉ができる", async ({ page }) => {
-  const modal = page.locator("#settingsModal");
-  await expect(modal).toBeHidden();
-
-  await page.locator("#toggleModal").click();
-  await expect(modal).toBeVisible();
-
-  await page.locator("#settingsModal .js-modal-close").click();
-  await expect(modal).toBeHidden();
-});
-
-const settings = [
-  { label: "物質Aの種類", id: "#materialSelectA", value: "2" },
-  { label: "物質Aの質量", id: "#massSelectA", value: "0" },
-  { label: "物質Bの種類", id: "#materialSelectB", value: "4" },
-  { label: "物質Bの質量", id: "#massSelectB", value: "1" }
-];
-
-for (const { label, id, value } of settings) {
-  test(`${label}を変更すると表示が変わる`, async ({ page }) => {
-    const initial = await canvasImage(page);
-
-    await page.locator("#toggleModal").click();
-    await page.locator(id).selectOption(value);
-
-    await expect.poll(() => canvasImage(page)).not.toBe(initial);
-  });
-}

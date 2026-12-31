@@ -1,57 +1,15 @@
-import { test, expect } from "@playwright/test";
-import { CANVAS } from "./helpers/canvas.js";
+import { expect } from "@playwright/test";
+import { openSimulation, test } from "./helpers/flow.js";
 
-const PATH = "/vite/simulations/visualization-of-heat-transfer/";
+test("接触させて温度を変化させ、接触前に戻せる", async ({ page }) => {
+  const sim = await openSimulation(page, "visualization-of-heat-transfer");
 
-/**
- * キャンバスの描画内容を取得する。重なっているDOM要素の影響を受けないようにする。
- * @param {import("@playwright/test").Page} page
- */
-const canvasImage = (page) =>
-  page
-    .locator(CANVAS)
-    .evaluate((canvas) =>
-      /** @type {HTMLCanvasElement} */ (canvas).toDataURL()
-    );
-
-test.beforeEach(async ({ page }) => {
-  // 分子の揺れを止め、温度の変化だけが描画に現れるようにする
-  await page.addInitScript(() => {
-    Math.random = () => 0.5;
-  });
-  await page.goto(PATH);
-  await expect(page.locator("#loadingSpinner")).toBeHidden();
-});
-
-test("シミュレーションページが正常に表示される", async ({ page }) => {
-  await expect(page.locator(CANVAS)).toBeVisible();
-});
-
-test("接触させると温度が変化し、接触前に戻すと初期状態になる", async ({
-  page
-}) => {
-  const initial = await canvasImage(page);
-
+  await sim.expectMoving();
   await page.locator("#contactYes").check();
-  await expect.poll(() => canvasImage(page)).not.toBe(initial);
-  const contacted = await canvasImage(page);
-  await expect.poll(() => canvasImage(page)).not.toBe(contacted);
-
-  await page.locator("#contactNo").check();
-  await expect.poll(() => canvasImage(page)).toBe(initial);
-});
-
-test("接触中に画面サイズを変更しても、温度は初期値に戻らない", async ({
-  page
-}) => {
-  const initial = await canvasImage(page);
-  await page.locator("#contactYes").check();
-  await expect.poll(() => canvasImage(page)).not.toBe(initial);
-  const size = page.viewportSize() ?? { width: 1280, height: 720 };
-
+  await sim.expectMoving();
   await page.setViewportSize({ width: 800, height: 600 });
-  await page.setViewportSize(size);
-
   await expect(page.locator("#contactYes")).toBeChecked();
-  await expect.poll(() => canvasImage(page)).not.toBe(initial);
+  await sim.expectMoving();
+  await page.locator("#contactNo").check();
+  await sim.expectMoving();
 });

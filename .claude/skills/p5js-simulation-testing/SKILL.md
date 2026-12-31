@@ -16,7 +16,7 @@ argument-hint: "対象のフォルダー名と、確認したい内容"
 | 物理計算などの純粋な関数                                               | 単体テスト | `test/simulations/<フォルダー名>/*.test.js`    |
 | `state` の読み書きで完結する状態遷移（クランプ、リセット、開始・停止） | 単体テスト | 同上                                           |
 | 描画とDOMの操作（p5とDOMをモックする）                                 | 単体テスト | `test/simulations/<フォルダー名>/page.test.js` |
-| 実際のキャンバスの表示、画面のレイアウト                               | E2Eテスト  | `test/e2e/<フォルダー名>.spec.js`              |
+| 操作を最初から最後まで通した動作、画面のレイアウト                     | E2Eテスト  | `test/e2e/<フォルダー名>.spec.js`              |
 
 ## 手順
 
@@ -52,12 +52,12 @@ export function calculateVelocity(initial: number, angle: number): number {
 
 ### 4. E2Eテストを書く
 
-操作部品や画面の変化を確認する場合に書きます。
+1シミュレーションにつき1本の通しテストにします。設定の変更、開始、一時停止、再開、リセットを、最初から最後まで続けて操作します。入力値の補正などの個別の確認は、E2Eテストを増やさず単体テストに書きます。
 
-- `#loadingSpinner` が非表示になるまで待ってから操作します。
-- メインのキャンバスは `test/e2e/helpers/canvas.js` の `CANVAS` で指定します。
+- `test/e2e/helpers/flow.js` の `test` と `openSimulation()` を使います。
+- メインのキャンバスは、`test/e2e/helpers/canvas.js` の `CANVAS` で指定します。
 - ボタンや入力欄の id はシミュレーションごとに異なるため、`index.html` で確認します。
-- 描画の変化は、操作の前後のスクリーンショットの比較で確認します。
+- 画面幅ごとのレイアウトなど、ブラウザーでしか確認できない項目は通しテストに含めます。
 
 書き方の例は `test/e2e/free-fall.spec.js` を参照します。
 
