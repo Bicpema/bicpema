@@ -11,6 +11,8 @@ const BASE_URL = `http://localhost:${PORT}`;
 
 export default defineConfig({
   testDir: "./test/e2e",
+  // 画像比較テストはplaywright.visual.config.jsで実行する
+  testIgnore: "visual/**",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,

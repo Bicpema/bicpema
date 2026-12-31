@@ -134,6 +134,7 @@ Actions画面やPRのチェック一覧で何を検査しているかを判別�
 | `typecheck.yml`                  | TypeScriptの型チェック（tsc）                          | Vite関連ファイル変更時のPull Request、`main` へのプッシュ                     | `npm run typecheck`                                         |
 | `unit-test.yml`                  | スクリプト・シミュレーションのユニットテスト（Vitest） | Pull Request（変更されたシミュレーションのみ）、`main` へのプッシュ           | `npm test`                                                  |
 | `e2e-test.yml`                   | シミュレーションのE2Eテスト（Playwright）              | Pull Request（変更されたシミュレーションのみ）、タグのプッシュ                | `npm run test:e2e`                                          |
+| `visual-test.yml`                | シミュレーションの画像比較テスト（Playwright）         | Pull Request、手動実行                                                        | `npm run test:visual`                                       |
 | `verify-runtime.yml`             | シミュレーションの起動チェック（Playwright）           | Vite関連ファイル変更時のPull Request、`main` へのプッシュ                     | Vite ビルド → `npm run verify:runtime`                      |
 | `actionlint.yml`                 | ワークフローの構文チェック（actionlint）               | ワークフロー変更時のPull Request、`main` へのプッシュ                         | actionlint によるワークフローの構文・式の検査               |
 | `zizmor.yml`                     | ワークフローのセキュリティチェック（zizmor）           | ワークフロー変更時のPull Request、`main` へのプッシュ                         | zizmor によるワークフローのセキュリティ検査                 |

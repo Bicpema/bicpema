@@ -75,6 +75,38 @@ test("開始ボタンの操作でシミュレーションが動き出す", async
 
 再生/一時停止をボタン1つでトグルするシミュレーション（例: `free-fall` の `#playPauseButton`）では、ボタンの表示テキストの変化（`▶ 開始` → `一時停止` → `再開`）で状態切り替えを検証できます。詳細は [test/e2e/free-fall.spec.js](../../../test/e2e/free-fall.spec.js)・[test/e2e/doppler.spec.js](../../../test/e2e/doppler.spec.js)・[test/e2e/spring.spec.js](../../../test/e2e/spring.spec.js) を参照してください。
 
+## 画像比較テスト（レイアウト崩れの検出）
+
+`toHaveScreenshot` で初期表示を基準画像と比較し、表示の重なりや崩れを検出します。テストは `test/e2e/visual/`、設定は [playwright.visual.config.js](../../../playwright.visual.config.js) にあり、[.github/workflows/visual-test.yml](../../../.github/workflows/visual-test.yml) がPull Requestごとに実行します。
+
+対象は、読み込み直後は停止している `free-fall`・`spring`・`lens` の3件（デスクトップ幅とモバイル幅）です。操作した後にだけ起きる重なりは検出できません。
+
+描画はOSやフォントで変わるため、CIと同じPlaywrightのDockerイメージ（Linux）で実行します。Linux以外ではテストをスキップします。
+
+### 基準画像の更新手順
+
+見た目を意図して変更した場合や、Playwrightのバージョンを上げた場合は、基準画像を作り直します。Playwrightを上げる場合は、ワークフローの `container.image` も同じバージョンに変更します。
+
+1. 変更をpushしたブランチで、ワークフローを手動実行します。
+
+    ```bash
+    gh workflow run visual-test.yml --ref <ブランチ名>
+    ```
+
+1. 実行が終わったら、基準画像をダウンロードします。
+
+    ```bash
+    gh run download <実行ID> --name visual-snapshots --dir test/e2e/visual/__screenshots__
+    ```
+
+1. 画像を目で確認し、意図した差分だけであることを確かめてコミットします。
+
+差分の内容は、失敗した実行のアーティファクト `visual-test-report` で確認できます。
+
+### 全シミュレーションへの展開の判断
+
+現時点では広げず、3件で運用します。基準画像がリポジトリに増えることと、意図した見た目の変更のたびに更新が必要になるためです。誤検出の頻度と検出できた不具合を見て、対象の追加を判断します。
+
 ## CI での実行
 
 [.github/workflows/e2e-test.yml](../../../.github/workflows/e2e-test.yml) により、Pull Request では変更されたシミュレーションのテストのみ（共通コード・設定の変更時は全テスト）、タグの push 時には全シミュレーションのテストが自動実行されます。デプロイのワークフローでは実行しません。詳細は[テストの実行範囲](../development-flow.md#テストの実行範囲)を参照してください。
