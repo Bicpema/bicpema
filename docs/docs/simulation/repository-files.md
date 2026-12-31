@@ -71,6 +71,7 @@ Hugo の基本設定ファイルです。サイトの URL、タイトル、使�
 ### `firebase.json`
 
 Firebase Hosting の設定ファイルです。Hugo のビルド出力先（`public/`）をホスティングルートとして指定します。  
+`hosting.headers` では、ファイル名にハッシュが付く `/vite/assets/**` を長期キャッシュします。この配下には、内容が変わるとファイル名も変わるファイルだけを置いてください。  
 `hosting.redirects` には、名称変更・移転したページの旧URLからのリダイレクトを定義します。外部に掲載されたURLを維持するため、URLを変更する場合は必ずリダイレクトを追加してください（[掲載URLの維持とリダイレクト](../development-flow.md#掲載urlの維持とリダイレクト)）。
 
 ### `cors.json`
