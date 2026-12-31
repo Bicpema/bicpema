@@ -14,6 +14,7 @@ import {
 import { drawLensObject } from "@bicpema/lib/components/lens-object.js";
 import { state } from "./state.js";
 import { dashedLine } from "./dashed-line.js";
+import { clampTextX } from "./layout.js";
 
 /** スクリーンの像のぼけ量 */
 let blurValue: number;
@@ -31,17 +32,25 @@ export function screenDisplay(p: p5, img: p5.Image) {
   const m = b / a;
   p.fill(255);
   p.noStroke();
-  p.text(
+  const { isCompact, textSize, gridHeight, previewY } = state.layout;
+  const distanceLabel =
     "レンズからの距離:" +
-      p.str(
-        (
-          WORKBENCH_LENGTH_CM *
-          (state.screenXSlider.value() / ((4 * p.width) / 10))
-        ).toFixed(1)
-      ) +
-      " cm",
-    state.screenXSlider.value() + (5 * p.width) / 10,
-    (3 * p.height) / 4 + (1.5 * p.width) / 75
+    p.str(
+      (
+        WORKBENCH_LENGTH_CM *
+        (state.screenXSlider.value() / ((4 * p.width) / 10))
+      ).toFixed(1)
+    ) +
+    " cm";
+  p.text(
+    distanceLabel,
+    clampTextX(
+      state.screenXSlider.value() + (5 * p.width) / 10,
+      p.textWidth(distanceLabel),
+      p.width
+    ),
+    // モバイル幅では物体側の距離の表示と重ならないように、1行下げる
+    (3 * p.height) / 4 + (isCompact ? 3 : 1.5) * textSize
   );
   p.stroke(255);
   if (state.lensSelect.value() !== "凹レンズ") {
@@ -87,39 +96,37 @@ export function screenDisplay(p: p5, img: p5.Image) {
       state.pg.tint(255, 255);
       state.pg.pop();
       state.pg.filter(p.BLUR, p.abs(blurValue));
-      // beginDraw() and endDraw() is not supportet in p5.js, and or often not needed;
-      p.image(
-        state.pg,
+      // 拡大表示の左端。モバイル幅では目盛りの数字も含めて画面内に収める
+      let previewX =
         state.screenXSlider.value() +
-          p.width / 2 -
-          state.screenHeight / 2 +
-          state.screenWidth / 2,
-        p.height / 2 - state.screenHeight - 10
-      );
+        p.width / 2 -
+        state.screenHeight / 2 +
+        state.screenWidth / 2;
+      if (isCompact) {
+        previewX = Math.min(
+          previewX,
+          p.width - state.screenHeight - 2 * textSize
+        );
+      }
+      const tickLabelGap = isCompact ? textSize : p.width / 70;
+      const tickSpacing = gridHeight / 20;
+      // beginDraw() and endDraw() is not supportet in p5.js, and or often not needed;
+      p.image(state.pg, previewX, previewY);
       p.noFill();
       p.stroke(...SCREEN_INDICATOR_COLOR);
       p.rect(
-        state.screenXSlider.value() +
-          p.width / 2 -
-          state.screenHeight / 2 +
-          state.screenWidth / 2,
-        p.height / 2 - (3 * state.screenHeight) / 2 - 10,
+        previewX,
+        previewY - state.screenHeight / 2,
         state.screenHeight,
         state.screenHeight
       );
       p.stroke(255);
       dashedLine(
         p,
-        state.screenXSlider.value() +
-          p.width / 2 -
-          state.screenHeight / 2 +
-          state.screenWidth / 2,
-        p.height / 2 - state.screenHeight - 10,
-        state.screenXSlider.value() +
-          p.width / 2 +
-          state.screenHeight / 2 +
-          state.screenWidth / 2,
-        p.height / 2 - state.screenHeight - 10
+        previewX,
+        previewY,
+        previewX + state.screenHeight,
+        previewY
       );
       p.fill(255, 150);
       p.rect(
@@ -151,74 +158,44 @@ export function screenDisplay(p: p5, img: p5.Image) {
       );
       p.strokeWeight(1);
       p.fill(255);
-      for (
-        let i = 0;
-        i <= state.screenHeight / 2 / (p.height / (4 * 20));
-        i++
-      ) {
+      for (let i = 0; i <= state.screenHeight / 2 / tickSpacing; i++) {
         if (i % 5 === 0) {
           p.stroke(255, 255);
           p.line(
-            state.screenXSlider.value() +
-              p.width / 2 -
-              state.screenHeight / 2 +
-              state.screenWidth / 2,
-            p.height / 2 - state.screenHeight + (p.height / (4 * 20)) * i - 10,
-            state.screenXSlider.value() +
-              p.width / 2 +
-              state.screenHeight / 2 +
-              state.screenWidth / 2 +
-              7,
-            p.height / 2 - state.screenHeight + +(p.height / (4 * 20)) * i - 10
+            previewX,
+            previewY + tickSpacing * i,
+            previewX + state.screenHeight + 7,
+            previewY + tickSpacing * i
           );
           p.stroke(...SCREEN_TICK_COLOR);
           p.line(
-            state.screenXSlider.value() +
-              p.width / 2 -
-              state.screenHeight / 2 +
-              state.screenWidth / 2,
-            p.height / 2 - state.screenHeight + (p.height / (4 * 20)) * i - 10,
-            state.screenXSlider.value() +
-              p.width / 2 +
-              state.screenHeight / 2 +
-              state.screenWidth / 2,
-            p.height / 2 - state.screenHeight + (p.height / (4 * 20)) * i - 10
+            previewX,
+            previewY + tickSpacing * i,
+            previewX + state.screenHeight,
+            previewY + tickSpacing * i
           );
           p.text(
             i / 5,
             // スライダー最大値でも目盛りラベルがcanvas右端をはみ出さないよう、
             // 右端からの余白(p.width/70)を狭くしている
-            state.screenXSlider.value() +
-              p.width / 2 +
-              state.screenHeight / 2 +
-              state.screenWidth / 2 +
-              p.width / 70,
-            p.height / 2 - state.screenHeight + (p.height / (4 * 20)) * i - 10
+            previewX + state.screenHeight + tickLabelGap,
+            previewY + tickSpacing * i
           );
         }
         p.stroke(...SCREEN_TICK_COLOR);
         p.line(
-          state.screenXSlider.value() +
-            p.width / 2 -
-            state.screenHeight / 2 +
-            state.screenWidth / 2,
-          p.height / 2 - state.screenHeight + (p.height / (4 * 20)) * i - 10,
-          state.screenXSlider.value() +
-            p.width / 2 +
-            state.screenHeight / 2 +
-            state.screenWidth / 2,
-          p.height / 2 - state.screenHeight + (p.height / (4 * 20)) * i - 10
+          previewX,
+          previewY + tickSpacing * i,
+          previewX + state.screenHeight,
+          previewY + tickSpacing * i
         );
       }
       p.strokeWeight(3);
       p.stroke(...OBJECT_COLOR);
       p.noFill();
       p.rect(
-        state.screenXSlider.value() +
-          p.width / 2 +
-          state.screenWidth / 2 -
-          img.width / 2,
-        p.height / 2 - state.screenHeight - 10,
+        previewX + state.screenHeight / 2 - img.width / 2,
+        previewY,
         img.width,
         img.height
       );

@@ -2,6 +2,7 @@
 
 import type p5 from "p5";
 import { state } from "./state.js";
+import { computeLayout } from "./layout.js";
 
 /**
  * レンズ・スクリーンの大きさを決め、画像を画面サイズに合わせてリサイズするなどの初期設定を行う。
@@ -20,16 +21,18 @@ export function initSettings(p: p5) {
   ) {
     return;
   }
-  state.lensWidth = p.width / 48;
-  state.lensHeight = 7 * state.lensWidth;
+  state.layout = computeLayout(p.width, p.height);
+  const { lensWidth, lensHeight, objectHeight, textSize } = state.layout;
+  state.lensWidth = lensWidth;
+  state.lensHeight = lensHeight;
   state.screenWidth = state.lensWidth / 3;
   state.screenHeight = state.lensHeight;
   headImg.resize(p.width / 10, 0);
   convexLensImg.resize(state.lensWidth, state.lensHeight);
   concaveLensImg.resize(state.lensWidth, state.lensHeight);
-  candleImg.resize(0, p.height / 8);
-  fImg.resize(0, p.height / 8);
-  ledImg.resize(0, p.height / 8);
+  candleImg.resize(0, objectHeight);
+  fImg.resize(0, objectHeight);
+  ledImg.resize(0, objectHeight);
   state.objectY = p.height / 2 - candleImg.height;
   if (state.pg) {
     // 作り直すとフィルター用に内部で保持されるWebGLレイヤーがDOMに残り続けるため、リサイズのみ行う
@@ -40,6 +43,6 @@ export function initSettings(p: p5) {
   p.noFill();
   p.stroke(255);
   p.strokeWeight(3);
-  p.textSize(p.width / 75);
+  p.textSize(textSize);
   p.textAlign(p.CENTER, p.CENTER);
 }
