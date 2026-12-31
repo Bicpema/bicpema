@@ -9,6 +9,7 @@ vite/_build
 dist
 docs/site
 docs/.cache
+coverage
 
 # Hugo
 .hugo_build.lock

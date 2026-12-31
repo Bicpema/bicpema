@@ -88,6 +88,7 @@ npm run build
 | `npm run build`                      | シミュレーションをビルドする                                                                                     |
 | `npm run new:simulation`             | 雛形から新しいシミュレーションを生成する                                                                         |
 | `npm test`                           | Vitestで単体テストを実行する（`npm run test:watch`で監視実行）                                                   |
+| `npm run test:coverage`              | 単体テストのカバレッジを計測する（出力先は`coverage/`）                                                          |
 | `npm run test:e2e`                   | PlaywrightでE2Eテストを実行する（事前に自動でビルドされる）                                                      |
 | `npm run typecheck`                  | TypeScriptの型チェックを実行する                                                                                 |
 | `npm run lint`                       | oxlintでJavaScript/TypeScriptをリントする                                                                        |

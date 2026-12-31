@@ -12,6 +12,12 @@ updates:
     labels:
       - "依存関係"
       - "npm"
+    # @vitest/coverage-v8 は同じバージョンの vitest を要求するため、1つのPRにまとめる
+    groups:
+      vitest:
+        patterns:
+          - "vitest"
+          - "@vitest/*"
 
   # GitHub Actions の依存関係
   - package-ecosystem: "github-actions"
