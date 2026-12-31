@@ -30,6 +30,10 @@ async function openPageWithTone(page) {
       oscillator.connect(destination);
       oscillator.start();
       await context.resume();
+      // 切断を再現できるように、取得したトラックを保持する
+      const tracks = Reflect.get(window, "micTracks") ?? [];
+      tracks.push(...destination.stream.getAudioTracks());
+      Reflect.set(window, "micTracks", tracks);
       return destination.stream;
     };
   });
@@ -154,4 +158,33 @@ test("無音の入力でも例外を出さない", async ({ page }) => {
   await page.waitForTimeout(500);
 
   expect(errors).toEqual([]);
+});
+
+test("マイクが切断された場合は、開始ボタンで再取得できる", async ({ page }) => {
+  await openPageWithTone(page);
+  const initial = await readCanvas(page);
+  await page.locator("#startButton").click();
+  await expect.poll(() => readCanvas(page)).not.toBe(initial);
+
+  // 一時停止中に切断されても、再取得後は波形が動くことを確認する
+  await page.locator("#stopButton").click();
+  // デバイスが失われた場合と同じく、トラックにendedを通知する
+  await page.evaluate(() =>
+    Reflect.get(window, "micTracks")[0].dispatchEvent(new Event("ended"))
+  );
+  // 切断の案内だけが表示され、描画が止まる
+  await expect.poll(() => readCanvas(page)).not.toBe(initial);
+  await page.waitForTimeout(200);
+  const disconnected = await readCanvas(page);
+  await page.waitForTimeout(500);
+  expect(await readCanvas(page)).toBe(disconnected);
+
+  await page.locator("#startButton").click();
+
+  await expect
+    .poll(() => page.evaluate(() => Reflect.get(window, "micTracks").length))
+    .toBe(2);
+  await expect.poll(() => readCanvas(page)).not.toBe(disconnected);
+  const resumed = await readCanvas(page);
+  await expect.poll(() => readCanvas(page)).not.toBe(resumed);
 });

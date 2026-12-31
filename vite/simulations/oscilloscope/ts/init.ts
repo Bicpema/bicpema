@@ -34,6 +34,7 @@ export function elementPositionInit() {}
 export function valueInit() {
   state.audioStarted = false;
   state.micError = false;
+  state.micDisconnected = false;
   state.paused = false;
   state.displayMode = "waveform";
   state.waveform = new Float32Array(0);
@@ -44,12 +45,27 @@ export function valueInit() {
 let isStarting = false;
 
 /**
+ * マイクが切断された場合に入力を破棄し、開始ボタンで再取得できる状態に戻す。
+ * 信号が止まった波形は、入力中と誤解されないように消去する。
+ */
+function handleMicDisconnected() {
+  state.source?.disconnect();
+  state.source = null;
+  state.analyser = null;
+  state.audioStarted = false;
+  state.micDisconnected = true;
+  state.waveform = new Float32Array(0);
+  state.spectrum = new Uint8Array(0);
+}
+
+/**
  * マイク入力を開始する。失敗した場合は、開始ボタンでやり直せる状態に戻す。
  * AudioContextはユーザー操作の中で再開する必要があるため、開始ボタンの処理から呼び出す。
  */
 async function startMicInput() {
   if (isStarting) return;
   state.micError = false;
+  state.micDisconnected = false;
   try {
     // HTTPで開いた場合などマイクを利用できない環境でも、例外はここで扱う
     state.context ??= new AudioContext();
@@ -61,6 +77,12 @@ async function startMicInput() {
     state.source = source;
     state.analyser = analyser;
     state.audioStarted = true;
+    // 切断前の一時停止が残っていると、再取得しても波形が表示されないため解除する
+    state.paused = false;
+    // USBマイクを抜くなどで入力元が失われると、トラックにendedが通知される
+    source.mediaStream
+      .getAudioTracks()[0]
+      .addEventListener("ended", handleMicDisconnected, { once: true });
   } catch (error) {
     // oxlint-disable-next-line no-console -- 原因を調査できるようにエラー内容を出力する
     console.error("マイク入力の開始に失敗しました。", error);
