@@ -111,6 +111,23 @@
 - worktreeの削除漏れは `npm run clean:worktrees` で確認してください。`.claude/worktrees/` 配下のworktreeのうち、対応するPRがマージ済みのものを一覧表示します。`npm run clean:worktrees -- --delete` を付けると、worktreeとローカルブランチを削除します。PRのマージ状態はGitHub CLI（`gh`）で取得します。マージ後に追加コミットがあるworktreeと、未コミットの変更が残るworktreeは削除しません。
 - 本リポジトリでは[スタックプルリクエスト](https://docs.github.com/en/pull-requests/how-tos/stacked-pull-requests)（`gh stack`）は採用していません。
 
+## IssueとPull Requestのメタデータ
+
+IssueとPull Requestは、以下の項目をすべて設定します。作成時に設定し、作成後に `gh issue view` / `gh pr view` で空欄がないことを確認してください。値を決められない項目や、選べる値がない項目（オープンなMilestoneがないなど）は、空欄のままにせずユーザーに確認します。
+
+| 項目             | 対象      | 値                                                                                 |
+| ---------------- | --------- | ---------------------------------------------------------------------------------- |
+| Assignees        | Issue・PR | 作業者（`--assignee @me`）                                                         |
+| Labels           | Issue・PR | `gh label list` から選ぶ。PRは関連Issueと同じ値                                    |
+| Milestone        | Issue・PR | オープンなMilestoneから選ぶ。PRは関連Issueと同じ値                                 |
+| Project          | Issue・PR | `Bicpema`（`--project Bicpema`）。Statusは作業状況に合わせる                       |
+| Reviewers        | PR        | `ohiaeni`（`--reviewer ohiaeni`）。作成者が `ohiaeni` の場合は指定できないため空欄 |
+| Type             | Issue     | `Task` / `Bug` / `Feature`（`gh issue edit <番号> --type <値>`）                   |
+| Priority・Effort | Issue     | [Priority/Effortの設定](#priorityeffortの設定issue-fields-api)の手順で設定         |
+| Blocked by       | Issue     | 依存関係がある場合に[設定](#blocked-by--blockingの設定)                            |
+
+関連Issueに空欄がある場合は、先にIssueを設定してからPRに同じ値を付けます。
+
 ## Pull Requestの作成手順
 
 1. 作業前に、対応するIssueが存在することを確認してください（なければ「[Issueの登録手順](#issueの登録手順)」に従って作成します）。
@@ -124,7 +141,7 @@
     - 本リポジトリにはPRテンプレートの記入漏れを検知するCIは存在しないため、レビュー時に目視で確認してください。
 1. PRタイトルは[コミットメッセージ](#コミットメッセージ)と同様の `<type>: <変更内容の要約>` 形式にしてください。
 1. 関連Issueと情報を紐付けるため、PRにも以下のフィールドを設定してください。
-    - Labels・Milestoneは関連Issueと同じ値を設定します。他Issue対応時の値を誤って引き継がないよう、設定前に必ず `gh issue view <Issue番号> --json labels,milestone` で対象Issueの現在の値を取得し、その値のみを設定してください（例: `gh pr edit <PR番号> --add-label "<名前>" --milestone "<名前>"`）。Issueにラベルが付いていない場合はPRにもラベルを付けず、Issueにマイルストーンが設定されていない場合はPRにもマイルストーンを設定しません。
+    - Labels・Milestoneは関連Issueと同じ値を設定します。他Issue対応時の値を誤って引き継がないよう、設定前に必ず `gh issue view <Issue番号> --json labels,milestone` で対象Issueの現在の値を取得し、その値のみを設定してください（例: `gh pr edit <PR番号> --add-label "<名前>" --milestone "<名前>"`）。Issueに未設定の項目がある場合は、先に[メタデータ](#issueとpull-requestのメタデータ)の表に従ってIssueに設定します。
     - 設定後は `gh pr view <PR番号> --json labels,milestone` で実際の設定値を確認し、対象Issueの値と一致しない場合は `gh pr edit` で修正してください。
     - Priority・Effort（[Issue Fields](#priorityeffortの設定issue-fields-api)）はPull Requestには設定できません（GraphQL APIの`setIssueFieldValue`がPRのノードIDを解決できないため）。Issue側の値のみで管理します。
     - プロジェクトボードのStatusは、Issueがマージ・クローズに連動して自動更新されるため、通常は手動設定不要です。
@@ -138,7 +155,7 @@
     - `article-create-template.md` / `article-maintenance-template.md` — 記事の新規作成／メンテナンス
 1. 作成前に、既存の重複Issueがないか検索して確認してください。
 1. タイトルと内容を記入し、[development-flow.md のラベル一覧](docs/docs/development-flow.md#ラベル一覧)から適切なラベルを付与してください。
-1. 必要に応じて以下の標準フィールドを設定してください。
+1. [メタデータ](#issueとpull-requestのメタデータ)の表に従い、以下のフィールドをすべて設定してください。
 
     | フィールド                 | 目的・判断基準                                                            | 設定方法                                                                                                |
     | -------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
