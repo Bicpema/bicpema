@@ -11,16 +11,12 @@ import {
   ROTATE_STEP_DEG,
   N_STEP,
   N_MIN,
-  HIT_RADIUS_DIVISOR,
-  REMOCON_HOTSPOT_X_NUMERATOR,
-  REMOCON_HOTSPOT_TOP_Y_NUMERATOR,
-  REMOCON_HOTSPOT_BOTTOM_Y_NUMERATOR,
-  REMOCON_HOTSPOT_RATIO_DENOMINATOR,
   LIGHT_SOURCE_LENGTH_DIVISOR,
   MODE_TAB_COUNT,
   MODE_TAB_WIDTH_DIVISOR,
   MODE_TAB_HEIGHT_DIVISOR
 } from "./constants.js";
+import { isOnRemoconButton } from "./remocon.js";
 
 /**
  * キャンバスクリック時の処理。
@@ -36,19 +32,7 @@ export function onMousePressed(p: p5) {
   if (!rotateRemocon || !nRemocon) return;
 
   if (
-    p.dist(
-      p.width -
-        rotateRemocon.width +
-        (REMOCON_HOTSPOT_X_NUMERATOR * rotateRemocon.width) /
-          REMOCON_HOTSPOT_RATIO_DENOMINATOR,
-      p.height -
-        rotateRemocon.height +
-        (REMOCON_HOTSPOT_TOP_Y_NUMERATOR * rotateRemocon.height) /
-          REMOCON_HOTSPOT_RATIO_DENOMINATOR,
-      p.mouseX,
-      p.mouseY
-    ) <
-      rotateRemocon.width / HIT_RADIUS_DIVISOR &&
+    isOnRemoconButton(p, "rotate", "up") &&
     state.lightRotateTheta < ANGLE_LIMIT_DEG
   ) {
     state.lightRotateTheta += ROTATE_STEP_DEG;
@@ -70,19 +54,7 @@ export function onMousePressed(p: p5) {
     }
   }
   if (
-    p.dist(
-      p.width -
-        rotateRemocon.width +
-        (REMOCON_HOTSPOT_X_NUMERATOR * rotateRemocon.width) /
-          REMOCON_HOTSPOT_RATIO_DENOMINATOR,
-      p.height -
-        rotateRemocon.height +
-        (REMOCON_HOTSPOT_BOTTOM_Y_NUMERATOR * rotateRemocon.height) /
-          REMOCON_HOTSPOT_RATIO_DENOMINATOR,
-      p.mouseX,
-      p.mouseY
-    ) <
-      rotateRemocon.width / HIT_RADIUS_DIVISOR &&
+    isOnRemoconButton(p, "rotate", "down") &&
     state.lightRotateTheta > -ANGLE_LIMIT_DEG
   ) {
     state.lightRotateTheta -= ROTATE_STEP_DEG;
@@ -103,18 +75,7 @@ export function onMousePressed(p: p5) {
       state.lightRotateTheta = -ANGLE_LIMIT_DEG;
     }
   }
-  if (
-    p.dist(
-      (REMOCON_HOTSPOT_X_NUMERATOR * nRemocon.width) /
-        REMOCON_HOTSPOT_RATIO_DENOMINATOR,
-      p.height / 2 +
-        (REMOCON_HOTSPOT_TOP_Y_NUMERATOR * nRemocon.height) /
-          REMOCON_HOTSPOT_RATIO_DENOMINATOR,
-      p.mouseX,
-      p.mouseY
-    ) <
-    nRemocon.width / HIT_RADIUS_DIVISOR
-  ) {
+  if (isOnRemoconButton(p, "n1", "up")) {
     state.n1 += N_STEP;
     state.raysX =
       p.width / 2 -
@@ -127,19 +88,7 @@ export function onMousePressed(p: p5) {
     state.raysX2 = p.width / 2;
     state.raysY2 = p.height / 2;
   }
-  if (
-    p.dist(
-      (REMOCON_HOTSPOT_X_NUMERATOR * nRemocon.width) /
-        REMOCON_HOTSPOT_RATIO_DENOMINATOR,
-      p.height / 2 +
-        (REMOCON_HOTSPOT_BOTTOM_Y_NUMERATOR * nRemocon.height) /
-          REMOCON_HOTSPOT_RATIO_DENOMINATOR,
-      p.mouseX,
-      p.mouseY
-    ) <
-      nRemocon.width / HIT_RADIUS_DIVISOR &&
-    state.n1 > N_MIN
-  ) {
+  if (isOnRemoconButton(p, "n1", "down") && state.n1 > N_MIN) {
     state.n1 -= N_STEP;
     if (state.n1 < N_MIN) {
       state.n1 = N_MIN;
@@ -155,19 +104,7 @@ export function onMousePressed(p: p5) {
     state.raysX2 = p.width / 2;
     state.raysY2 = p.height / 2;
   }
-  if (
-    p.dist(
-      (REMOCON_HOTSPOT_X_NUMERATOR * nRemocon.width) /
-        REMOCON_HOTSPOT_RATIO_DENOMINATOR,
-      p.height / 2 -
-        nRemocon.height +
-        (REMOCON_HOTSPOT_TOP_Y_NUMERATOR * nRemocon.height) /
-          REMOCON_HOTSPOT_RATIO_DENOMINATOR,
-      p.mouseX,
-      p.mouseY
-    ) <
-    nRemocon.width / HIT_RADIUS_DIVISOR
-  ) {
+  if (isOnRemoconButton(p, "n2", "up")) {
     state.n2 += N_STEP;
     state.raysX =
       p.width / 2 -
@@ -180,20 +117,7 @@ export function onMousePressed(p: p5) {
     state.raysX2 = p.width / 2;
     state.raysY2 = p.height / 2;
   }
-  if (
-    p.dist(
-      (REMOCON_HOTSPOT_X_NUMERATOR * nRemocon.width) /
-        REMOCON_HOTSPOT_RATIO_DENOMINATOR,
-      p.height / 2 -
-        nRemocon.height +
-        (REMOCON_HOTSPOT_BOTTOM_Y_NUMERATOR * nRemocon.height) /
-          REMOCON_HOTSPOT_RATIO_DENOMINATOR,
-      p.mouseX,
-      p.mouseY
-    ) <
-      nRemocon.width / HIT_RADIUS_DIVISOR &&
-    state.n2 > N_MIN
-  ) {
+  if (isOnRemoconButton(p, "n2", "down") && state.n2 > N_MIN) {
     state.n2 -= N_STEP;
     if (state.n2 < N_MIN) {
       state.n2 = N_MIN;

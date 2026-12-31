@@ -53,9 +53,13 @@ async function hotspots(page) {
   const box = await page.locator(CANVAS).boundingBox();
   if (!box) throw new Error("キャンバスが表示されていません");
   const { width, height } = box;
-  const remoconWidth = width / 6;
+  const remoconWidth = Math.max(width / 6, Math.min(150, width * 0.4));
   const remoconHeight =
     (remoconWidth * REMOCON_IMAGE.height) / REMOCON_IMAGE.width;
+  // 上下のボタンの当たり判定が重ならないように、88px以上の間隔で配置される
+  const slotHeight = Math.max(remoconHeight, 88);
+  // 上ボタンは、リモコンの中心から当たり判定の高さの半分だけ上
+  const upOffset = Math.max(44, remoconHeight / 2) / 2;
   const tab = (/** @type {number} */ index) => ({
     x: width - ((4 - index) * width) / 8 + width / 16,
     y: height / 40
@@ -64,17 +68,16 @@ async function hotspots(page) {
     animationTab: tab(0),
     lineTab: tab(2),
     rotateUp: {
-      // スマートフォン幅では当たり判定が数pxのため（#1243）、座標が丸められても外れないように中心の少し内側を押す
-      x: width - remoconWidth / 10 - 2,
-      y: height - remoconHeight * 0.7
+      x: width - remoconWidth / 10,
+      y: height - slotHeight / 2 - upOffset
     },
     n2Up: {
       x: remoconWidth * 0.9,
-      y: height / 2 - remoconHeight * 0.7
+      y: height / 2 - slotHeight / 2 - upOffset
     },
     n1Up: {
       x: remoconWidth * 0.9,
-      y: height / 2 + remoconHeight * 0.3
+      y: height / 2 + slotHeight / 2 - upOffset
     }
   };
 }

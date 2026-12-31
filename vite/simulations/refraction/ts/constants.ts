@@ -20,18 +20,18 @@ export const LONG_PRESS_ACTIVATE_FRAMES = 10;
 /** 長押しを高速変化に切り替えるフレーム数 */
 export const LONG_PRESS_FAST_FRAMES = 30;
 
-/** リモコンのクリック当たり判定半径（リモコン画像幅に対する除数） */
-export const HIT_RADIUS_DIVISOR = 20;
-/** リモコンボタンの当たり判定x位置（リモコン画像幅に対する分子、共通） */
-export const REMOCON_HOTSPOT_X_NUMERATOR = 9;
-/** リモコン上ボタンの当たり判定y位置（分子） */
-export const REMOCON_HOTSPOT_TOP_Y_NUMERATOR = 3;
-/** リモコン下ボタンの当たり判定y位置（分子） */
-export const REMOCON_HOTSPOT_BOTTOM_Y_NUMERATOR = 7;
-/** リモコンボタン位置の比率の分母 */
-export const REMOCON_HOTSPOT_RATIO_DENOMINATOR = 10;
+/** 当たり判定の一辺の下限（px）。指で押せる大きさにする */
+export const MIN_TOUCH_TARGET = 44;
+/** リモコンボタンの中心のx位置（リモコン画像幅に対する割合） */
+export const REMOCON_BUTTON_X_RATIO = 0.9;
+/** リモコンボタンの幅（リモコン画像幅に対する割合） */
+export const REMOCON_BUTTON_WIDTH_RATIO = 0.2;
 /** リモコン画像の初期リサイズ幅（キャンバス幅に対する除数） */
 export const REMOCON_RESIZE_WIDTH_DIVISOR = 6;
+/** 幅の狭い画面でのリモコン画像の幅の下限（px） */
+export const REMOCON_MIN_WIDTH = 150;
+/** 上記の下限を適用するときの上限（キャンバス幅に対する割合） */
+export const REMOCON_MIN_WIDTH_MAX_RATIO = 0.4;
 /** リモコン上の数値ラベルのx位置オフセット（分子） */
 export const REMOCON_LABEL_OFFSET_NUMERATOR = 5;
 /** リモコン上の数値ラベルのx位置オフセット（分母） */

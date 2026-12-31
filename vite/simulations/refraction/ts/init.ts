@@ -6,9 +6,9 @@ import { computeRefractionAngle, computeSnellRatio } from "./physics.js";
 import {
   INITIAL_N1,
   INITIAL_N2,
-  LIGHT_SOURCE_LENGTH_DIVISOR,
-  REMOCON_RESIZE_WIDTH_DIVISOR
+  LIGHT_SOURCE_LENGTH_DIVISOR
 } from "./constants.js";
+import { remoconImageWidth } from "./remocon.js";
 
 /**
  * シミュレーションそのものの設定を行います。
@@ -46,8 +46,8 @@ export function valueInit(p: p5) {
   state.count = 0;
   const { rotateRemocon, nRemocon } = state;
   if (!rotateRemocon || !nRemocon) return;
-  rotateRemocon.resize(p.width / REMOCON_RESIZE_WIDTH_DIVISOR, 0);
-  nRemocon.resize(p.width / REMOCON_RESIZE_WIDTH_DIVISOR, 0);
+  rotateRemocon.resize(remoconImageWidth(p.width), 0);
+  nRemocon.resize(remoconImageWidth(p.width), 0);
   state.boundary = computeSnellRatio(state.theta1, state.n12);
   state.simulationMode = "lineMax";
 }
