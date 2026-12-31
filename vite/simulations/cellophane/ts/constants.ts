@@ -23,6 +23,13 @@ export const POLARIZER_Z = 100;
 /** 偏光板のサイズ（一辺の長さ） */
 export const POLARIZER_SIZE = 125;
 
+/** カメラから原点までの距離の初期値 */
+export const CAMERA_DISTANCE = 300;
+/** p5.jsの既定の投影における焦点距離（px）。画角はcanvasの高さから、この値になるように決まる */
+export const P5_FOCAL_LENGTH = 800;
+/** 縦向きで偏光板を収める範囲の、canvasの幅に対する割合 */
+export const PORTRAIT_FIT_RATIO = 0.95;
+
 /** 赤色光の1フレーム当たりの回転角速度（度）。緑・青色光の角速度算出の基準値 */
 export const ANGULAR_VELOCITY_R = (2 * 180) / 25;
 
