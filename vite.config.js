@@ -33,7 +33,13 @@ export default defineConfig({
     root: import.meta.dirname,
     include: ["test/**/*.{test,spec}.{js,mjs}"],
     // test/e2e/ はPlaywrightのテストのため、Vitestの対象から除外する
-    exclude: [...configDefaults.exclude, "test/e2e/**"]
+    exclude: [...configDefaults.exclude, "test/e2e/**"],
+    coverage: {
+      // includeを指定し、テストから読み込まれないファイルも未実行として集計する
+      include: ["vite/**/*.{ts,js}"],
+      // 型定義ファイルは実行されるコードを持たないため除外する
+      exclude: ["vite/**/*.d.ts"]
+    }
   },
   plugins: [
     tailwindcss(),
