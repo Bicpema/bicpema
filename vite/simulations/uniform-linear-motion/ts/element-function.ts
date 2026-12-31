@@ -1,3 +1,4 @@
+import { iconLabelHtml } from "@bicpema/lib/ui/button-icon.js";
 import { state } from "./state.js";
 
 /**
@@ -12,5 +13,9 @@ export function graphButtonFunction() {
  */
 export function onPlayPause() {
   state.isPlaying = !state.isPlaying;
-  state.playButton!.html(state.isPlaying ? "⏸ 一時停止" : "▶ 再開");
+  state.playButton!.html(
+    state.isPlaying
+      ? iconLabelHtml("pause-fill", "一時停止")
+      : iconLabelHtml("play-fill", "再開")
+  );
 }

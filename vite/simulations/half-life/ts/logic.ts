@@ -1,8 +1,7 @@
 import type p5 from "p5";
-import { drawAxes } from "@bicpema/lib/components/axes.js";
-import { CoordinateSystem } from "@bicpema/lib/components/coordinate-system.js";
 import { state } from "./state.js";
-import { computeDecayFraction, computeRemainingCount } from "./physics.js";
+import { computeDecayFraction } from "./physics.js";
+import { updateDecayGraph } from "./graph.js";
 import {
   HALF_LIFE_IODINE_131,
   HALF_LIFE_CARBON_14,
@@ -35,126 +34,14 @@ export function drawSimulation(p: p5) {
     initAtoms();
   }
 
-  const padding = 80;
-  const graphW = 840;
-  const bottomY = 420;
-  const topY = 100;
-
-  drawHalfLifeGuides(p, padding, graphW, bottomY, topY);
-  drawGraphAxes(p, padding, graphW, bottomY, topY);
-  drawDecayCurve(p, padding, graphW, bottomY, topY);
+  updateDecayGraph();
 
   const currentDecayRate = computeDecayFraction(
     state.halfLife,
     state.currentTime
   );
-  const markerX = p.map(
-    state.currentTime,
-    0,
-    state.maxYears,
-    padding,
-    padding + graphW
-  );
-  const markerY = p.map(
-    currentDecayRate * state.N0,
-    0,
-    state.N0,
-    bottomY,
-    topY
-  );
-  p.fill("#F32121");
-  p.noStroke();
-  p.ellipse(markerX, markerY, 10, 10);
 
   drawAtomGrid(p, 750, 80, 200, currentDecayRate);
-}
-
-/**
- * X・Y 軸と軸ラベルを描画する。
- * @param p - p5インスタンス。
- * @param pad - 左右のパディング。
- * @param w - グラフの幅。
- * @param bY - グラフ下端のY座標。
- * @param tY - グラフ上端のY座標。
- */
-function drawGraphAxes(p: p5, pad: number, w: number, bY: number, tY: number) {
-  const isIodine = state.halfLife === HALF_LIFE_IODINE_131;
-  const isCarbon = state.halfLife === HALF_LIFE_CARBON_14;
-  let yLabel: string | undefined;
-  if (isIodine) yLabel = "ヨウ素の量";
-  else if (isCarbon) yLabel = "炭素の量";
-
-  drawAxes(p, new CoordinateSystem({ originX: pad, originY: bY }), {
-    xLabel: isIodine ? "経過日数 (日)" : "経過年数 (年)",
-    yLabel,
-    yLabelVertical: true,
-    extent: { right: pad + w + 10, top: tY - 35 },
-    labelFontSize: 13,
-    xLabelPosition: { x: pad + w / 2, y: bY + 50 },
-    yLabelPosition: { x: pad - 50, y: (bY + tY) / 2 }
-  });
-}
-
-/**
- * 半減期ガイド線（点線グリッド）を描画する。
- * @param p - p5インスタンス。
- * @param pad - 左右のパディング。
- * @param w - グラフの幅。
- * @param bY - グラフ下端のY座標。
- * @param tY - グラフ上端のY座標。
- */
-function drawHalfLifeGuides(
-  p: p5,
-  pad: number,
-  w: number,
-  bY: number,
-  tY: number
-) {
-  for (let i = 0; i <= 4; i++) {
-    const t_half = state.halfLife * i;
-    const amount = computeRemainingCount(state.N0, state.halfLife, t_half);
-    const x = p.map(t_half, 0, state.maxYears, pad, pad + w);
-    const y = p.map(amount, 0, state.N0, bY, tY);
-
-    p.stroke(72, 192, 225);
-    p.strokeWeight(1);
-    p.line(x, bY, x, y);
-    p.line(pad, y, x, y);
-
-    p.fill(0);
-    p.noStroke();
-    p.textSize(12);
-    p.textAlign(p.CENTER, p.TOP);
-    p.text(i * state.halfLife, x, bY + 5);
-    p.textAlign(p.RIGHT, p.CENTER);
-    if (i === 0) {
-      p.text("1", pad - 5, y);
-    } else {
-      p.text("1/" + 2 ** i, pad - 5, y);
-    }
-  }
-}
-
-/**
- * 放射性崩壊曲線を描画する。
- * @param p - p5インスタンス。
- * @param pad - 左右のパディング。
- * @param w - グラフの幅。
- * @param bY - グラフ下端のY座標。
- * @param tY - グラフ上端のY座標。
- */
-function drawDecayCurve(p: p5, pad: number, w: number, bY: number, tY: number) {
-  p.noFill();
-  p.stroke(0);
-  p.strokeWeight(3);
-  p.beginShape();
-  for (let t = 0; t <= state.maxYears; t += state.T) {
-    const n_t = computeRemainingCount(state.N0, state.halfLife, t);
-    const x = p.map(t, 0, state.maxYears, pad, pad + w);
-    const y = p.map(n_t, 0, state.N0, bY, tY);
-    p.vertex(x, y);
-  }
-  p.endShape();
 }
 
 /**

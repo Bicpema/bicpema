@@ -7,6 +7,7 @@ import { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.j
 import { state, V_W } from "./state.js";
 import { elCreate, initValue } from "./init.js";
 import { drawSimulation } from "./logic.js";
+import { layoutHookeGraph } from "./graph.js";
 import { GROUND_IMAGE_URL } from "@bicpema/lib/components/ground.js";
 
 /**
@@ -26,6 +27,7 @@ const sketch = (p: p5) => {
     canvasController.createCanvas(p);
     elCreate(p);
     initValue(p);
+    layoutHookeGraph(p);
   };
 
   let isFirstDraw = true;
@@ -62,6 +64,7 @@ const sketch = (p: p5) => {
   /** ウィンドウサイズの変更に合わせてキャンバスを再設定する。 */
   p.windowResized = () => {
     canvasController.resizeCanvas(p);
+    layoutHookeGraph(p);
   };
 };
 

@@ -1,3 +1,4 @@
+import { iconLabelHtml } from "@bicpema/lib/ui/button-icon.js";
 // element-function.jsは仮想DOMメソッド管理専用のファイルです。
 
 import { state } from "./state.js";
@@ -21,12 +22,12 @@ export function onPlayPause() {
   if (state.phase === "idle") {
     state.phase = "approach";
     state.isRunning = true;
-    state.playPauseButton!.html("⏸ 一時停止");
+    state.playPauseButton!.html(iconLabelHtml("pause-fill", "一時停止"));
   } else if (state.isRunning) {
     state.isRunning = false;
-    state.playPauseButton!.html("▶ 再開");
+    state.playPauseButton!.html(iconLabelHtml("play-fill", "再開"));
   } else {
     state.isRunning = true;
-    state.playPauseButton!.html("⏸ 一時停止");
+    state.playPauseButton!.html(iconLabelHtml("pause-fill", "一時停止"));
   }
 }

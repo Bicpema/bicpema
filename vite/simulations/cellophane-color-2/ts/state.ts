@@ -1,7 +1,6 @@
 // state.js はシミュレーションの共有可変状態を管理するファイルです。
 
 import type p5 from "p5";
-import type { Chart } from "chart.js";
 import type { Cellophane } from "./class.js";
 
 /**
@@ -197,10 +196,6 @@ export const state: {
   // <スライダー幅について>
   currentSlider: string | number;
   lastSlider: string | number;
-
-  // <グラフ>
-  /** メインスペクトルグラフのChart.jsインスタンス */
-  mainChartObj: Chart | null;
 } = {
   // <preloadで読み込むデータ>
   /** 等色関数のデータテーブル */
@@ -378,9 +373,5 @@ export const state: {
 
   // <スライダー幅について>
   currentSlider: 0,
-  lastSlider: 0,
-
-  // <グラフ>
-  /** メインスペクトルグラフのChart.jsインスタンス */
-  mainChartObj: null
+  lastSlider: 0
 };

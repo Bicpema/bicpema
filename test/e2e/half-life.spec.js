@@ -39,14 +39,14 @@ test("再生中は崩壊が進み、一時停止で止まる", async ({ page }) 
   const toggleButton = page.locator("#playPauseButton");
 
   await toggleButton.click();
-  await expect(toggleButton).toHaveText("⏸ 一時停止");
+  await expect(toggleButton).toHaveText("一時停止");
   const running = await captureCanvas(page);
   await expect
     .poll(async () => (await captureCanvas(page)).equals(running))
     .toBe(false);
 
   await toggleButton.click();
-  await expect(toggleButton).toHaveText("▶ 開始");
+  await expect(toggleButton).toHaveText("開始");
   const paused = await captureCanvas(page);
   await page.waitForTimeout(300);
   expect((await captureCanvas(page)).equals(paused)).toBe(true);
@@ -79,7 +79,7 @@ test("リセットで経過時間が0に戻る", async ({ page }) => {
 
   await page.locator("#resetButton").click();
 
-  await expect(toggleButton).toHaveText("▶ 開始");
+  await expect(toggleButton).toHaveText("開始");
   await expect
     .poll(async () => (await captureCanvas(page)).equals(initial))
     .toBe(true);

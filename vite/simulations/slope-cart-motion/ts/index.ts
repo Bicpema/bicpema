@@ -1,3 +1,4 @@
+import { iconLabelHtml } from "@bicpema/lib/ui/button-icon.js";
 // index.js - メインのメソッドを呼び出すためのファイルです。
 
 import p5 from "p5";
@@ -87,7 +88,7 @@ const sketch = (p: p5) => {
 
       if (state.cart!.isAtBottom) {
         state.isPlaying = false;
-        state.playPauseButton!.html("▶ 開始");
+        state.playPauseButton!.html(iconLabelHtml("play-fill", "開始"));
       }
     }
 

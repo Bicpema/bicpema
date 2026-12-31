@@ -108,13 +108,13 @@ test("設定パネルの開閉ができる", async ({ page }) => {
 
 test("再生・一時停止ボタンの表示が切り替わる", async ({ page }) => {
   const button = page.locator("#playPauseButton");
-  await expect(button).toHaveText("⏸ 一時停止");
+  await expect(button).toHaveText("一時停止");
 
   await button.click();
-  await expect(button).toHaveText("▶ 再開");
+  await expect(button).toHaveText("再開");
 
   await button.click();
-  await expect(button).toHaveText("⏸ 一時停止");
+  await expect(button).toHaveText("一時停止");
 });
 
 test("本を机へドラッグして追加し、リセットで戻せる", async ({ page }) => {

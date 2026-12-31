@@ -70,7 +70,7 @@ async function resetAndPause(page) {
     document.getElementById("resetButton")?.click();
     document.getElementById("playPauseButton")?.click();
   });
-  await expect(page.locator("#playPauseButton")).toHaveText("▶ 再開");
+  await expect(page.locator("#playPauseButton")).toHaveText("再開");
   await expectCanvasStill(page);
 }
 
@@ -88,16 +88,16 @@ test("読み込み直後は車が動き、一時停止で止まり、再開で�
   page
 }) => {
   const button = page.locator("#playPauseButton");
-  await expect(button).toHaveText("⏸ 一時停止");
+  await expect(button).toHaveText("一時停止");
   await expectCanvasChanged(page, await captureCanvas(page));
 
   await button.click();
-  await expect(button).toHaveText("▶ 再開");
+  await expect(button).toHaveText("再開");
   await expectCanvasStill(page);
   const paused = await captureCanvas(page);
 
   await button.click();
-  await expect(button).toHaveText("⏸ 一時停止");
+  await expect(button).toHaveText("一時停止");
   await expectCanvasChanged(page, paused);
 });
 
@@ -112,7 +112,7 @@ test("リセットで車が初期位置に戻って走り直す", async ({ page 
   await expectCanvasRestored(page, start);
 
   await page.locator("#resetButton").click();
-  await expect(button).toHaveText("⏸ 一時停止");
+  await expect(button).toHaveText("一時停止");
   await expectCanvasChanged(page, start);
 });
 

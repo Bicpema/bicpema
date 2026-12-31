@@ -10,6 +10,7 @@ import {
   valueInit
 } from "./init.js";
 import { drawSimulation } from "./logic.js";
+import { layoutTemperatureGraph } from "./graph.js";
 import { CALORIMETER_IMAGE_URL } from "@bicpema/lib/components/calorimeter.js";
 
 /**
@@ -31,6 +32,7 @@ const sketch = (p: p5) => {
     elementSelectInit(p);
     elementPositionInit(p);
     valueInit(p);
+    layoutTemperatureGraph(p);
   };
 
   let isFirstDraw = true;
@@ -57,6 +59,7 @@ const sketch = (p: p5) => {
   p.windowResized = () => {
     canvasController.resizeCanvas(p);
     elementPositionInit(p);
+    layoutTemperatureGraph(p);
   };
 };
 

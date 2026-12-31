@@ -39,14 +39,14 @@ test("再生中は矢印が動き、一時停止で止まる", async ({ page }) 
   const playPauseButton = page.locator("#playPauseButton");
 
   await playPauseButton.click();
-  await expect(playPauseButton).toHaveText("⏸ 一時停止");
+  await expect(playPauseButton).toHaveText("一時停止");
   const running = await captureCanvas(page);
   await expect
     .poll(async () => (await captureCanvas(page)).equals(running))
     .toBe(false);
 
   await playPauseButton.click();
-  await expect(playPauseButton).toHaveText("▶ 再開");
+  await expect(playPauseButton).toHaveText("再開");
   const paused = await captureCanvas(page);
   await page.waitForTimeout(300);
   expect((await captureCanvas(page)).equals(paused)).toBe(true);
@@ -77,7 +77,7 @@ test("リセットで電流と表示が初期状態に戻る", async ({ page }) 
 
   await page.locator("#resetButton").click();
 
-  await expect(page.locator("#playPauseButton")).toHaveText("▶ 開始");
+  await expect(page.locator("#playPauseButton")).toHaveText("開始");
   await expect(page.locator("#currentSlider")).toHaveValue("1");
   await expect(page.locator("#bValueDisplay")).toHaveText("0.0200");
 });

@@ -62,13 +62,13 @@ test("シミュレーションページが正常に表示される", async ({ pa
 
 test("開始/一時停止/再開ボタンの表示が切り替わる", async ({ page }) => {
   const button = page.locator("#playPauseButton");
-  await expect(button).toHaveText("▶ 開始");
+  await expect(button).toHaveText("開始");
 
   await button.click();
-  await expect(button).toHaveText("⏸ 一時停止");
+  await expect(button).toHaveText("一時停止");
 
   await button.click();
-  await expect(button).toHaveText("▶ 再開");
+  await expect(button).toHaveText("再開");
   await expectCanvasStill(page);
 });
 
@@ -89,7 +89,7 @@ test("台車が静止すると仕事が初期運動エネルギーと等しく�
 
   await page.locator("#resetButton").click();
 
-  await expect(button).toHaveText("▶ 開始");
+  await expect(button).toHaveText("開始");
   await expect(button).toBeEnabled();
   await expect(page.locator("#info-d")).toHaveText("0.000");
   await expectCanvasRestored(page, initial);

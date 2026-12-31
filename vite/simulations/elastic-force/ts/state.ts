@@ -27,13 +27,11 @@ export const MAX_SPRING_LENGTH = 400;
 // ばね取り付けY座標（中央1本）
 export const SPRING_Y = 281;
 
-// グラフ領域（右半分）
-export const GRAPH_LEFT = 530;
-export const GRAPH_RIGHT = 980;
-export const GRAPH_TOP = 80;
-export const GRAPH_BOTTOM = 480;
-// x軸レンジ（cm単位、±GRAPH_X_RANGE cm）
+// グラフの表示領域（右半分。仮想座標）
+export const GRAPH_PANEL = { x: 515, y: 50, width: 475, height: 460 };
+// グラフの軸の範囲（±GRAPH_X_RANGE cm、±GRAPH_Y_RANGE N）
 export const GRAPH_X_RANGE = 50;
+export const GRAPH_Y_RANGE = 50;
 
 export const state: {
   /** ばねの配列 */

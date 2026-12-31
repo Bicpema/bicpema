@@ -5,14 +5,16 @@ const PATH = "/vite/simulations/conservation-of-heat-and-specific-heat/";
 const CANVAS = "#defaultCanvas0";
 
 /**
- * キャンバスの描画内容を取得する。重なっているDOM要素の影響を受けないようにする。
+ * p5とグラフのキャンバスの描画内容を取得する。重なっているDOM要素の影響を受けないようにする。
  * @param {import("@playwright/test").Page} page
  */
 const canvasImage = (page) =>
   page
-    .locator(CANVAS)
-    .evaluate((canvas) =>
-      /** @type {HTMLCanvasElement} */ (canvas).toDataURL()
+    .locator(`${CANVAS}, #temperatureGraph`)
+    .evaluateAll((canvases) =>
+      canvases
+        .map((canvas) => /** @type {HTMLCanvasElement} */ (canvas).toDataURL())
+        .join()
     );
 
 test.beforeEach(async ({ page }) => {

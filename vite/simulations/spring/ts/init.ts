@@ -3,7 +3,7 @@
 import p5 from "p5";
 import { state, FPS } from "./state.js";
 import { Spring } from "./class.js";
-import { initCharts } from "./logic.js";
+import { resetGraphs } from "./graph.js";
 import {
   moveButtonAction,
   resetButtonAction,
@@ -92,9 +92,6 @@ export function layoutGraphs(p: p5) {
  */
 export function initValue(p: p5) {
   resizeImages(p);
-  state.countData = [0];
-  state.data1 = [];
-  state.data2 = [];
   state.clickedCount = false;
   state.count = 0;
   p.frameRate(FPS);
@@ -113,5 +110,5 @@ export function initValue(p: p5) {
     state.amplitudeInput2!.value(),
     2
   );
-  initCharts();
+  resetGraphs();
 }

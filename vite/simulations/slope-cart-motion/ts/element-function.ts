@@ -1,3 +1,4 @@
+import { iconLabelHtml } from "@bicpema/lib/ui/button-icon.js";
 // element-function.js - イベントハンドラー専用のファイルです。
 
 import { state } from "./state.js";
@@ -11,7 +12,7 @@ export function onReset() {
   state.cart!.reset();
   state.tapeMarks = [];
   state.isPlaying = false;
-  state.playPauseButton!.html("▶ 開始");
+  state.playPauseButton!.html(iconLabelHtml("play-fill", "開始"));
 }
 
 /**
@@ -22,11 +23,15 @@ export function onPlayPause() {
     // 下端に到達済みの場合はリセットして再開
     onReset();
     state.isPlaying = true;
-    state.playPauseButton!.html("⏸ 一時停止");
+    state.playPauseButton!.html(iconLabelHtml("pause-fill", "一時停止"));
     return;
   }
   state.isPlaying = !state.isPlaying;
-  state.playPauseButton!.html(state.isPlaying ? "⏸ 一時停止" : "▶ 再開");
+  state.playPauseButton!.html(
+    state.isPlaying
+      ? iconLabelHtml("pause-fill", "一時停止")
+      : iconLabelHtml("play-fill", "再開")
+  );
 }
 
 /**

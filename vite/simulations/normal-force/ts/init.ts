@@ -1,5 +1,6 @@
 // init.jsは初期処理専用のファイルです。
 
+import { FONT_FAMILIES } from "@bicpema/lib/tokens/design-tokens.js";
 import {
   state,
   NAV_HEIGHT,
@@ -61,6 +62,7 @@ export function createCanvas(p: p5) {
   const p5Canvas = document.getElementById("p5Canvas");
   const canvas = p.createCanvas(p.windowWidth, canvasHeight(p));
   if (p5Canvas) canvas.parent(p5Canvas);
+  p.textFont(FONT_FAMILIES.body);
 }
 
 /**

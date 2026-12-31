@@ -25,13 +25,13 @@ test("ページがスクロールできない", async ({ page }) => {
 
 test("開始/一時停止/再開ボタンの表示が切り替わる", async ({ page }) => {
   const button = page.locator("#playPauseButton");
-  await expect(button).toHaveText("▶ 開始");
+  await expect(button).toHaveText("開始");
 
   await button.click();
-  await expect(button).toHaveText("⏸ 一時停止");
+  await expect(button).toHaveText("一時停止");
 
   await button.click();
-  await expect(button).toHaveText("▶ 再開");
+  await expect(button).toHaveText("再開");
 });
 
 test("再生すると電車の表示が変化し、リセットで元に戻る", async ({ page }) => {
@@ -48,7 +48,7 @@ test("再生すると電車の表示が変化し、リセットで元に戻る",
     .toBe(false);
 
   await page.locator("#resetButton").click();
-  await expect(page.locator("#playPauseButton")).toHaveText("▶ 開始");
+  await expect(page.locator("#playPauseButton")).toHaveText("開始");
   await expect(async () => {
     expect((await canvas.screenshot()).equals(initial)).toBe(true);
   }).toPass();

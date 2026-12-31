@@ -9,15 +9,15 @@ import {
   colabNum2_normal
 } from "./preparation.js";
 import { afterColorCalculate, isMathReady } from "./color-calculation.js";
-import { drawSpectrumGraph, isChartReady } from "./graph.js";
+import { drawSpectrumGraph } from "./graph.js";
 
 /**
  * draw相当のメイン処理。偏光板・セロハンの描画と色計算、グラフ描画を行う。
- * Chart.js・mathjsの読み込みが完了するまでは描画をスキップする。
+ * mathjsの読み込みが完了するまでは描画をスキップする。
  * @param p - p5インスタンス
  */
 export function drawSimulation(p: p5) {
-  if (!isMathReady() || !isChartReady()) return;
+  if (!isMathReady()) return;
   state.currentValue = state.optRadio.value();
   state.radius = 111;
   prenormal(p);

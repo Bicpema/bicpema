@@ -1,3 +1,4 @@
+import { iconLabelHtml } from "@bicpema/lib/ui/button-icon.js";
 import { state } from "./state.js";
 import {
   onHeightChange,
@@ -56,7 +57,7 @@ export function elCreate(p: p5) {
     .class("absolute top-10 left-5 z-[1000]");
 
   state.graphToggleButton = p
-    .createButton("📊 グラフを表示")
+    .createButton(iconLabelHtml("bar-chart-fill", "グラフを表示"))
     .id("graphToggleButton")
     .parent(graphToggleParent)
     .class("mt-2 btn-neutral btn-floating cursor-pointer");

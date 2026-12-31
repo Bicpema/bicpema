@@ -1,3 +1,4 @@
+import { iconLabelHtml } from "@bicpema/lib/ui/button-icon.js";
 import { state } from "./state.js";
 import { updateWaveLayer } from "./logic.js";
 import { initModal } from "@bicpema/lib/ui/modal.js";
@@ -108,7 +109,9 @@ export function setupControls(p: p5) {
     /** 再生・一時停止を切り替え、ボタンの表示を更新する。 */
     onToggle: () => {
       state.isRunning = !state.isRunning;
-      playPauseButton.textContent = state.isRunning ? "⏸ 一時停止" : "▶ 再開";
+      playPauseButton.innerHTML = state.isRunning
+        ? iconLabelHtml("pause-fill", "一時停止")
+        : iconLabelHtml("play-fill", "再開");
     },
     /** 状態と入力を初期値に戻し、表示と波形レイヤーを更新する。 */
     onReset: () => {
@@ -120,7 +123,7 @@ export function setupControls(p: p5) {
       typeSelect.value = INITIAL_TYPE;
       updateDisplays();
       updateWaveLayer(p);
-      playPauseButton.textContent = "▶ 開始";
+      playPauseButton.innerHTML = iconLabelHtml("play-fill", "開始");
     }
   });
 

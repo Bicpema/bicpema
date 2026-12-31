@@ -24,7 +24,9 @@ describe("onPlayPause", () => {
     expect(state.isPlaying).toBe(false);
     onPlayPause();
     expect(state.isPlaying).toBe(true);
-    expect(s.playButton.html).toHaveBeenLastCalledWith("⏸ 一時停止");
+    expect(s.playButton.html).toHaveBeenLastCalledWith(
+      expect.stringContaining("一時停止")
+    );
   });
 });
 

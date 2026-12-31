@@ -1,3 +1,4 @@
+import { FONT_FAMILIES } from "@bicpema/lib/tokens/design-tokens.js";
 import { state } from "./state.js";
 import {
   computeFreqConst,
@@ -175,14 +176,14 @@ export function drawFormula(p: p5) {
     p.text(`波長: λ(m) = 4L / ${m_n}`, centerX, formulaY);
     p.text(`固有振動数: f(m) = (V / 4L) × ${m_n}`, centerX, formulaY + 45);
     p.textSize(CAPTION_FONT_SIZE);
-    p.textFont("sans-serif");
+    p.textFont(FONT_FAMILIES.body);
     p.fill(100);
     p.text("(m = 1, 3, 5, ...)", centerX, formulaY + 70);
   } else {
     p.text(`波長: λ(n) = 2L / ${m_n}`, centerX, formulaY);
     p.text(`固有振動数: f(n) = (V / 2L) × ${m_n}`, centerX, formulaY + 45);
     p.textSize(CAPTION_FONT_SIZE);
-    p.textFont("sans-serif");
+    p.textFont(FONT_FAMILIES.body);
     p.fill(100);
     p.text("(n = 1, 2, 3, ...)", centerX, formulaY + 70);
   }

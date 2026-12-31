@@ -17,13 +17,13 @@ test("開始/一時停止ボタンの操作で表示テキストが切り替わ�
   page
 }) => {
   const playPauseButton = page.locator("#playPauseButton");
-  await expect(playPauseButton).toHaveText("▶ 開始");
+  await expect(playPauseButton).toHaveText("開始");
 
   await playPauseButton.click();
-  await expect(playPauseButton).toHaveText("⏸ 一時停止");
+  await expect(playPauseButton).toHaveText("一時停止");
 
   await playPauseButton.click();
-  await expect(playPauseButton).toHaveText("▶ 再開");
+  await expect(playPauseButton).toHaveText("再開");
 });
 
 test("設定パネルの開閉ができる", async ({ page }) => {
