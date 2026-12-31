@@ -24,6 +24,10 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: 変更履歴の検査
+        # 正式リリースは、アバウトページの変更履歴に記載がなければ中断する（Betaは対象外）
+        run: node scripts/check-changelog.js "${GITHUB_REF_NAME}"
+
       - name: プレリリースの判定
         id: prerelease
         run: |
