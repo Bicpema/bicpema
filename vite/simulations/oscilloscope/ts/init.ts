@@ -1,4 +1,5 @@
 import p5 from "p5";
+import { connectMic, SAMPLE_COUNT } from "./audio.js";
 import { state } from "./state.js";
 import { bindStartStopControls } from "@bicpema/lib/ui/play-controls.js";
 
@@ -35,47 +36,45 @@ export function valueInit() {
   state.micError = false;
   state.paused = false;
   state.displayMode = "waveform";
-  state.waveform = [];
-  state.spectrum = [];
+  state.waveform = new Float32Array(0);
+  state.spectrum = new Uint8Array(0);
 }
 
-/**
- * マイク入力とFFTを生成する。取得に失敗した場合は、開始ボタンでやり直せる状態に戻す。
- */
-function startMicInput() {
-  const mic = new p5.AudioIn();
-  state.mic = mic;
-  state.micError = false;
+/** マイクの取得中かどうか。許可の確認中に重ねて取得しないようにする */
+let isStarting = false;
 
-  /** 失敗を画面に反映し、取得済みのストリームを解放してマイク入力を破棄する。 */
-  const handleError = (error: unknown) => {
+/**
+ * マイク入力を開始する。失敗した場合は、開始ボタンでやり直せる状態に戻す。
+ * AudioContextはユーザー操作の中で再開する必要があるため、開始ボタンの処理から呼び出す。
+ */
+async function startMicInput() {
+  if (isStarting) return;
+  state.micError = false;
+  try {
+    // HTTPで開いた場合などマイクを利用できない環境でも、例外はここで扱う
+    state.context ??= new AudioContext();
+    state.context.resume();
+    if (state.analyser) return;
+
+    isStarting = true;
+    const { source, analyser } = await connectMic(state.context);
+    state.source = source;
+    state.analyser = analyser;
+    state.waveform = new Float32Array(SAMPLE_COUNT);
+    state.spectrum = new Uint8Array(SAMPLE_COUNT);
+    state.audioStarted = true;
+  } catch (error) {
     // oxlint-disable-next-line no-console -- 原因を調査できるようにエラー内容を出力する
     console.error("マイク入力の開始に失敗しました。", error);
-    // AudioContextへの接続で失敗した場合はストリームが残るため停止する
-    (mic as { stream?: MediaStream }).stream
-      ?.getTracks()
-      .forEach((track) => track.stop());
-    state.mic = null;
-    state.fft = null;
     state.micError = true;
-  };
-
-  state.fft = new p5.FFT();
-  state.fft.setInput(mic);
-
-  // HTTPで開いた場合などマイクを利用できない環境では、startが同期的に例外を投げる
-  try {
-    mic.start(() => {
-      state.audioStarted = true;
-    }, handleError);
-  } catch (error) {
-    handleError(error);
+  } finally {
+    isStarting = false;
   }
 }
 
 /**
  * 開始・一時停止・再開ボタンと表示モードの選択要素にイベントを登録する。
- * 開始時にはマイク入力とFFTを初期化する。
+ * 開始時にはマイク入力を初期化する。
  * @param p - p5インスタンス
  * @param elements - `elementSelectInit` で取得したDOM要素
  */
@@ -87,10 +86,9 @@ export function setupControls(
     startSelector: "#startButton",
     stopSelector: "#stopButton",
     resetSelector: "#restartButton",
-    /** 音声入力を開始し、初回はマイク入力とFFTを生成する。 */
+    /** 音声入力を開始し、初回はマイク入力を取得する。 */
     onStart: () => {
-      p.userStartAudio();
-      if (!state.mic) startMicInput();
+      startMicInput();
     },
     /** 表示を一時停止する。 */
     onStop: () => {

@@ -14,12 +14,12 @@ const GRID_SIZE = 50;
  * 音声入力が有効な場合に、表示モードに応じて波形またはスペクトルのデータを更新します。
  */
 export function updateAudioData() {
-  if (!state.audioStarted || state.paused || !state.fft) return;
+  if (!state.audioStarted || state.paused || !state.analyser) return;
 
   if (state.displayMode === "waveform") {
-    state.waveform = state.fft.waveform();
+    state.analyser.getFloatTimeDomainData(state.waveform);
   } else {
-    state.spectrum = state.fft.analyze();
+    state.analyser.getByteFrequencyData(state.spectrum);
   }
 }
 
