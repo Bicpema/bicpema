@@ -81,6 +81,26 @@ test("シミュレーションページが正常に表示される", async ({ pa
   await expect(page.locator("#cmfGraphChart")).toBeVisible();
 });
 
+test("スマートフォン幅で設定ボタンとグラフが画面内に収まる", async ({
+  page
+}) => {
+  await page.setViewportSize({ width: 412, height: 839 });
+
+  await expect(page.locator(".js-settings-modal-open")).toBeInViewport({
+    ratio: 1
+  });
+  // 凡例はグラフのcanvas内に描画されるため、グラフが画面幅いっぱいに広がることを確認する
+  await Promise.all(
+    ["#graphChart", "#cmfGraphChart"].map(async (selector) => {
+      const chart = page.locator(selector);
+      await expect(chart).toBeInViewport({ ratio: 1 });
+      await expect
+        .poll(async () => (await chart.boundingBox())?.width)
+        .toBeGreaterThan(380);
+    })
+  );
+});
+
 test("一時停止/開始ボタンで光線の動きが切り替わる", async ({ page }) => {
   const button = page.locator("#playPauseButton");
   await expect(button).toHaveText("一時停止");
