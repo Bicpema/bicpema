@@ -1,5 +1,6 @@
 // init.jsは初期処理専用のファイルです。
 
+import type p5 from "p5";
 import { FONT_FAMILIES } from "@bicpema/lib/tokens/design-tokens.js";
 import { state } from "./state.js";
 import { GRAVITY_ACCELERATION } from "@bicpema/lib/physics/constants.js";

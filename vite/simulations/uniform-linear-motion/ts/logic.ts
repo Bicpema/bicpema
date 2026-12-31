@@ -1,3 +1,4 @@
+import type p5 from "p5";
 import {
   PX_PER_DISTANCE_UNIT,
   SCALE_MINOR_TICK_INTERVAL,

@@ -1,3 +1,4 @@
+import type p5 from "p5";
 import type { SlopeCart } from "./slope-cart.js";
 
 // グローバル状態管理オブジェクト

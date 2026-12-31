@@ -6,6 +6,8 @@ import {
 } from "../../../vite/simulations/cart-work-ruler/ts/logic.js";
 import { state } from "../../../vite/simulations/cart-work-ruler/ts/state.js";
 
+/** @import p5 from "p5" */
+
 beforeEach(() => {
   state.mass_kg = 0.5;
   state.v0_ms = 2.0;

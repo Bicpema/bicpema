@@ -1,5 +1,7 @@
 // input.ts は入力欄の値の検証専用のファイルです。
 
+import type p5 from "p5";
+
 /** 入力欄の許容範囲 */
 export interface InputRange {
   /** 下限 */

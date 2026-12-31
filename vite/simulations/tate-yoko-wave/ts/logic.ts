@@ -1,3 +1,4 @@
+import type p5 from "p5";
 import { drawArrow } from "@bicpema/lib/components/arrow.js";
 import { drawAxes } from "@bicpema/lib/components/axes.js";
 import { CoordinateSystem } from "@bicpema/lib/components/coordinate-system.js";

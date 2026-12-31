@@ -1,3 +1,4 @@
+import type p5 from "p5";
 import { FONT_FAMILIES } from "@bicpema/lib/tokens/design-tokens.js";
 import { state } from "./state.js";
 import {
