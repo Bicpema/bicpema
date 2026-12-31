@@ -43,7 +43,7 @@ bicpema/
 ├── .prettierrc               # Prettier 設定
 ├── AGENTS.md                 # 開発者向けインストラクション（Claude Code / Copilot 共通の実体）
 ├── CLAUDE.md                  # Claude Code用のAGENTS.md参照
-├── cors.json                 # Firebase Storage CORS 設定
+├── cors.json                 # Firebase Storage CORS 設定（手動で適用）
 ├── firebase.json             # Firebase Hosting 設定
 ├── package.json              # npm 設定・依存関係
 ├── package-lock.json
@@ -72,6 +72,25 @@ Hugo の基本設定ファイルです。サイトの URL、タイトル、使�
 
 Firebase Hosting の設定ファイルです。Hugo のビルド出力先（`public/`）をホスティングルートとして指定します。  
 `hosting.redirects` には、名称変更・移転したページの旧URLからのリダイレクトを定義します。外部に掲載されたURLを維持するため、URLを変更する場合は必ずリダイレクトを追加してください（[掲載URLの維持とリダイレクト](../development-flow.md#掲載urlの維持とリダイレクト)）。
+
+### `cors.json`
+
+Firebase Storage（Cloud Storage）のバケット `bicpema.firebasestorage.app` に適用する CORS 設定です。任意のオリジンからの `GET` / `HEAD` を許可し、シミュレーションが Storage 上のCSVや画像を読み込めるようにします。
+
+このファイルはリポジトリ内のスクリプトや CI から参照されず、`firebase deploy` でも適用されません。内容を変更した場合は、リポジトリ直下で次のコマンドを手動で実行して反映します。
+
+```bash
+# gcloud CLI で認証する（バケットの設定を変更できる権限を持つアカウントを使う）
+gcloud auth login
+
+# 現在の設定を確認する
+gcloud storage buckets describe gs://bicpema.firebasestorage.app --format="default(cors_config)"
+
+# cors.json を適用する（本番のバケットの設定が置き換わる）
+gcloud storage buckets update gs://bicpema.firebasestorage.app --cors-file=cors.json
+```
+
+適用には `storage.buckets.update` 権限（Storage 管理者ロールなど）が必要です。詳細は [Cloud Storage の CORS 設定](https://cloud.google.com/storage/docs/using-cors)を参照してください。
 
 ### `data/published-urls.yaml`
 
