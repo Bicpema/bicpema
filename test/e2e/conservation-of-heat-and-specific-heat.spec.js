@@ -91,4 +91,24 @@ test.describe("スマートフォンの縦向き", () => {
       (canvas?.y ?? 0) + (canvas?.height ?? Infinity)
     );
   });
+
+  test("グラフをcanvasの下に画面幅で表示し、横向きでは重ねて表示する", async ({
+    page
+  }) => {
+    const graph = page.locator("#temperatureGraphPanel");
+    const canvas = page.locator(CANVAS);
+    const stacked = async () => {
+      const g = await graph.boundingBox();
+      const c = await canvas.boundingBox();
+      if (!g || !c) return false;
+      return g.y >= c.y + c.height && g.width >= c.width;
+    };
+    await expect.poll(stacked).toBe(true);
+
+    await page.setViewportSize({ width: 839, height: 412 });
+    await expect.poll(stacked).toBe(false);
+
+    await page.setViewportSize({ width: 412, height: 839 });
+    await expect.poll(stacked).toBe(true);
+  });
 });
