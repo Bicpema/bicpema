@@ -1,6 +1,6 @@
 // element-function.tsはイベントハンドラー専用のファイルです。
 
-import p5 from "p5";
+import type p5 from "p5";
 import { state } from "./state.js";
 import { initValue } from "./init.js";
 import { LENGTH_INPUT_SCALE, ANGLE_RANGE, LENGTH_RANGE } from "./constants.js";

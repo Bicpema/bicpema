@@ -1,6 +1,6 @@
 // element-function.jsはスライダーとセレクトボックスの管理専用のファイルです。
 
-import p5 from "p5";
+import type p5 from "p5";
 import { HEADER_HEIGHT } from "./constants.js";
 import { state } from "./state.js";
 import type { SelectElement, SliderElement } from "./state.js";

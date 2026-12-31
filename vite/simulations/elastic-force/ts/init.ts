@@ -1,6 +1,6 @@
 // init.ts は初期処理専用のファイルです。
 
-import p5 from "p5";
+import type p5 from "p5";
 import { state, SPRING_Y, ATTACH_X, NATURAL_LENGTH } from "./state.js";
 import { Spring } from "./class.js";
 import { onSpringConstantChange, onReset } from "./element-function.js";

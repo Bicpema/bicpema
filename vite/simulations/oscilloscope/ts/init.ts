@@ -1,4 +1,4 @@
-import p5 from "p5";
+import type p5 from "p5";
 import { connectMic } from "./audio.js";
 import { state } from "./state.js";
 import { bindStartStopControls } from "@bicpema/lib/ui/play-controls.js";

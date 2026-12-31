@@ -1,6 +1,6 @@
 // class.ts はクラス管理専用のファイルです。
 
-import p5 from "p5";
+import type p5 from "p5";
 import { PX_PER_M, MIN_SPRING_LENGTH, MAX_SPRING_LENGTH } from "./state.js";
 import { FORCE_ARROW_COLOR } from "./constants.js";
 import { drawDashedLine } from "@bicpema/lib/components/dashed-line.js";

@@ -1,5 +1,5 @@
-import { Ball } from "./ball.js";
-import { BallGraph } from "./graph.js";
+import type { Ball } from "./ball.js";
+import type { BallGraph } from "./graph.js";
 
 export const state: {
   /** ボールクラス */

@@ -1,6 +1,6 @@
 // screen.jsはスクリーンに映る像の描画専用のファイルです。
 
-import p5 from "p5";
+import type p5 from "p5";
 import {
   WORKBENCH_LENGTH_CM,
   MOUNT_WIDTH,

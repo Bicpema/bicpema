@@ -1,6 +1,6 @@
 // element-function.tsは仮想DOMメソッド管理専用のファイルです。
 
-import p5 from "p5";
+import type p5 from "p5";
 import { state } from "./state.js";
 import { initValue } from "./init.js";
 import { normalizeValue } from "./input.js";

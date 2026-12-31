@@ -1,6 +1,6 @@
 // logic.ts はシミュレーションの描画ロジック専用のファイルです。
 
-import p5 from "p5";
+import type p5 from "p5";
 import {
   state,
   V_W,
