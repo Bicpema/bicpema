@@ -6,6 +6,7 @@ import {
   computeEffectiveSpringConstant,
   computeSpringPosition
 } from "./physics.js";
+import type { SpringLayout } from "./layout.js";
 import { drawSpring } from "@bicpema/lib/components/spring.js";
 import { drawMetalBall } from "@bicpema/lib/components/metal-ball.js";
 
@@ -26,6 +27,8 @@ const PARALLEL_MOUNT_GAP = 2 * BRACKET_ATTACH_OFFSET;
 export class Spring {
   posx: number;
   posy: number;
+  /** つり合いの位置からの変位（下向きが正。縮小していない値） */
+  displacement: number;
   konstant: number;
   weight: number;
   combination: number;
@@ -48,6 +51,7 @@ export class Spring {
   ) {
     this.posx = 0;
     this.posy = 0;
+    this.displacement = 0;
     // 空欄や0以下の値では振動数を計算できないため、初期値の1を使う
     this.konstant = Number(k) > 0 ? Number(k) : 1;
     this.weight = Number(w) > 0 ? Number(w) : 1;
@@ -59,8 +63,10 @@ export class Spring {
   /**
    * ばねとおもりを描画する。
    * @param p - p5インスタンス
+   * @param layout - 配置
    */
-  draw(p: p5) {
+  draw(p: p5, layout: SpringLayout) {
+    const { sectionHeight, equilibriumY, amplitudeScale } = layout;
     const springImage = state.springImage!;
     const ballImage = state.ballImage!;
     const s_konstant = computeEffectiveSpringConstant(
@@ -73,13 +79,14 @@ export class Spring {
       this.amplitude,
       state.count / FPS
     );
-    this.posx = x;
-    this.posy = y + p.height / 4;
+    this.displacement = y;
+    this.posx = x * amplitudeScale;
+    this.posy = equilibriumY + y * amplitudeScale;
     let d;
     if (this.number === 1) {
       d = 0;
     } else {
-      d = p.height / 2;
+      d = sectionHeight;
     }
     if (this.combination === 1) {
       p.line(p.width / 4 / 2, d, p.width / 4 / 2, MOUNT_LINE_LENGTH + d);
@@ -206,13 +213,13 @@ export class Spring {
     p.noFill();
     p.ellipse(
       p.width / 4 + p.width / 4 / 2,
-      p.height / 4 + d,
-      this.amplitude * 2,
-      this.amplitude * 2
+      equilibriumY + d,
+      this.amplitude * amplitudeScale * 2,
+      this.amplitude * amplitudeScale * 2
     );
     p.line(
       p.width / 4 + p.width / 4 / 2,
-      p.height / 4 + d,
+      equilibriumY + d,
       p.width / 4 + p.width / 4 / 2 + this.posx,
       this.posy + d
     );
