@@ -20,7 +20,7 @@ export const SCALE_LINE_MARGIN = 100;
 /** 地面の高さ (px) */
 export const GROUND_HEIGHT = 50;
 /** 建物の高さ (px)。MAX_HEIGHT_INPUT (m) に対応する見た目上の高さ */
-export const BUILDING_HEIGHT = 400;
+export const BUILDING_HEIGHT = 330;
 /** 高さ (m) をピクセルに換算する係数 */
 export const HEIGHT_SCALE = BUILDING_HEIGHT / MAX_HEIGHT_INPUT;
 
@@ -28,6 +28,8 @@ export const HEIGHT_SCALE = BUILDING_HEIGHT / MAX_HEIGHT_INPUT;
 export const LABEL_TEXT_SIZE = 16;
 /** 状態表示テキストのサイズ (px) */
 export const STATUS_TEXT_SIZE = 18;
+/** 右上の設定ボタンを避けるために、状態表示の上に空ける高さ（画面上のpx） */
+export const SETTINGS_BUTTON_SPACE = 72;
 /** 目盛り線の破線パターン */
 export const SCALE_LINE_DASH = [10, 6];
 /** 線の太さ (px) */
