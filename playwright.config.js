@@ -25,6 +25,15 @@ export default defineConfig({
     {
       name: "chromium",
       use: { ...devices["Desktop Chrome"] }
+    },
+    {
+      name: "mobile",
+      use: { ...devices["Pixel 7"] }
+    },
+    {
+      name: "tablet",
+      // iPadの定義は既定がWebKitのため、画面サイズとタッチ操作だけを使いChromiumで実行する
+      use: { ...devices["iPad (gen 7)"], defaultBrowserType: "chromium" }
     }
   ],
   webServer: {

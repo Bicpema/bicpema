@@ -64,7 +64,8 @@ async function hotspots(page) {
     animationTab: tab(0),
     lineTab: tab(2),
     rotateUp: {
-      x: width - remoconWidth / 10,
+      // スマートフォン幅では当たり判定が数pxのため（#1243）、座標が丸められても外れないように中心の少し内側を押す
+      x: width - remoconWidth / 10 - 2,
       y: height - remoconHeight * 0.7
     },
     n2Up: {
@@ -97,7 +98,8 @@ for (const [name, key] of /** @type {const} */ ([
     const position = (await hotspots(page))[key];
     const before = await stableCanvasImage(page);
 
-    await page.locator(CANVAS).click({ position });
+    // リモコンは長押しで値が変わるため、押してから離すまで時間を空ける
+    await page.locator(CANVAS).click({ position, delay: 1000 });
 
     await expectCanvasToChange(page, before);
   });
