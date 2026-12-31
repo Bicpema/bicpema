@@ -1,9 +1,9 @@
-{{/* themes/hugo-theme-tailwind/layouts/partials/head.html のオーバーライド（サブモジュールのため直接編集不可）。KaTeX有効化条件をmath/Site.Params.mathにも対応させるため上書き。テーマ更新時は差分を確認すること。 */}}
+{{/* themes/hugo-theme-tailwind/layouts/partials/head.html のオーバーライド（サブモジュールのため直接編集不可）。KaTeX有効化条件をmath/Site.Params.mathにも対応させることと、トップページのdescription、apple-touch-iconの指定のため上書き。テーマ更新時は差分を確認すること。 */}}
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta
   name="description"
-  content="{{ if .IsHome }}{{ $.Site.Params.Subtitle }}{{ else }}{{ .Summary | plainify }}{{ end }}"
+  content="{{ if .IsHome }}{{ $.Site.Params.description }}{{ else }}{{ .Summary | plainify }}{{ end }}"
 />
 <meta
   name="keywords"
@@ -17,6 +17,7 @@
 <link rel="canonical" href="{{ .Permalink }}" />
 
 <link rel="shortcut icon" href="{{ "favicon.ico" | relURL }}" />
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}" />
 {{ partialCached "css.html" . }}
 
 {{ if or .Params.katex .Params.math $.Site.Params.math }}{{ partial "katex.html" . }}{{ end }}

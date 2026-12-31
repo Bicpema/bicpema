@@ -1,6 +1,9 @@
 # SEO keywords and description for your site.
-keywords = "hugo, tailwind, tailwindcss, hugo theme, hugo theme tailwind"
-subtitle = ""
+keywords = "Bicpema, ビックぺマ, 物理, 物理シミュレーション, 物理教材, 中学生, 高校生, 力学, 波動, 熱, 電磁気"
+# サイト名に続けて全ページの<title>に表示する。
+subtitle = "中高生向け物理シミュレーション"
+# トップページのdescriptionと、OGP・Twitterカードの既定の説明文に使う。
+description = "手元で動かしながら物理現象を観察する、中学生・高校生向けの物理シミュレーション教材サイトです。"
 
 # dir name of your blog content (default is `content/posts`).
 # the list of set content will show up on your index page (baseurl).
@@ -16,7 +19,7 @@ math = true
 
 [author]
   name = "kenji"
-  email = "user@example.com"
+  email = "mino.lab.github@gmail.com"
 
 [header]
   logo = "logo.svg"
@@ -41,5 +44,5 @@ math = true
   # will be used as the manifest.json file and merge the default one
   # https://developer.mozilla.org/en-US/docs/Web/Manifest
   # https://web.dev/add-manifest/
-  [manifest]
-  description = "Example site for hugo-theme-tailwind"
+  [pwa.manifest]
+  description = "中学生・高校生向けの物理シミュレーション教材サイト"
