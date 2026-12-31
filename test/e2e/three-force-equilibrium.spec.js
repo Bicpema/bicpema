@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { touchDrag } from "./helpers/touch.js";
 
 const PATH = "/vite/simulations/three-force-equilibrium/";
 const CANVAS = "#defaultCanvas0";
@@ -123,6 +124,23 @@ test("リングをドラッグすると描画が変化し、リセットで戻�
   const before = await stableCanvasImage(page);
 
   await drag(page, [265, 310], [325, 280]);
+  expect(await stableCanvasImage(page)).not.toBe(before);
+
+  await page.locator("#toggleModal").click();
+  await page.locator("#resetButton").click();
+  await expectCanvasToBe(page, before);
+});
+
+test("リングをタッチでドラッグすると描画が変化し、リセットで戻る", async ({
+  page
+}) => {
+  const before = await stableCanvasImage(page);
+
+  await touchDrag(
+    page,
+    await toPagePoint(page, 265, 310),
+    await toPagePoint(page, 325, 280)
+  );
   expect(await stableCanvasImage(page)).not.toBe(before);
 
   await page.locator("#toggleModal").click();

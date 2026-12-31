@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { touchDrag } from "./helpers/touch.js";
 
 const PATH = "/vite/simulations/action-reaction/";
 const CANVAS = "#defaultCanvas0";
@@ -122,6 +123,20 @@ test("本を机へドラッグして追加し、リセットで戻せる", async
 
   // 「本を追加」の領域から机の上へドラッグする
   await drag(page, [912, 185], [395, 250]);
+  expect(await stableCanvasImage(page)).not.toBe(before);
+
+  await page.locator("#resetButton").click();
+  await expectCanvasToBe(page, before);
+});
+
+test("本をタッチでドラッグして追加できる", async ({ page }) => {
+  const before = await stableCanvasImage(page);
+
+  await touchDrag(
+    page,
+    await toPagePoint(page, 912, 185),
+    await toPagePoint(page, 395, 250)
+  );
   expect(await stableCanvasImage(page)).not.toBe(before);
 
   await page.locator("#resetButton").click();
