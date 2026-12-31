@@ -1,3 +1,11 @@
+import {
+  CAMERA_DISTANCE,
+  FIT_RATIO,
+  P5_FOCAL_LENGTH,
+  POLARIZER_SIZE,
+  POLARIZER_Z
+} from "./constants.js";
+
 /**
  * セロハンを重ねたときの光路差（位相差）を計算する。
  * 1枚あたりの光路差にセロハンの枚数を掛けたもの。
@@ -21,4 +29,19 @@ export function computeOpticalPathDifference(
  */
 export function computeTransmittance(opd: number, wavelength: number) {
   return 0.5 * (1 - Math.cos((opd / wavelength) * 2 * Math.PI));
+}
+
+/**
+ * カメラから原点までの距離を求める。
+ * 幅に合わせる場合は、2枚の偏光板の手前の端がcanvasの幅に収まる距離まで離す。
+ * @param canvasWidth - canvasの幅 (px)
+ * @param fitsWidth - canvasの幅に合わせるかどうか
+ * @returns カメラから原点までの距離
+ */
+export function computeCameraDistance(canvasWidth: number, fitsWidth: boolean) {
+  if (!fitsWidth) return CAMERA_DISTANCE;
+  const halfWidth = (canvasWidth / 2) * FIT_RATIO;
+  const fitDistance =
+    POLARIZER_SIZE / 2 + (POLARIZER_Z * P5_FOCAL_LENGTH) / halfWidth;
+  return Math.max(CAMERA_DISTANCE, fitDistance);
 }

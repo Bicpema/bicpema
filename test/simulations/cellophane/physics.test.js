@@ -1,5 +1,12 @@
 import { describe, it, expect } from "vitest";
 import {
+  CAMERA_DISTANCE,
+  P5_FOCAL_LENGTH,
+  POLARIZER_SIZE,
+  POLARIZER_Z
+} from "../../../vite/simulations/cellophane/ts/constants.js";
+import {
+  computeCameraDistance,
   computeOpticalPathDifference,
   computeTransmittance
 } from "../../../vite/simulations/cellophane/ts/physics.js";
@@ -44,5 +51,20 @@ describe("computeTransmittance", () => {
       expect(t).toBeGreaterThanOrEqual(0);
       expect(t).toBeLessThanOrEqual(1);
     }
+  });
+});
+
+describe("computeCameraDistance", () => {
+  it("幅に合わせない場合は、canvasの幅が狭くても初期値のままにする", () => {
+    expect(computeCameraDistance(222, false)).toBe(CAMERA_DISTANCE);
+  });
+
+  it.each([222, 280])("幅%ipxのcanvasに、偏光板の手前の端が収まる", (width) => {
+    const distance = computeCameraDistance(width, true);
+    // 手前の端が、画面の中央から横方向に離れる距離 (px)
+    const offset =
+      (P5_FOCAL_LENGTH * POLARIZER_Z) / (distance - POLARIZER_SIZE / 2);
+
+    expect(offset).toBeLessThan(width / 2);
   });
 });

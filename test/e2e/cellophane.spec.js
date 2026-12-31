@@ -101,6 +101,27 @@ test("スマートフォン幅で設定ボタンとグラフが画面内に収�
   );
 });
 
+for (const viewport of [
+  { width: 839, height: 412 },
+  { width: 667, height: 375 }
+]) {
+  test(`横向き（${viewport.width}×${viewport.height}）でグラフの高さが確保される`, async ({
+    page
+  }) => {
+    await page.setViewportSize(viewport);
+
+    await Promise.all(
+      ["#graphChart", "#cmfGraphChart"].map(async (selector) => {
+        const chart = page.locator(selector);
+        await expect(chart).toBeInViewport({ ratio: 1 });
+        await expect
+          .poll(async () => (await chart.boundingBox())?.height)
+          .toBeGreaterThan(220);
+      })
+    );
+  });
+}
+
 test("一時停止/開始ボタンで光線の動きが切り替わる", async ({ page }) => {
   const button = page.locator("#playPauseButton");
   await expect(button).toHaveText("一時停止");
