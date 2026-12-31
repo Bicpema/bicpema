@@ -5,12 +5,10 @@ import {
   CANVAS_HEIGHT,
   CAR_IMAGE_WIDTH,
   ROAD_AREA_HEIGHT,
-  RESPONSIVE_BREAKPOINT,
-  GRAPH_TOP_OFFSET,
-  GRAPH_BUTTON_TOP_OFFSET,
   DEFAULT_SIMULATION_DURATION,
   CAR_TRAJECTORY_DISTANCE_THRESHOLD
 } from "./constants.js";
+import { computeLayout } from "./layout.js";
 import { graphButtonFunction, onPlayPause } from "./element-function.js";
 import { initModal } from "@bicpema/lib/ui/modal.js";
 import { bindToggleControls } from "@bicpema/lib/ui/play-controls.js";
@@ -76,31 +74,21 @@ function commitSpeed(input: p5.Element) {
 
 /**
  * DOM要素の動的に変化する設定を行う。
+ * キャンバスの大きさは#p5Canvasの大きさから決まるため、キャンバスの生成・リサイズより先に呼ぶ。
  * @param p - p5インスタンス
  */
 export function elSetting(p: p5) {
-  const GRAPH = p.select("#graph")!;
-  const GRAPH_BUTTON_PARENT = p.select("#graphButtonParent")!;
-
-  if (p.width <= RESPONSIVE_BREAKPOINT) {
-    GRAPH.position(
-      (p.windowWidth - p.width) / 2,
-      p.height + GRAPH_TOP_OFFSET
-    ).size(p.width, p.width);
-    GRAPH_BUTTON_PARENT.position(
-      (p.windowWidth - p.width) / 2,
-      p.height + p.width + GRAPH_BUTTON_TOP_OFFSET
-    );
-  } else {
-    GRAPH.position(
-      p.windowWidth / 2 - p.width / 4,
-      p.height + GRAPH_TOP_OFFSET
-    ).size(p.width / 2, p.width / 2);
-    GRAPH_BUTTON_PARENT.position(
-      p.windowWidth / 2 - p.width / 4,
-      p.height + p.width / 2 + GRAPH_BUTTON_TOP_OFFSET
-    );
-  }
+  const { canvas, graph } = computeLayout(
+    p.windowWidth,
+    p.windowHeight,
+    p.select("#navBar")!.height
+  );
+  p.select("#p5Canvas")!
+    .position(canvas.x, canvas.y)
+    .size(canvas.width, canvas.height);
+  p.select("#graph")!
+    .position(graph.x, graph.y)
+    .size(graph.width, graph.height);
 }
 
 /**
