@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { touchDrag } from "./helpers/touch.js";
 
 const PATH = "/vite/simulations/force-decomposition/";
 const CANVAS = "#defaultCanvas0";
@@ -91,6 +92,26 @@ test("力の先端をドラッグすると分力の描画が変化する", async
   expect(await stableCanvasImage(page)).not.toBe(before);
 
   await drag(page, [600, 131], [650, 281]);
+  await expectCanvasToBe(page, before);
+});
+
+test("力の先端をタッチでドラッグすると分力の描画が変化する", async ({
+  page
+}) => {
+  const before = await stableCanvasImage(page);
+
+  await touchDrag(
+    page,
+    await toPagePoint(page, 650, 281),
+    await toPagePoint(page, 600, 131)
+  );
+  expect(await stableCanvasImage(page)).not.toBe(before);
+
+  await touchDrag(
+    page,
+    await toPagePoint(page, 600, 131),
+    await toPagePoint(page, 650, 281)
+  );
   await expectCanvasToBe(page, before);
 });
 

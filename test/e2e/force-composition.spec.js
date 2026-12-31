@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { touchDrag } from "./helpers/touch.js";
 
 const PATH = "/vite/simulations/force-composition/";
 const CANVAS = "#defaultCanvas0";
@@ -111,6 +112,26 @@ for (const [name, from, to] of /** @type {const} */ ([
     await expectCanvasToBe(page, before);
   });
 }
+
+test("矢印の先端をタッチでドラッグすると合力の描画が変化する", async ({
+  page
+}) => {
+  const before = await stableCanvasImage(page);
+
+  await touchDrag(
+    page,
+    await toPagePoint(page, 650, 181),
+    await toPagePoint(page, 700, 331)
+  );
+  expect(await stableCanvasImage(page)).not.toBe(before);
+
+  await touchDrag(
+    page,
+    await toPagePoint(page, 700, 331),
+    await toPagePoint(page, 650, 181)
+  );
+  await expectCanvasToBe(page, before);
+});
 
 /**
  * canvasに描いた文字を記録するようにして、ページを開き直す。
