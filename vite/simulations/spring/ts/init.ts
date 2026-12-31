@@ -4,6 +4,7 @@ import type p5 from "p5";
 import { state, FPS } from "./state.js";
 import { Spring } from "./class.js";
 import { resetGraphs } from "./graph.js";
+import { computeLayout, BALL_RADIUS_RATIO } from "./layout.js";
 import {
   moveButtonAction,
   resetButtonAction,
@@ -14,9 +15,6 @@ import { bindStartStopControls } from "@bicpema/lib/ui/play-controls.js";
 
 /** ナビゲーションバーの高さ（px）。グラフDOM要素の位置決めに使用する。 */
 const NAV_HEIGHT = 60;
-
-/** 右下の設定ボタンのために、グラフの下に空ける高さ（px） */
-const SETTINGS_BUTTON_SPACE = 56;
 
 /**
  * DOM要素の生成とイベントリスナーの設定を行う。
@@ -71,7 +69,7 @@ export function elCreate(p: p5) {
  */
 export function resizeImages(p: p5) {
   state.springImage!.resize(p.width / 20, p.height / 4);
-  state.ballImage!.resize(p.height / 15, 0);
+  state.ballImage!.resize(p.height * BALL_RADIUS_RATIO * 2, 0);
 }
 
 /**
@@ -79,13 +77,13 @@ export function resizeImages(p: p5) {
  * @param p - p5インスタンス
  */
 export function layoutGraphs(p: p5) {
-  // ChartLineは親要素の高さに合わせる。下のグラフが右下の設定ボタンに重ならない高さにする
-  const height = p.height / 2 - SETTINGS_BUTTON_SPACE;
+  // ChartLineは親要素の高さに合わせる。ばねの区画にそろえると、下のグラフは右下の設定ボタンに重ならない
+  const height = computeLayout(p.height, []).sectionHeight;
   state.graph1!.size(p.width / 2, height).position(p.width / 2, NAV_HEIGHT);
   state.graphCanvas1!.id("chart1");
   state
     .graph2!.size(p.width / 2, height)
-    .position(p.width / 2, NAV_HEIGHT + p.height / 2);
+    .position(p.width / 2, NAV_HEIGHT + height);
   state.graphCanvas2!.id("chart2");
 }
 

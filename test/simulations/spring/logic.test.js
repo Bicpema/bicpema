@@ -13,8 +13,16 @@ vi.mock("../../../vite/simulations/spring/ts/graph.js", () => ({
 }));
 
 beforeEach(() => {
-  state.spring1 = /** @type {any} */ ({ posy: 100, draw: vi.fn() });
-  state.spring2 = /** @type {any} */ ({ posy: 180, draw: vi.fn() });
+  state.spring1 = /** @type {any} */ ({
+    amplitude: 100,
+    displacement: -50,
+    draw: vi.fn()
+  });
+  state.spring2 = /** @type {any} */ ({
+    amplitude: 100,
+    displacement: 30,
+    draw: vi.fn()
+  });
   state.count = 0;
   state.clickedCount = false;
 });
