@@ -48,7 +48,6 @@ SOFTWARE.
 - ソースコードの入手先: <https://github.com/processing/p5.js>（各バージョンのソースコードは [Releases](https://github.com/processing/p5.js/releases) から入手できます）
 - ライセンス全文: 下記「[バンドルしているライブラリ](#バンドルしているライブラリ)」の `p5` の項目を参照してください。
 - p5.jsは、Bicpemaのシミュレーションのコードとは独立したファイル（`/vite/assets/p5.min-*.js`）として配信しており、改変したp5.jsへの差し替えが可能です。
-- p5.jsに同梱されている p5.sound には MIT License が適用されます。
 
 ## math.js
 

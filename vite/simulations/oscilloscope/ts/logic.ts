@@ -1,5 +1,6 @@
 import { drawGrid } from "@bicpema/lib/components/grid.js";
 import { CoordinateSystem } from "@bicpema/lib/components/coordinate-system.js";
+import { SAMPLE_COUNT } from "./audio.js";
 import { state } from "./state.js";
 import {
   mapIndexToX,
@@ -14,12 +15,15 @@ const GRID_SIZE = 50;
  * 音声入力が有効な場合に、表示モードに応じて波形またはスペクトルのデータを更新します。
  */
 export function updateAudioData() {
-  if (!state.audioStarted || state.paused || !state.fft) return;
+  if (!state.audioStarted || state.paused || !state.analyser) return;
 
+  // 一度も取得していないモードは何も描かないように、配列は初回の取得時に確保する
   if (state.displayMode === "waveform") {
-    state.waveform = state.fft.waveform();
+    if (!state.waveform.length) state.waveform = new Float32Array(SAMPLE_COUNT);
+    state.analyser.getFloatTimeDomainData(state.waveform);
   } else {
-    state.spectrum = state.fft.analyze();
+    if (!state.spectrum.length) state.spectrum = new Uint8Array(SAMPLE_COUNT);
+    state.analyser.getByteFrequencyData(state.spectrum);
   }
 }
 
