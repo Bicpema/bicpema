@@ -34,6 +34,9 @@ export default defineConfig({
     include: ["test/**/*.{test,spec}.{js,mjs}"],
     // test/e2e/ はPlaywrightのテストのため、Vitestの対象から除外する
     exclude: [...configDefaults.exclude, "test/e2e/**"],
+    // 高速化のためテストファイル間でモジュールを共有する。
+    // 共有状態（各シミュレーションのstateなど）はbeforeEachで初期化する
+    isolate: false,
     coverage: {
       // includeを指定し、テストから読み込まれないファイルも未実行として集計する
       include: ["vite/**/*.{ts,js}"],
