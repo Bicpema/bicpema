@@ -1,7 +1,7 @@
 baseURL = "https://bicpema.com/"
 title = "Bicpema"
 copyright = "BICPEMA"
-languageCode = "ja-JP"
+locale = "ja-JP"
 defaultContentLanguage = "jp"
 enableInlineShortcodes = true
 # prevent build failures when using Hugo's Instagram shortcode due to deprecated Instagram API.
