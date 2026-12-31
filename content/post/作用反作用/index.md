@@ -3,6 +3,7 @@ title: "作用反作用"
 description: "本教材は「つり合いの2力」と「作用反作用の2力」の違いを区別するためのシミュレーション教材です。机の上に本を積み重ね、本ごと・接触面ごとにはたらく力を矢印と数値 (N) で確認できます。"
 author: "kenji"
 date: "2026-10-17"
+image: "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/thumbnail%2Faction-reaction.png?alt=media&token=d3b11f04-358c-4c13-a6a4-a8916d9f3a60"
 tags: ["物理", "力学", "高校", "作用反作用", "力のつり合い", "垂直抗力", "重力"]
 categories: ["力学"]
 series: ["力学入門"]
