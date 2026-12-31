@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { CANVAS } from "./helpers/canvas.js";
 
 const PATH = "/vite/simulations/elastic-force/";
-const CANVAS = "#defaultCanvas0";
 
 /**
  * p5とグラフのキャンバスの描画内容を取得する。

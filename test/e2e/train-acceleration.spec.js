@@ -1,8 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { CANVAS } from "./helpers/canvas.js";
 
 const PATH = "/vite/simulations/train-acceleration/";
-// p5.jsが生成するメインキャンバスのid（グラフ表示用の#graphCanvasと区別するため使用する）
-const CANVAS = "#defaultCanvas0";
 
 test.beforeEach(async ({ page }) => {
   await page.goto(PATH);

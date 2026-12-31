@@ -55,7 +55,7 @@ export function calculateVelocity(initial: number, angle: number): number {
 操作部品や画面の変化を確認する場合に書きます。
 
 - `#loadingSpinner` が非表示になるまで待ってから操作します。
-- メインのキャンバスは `#defaultCanvas0` で指定します。
+- メインのキャンバスは `test/e2e/helpers/canvas.js` の `CANVAS` で指定します。
 - ボタンや入力欄の id はシミュレーションごとに異なるため、`index.html` で確認します。
 - 描画の変化は、操作の前後のスクリーンショットの比較で確認します。
 

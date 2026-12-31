@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { CANVAS } from "./helpers/canvas.js";
 
 const PATH = "/vite/simulations/cellophane/";
-const CANVAS = "#defaultCanvas0";
 
 // 毎フレーム900個の球を描画するためGPUのない環境では重く、描画面積を抑えて時間の上限も延ばす
 test.use({ viewport: { width: 800, height: 600 } });

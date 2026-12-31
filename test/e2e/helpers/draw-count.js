@@ -1,4 +1,5 @@
 import { expect } from "@playwright/test";
+import { MAIN_CANVAS_SELECTOR } from "./canvas.js";
 
 /**
  * メインキャンバスの描画回数を数えられるようにする。ページを開く前に呼ぶ。
@@ -6,7 +7,7 @@ import { expect } from "@playwright/test";
  * @param {import("@playwright/test").Page} page - Playwrightのページ
  */
 export async function countDraws(page) {
-  await page.addInitScript(() => {
+  await page.addInitScript((selector) => {
     const target = /** @type {Window & { drawCount?: number }} */ (window);
     const fillRect = CanvasRenderingContext2D.prototype.fillRect;
     target.drawCount = 0;
@@ -14,12 +15,12 @@ export async function countDraws(page) {
     CanvasRenderingContext2D.prototype.fillRect = function countFillRect(
       ...args
     ) {
-      if (this.canvas.id === "defaultCanvas0") {
+      if (this.canvas.matches(selector)) {
         target.drawCount = (target.drawCount ?? 0) + 1;
       }
       fillRect.apply(this, args);
     };
-  });
+  }, MAIN_CANVAS_SELECTOR);
 }
 
 /**

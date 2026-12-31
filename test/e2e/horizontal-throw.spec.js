@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { CANVAS } from "./helpers/canvas.js";
 
 const PATH = "/vite/simulations/horizontal-throw/";
-const CANVAS = "#defaultCanvas0";
 
 /**
  * キャンバスに重なるDOM要素を隠して、描画内容だけを撮影する。

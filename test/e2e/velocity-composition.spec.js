@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { CANVAS } from "./helpers/canvas.js";
 
 const PATH = "/vite/simulations/velocity-composition/";
-const CANVAS = "#defaultCanvas0";
 
 /**
  * キャンバスに重なるDOM要素を隠して、描画内容だけを撮影する。
@@ -137,7 +137,7 @@ test("船の速度のスライダーが向きとともに表示に反映され�
  * @returns {Promise<number>} 船の左端のx座標（画素）
  */
 function readBoatX(page) {
-  return page.locator("#defaultCanvas0").evaluate((element) => {
+  return page.locator(CANVAS).evaluate((element) => {
     const canvas = /** @type {HTMLCanvasElement} */ (element);
     const context = canvas.getContext("2d");
     if (!context) return -1;

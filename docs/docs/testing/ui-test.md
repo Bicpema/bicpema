@@ -62,12 +62,11 @@ npx playwright test --project=mobile
 
 ## テストの書き方
 
-シミュレーションのキャンバス要素は p5.js が自動生成する `#defaultCanvas0` というidを持ちます（グラフ描画用の別canvasと区別するため、`canvas` タグではなくこのidで指定します）。
+シミュレーションのキャンバス要素は、[test/e2e/helpers/canvas.js](../../../test/e2e/helpers/canvas.js) の `CANVAS` で指定します。`CANVAS` は `#p5Canvas` の直下にある表示中のcanvasを指すため、グラフ描画用の別canvasと区別できます。p5.js が自動生成する連番のid（`#defaultCanvas0` など）は、p5.js v2でずれることがあるため使いません。
 
 ```js title="test/e2e/doppler.spec.js の例（抜粋）"
 import { test, expect } from "@playwright/test";
-
-const CANVAS = "#defaultCanvas0";
+import { CANVAS } from "./helpers/canvas.js";
 
 test.beforeEach(async ({ page }) => {
     await page.goto("/vite/simulations/doppler/");

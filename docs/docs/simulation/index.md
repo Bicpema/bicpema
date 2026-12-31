@@ -302,7 +302,7 @@ canvasに描いた内容は、p5の [`describe()`](https://p5js.org/reference/p5
 - 動作中は、毎フレーム変わる値を文に含めません。測定値は停止しているときに含めます。
 - `draw()` では文が変化したときだけ `describe()` を呼びます。
 - 表示モードは既定の `FALLBACK` を使います（画面には表示されません）。`describe()` はライブリージョンではないため、値が変わっても自動では読み上げられません。
-- 説明はcanvasの代替コンテンツになるため、Playwrightの `getByRole` では取得できません。E2Eテストでは `#defaultCanvas0_Description` を指定します。
+- 説明はcanvasの代替コンテンツになるため、Playwrightの `getByRole` では取得できません。E2Eテストでは `test/e2e/helpers/canvas.js` の `CANVAS_DESCRIPTION` を指定します。
 
 全シミュレーションには、まだ広げません。説明がcanvasの内容を十分に伝えるかを実際のスクリーンリーダーで確認してから判断します。
 

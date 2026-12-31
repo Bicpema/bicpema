@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { CANVAS, CANVAS_DESCRIPTION } from "./helpers/canvas.js";
 import {
   countDraws,
   expectDrawRunning,
@@ -6,8 +7,6 @@ import {
 } from "./helpers/draw-count.js";
 
 const PATH = "/vite/simulations/free-fall/";
-// p5.jsが生成するメインキャンバスのid（グラフ表示用の#graphCanvasと区別するため使用する）
-const CANVAS = "#defaultCanvas0";
 
 test.beforeEach(async ({ page }) => {
   await page.goto(PATH);
@@ -159,7 +158,7 @@ test("高さの下限と空気抵抗係数の範囲外の値は補正される",
 });
 
 test("canvasの説明が状態に合わせて更新される", async ({ page }) => {
-  const description = page.locator("#defaultCanvas0_Description");
+  const description = page.locator(CANVAS_DESCRIPTION);
   await expect(description).toContainText("ボールは静止しています。");
 
   await page.locator("#playPauseButton").click();
