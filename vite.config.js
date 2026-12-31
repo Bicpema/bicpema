@@ -36,7 +36,13 @@ export default defineConfig({
     exclude: [...configDefaults.exclude, "test/e2e/**"],
     // 高速化のためテストファイル間でモジュールを共有する。
     // 共有状態（各シミュレーションのstateなど）はbeforeEachで初期化する
-    isolate: false
+    isolate: false,
+    coverage: {
+      // includeを指定し、テストから読み込まれないファイルも未実行として集計する
+      include: ["vite/**/*.{ts,js}"],
+      // 型定義ファイルは実行されるコードを持たないため除外する
+      exclude: ["vite/**/*.d.ts"]
+    }
   },
   plugins: [
     tailwindcss(),
@@ -46,8 +52,8 @@ export default defineConfig({
     // https://stackoverflow.com/questions/63373804/rollup-watch-include-directory/63548394
     {
       name: "watch-external",
-      async buildStart() {
-        const files = await globSync("vite/**/*");
+      buildStart() {
+        const files = globSync("vite/**/*");
         for (const file of files) {
           this.addWatchFile(file);
         }

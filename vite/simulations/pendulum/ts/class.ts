@@ -1,6 +1,6 @@
 // class.tsはクラス管理専用のファイルです。
 
-import p5 from "p5";
+import type p5 from "p5";
 import { state } from "./state.js";
 import { computePendulumAngle } from "./physics.js";
 import { drawMetalBall } from "@bicpema/lib/components/metal-ball.js";

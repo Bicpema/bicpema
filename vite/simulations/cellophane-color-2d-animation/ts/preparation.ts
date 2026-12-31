@@ -29,9 +29,9 @@ import {
  * @param p - p5インスタンス
  */
 export function prenormal(p: p5) {
-  state.tape_angle = new Array(state.colabNum!).fill(0);
-  state.tape_angle_cal = new Array(state.colabNum!).fill(0); //配列の宣言(1枚目以降) 1,2,3,4,5..colabNum
-  state.tape_number_cal = new Array(state.colabNum!).fill(0);
+  state.tape_angle = new Array(state.colabNum).fill(0);
+  state.tape_angle_cal = new Array(state.colabNum).fill(0); //配列の宣言(1枚目以降) 1,2,3,4,5..colabNum
+  state.tape_number_cal = new Array(state.colabNum).fill(0);
 
   // テープ描画における条件設定(幅)
   state.angle_1 = p.atan2(STAGE_HALF_SIZE, Number(state.slider!.value()));
@@ -84,9 +84,9 @@ export function prenormal(p: p5) {
  */
 export function prefilledimage(p: p5) {
   p.frameRate(FPS);
-  state.tape_angle = new Array(state.colabNum!).fill(0);
-  state.tape_angle_cal = new Array(state.colabNum!).fill(0); //配列の宣言(1枚目以降) 1,2,3,4,5..colabNum
-  state.tape_number_cal = new Array(state.colabNum!).fill(0);
+  state.tape_angle = new Array(state.colabNum).fill(0);
+  state.tape_angle_cal = new Array(state.colabNum).fill(0); //配列の宣言(1枚目以降) 1,2,3,4,5..colabNum
+  state.tape_number_cal = new Array(state.colabNum).fill(0);
 
   // edige検出の為の処理
   state.thresholds = state.edgieSlider!.value();
@@ -271,13 +271,13 @@ export function colabNum2_normal(p: p5) {
         state.Bsize = 100;
       }
       if (p.frameRate() < 30) {
-        state.Bsize = p.max(25, state.Bsize! / 2); // フレームレートが低い場合、Bsizeを小さく
+        state.Bsize = p.max(25, state.Bsize / 2); // フレームレートが低い場合、Bsizeを小さく
       } else {
-        state.Bsize = p.min(1000, state.Bsize! * 1.5); // フレームレートが高い場合、Bsizeを大きく
+        state.Bsize = p.min(1000, state.Bsize * 1.5); // フレームレートが高い場合、Bsizeを大きく
       }
 
-      const start = (state.Bdraw! - 1) * state.Bsize!;
-      const end = p.min(2 ** state.colabNum!, start + state.Bsize!);
+      const start = (state.Bdraw! - 1) * state.Bsize;
+      const end = p.min(2 ** state.colabNum!, start + state.Bsize);
       for (let i = start; i < end; i++) {
         //その枚数で生み出せる全ての色を生成(2角目以降)
         let binaryString = "";

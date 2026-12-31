@@ -21,4 +21,5 @@ docs/.cache
 
 playwright-report/
 test-results/
+coverage/
 blob-report/

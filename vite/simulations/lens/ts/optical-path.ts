@@ -1,6 +1,6 @@
 // optical-path.jsは光路の描画専用のファイルです。
 
-import p5 from "p5";
+import type p5 from "p5";
 import { LENS_MOUNT_COLOR } from "./constants.js";
 import { state } from "./state.js";
 import { dashedLine } from "./dashed-line.js";

@@ -399,13 +399,13 @@ function drawSelectedPlanes(
     }
     let p1Min: string | number = select2.substr(0, select2.indexOf("m-"));
     let p1Max: string | number = select2.substr(select2.indexOf("m-") + 2);
-    p1Max = (p1Max as string).substr(0, (p1Max as string).indexOf("m"));
+    p1Max = p1Max.substr(0, p1Max.indexOf("m"));
     let p2Min: string | number = select3.substr(0, select3.indexOf("m-"));
     let p2Max: string | number = select3.substr(select3.indexOf("m-") + 2);
-    p2Max = (p2Max as string).substr(0, (p2Max as string).indexOf("m"));
+    p2Max = p2Max.substr(0, p2Max.indexOf("m"));
     let p3Min: string | number = select4.substr(0, select4.indexOf("m-"));
     let p3Max: string | number = select4.substr(select4.indexOf("m-") + 2);
-    p3Max = (p3Max as string).substr(0, (p3Max as string).indexOf("m"));
+    p3Max = p3Max.substr(0, p3Max.indexOf("m"));
 
     p1Min = p.map(p1Min as unknown as number, zMin, zMax, 0, WORLD_MAX);
     p1Max = p.map(p1Max as unknown as number, zMin, zMax, 0, WORLD_MAX);
@@ -419,70 +419,70 @@ function drawSelectedPlanes(
       p,
       p1[0],
       p1[1],
-      p1Min as number,
+      p1Min,
       p2[0],
       p2[1],
-      p2Min as number,
+      p2Min,
       p3[0],
       p3[1],
-      p3Min as number
+      p3Min
     );
     createPlane1(
       p,
       p1[0],
       p1[1],
-      p1Max as number,
+      p1Max,
       p2[0],
       p2[1],
-      p2Max as number,
+      p2Max,
       p3[0],
       p3[1],
-      p3Max as number
+      p3Max
     );
     createPlane2(
       p,
       p1[0],
       p1[1],
-      p1Min as number,
+      p1Min,
       p2[0],
       p2[1],
-      p2Min as number,
+      p2Min,
       p2[0],
       p2[1],
-      p2Max as number,
+      p2Max,
       p1[0],
       p1[1],
-      p1Max as number
+      p1Max
     );
     createPlane2(
       p,
       p1[0],
       p1[1],
-      p1Min as number,
+      p1Min,
       p3[0],
       p3[1],
-      p3Min as number,
+      p3Min,
       p3[0],
       p3[1],
-      p3Max as number,
+      p3Max,
       p1[0],
       p1[1],
-      p1Max as number
+      p1Max
     );
     createPlane2(
       p,
       p2[0],
       p2[1],
-      p2Min as number,
+      p2Min,
       p3[0],
       p3[1],
-      p3Min as number,
+      p3Min,
       p3[0],
       p3[1],
-      p3Max as number,
+      p3Max,
       p2[0],
       p2[1],
-      p2Max as number
+      p2Max
     );
   }
 }

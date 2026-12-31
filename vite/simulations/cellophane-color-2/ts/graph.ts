@@ -47,7 +47,7 @@ function apply(
   values: readonly number[],
   rgb: readonly unknown[]
 ) {
-  dataset.data = state.waveLengthArr!.map((x, i) => ({ x, y: values[i] }));
+  dataset.data = state.waveLengthArr.map((x, i) => ({ x, y: values[i] }));
   dataset.color = `rgb(${rgb.join(",")})`;
   dataset.fillColor = `rgba(${rgb.join(",")},0.5)`;
 }
@@ -56,8 +56,8 @@ function apply(
  * 1枚目の偏光板を透過した後とシミュレーションのスペクトルの比較グラフを描画する。
  */
 export function drawSpectrumGraph() {
-  apply(simulated, state.osArr!, [state.rAfter, state.gAfter, state.bAfter]);
-  apply(original, state.osArrOrigin!, [
+  apply(simulated, state.osArr, [state.rAfter, state.gAfter, state.bAfter]);
+  apply(original, state.osArrOrigin, [
     state.rBefore,
     state.gBefore,
     state.bBefore

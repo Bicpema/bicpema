@@ -1,6 +1,6 @@
 // init.tsは初期処理専用のファイルです。
 
-import p5 from "p5";
+import type p5 from "p5";
 import { state, FPS } from "./state.js";
 import { Spring } from "./class.js";
 import { resetGraphs } from "./graph.js";
@@ -61,8 +61,8 @@ export function elCreate(p: p5) {
   state.graph2 = p.createElement("div");
   state.graphCanvas1 = p.createElement("canvas");
   state.graphCanvas2 = p.createElement("canvas");
-  state.graphCanvas1!.parent(state.graph1!);
-  state.graphCanvas2!.parent(state.graph2!);
+  state.graphCanvas1.parent(state.graph1);
+  state.graphCanvas2.parent(state.graph2);
 }
 
 /**

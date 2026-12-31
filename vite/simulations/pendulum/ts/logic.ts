@@ -1,6 +1,6 @@
 // logic.tsはシミュレーションの描画処理と物理更新専用のファイルです。
 
-import p5 from "p5";
+import type p5 from "p5";
 import { state } from "./state.js";
 import {
   GRID_STEP,

@@ -1,6 +1,6 @@
 // init.jsは初期処理専用のファイルです。
 
-import p5 from "p5";
+import type p5 from "p5";
 import { state } from "./state.js";
 
 /**

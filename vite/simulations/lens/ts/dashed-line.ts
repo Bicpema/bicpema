@@ -1,6 +1,6 @@
 // dashed-line.jsは点線の描画専用のファイルです。
 
-import p5 from "p5";
+import type p5 from "p5";
 import { drawDashedLine } from "@bicpema/lib/components/dashed-line.js";
 
 /** 点線の色（白。初回描画時に生成して使い回す） */

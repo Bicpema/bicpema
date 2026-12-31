@@ -123,7 +123,7 @@ export class Cylinder {
     const cylTopY = cylBottomY - h;
     const ew = r * 2;
 
-    drawBuoyantCylinder(p, state.cylinderImage!, cylCx - r, cylTopY, ew, h);
+    drawBuoyantCylinder(p, state.cylinderImage, cylCx - r, cylTopY, ew, h);
   }
 
   /**

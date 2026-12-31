@@ -125,14 +125,16 @@ async function benchmarkSimulation(browser, baseUrl, name, options) {
   // 同じ期間、JSヒープ使用量をサンプリングしてばらつき（アロケーション量の目安）を見る。
   /** @type {number[]} */
   const heapSamples = [];
-  const sampleInterval = setInterval(async () => {
-    try {
-      const metrics = await client.send("Performance.getMetrics");
-      const heap = metrics.metrics.find((m) => m.name === "JSHeapUsedSize");
-      if (heap) heapSamples.push(heap.value);
-    } catch {
-      // ページ遷移・クローズ中の失敗は無視する
-    }
+  const sampleInterval = setInterval(() => {
+    client
+      .send("Performance.getMetrics")
+      .then(({ metrics }) => {
+        const heap = metrics.find((m) => m.name === "JSHeapUsedSize");
+        if (heap) heapSamples.push(heap.value);
+      })
+      .catch(() => {
+        // ページ遷移・クローズ中の失敗は無視する
+      });
   }, 250);
 
   const frameCount = await frameCountPromise;
