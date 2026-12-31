@@ -3,7 +3,7 @@ title: "オシロスコープ"
 description: "マイクで取り込んだ音を波形と周波数スペクトルで観察し、音の性質を学ぶ教材。"
 author: "kenji"
 date: "2026-08-23"
-image: "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Foscilloscope%2Fthumbnail.png?alt=media&token=d463bf1d-b398-4215-b981-0ef3aa8271b4"
+image: "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/thumbnail%2Foscilloscope.png?alt=media&token=d463bf1d-b398-4215-b981-0ef3aa8271b4"
 tags: ["物理", "波動", "高校", "音", "オシロスコープ", "周波数"]
 categories: ["波動"]
 series: ["波動と音"]
