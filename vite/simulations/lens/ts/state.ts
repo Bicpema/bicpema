@@ -1,6 +1,6 @@
 // state.jsは画像・UI要素・描画サイズの状態管理専用のファイルです。
 
-import p5 from "p5";
+import type p5 from "p5";
 
 /**
  * p.createSelect()が返すp5.Elementは、実際にはoption()メソッドを

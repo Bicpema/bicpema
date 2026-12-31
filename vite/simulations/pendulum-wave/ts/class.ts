@@ -1,6 +1,6 @@
 // class.ts は Ball クラス管理専用のファイルです。
 
-import p5 from "p5";
+import type p5 from "p5";
 import { state } from "./state.js";
 import { computePendulumWaveAngle } from "./physics.js";
 import { PIVOT_Y } from "./constants.js";

@@ -1,6 +1,6 @@
 // virtual-image.jsは実像・虚像の描画専用のファイルです。
 
-import p5 from "p5";
+import type p5 from "p5";
 import {
   computeConvexLensImageDistance,
   computeConcaveLensImageDistance,

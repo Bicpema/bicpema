@@ -1,5 +1,5 @@
-import { Tank } from "./tank.js";
-import { Cylinder } from "./cylinder.js";
+import type { Tank } from "./tank.js";
+import type { Cylinder } from "./cylinder.js";
 
 // グローバル状態管理オブジェクト
 export const state: {

@@ -1,6 +1,6 @@
 // class.ts はSpringクラス管理専用のファイルです。
 
-import p5 from "p5";
+import type p5 from "p5";
 import { state, FPS } from "./state.js";
 import {
   computeEffectiveSpringConstant,
