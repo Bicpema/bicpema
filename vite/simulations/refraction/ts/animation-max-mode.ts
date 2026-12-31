@@ -9,11 +9,6 @@ import {
   ROTATE_FAST_STEP_DEG,
   LONG_PRESS_ACTIVATE_FRAMES,
   LONG_PRESS_FAST_FRAMES,
-  HIT_RADIUS_DIVISOR,
-  REMOCON_HOTSPOT_X_NUMERATOR,
-  REMOCON_HOTSPOT_TOP_Y_NUMERATOR,
-  REMOCON_HOTSPOT_BOTTOM_Y_NUMERATOR,
-  REMOCON_HOTSPOT_RATIO_DENOMINATOR,
   REMOCON_LABEL_OFFSET_NUMERATOR,
   REMOCON_LABEL_OFFSET_DENOMINATOR,
   REMOCON_LABEL_WIDTH_DIVISOR,
@@ -33,6 +28,7 @@ import {
   ANGLE_LABEL_Y_OFFSET_NUMERATOR,
   ANGLE_LABEL_OFFSET_DENOMINATOR
 } from "./constants.js";
+import { isOnRemoconButton, remoconRect } from "./remocon.js";
 import { drawRemoteControl } from "@bicpema/lib/components/remote-control.js";
 
 // ============================================================
@@ -99,19 +95,7 @@ export function animationMaxOperation(p: p5) {
   if (p.mouseIsPressed) {
     state.count++;
     if (
-      p.dist(
-        p.width -
-          rotateRemocon.width +
-          (REMOCON_HOTSPOT_X_NUMERATOR * rotateRemocon.width) /
-            REMOCON_HOTSPOT_RATIO_DENOMINATOR,
-        p.height -
-          rotateRemocon.height +
-          (REMOCON_HOTSPOT_TOP_Y_NUMERATOR * rotateRemocon.height) /
-            REMOCON_HOTSPOT_RATIO_DENOMINATOR,
-        p.mouseX,
-        p.mouseY
-      ) <
-        rotateRemocon.width / HIT_RADIUS_DIVISOR &&
+      isOnRemoconButton(p, "rotate", "up") &&
       state.lightRotateTheta < ANGLE_LIMIT_DEG &&
       state.count > LONG_PRESS_ACTIVATE_FRAMES
     ) {
@@ -138,19 +122,7 @@ export function animationMaxOperation(p: p5) {
       }
     }
     if (
-      p.dist(
-        p.width -
-          rotateRemocon.width +
-          (REMOCON_HOTSPOT_X_NUMERATOR * rotateRemocon.width) /
-            REMOCON_HOTSPOT_RATIO_DENOMINATOR,
-        p.height -
-          rotateRemocon.height +
-          (REMOCON_HOTSPOT_BOTTOM_Y_NUMERATOR * rotateRemocon.height) /
-            REMOCON_HOTSPOT_RATIO_DENOMINATOR,
-        p.mouseX,
-        p.mouseY
-      ) <
-        rotateRemocon.width / HIT_RADIUS_DIVISOR &&
+      isOnRemoconButton(p, "rotate", "down") &&
       state.lightRotateTheta > -ANGLE_LIMIT_DEG &&
       state.count > LONG_PRESS_ACTIVATE_FRAMES
     ) {
@@ -183,60 +155,59 @@ export function animationMaxOperation(p: p5) {
     state.count = 0;
   }
   p.fill(255);
+  const rotateRect = remoconRect(p, "rotate");
   drawRemoteControl(
     p,
     rotateRemocon,
-    p.width - rotateRemocon.width,
-    p.height - rotateRemocon.height,
-    rotateRemocon.width,
-    rotateRemocon.height
+    rotateRect.x,
+    rotateRect.y,
+    rotateRect.width,
+    rotateRect.height
   );
-  p.noStroke();
   p.text(
     p.nf(p.abs(state.lightRotateTheta), 1, 1) + "'",
-    p.width -
-      rotateRemocon.width +
-      (REMOCON_LABEL_OFFSET_NUMERATOR * rotateRemocon.width) /
+    rotateRect.x +
+      (REMOCON_LABEL_OFFSET_NUMERATOR * rotateRect.width) /
         REMOCON_LABEL_OFFSET_DENOMINATOR,
-    p.height -
-      rotateRemocon.height +
-      rotateRemocon.height / REMOCON_LABEL_Y_OFFSET_DIVISOR,
-    rotateRemocon.width / REMOCON_LABEL_WIDTH_DIVISOR,
-    rotateRemocon.height / REMOCON_LABEL_HEIGHT_DIVISOR
+    rotateRect.y + rotateRect.height / REMOCON_LABEL_Y_OFFSET_DIVISOR,
+    rotateRect.width / REMOCON_LABEL_WIDTH_DIVISOR,
+    rotateRect.height / REMOCON_LABEL_HEIGHT_DIVISOR
   );
+  const n2Rect = remoconRect(p, "n2");
   drawRemoteControl(
     p,
     nRemocon,
-    0,
-    p.height / 2 - nRemocon.height,
-    nRemocon.width,
-    nRemocon.height
+    n2Rect.x,
+    n2Rect.y,
+    n2Rect.width,
+    n2Rect.height
   );
   p.text(
     p.nf(state.n2, 1, 1) + "'",
-    (REMOCON_LABEL_OFFSET_NUMERATOR * nRemocon.width) /
-      REMOCON_LABEL_OFFSET_DENOMINATOR,
-    p.height / 2 -
-      nRemocon.height +
-      nRemocon.height / REMOCON_LABEL_Y_OFFSET_DIVISOR,
-    nRemocon.width / REMOCON_LABEL_WIDTH_DIVISOR,
-    nRemocon.height / REMOCON_LABEL_HEIGHT_DIVISOR
+    n2Rect.x +
+      (REMOCON_LABEL_OFFSET_NUMERATOR * n2Rect.width) /
+        REMOCON_LABEL_OFFSET_DENOMINATOR,
+    n2Rect.y + n2Rect.height / REMOCON_LABEL_Y_OFFSET_DIVISOR,
+    n2Rect.width / REMOCON_LABEL_WIDTH_DIVISOR,
+    n2Rect.height / REMOCON_LABEL_HEIGHT_DIVISOR
   );
+  const n1Rect = remoconRect(p, "n1");
   drawRemoteControl(
     p,
     nRemocon,
-    0,
-    p.height / 2,
-    nRemocon.width,
-    nRemocon.height
+    n1Rect.x,
+    n1Rect.y,
+    n1Rect.width,
+    n1Rect.height
   );
   p.text(
     p.nf(state.n1, 1, 1) + "'",
-    (REMOCON_LABEL_OFFSET_NUMERATOR * nRemocon.width) /
-      REMOCON_LABEL_OFFSET_DENOMINATOR,
-    p.height / 2 + nRemocon.height / REMOCON_LABEL_Y_OFFSET_DIVISOR,
-    nRemocon.width / REMOCON_LABEL_WIDTH_DIVISOR,
-    nRemocon.height / REMOCON_LABEL_HEIGHT_DIVISOR
+    n1Rect.x +
+      (REMOCON_LABEL_OFFSET_NUMERATOR * n1Rect.width) /
+        REMOCON_LABEL_OFFSET_DENOMINATOR,
+    n1Rect.y + n1Rect.height / REMOCON_LABEL_Y_OFFSET_DIVISOR,
+    n1Rect.width / REMOCON_LABEL_WIDTH_DIVISOR,
+    n1Rect.height / REMOCON_LABEL_HEIGHT_DIVISOR
   );
   p.stroke(255);
 }
@@ -481,32 +452,8 @@ export function animationMaxRays(p: p5) {
   }
   if (p.mouseIsPressed) {
     if (
-      p.dist(
-        p.width -
-          rotateRemocon.width +
-          (REMOCON_HOTSPOT_X_NUMERATOR * rotateRemocon.width) /
-            REMOCON_HOTSPOT_RATIO_DENOMINATOR,
-        p.height -
-          rotateRemocon.height +
-          (REMOCON_HOTSPOT_TOP_Y_NUMERATOR * rotateRemocon.height) /
-            REMOCON_HOTSPOT_RATIO_DENOMINATOR,
-        p.mouseX,
-        p.mouseY
-      ) <
-        rotateRemocon.width / HIT_RADIUS_DIVISOR ||
-      p.dist(
-        p.width -
-          rotateRemocon.width +
-          (REMOCON_HOTSPOT_X_NUMERATOR * rotateRemocon.width) /
-            REMOCON_HOTSPOT_RATIO_DENOMINATOR,
-        p.height -
-          rotateRemocon.height +
-          (REMOCON_HOTSPOT_BOTTOM_Y_NUMERATOR * rotateRemocon.height) /
-            REMOCON_HOTSPOT_RATIO_DENOMINATOR,
-        p.mouseX,
-        p.mouseY
-      ) <
-        rotateRemocon.width / HIT_RADIUS_DIVISOR
+      isOnRemoconButton(p, "rotate", "up") ||
+      isOnRemoconButton(p, "rotate", "down")
     ) {
       state.raysX =
         p.width / 2 -
@@ -521,48 +468,10 @@ export function animationMaxRays(p: p5) {
       pg.background(0);
     }
     if (
-      p.dist(
-        (REMOCON_HOTSPOT_X_NUMERATOR * nRemocon.width) /
-          REMOCON_HOTSPOT_RATIO_DENOMINATOR,
-        p.height / 2 +
-          (REMOCON_HOTSPOT_TOP_Y_NUMERATOR * nRemocon.height) /
-            REMOCON_HOTSPOT_RATIO_DENOMINATOR,
-        p.mouseX,
-        p.mouseY
-      ) <
-        nRemocon.width / HIT_RADIUS_DIVISOR ||
-      p.dist(
-        (REMOCON_HOTSPOT_X_NUMERATOR * nRemocon.width) /
-          REMOCON_HOTSPOT_RATIO_DENOMINATOR,
-        p.height / 2 +
-          (REMOCON_HOTSPOT_BOTTOM_Y_NUMERATOR * nRemocon.height) /
-            REMOCON_HOTSPOT_RATIO_DENOMINATOR,
-        p.mouseX,
-        p.mouseY
-      ) <
-        nRemocon.width / HIT_RADIUS_DIVISOR ||
-      p.dist(
-        (REMOCON_HOTSPOT_X_NUMERATOR * nRemocon.width) /
-          REMOCON_HOTSPOT_RATIO_DENOMINATOR,
-        p.height / 2 -
-          nRemocon.height +
-          (REMOCON_HOTSPOT_TOP_Y_NUMERATOR * nRemocon.height) /
-            REMOCON_HOTSPOT_RATIO_DENOMINATOR,
-        p.mouseX,
-        p.mouseY
-      ) <
-        nRemocon.width / HIT_RADIUS_DIVISOR ||
-      p.dist(
-        (REMOCON_HOTSPOT_X_NUMERATOR * nRemocon.width) /
-          REMOCON_HOTSPOT_RATIO_DENOMINATOR,
-        p.height / 2 -
-          nRemocon.height +
-          (REMOCON_HOTSPOT_BOTTOM_Y_NUMERATOR * nRemocon.height) /
-            REMOCON_HOTSPOT_RATIO_DENOMINATOR,
-        p.mouseX,
-        p.mouseY
-      ) <
-        nRemocon.width / HIT_RADIUS_DIVISOR
+      isOnRemoconButton(p, "n1", "up") ||
+      isOnRemoconButton(p, "n1", "down") ||
+      isOnRemoconButton(p, "n2", "up") ||
+      isOnRemoconButton(p, "n2", "down")
     ) {
       state.raysX =
         p.width / 2 -
