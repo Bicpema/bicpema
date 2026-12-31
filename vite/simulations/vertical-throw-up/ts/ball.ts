@@ -89,11 +89,12 @@ export class Ball {
     const maxHeightY =
       canvasHeight - GROUND_HEIGHT - this.maxHeight * heightScale;
     const [dashLength, gapLength] = MAX_HEIGHT_LINE_DASH;
+    const lineEndX = BALL_X + 310;
     drawDashedLine(
       p,
       BALL_X + 30,
       maxHeightY,
-      BALL_X + 310,
+      lineEndX,
       maxHeightY,
       p.color(80),
       { weight: 1.5, dashLength, gapLength }
@@ -102,11 +103,12 @@ export class Ball {
     // 最高到達点の高さテキスト
     p.fill(50);
     p.noStroke();
-    p.textAlign(p.LEFT, p.CENTER);
+    // 最高点付近でボールの速度ラベルと重ならないよう、点線の右端に寄せる
+    p.textAlign(p.RIGHT, p.CENTER);
     p.textSize(ANNOTATION_TEXT_SIZE);
     p.text(
       `最高到達点: ${this.maxHeight.toFixed(1)} m`,
-      BALL_X + 35,
+      lineEndX,
       maxHeightY - 14
     );
 
