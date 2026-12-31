@@ -4,7 +4,7 @@ import { state } from "./state.js";
 import { createRays } from "./class.js";
 import { initModal } from "@bicpema/lib/ui/modal.js";
 import { bindToggleControls } from "@bicpema/lib/ui/play-controls.js";
-import { FPS } from "./constants.js";
+import { FPS, SHORT_LANDSCAPE_QUERY } from "./constants.js";
 import { computeCameraDistance } from "./physics.js";
 import {
   waveRepresentationFunction,
@@ -64,8 +64,24 @@ export function uiInit() {
  */
 export function initValue(p: p5) {
   createRays();
-  const isPortrait = p.windowHeight > p.windowWidth;
-  const distance = computeCameraDistance(p.width, isPortrait);
-  p.camera(distance, 0, 0, 0, 0, 0, 0, 1, 0);
+  setCamera(p);
   p.frameRate(FPS);
+}
+
+/** 最後に設定した、カメラから原点までの距離 */
+let cameraDistance: number | null = null;
+
+/**
+ * 画面の形に合わせてカメラ位置を設定する。
+ * 操作で変えた視点を保つため、必要な距離が変わらないときは設定し直さない。
+ * @param p - p5インスタンス
+ */
+export function setCamera(p: p5) {
+  const isPortrait = p.windowHeight > p.windowWidth;
+  const fitsWidth =
+    isPortrait || window.matchMedia(SHORT_LANDSCAPE_QUERY).matches;
+  const distance = computeCameraDistance(p.width, fitsWidth);
+  if (distance === cameraDistance) return;
+  cameraDistance = distance;
+  p.camera(distance, 0, 0, 0, 0, 0, 0, 1, 0);
 }

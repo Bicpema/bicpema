@@ -55,16 +55,16 @@ describe("computeTransmittance", () => {
 });
 
 describe("computeCameraDistance", () => {
-  it("横向きでは、canvasの幅が狭くても初期値のままにする", () => {
-    expect(computeCameraDistance(275, false)).toBe(CAMERA_DISTANCE);
+  it("幅に合わせない場合は、canvasの幅が狭くても初期値のままにする", () => {
+    expect(computeCameraDistance(222, false)).toBe(CAMERA_DISTANCE);
   });
 
-  it("縦向きでも、canvasの幅が十分に広ければ初期値のままにする", () => {
+  it("幅に合わせる場合でも、canvasの幅が十分に広ければ初期値のままにする", () => {
     expect(computeCameraDistance(1024, true)).toBe(CAMERA_DISTANCE);
   });
 
-  it.each([275, 412, 540])(
-    "縦向きで幅%ipxのcanvasに、偏光板の手前の端が収まる",
+  it.each([222, 280, 412, 540])(
+    "幅%ipxのcanvasに、偏光板の手前の端が収まる",
     (width) => {
       const distance = computeCameraDistance(width, true);
       // 手前の端が、画面の中央から横方向に離れる距離 (px)

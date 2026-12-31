@@ -1,9 +1,9 @@
 import {
   CAMERA_DISTANCE,
+  FIT_RATIO,
   P5_FOCAL_LENGTH,
   POLARIZER_SIZE,
-  POLARIZER_Z,
-  PORTRAIT_FIT_RATIO
+  POLARIZER_Z
 } from "./constants.js";
 
 /**
@@ -33,17 +33,14 @@ export function computeTransmittance(opd: number, wavelength: number) {
 
 /**
  * カメラから原点までの距離を求める。
- * 縦向きでは、2枚の偏光板の手前の端がcanvasの幅に収まる距離まで離す。
+ * 幅に合わせる場合は、2枚の偏光板の手前の端がcanvasの幅に収まる距離まで離す。
  * @param canvasWidth - canvasの幅 (px)
- * @param isPortrait - 画面が縦向きかどうか
+ * @param fitsWidth - canvasの幅に合わせるかどうか
  * @returns カメラから原点までの距離
  */
-export function computeCameraDistance(
-  canvasWidth: number,
-  isPortrait: boolean
-) {
-  if (!isPortrait) return CAMERA_DISTANCE;
-  const halfWidth = (canvasWidth / 2) * PORTRAIT_FIT_RATIO;
+export function computeCameraDistance(canvasWidth: number, fitsWidth: boolean) {
+  if (!fitsWidth) return CAMERA_DISTANCE;
+  const halfWidth = (canvasWidth / 2) * FIT_RATIO;
   const fitDistance =
     POLARIZER_SIZE / 2 + (POLARIZER_Z * P5_FOCAL_LENGTH) / halfWidth;
   return Math.max(CAMERA_DISTANCE, fitDistance);

@@ -6,7 +6,7 @@ import { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.j
 import "../../../css/tailwind.css";
 import { state } from "./state.js";
 import { RAYS_PER_COLOR } from "./constants.js";
-import { elCreate, uiInit, initValue } from "./init.js";
+import { elCreate, uiInit, initValue, setCamera } from "./init.js";
 import { csvDataLoad, updateColorSwatches } from "./element-function.js";
 import { initGraph, initCmfGraph } from "./graph.js";
 import { drawSimulation } from "./logic.js";
@@ -74,6 +74,7 @@ const sketch = (p: p5) => {
   /** ウィンドウサイズの変更に合わせてキャンバスを再設定する。 */
   p.windowResized = () => {
     canvasController.resizeCanvas(p);
+    setCamera(p);
   };
 };
 
