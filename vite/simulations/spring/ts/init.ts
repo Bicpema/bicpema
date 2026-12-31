@@ -15,6 +15,9 @@ import { bindStartStopControls } from "@bicpema/lib/ui/play-controls.js";
 /** ナビゲーションバーの高さ（px）。グラフDOM要素の位置決めに使用する。 */
 const NAV_HEIGHT = 60;
 
+/** 右下の設定ボタンのために、グラフの下に空ける高さ（px） */
+const SETTINGS_BUTTON_SPACE = 56;
+
 /**
  * DOM要素の生成とイベントリスナーの設定を行う。
  * @param p - p5インスタンス
@@ -76,12 +79,12 @@ export function resizeImages(p: p5) {
  * @param p - p5インスタンス
  */
 export function layoutGraphs(p: p5) {
-  state
-    .graph1!.size(p.width / 2, p.height / 2)
-    .position(p.width / 2, NAV_HEIGHT);
+  // ChartLineは親要素の高さに合わせる。下のグラフが右下の設定ボタンに重ならない高さにする
+  const height = p.height / 2 - SETTINGS_BUTTON_SPACE;
+  state.graph1!.size(p.width / 2, height).position(p.width / 2, NAV_HEIGHT);
   state.graphCanvas1!.id("chart1");
   state
-    .graph2!.size(p.width / 2, p.height / 2)
+    .graph2!.size(p.width / 2, height)
     .position(p.width / 2, NAV_HEIGHT + p.height / 2);
   state.graphCanvas2!.id("chart2");
 }
