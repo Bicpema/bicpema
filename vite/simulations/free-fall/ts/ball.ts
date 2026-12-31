@@ -11,6 +11,7 @@ import {
   HEIGHT_SCALE,
   LABEL_TEXT_SIZE,
   STATUS_TEXT_SIZE,
+  SETTINGS_BUTTON_SPACE,
   SCALE_LINE_DASH,
   LINE_STROKE_WEIGHT
 } from "./constants.js";
@@ -177,9 +178,15 @@ export class Ball {
     p.textAlign(p.RIGHT, p.TOP);
     p.textSize(STATUS_TEXT_SIZE);
     const rightX = canvasHeight * (16 / 9) - 20;
-    p.text(`時間: ${this.time.toFixed(2)} s`, rightX, 20);
-    p.text(`速度: ${this.velocity.toFixed(2)} m/s`, rightX, 50);
-    p.text(`空気抵抗係数: ${this.dragCoefficient.toFixed(2)}`, rightX, 80);
+    // 設定ボタンの大きさは画面上で固定のため、仮想座標に換算して下から描き始める
+    const top = SETTINGS_BUTTON_SPACE / (p.width / CANVAS_VIRTUAL_WIDTH);
+    p.text(`時間: ${this.time.toFixed(2)} s`, rightX, top);
+    p.text(`速度: ${this.velocity.toFixed(2)} m/s`, rightX, top + 30);
+    p.text(
+      `空気抵抗係数: ${this.dragCoefficient.toFixed(2)}`,
+      rightX,
+      top + 60
+    );
   }
 
   /**
