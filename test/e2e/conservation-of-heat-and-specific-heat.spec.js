@@ -70,3 +70,25 @@ test("物質Aの質量を変更すると表示が変わる", async ({ page }) =>
 
   await expect.poll(() => canvasImage(page)).not.toBe(initial);
 });
+
+test.describe("スマートフォンの縦向き", () => {
+  test.use({ viewport: { width: 412, height: 839 } });
+
+  test("すべての選択肢が画面内にあり、設定パネルがシミュレーションを覆わない", async ({
+    page
+  }) => {
+    const radios = page.getByRole("radio");
+    await expect(radios).toHaveCount(8);
+    await Promise.all(
+      (await radios.all()).map((radio) =>
+        expect(radio).toBeInViewport({ ratio: 1 })
+      )
+    );
+
+    const canvas = await page.locator(CANVAS).boundingBox();
+    const contact = await page.locator("#contactYes").boundingBox();
+    expect(contact?.y).toBeGreaterThanOrEqual(
+      (canvas?.y ?? 0) + (canvas?.height ?? Infinity)
+    );
+  });
+});
