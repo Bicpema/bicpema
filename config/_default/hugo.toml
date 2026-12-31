@@ -9,6 +9,9 @@ enableInlineShortcodes = true
 ignoreErrors = ["error-remote-getjson"]
 theme = "hugo-theme-tailwind"
 enableGitInfo = true
+# テーマの検索ページのうち、このサイトで使わない言語のもの（content/search/_index.<言語>.md）は、
+# /search/_index.<言語>/ として生成されるため除外する。jp版（_index.jp.md）は /search/ の生成に必要なので残す。
+ignoreFiles = ['content/search/_index\.(de|en|es|fr|hi|nl|pl|ru|zh-cn)\.md$']
 
 [pagination]
   pagerSize = 10
