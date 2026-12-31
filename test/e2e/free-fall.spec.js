@@ -152,3 +152,11 @@ test("高さの下限と空気抵抗係数の範囲外の値は補正される",
   await drag.blur();
   await expect(drag).toHaveValue("0");
 });
+
+test("canvasの説明が状態に合わせて更新される", async ({ page }) => {
+  const description = page.locator("#defaultCanvas0_Description");
+  await expect(description).toContainText("ボールは静止しています。");
+
+  await page.locator("#playPauseButton").click();
+  await expect(description).toContainText("ボールは落下中です。");
+});

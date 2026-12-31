@@ -7,6 +7,7 @@ import { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.j
 import { state } from "./state.js";
 import { elCreate, initValue, resizeImages, layoutGraphs } from "./init.js";
 import { drawSimulation } from "./logic.js";
+import { describeSprings } from "./description.js";
 import { METAL_BALL_IMAGE_URL } from "@bicpema/lib/components/metal-ball.js";
 import { SPRING_IMAGE_URL } from "@bicpema/lib/components/spring.js";
 
@@ -19,6 +20,7 @@ const sketch = (p: p5) => {
     fixedAspectRatio: false
   });
   let isFirstDraw = true;
+  let description = "";
 
   /** ばねとおもりの画像を読み込む。 */
   p.preload = () => {
@@ -42,6 +44,17 @@ const sketch = (p: p5) => {
     }
 
     drawSimulation(p);
+
+    // 説明文は変化したときだけ反映する
+    const nextDescription = describeSprings(
+      state.spring1!,
+      state.spring2!,
+      state.clickedCount
+    );
+    if (nextDescription !== description) {
+      description = nextDescription;
+      p.describe(description);
+    }
   };
 
   /** ウィンドウサイズの変更に合わせてキャンバス・画像・グラフの配置を再設定する。 */

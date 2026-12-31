@@ -4,6 +4,7 @@ import "../../../css/tailwind.css";
 import { state } from "./state.js";
 import { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.js";
 import { elCreate, initValue, FPS } from "./init.js";
+import { describeFreeFall } from "./description.js";
 import { BROWN_BALL_IMAGE_URL } from "@bicpema/lib/components/brown-ball.js";
 import { GROUND_IMAGE_URL } from "@bicpema/lib/components/ground.js";
 
@@ -28,6 +29,7 @@ const sketch = (p: p5) => {
   };
 
   let isFirstDraw = true;
+  let description = "";
 
   /** 毎フレーム、ボールの位置を更新して描画し、必要に応じてグラフを更新する。 */
   p.draw = () => {
@@ -40,6 +42,12 @@ const sketch = (p: p5) => {
     const ball = state.ball;
     if (!ball) return;
     ball.update(1 / FPS);
+    // 説明文は変化したときだけ反映する
+    const nextDescription = describeFreeFall(ball);
+    if (nextDescription !== description) {
+      description = nextDescription;
+      p.describe(description);
+    }
     p.scale(p.width / 1000);
     ball.display(p, (1000 * p.height) / p.width, {
       ballImage: state.ballImage,
