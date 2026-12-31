@@ -77,7 +77,9 @@ let cameraDistance: number | null = null;
  * @param p - p5インスタンス
  */
 export function setCamera(p: p5) {
-  const fitsWidth = window.matchMedia(SHORT_LANDSCAPE_QUERY).matches;
+  const isPortrait = p.windowHeight > p.windowWidth;
+  const fitsWidth =
+    isPortrait || window.matchMedia(SHORT_LANDSCAPE_QUERY).matches;
   const distance = computeCameraDistance(p.width, fitsWidth);
   if (distance === cameraDistance) return;
   cameraDistance = distance;

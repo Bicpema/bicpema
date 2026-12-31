@@ -42,6 +42,24 @@ npx playwright test --headed
 npx playwright test test/e2e/doppler.spec.js
 ```
 
+## 画面サイズ
+
+[playwright.config.js](../../../playwright.config.js) の `projects` で、次の3つの画面サイズを実行します。いずれもChromiumを使います。
+
+| project    | 端末の定義       |
+| ---------- | ---------------- |
+| `chromium` | `Desktop Chrome` |
+| `mobile`   | `Pixel 7`        |
+| `tablet`   | `iPad (gen 7)`   |
+
+特定の画面サイズだけを実行する場合:
+
+```bash
+npx playwright test --project=mobile
+```
+
+表示の不具合で失敗するテストは、Issue番号を理由に書いた `test.fixme` で対象のprojectだけを除外し、不具合の修正時に外します。
+
 ## テストの書き方
 
 シミュレーションのキャンバス要素は p5.js が自動生成する `#defaultCanvas0` というidを持ちます（グラフ描画用の別canvasと区別するため、`canvas` タグではなくこのidで指定します）。

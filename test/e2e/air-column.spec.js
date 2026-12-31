@@ -125,3 +125,35 @@ test("設定を変えた後のリセットで、管の種類・倍振動数・�
   await expect(page.locator("#mnDisplay")).toHaveText("1");
   await expect.poll(() => readCanvas(page)).toBe(initial);
 });
+
+test("setupより先に画面サイズが変わっても表示される", async ({ page }) => {
+  // loadを保留してp5のsetupを遅らせ、その間に画面サイズを変える
+  const { promise: released, resolve: release } = Promise.withResolvers();
+  await page.route("**/hold.png", async (route) => {
+    await released;
+    await route.fulfill({ status: 404 });
+  });
+  await page.route(`**${PATH}`, async (route) => {
+    const response = await route.fetch();
+    const body = await response.text();
+    await route.fulfill({
+      response,
+      body: body.replace("</body>", '<img src="/hold.png" hidden></body>')
+    });
+  });
+  await page.goto(PATH, { waitUntil: "domcontentloaded" });
+
+  const size = page.viewportSize();
+  if (!size) throw new Error("画面サイズが指定されていません");
+  await page.setViewportSize({ width: size.width, height: size.height - 50 });
+  // resizeイベントが処理されるまで待つ
+  await page.evaluate(() => {
+    const { promise, resolve } = Promise.withResolvers();
+    requestAnimationFrame(() => requestAnimationFrame(resolve));
+    return promise;
+  });
+  release(null);
+
+  await expect(page.locator("#loadingSpinner")).toBeHidden();
+  await expect(page.locator(CANVAS)).toBeVisible();
+});

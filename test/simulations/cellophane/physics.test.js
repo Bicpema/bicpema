@@ -59,12 +59,19 @@ describe("computeCameraDistance", () => {
     expect(computeCameraDistance(222, false)).toBe(CAMERA_DISTANCE);
   });
 
-  it.each([222, 280])("幅%ipxのcanvasに、偏光板の手前の端が収まる", (width) => {
-    const distance = computeCameraDistance(width, true);
-    // 手前の端が、画面の中央から横方向に離れる距離 (px)
-    const offset =
-      (P5_FOCAL_LENGTH * POLARIZER_Z) / (distance - POLARIZER_SIZE / 2);
-
-    expect(offset).toBeLessThan(width / 2);
+  it("幅に合わせる場合でも、canvasの幅が十分に広ければ初期値のままにする", () => {
+    expect(computeCameraDistance(1024, true)).toBe(CAMERA_DISTANCE);
   });
+
+  it.each([222, 280, 412, 540])(
+    "幅%ipxのcanvasに、偏光板の手前の端が収まる",
+    (width) => {
+      const distance = computeCameraDistance(width, true);
+      // 手前の端が、画面の中央から横方向に離れる距離 (px)
+      const offset =
+        (P5_FOCAL_LENGTH * POLARIZER_Z) / (distance - POLARIZER_SIZE / 2);
+
+      expect(offset).toBeLessThan(width / 2);
+    }
+  );
 });

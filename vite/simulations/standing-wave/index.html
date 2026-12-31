@@ -9,7 +9,9 @@
     <bicpema-nav-bar></bicpema-nav-bar>
 
     <div class="w-full p-0 mt-[60px]" id="p5Container">
-      <div class="flex justify-center" id="p5Canvas"></div>
+      <!-- はみ出しを切り取らないと、画面を縮めた直後の古いcanvasに合わせて
+           モバイルブラウザーが表示領域を広げ、canvasが画面より大きくなる -->
+      <div class="flex justify-center overflow-hidden" id="p5Canvas"></div>
 
       <!-- 凡例 -->
       <div class="absolute top-0 end-0 m-2 mt-12 pt-4">
