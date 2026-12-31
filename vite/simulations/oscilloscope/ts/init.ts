@@ -1,5 +1,5 @@
 import p5 from "p5";
-import { connectMic, SAMPLE_COUNT } from "./audio.js";
+import { connectMic } from "./audio.js";
 import { state } from "./state.js";
 import { bindStartStopControls } from "@bicpema/lib/ui/play-controls.js";
 
@@ -60,8 +60,6 @@ async function startMicInput() {
     const { source, analyser } = await connectMic(state.context);
     state.source = source;
     state.analyser = analyser;
-    state.waveform = new Float32Array(SAMPLE_COUNT);
-    state.spectrum = new Uint8Array(SAMPLE_COUNT);
     state.audioStarted = true;
   } catch (error) {
     // oxlint-disable-next-line no-console -- 原因を調査できるようにエラー内容を出力する
