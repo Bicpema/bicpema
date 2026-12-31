@@ -11,6 +11,7 @@ import {
 import { initModal } from "@bicpema/lib/ui/modal.js";
 import { bindStartStopControls } from "@bicpema/lib/ui/play-controls.js";
 import { FPS, H, ORIGIN_X } from "./constants.js";
+import { syncLoop } from "./loop.js";
 
 /**
  * 初期設定を行う。
@@ -31,9 +32,21 @@ export function elCreate(p: p5) {
     startSelector: "#startButton",
     stopSelector: "#stopButton",
     resetSelector: "#resetButton",
-    onStart: startButtonFunction,
-    onStop: stopButtonFunction,
-    onReset: resetButtonAction
+    /** 再生を始める。 */
+    onStart: () => {
+      startButtonFunction();
+      syncLoop(p);
+    },
+    /** 再生を止める。 */
+    onStop: () => {
+      stopButtonFunction();
+      syncLoop(p);
+    },
+    /** シミュレーションを初期状態に戻す。 */
+    onReset: () => {
+      resetButtonAction();
+      syncLoop(p);
+    }
   });
   initModal({
     openSelectors: "#settingsButton",
@@ -41,8 +54,14 @@ export function elCreate(p: p5) {
     closeSelectors: "#settingsModal .js-modal-close"
   });
   const speedInput = p.select("#speedInput")!;
-  speedInput.input(() => onSpeedInput(speedInput));
-  speedInput.changed(() => onSpeedChange(speedInput));
+  speedInput.input(() => {
+    onSpeedInput(speedInput);
+    syncLoop(p);
+  });
+  speedInput.changed(() => {
+    onSpeedChange(speedInput);
+    syncLoop(p);
+  });
 }
 
 /**

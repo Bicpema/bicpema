@@ -17,6 +17,8 @@ import {
   onResetButtonClick
 } from "./element-function.js";
 import { resetSimulationState, updateLayout, drawSimulation } from "./logic.js";
+import { syncLoop } from "./loop.js";
+import { onFontsLoaded } from "@bicpema/lib/utils/font.js";
 import { bindStartStopControls } from "@bicpema/lib/ui/play-controls.js";
 
 /**
@@ -37,14 +39,28 @@ const sketch = (p: p5) => {
       startSelector: "#startButton",
       stopSelector: "#stopButton",
       resetSelector: "#resetButton",
-      onStart: onStartClick,
-      onStop: onStopClick,
+      /** 開始ボタンが押されたときに再生を始める。 */
+      onStart: () => {
+        onStartClick();
+        syncLoop(p);
+      },
+      /** 一時停止ボタンが押されたときに再生を止める。 */
+      onStop: () => {
+        onStopClick();
+        syncLoop(p);
+      },
       /** リセットボタンが押されたときにシミュレーションを初期状態に戻す。 */
-      onReset: () => onResetButtonClick(p)
+      onReset: () => {
+        onResetButtonClick(p);
+        syncLoop(p);
+      }
     });
     state.startButton = startButton;
     state.stopButton = stopButton.hide();
     state.resetButton = resetButton;
+    // 停止中はフォントの読み込みが終わっても描き直されないため、明示的に描き直す
+    onFontsLoaded(() => syncLoop(p));
+    syncLoop(p);
   };
 
   /** 毎フレームの描画を行う。 */
@@ -63,6 +79,7 @@ const sketch = (p: p5) => {
     p.resizeCanvas(p.windowWidth, state.usableHeight * CANVAS_HEIGHT_RATIO);
     updateLayout(p);
     elementPositionInit(p);
+    syncLoop(p);
   };
 };
 

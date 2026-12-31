@@ -5,6 +5,8 @@ import { state } from "./state.js";
 import { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.js";
 import { elCreate, initValue, FPS } from "./init.js";
 import { describeFreeFall } from "./description.js";
+import { syncLoop } from "./loop.js";
+import { onFontsLoaded } from "@bicpema/lib/utils/font.js";
 import { BROWN_BALL_IMAGE_URL } from "@bicpema/lib/components/brown-ball.js";
 import { GROUND_IMAGE_URL } from "@bicpema/lib/components/ground.js";
 
@@ -26,6 +28,9 @@ const sketch = (p: p5) => {
     canvasController.createCanvas(p);
     elCreate(p);
     initValue(p);
+    // 停止中はフォントの読み込みが終わっても描き直されないため、明示的に描き直す
+    onFontsLoaded(() => syncLoop(p));
+    syncLoop(p);
   };
 
   let isFirstDraw = true;
@@ -57,11 +62,15 @@ const sketch = (p: p5) => {
     if (ball.isMoving && state.graphVisible) {
       state.graph?.updateGraph();
     }
+
+    // 着地などで運動が終わったら描画ループを止める
+    if (!ball.isMoving) p.noLoop();
   };
 
   /** ウィンドウサイズの変更に合わせてキャンバスの大きさを再設定する。 */
   p.windowResized = () => {
     canvasController.resizeCanvas(p);
+    syncLoop(p);
   };
 };
 

@@ -1,4 +1,9 @@
 import { test, expect } from "@playwright/test";
+import {
+  countDraws,
+  expectDrawRunning,
+  expectDrawStopped
+} from "./helpers/draw-count.js";
 
 const PATH = "/vite/simulations/doppler/";
 // p5.jsが生成するメインキャンバスのid
@@ -125,3 +130,20 @@ for (const [selector, value, expected] of [
     await expect(input).toHaveValue(expected);
   });
 }
+
+test("開始前・一時停止中・リセット後は描画ループが止まる", async ({ page }) => {
+  await countDraws(page);
+  await page.reload();
+  await expect(page.locator("#loadingSpinner")).toBeHidden();
+  await expectDrawStopped(page);
+
+  await page.locator("#startButton").click();
+  await expectDrawRunning(page);
+  await page.locator("#stopButton").click();
+  await expectDrawStopped(page);
+
+  await page.locator("#startButton").click();
+  await expectDrawRunning(page);
+  await page.locator("#resetButton").click();
+  await expectDrawStopped(page);
+});

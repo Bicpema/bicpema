@@ -9,6 +9,7 @@ import {
   valueInit
 } from "./init.js";
 import { drawSimulation } from "./logic.js";
+import { syncLoop } from "./loop.js";
 
 /**
  * シミュレーションのスケッチを定義する。
@@ -26,6 +27,7 @@ const sketch = (p: p5) => {
     elementSelectInit(p);
     elementPositionInit(p);
     valueInit(p);
+    syncLoop(p);
   };
 
   let isFirstDraw = true;
@@ -44,6 +46,7 @@ const sketch = (p: p5) => {
   p.windowResized = () => {
     canvasController.resizeCanvas(p);
     elementPositionInit(p);
+    syncLoop(p);
   };
 };
 

@@ -16,6 +16,7 @@ import { BallGraph } from "./graph.js";
 import { initModal } from "@bicpema/lib/ui/modal.js";
 import { bindToggleControls } from "@bicpema/lib/ui/play-controls.js";
 import { LABEL_TEXT_SIZE } from "./constants.js";
+import { syncLoop } from "./loop.js";
 
 export const FPS = 30;
 
@@ -25,20 +26,38 @@ export const FPS = 30;
  */
 export function elCreate(p: p5) {
   state.heightInput = p.select("#heightInput");
-  state.heightInput.input(() => onHeightInput());
-  state.heightInput.changed(() => onHeightChange());
+  state.heightInput.input(() => {
+    onHeightInput();
+    syncLoop(p);
+  });
+  state.heightInput.changed(() => {
+    onHeightChange();
+    syncLoop(p);
+  });
 
   state.dragCoefficientInput = p.select("#dragCoefficientInput");
-  state.dragCoefficientInput.input(() => onDragCoefficientInput());
-  state.dragCoefficientInput.changed(() => onDragCoefficientChange());
+  state.dragCoefficientInput.input(() => {
+    onDragCoefficientInput();
+    syncLoop(p);
+  });
+  state.dragCoefficientInput.changed(() => {
+    onDragCoefficientChange();
+    syncLoop(p);
+  });
 
   const { toggleButton, resetButton } = bindToggleControls(p, {
     toggleSelector: "#playPauseButton",
     resetSelector: "#resetButton",
     /** 再生・一時停止を切り替える。 */
-    onToggle: () => onPlayPause(),
+    onToggle: () => {
+      onPlayPause();
+      syncLoop(p);
+    },
     /** シミュレーションをリセットする。 */
-    onReset: () => onReset()
+    onReset: () => {
+      onReset();
+      syncLoop(p);
+    }
   });
   state.playPauseButton = toggleButton;
   state.resetButton = resetButton;

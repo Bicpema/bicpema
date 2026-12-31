@@ -1,4 +1,9 @@
 import { test, expect } from "@playwright/test";
+import {
+  countDraws,
+  expectDrawRunning,
+  expectDrawStopped
+} from "./helpers/draw-count.js";
 
 const PATH = "/vite/simulations/wave-reflection/";
 const CANVAS = "#defaultCanvas0";
@@ -87,4 +92,21 @@ test("再生中に固定端へ切り替えても再生が続く", async ({ page 
 
   await expect.poll(() => readCanvas(page)).not.toBe(before);
   await expect(page.locator("#playPauseButton")).toHaveText("一時停止");
+});
+
+test("開始前・一時停止中・リセット後は描画ループが止まる", async ({ page }) => {
+  await countDraws(page);
+  await page.reload();
+  await expect(page.locator("#loadingSpinner")).toBeHidden();
+  await expectDrawStopped(page);
+
+  await page.locator("#playPauseButton").click();
+  await expectDrawRunning(page);
+  await page.locator("#playPauseButton").click();
+  await expectDrawStopped(page);
+
+  await page.locator("#playPauseButton").click();
+  await expectDrawRunning(page);
+  await page.locator("#resetButton").click();
+  await expectDrawStopped(page);
 });
