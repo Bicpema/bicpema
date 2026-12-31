@@ -13,16 +13,16 @@
     <bicpema-nav-bar></bicpema-nav-bar>
 
     <div
-      class="relative mt-[60px] flex h-[calc(100vh-60px)] w-full overflow-hidden p-0"
+      class="relative mt-[60px] flex h-[calc(100vh-60px)] w-full overflow-hidden p-0 max-md:flex-col"
       id="p5Container"
     >
       <div
-        class="flex h-full flex-[0_0_66.6667%] items-center justify-center overflow-hidden"
+        class="flex h-full flex-[0_0_66.6667%] items-center justify-center overflow-hidden max-md:h-auto max-md:flex-[0_0_50%]"
         id="p5Canvas"
       ></div>
 
       <div
-        class="flex h-full flex-[0_0_33.3333%] flex-col gap-2 overflow-hidden bg-neutral-900 p-2"
+        class="flex h-full flex-[0_0_33.3333%] flex-col gap-2 overflow-hidden bg-neutral-900 p-2 max-md:h-auto max-md:flex-[0_0_50%]"
       >
         <div class="flex gap-2">
           <div
@@ -47,8 +47,8 @@
         </div>
       </div>
 
-      <!-- 左下の再生操作エリア -->
-      <div class="absolute bottom-0 left-0 z-[1000] m-3">
+      <!-- 左下の再生操作エリア（スマートフォン幅ではグラフに重ならないよう、3D表示の左下に置く） -->
+      <div class="absolute bottom-0 left-0 z-[1000] m-3 max-md:bottom-1/2">
         <button
           type="button"
           id="playPauseButton"
