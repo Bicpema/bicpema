@@ -164,6 +164,10 @@ test("canvasの説明が状態に合わせて更新される", async ({ page }) 
 
   await page.locator("#playPauseButton").click();
   await expect(description).toContainText("ボールは落下中です。");
+
+  // 描画ループを止めた後も、描き直しで説明が更新される
+  await page.locator("#playPauseButton").click();
+  await expect(description).toContainText("落下を一時停止しています。");
 });
 
 test("開始前・一時停止中・リセット後は描画ループが止まる", async ({ page }) => {
