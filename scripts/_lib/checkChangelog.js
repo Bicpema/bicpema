@@ -18,10 +18,12 @@ export function checkChangelog(markdown, tag) {
   const end = rest.findIndex((line) => line.startsWith("## "));
   const section = end === -1 ? rest : rest.slice(0, end);
 
-  const pattern = new RegExp(
-    `^- \\d{4}-\\d{2}-\\d{2}: ${tag.replaceAll(".", "\\.")} 公開（`
+  const datePrefix = /^- \d{4}-\d{2}-\d{2}: /;
+  const entry = section.find(
+    (line) =>
+      datePrefix.test(line) &&
+      line.replace(datePrefix, "").startsWith(`${tag} 公開（`)
   );
-  const entry = section.find((line) => pattern.test(line));
   if (!entry) {
     return [`${tag} の項目がありません。`];
   }
