@@ -5,6 +5,7 @@ import { createRays } from "./class.js";
 import { initModal } from "@bicpema/lib/ui/modal.js";
 import { bindToggleControls } from "@bicpema/lib/ui/play-controls.js";
 import { FPS } from "./constants.js";
+import { computeCameraDistance } from "./physics.js";
 import {
   waveRepresentationFunction,
   cellophaneCountSliderFunction,
@@ -63,6 +64,8 @@ export function uiInit() {
  */
 export function initValue(p: p5) {
   createRays();
-  p.camera(300, 0, 0, 0, 0, 0, 0, 1, 0);
+  const isPortrait = p.windowHeight > p.windowWidth;
+  const distance = computeCameraDistance(p.width, isPortrait);
+  p.camera(distance, 0, 0, 0, 0, 0, 0, 1, 0);
   p.frameRate(FPS);
 }

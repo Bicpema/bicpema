@@ -93,7 +93,9 @@ test("速度スライダーで描画の速さが変わる", async ({ page }) => 
   expect(fast).toBeGreaterThan(slow * 3);
 });
 
-test("停止中に画面サイズを変えて戻しても、同じ波形になる", async ({ page }) => {
+test("停止中に画面サイズを変えて戻しても、同じ波形になる", async ({
+  page
+}, testInfo) => {
   const moveButton = page.locator("#playPauseButton");
   const initial = await readCanvas(page);
   await moveButton.click();

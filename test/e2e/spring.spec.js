@@ -51,21 +51,6 @@ test("設定パネルの開閉ができる", async ({ page }) => {
   await expect(modal).toBeHidden();
 });
 
-test("ばね定数の変更とリセット操作でシミュレーションの表示が変わる", async ({
-  page
-}) => {
-  const canvas = page.locator(CANVAS);
-  const before = await canvas.screenshot();
-
-  await page.locator(".js-settings-modal-open").click();
-  await page.locator("#konstantButton1").fill("10");
-  await page.locator(".js-modal-close").first().click();
-  await page.locator("#resetButton").click();
-
-  const after = await canvas.screenshot();
-  expect(before.equals(after)).toBe(false);
-});
-
 test("キャンバスのリサイズが正常に行われる", async ({ page }) => {
   await page.setViewportSize({ width: 1000, height: 800 });
   const canvas = page.locator(CANVAS);
@@ -79,6 +64,7 @@ test("キャンバスのリサイズが正常に行われる", async ({ page }) 
 });
 
 for (const { id, value } of [
+  { id: "konstantButton1", value: "10" },
   { id: "combiButton1", value: "2" },
   { id: "weightButton1", value: "3" },
   { id: "amplitudeButton1", value: "50" },
