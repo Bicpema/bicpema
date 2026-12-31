@@ -84,21 +84,21 @@ export async function beforeColorCalculate(p: p5) {
     state.R_os[i - WAVELENGTH_MIN] =
       state.R_all[i - WAVELENGTH_MIN] * state.osArrOrigin![i - WAVELENGTH_MIN];
   }
-  state.Intensity_all_now = math!.sum(state.R_os);
+  state.Intensity_all_now = math.sum(state.R_os);
   for (let i = WAVELENGTH_MIN; i <= WAVELENGTH_MAX; i++) {
     state.speyBox[i - WAVELENGTH_MIN] =
       state.osArrOrigin![i - WAVELENGTH_MIN] *
       state.yLambda![i - WAVELENGTH_MIN] *
       state.R_all[i - WAVELENGTH_MIN];
   }
-  state.spey = math!.sum(state.speyBox);
+  state.spey = math.sum(state.speyBox);
   state.K = 1.0 / state.spey; //0.5
   // RGBへの変換
-  state.xSumBefore = math!.sum(state.xArrBefore) * state.K;
-  state.ySumBefore = math!.sum(state.yArrBefore) * state.K;
-  state.zSumBefore = math!.sum(state.zArrBefore) * state.K;
+  state.xSumBefore = math.sum(state.xArrBefore) * state.K;
+  state.ySumBefore = math.sum(state.yArrBefore) * state.K;
+  state.zSumBefore = math.sum(state.zArrBefore) * state.K;
   state.tosRGB = XYZ_TO_SRGB_MATRIX;
-  state.rgbBefore = math!.multiply(state.tosRGB, [
+  state.rgbBefore = math.multiply(state.tosRGB, [
     state.xSumBefore,
     state.ySumBefore,
     state.zSumBefore
@@ -182,7 +182,7 @@ export function afterColorCalculate(p: p5) {
         }
       }
 
-      let c;
+      let c: number | undefined;
       if (state.polarizerSelect!.value() === "平行ニコル配置") {
         c = p.radians(-readValue(referenceAngle, ROTATE_ANGLE_RANGE));
       } else if (state.polarizerSelect!.value() === "直交ニコル配置") {
@@ -388,8 +388,8 @@ export function afterColorCalculates(p: p5, binaryString: string) {
   let bi = 0;
   let tape_sum = 0;
   let numStart = 0;
-  let firstCellophaneNum;
-  let referenceAngle;
+  let firstCellophaneNum: p5.Element | null | undefined;
+  let referenceAngle: p5.Element | null | undefined;
   let a;
   const bit = new Array(binaryString.length).fill(0); //配列の宣言-バイナリの要素を指定する配列
   for (let j = 0; j < binaryString.length; j++) {
@@ -515,7 +515,7 @@ export function afterColorCalculates(p: p5, binaryString: string) {
         }
       }
 
-      let c;
+      let c: number | undefined;
       if (state.polarizerSelect!.value() === "平行ニコル配置") {
         c = p.radians(-readValue(referenceAngle!, ROTATE_ANGLE_RANGE));
       } else if (state.polarizerSelect!.value() === "直交ニコル配置") {

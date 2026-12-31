@@ -131,8 +131,8 @@ export function drawTapes(
       state.drawCount++;
     }
     state.drawSize = p.floor(state.img!.height / state.colabNum!);
-    const startYT = (state.drawT! - 1) * state.drawSize!;
-    const endYT = p.min(state.img!.height, startYT + state.drawSize!);
+    const startYT = (state.drawT! - 1) * state.drawSize;
+    const endYT = p.min(state.img!.height, startYT + state.drawSize);
     state.img!.loadPixels();
     for (let t = 0; t < state.colabNum!; t++) {
       //colabNumが3の場合 t=0,1,2

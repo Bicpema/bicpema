@@ -209,16 +209,16 @@ export function colabNum2_normal(p: p5) {
         state.Bsize = BATCH_SIZE_INITIAL;
       }
       if (p.frameRate() < BATCH_FPS_THRESHOLD) {
-        state.Bsize = p.max(BATCH_SIZE_MIN, state.Bsize! / 2); // フレームレートが低い場合、Bsizeを小さく
+        state.Bsize = p.max(BATCH_SIZE_MIN, state.Bsize / 2); // フレームレートが低い場合、Bsizeを小さく
       } else {
         state.Bsize = p.min(
           BATCH_SIZE_MAX,
-          state.Bsize! * BATCH_SIZE_GROWTH_FACTOR
+          state.Bsize * BATCH_SIZE_GROWTH_FACTOR
         ); // フレームレートが高い場合、Bsizeを大きく
       }
 
-      const start = (state.Bdraw - 1) * state.Bsize!;
-      const end = p.min(2 ** state.colabNum, start + state.Bsize!);
+      const start = (state.Bdraw - 1) * state.Bsize;
+      const end = p.min(2 ** state.colabNum, start + state.Bsize);
       for (let i = start; i < end; i++) {
         //その枚数で生み出せる全ての色を生成(2角目以降)
         const binaryString = i.toString(2).padStart(state.colabNum, "0"); // colabNum=2 //00,01,10,11

@@ -69,7 +69,7 @@ async function startMicInput() {
   try {
     // HTTPで開いた場合などマイクを利用できない環境でも、例外はここで扱う
     state.context ??= new AudioContext();
-    state.context.resume();
+    void state.context.resume();
     if (state.analyser) return;
 
     isStarting = true;
@@ -108,7 +108,7 @@ export function setupControls(
     resetSelector: "#restartButton",
     /** 音声入力を開始し、初回はマイク入力を取得する。 */
     onStart: () => {
-      startMicInput();
+      void startMicInput();
     },
     /** 表示を一時停止する。 */
     onStop: () => {

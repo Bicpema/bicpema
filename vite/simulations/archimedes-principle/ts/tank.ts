@@ -47,7 +47,7 @@ export class Tank {
 
     drawTank(
       p,
-      state.tankImage!,
+      state.tankImage,
       imgX,
       imgY - IMAGE_TOP_MARGIN,
       this.w,

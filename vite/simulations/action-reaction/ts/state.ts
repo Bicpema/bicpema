@@ -2,7 +2,6 @@
 
 import type p5 from "p5";
 import { DEFAULT_GRAVITY, DEFAULT_MASS, type Force } from "./physics.js";
-import type { Segment } from "./geometry.js";
 
 /** ドラッグ中の本の状態 */
 export interface DragState {
@@ -61,7 +60,7 @@ export const state = {
   /** 再描画が必要か（一時停止中・待機中の描画抑制に使う） */
   dirty: true,
   /** 当たり判定用の一時的な線分（毎フレームの生成物を避ける） */
-  scratchSegment: { x1: 0, y1: 0, x2: 0, y2: 0 } as Segment,
+  scratchSegment: { x1: 0, y1: 0, x2: 0, y2: 0 },
 
   /** 色（setup で生成するまでは null） */
   colors: null as Palette | null,

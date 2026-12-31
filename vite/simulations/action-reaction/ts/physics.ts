@@ -195,6 +195,7 @@ export function forceName(force: Force): string {
       return force.bookIndex === 1
         ? "机からの垂直抗力（本にはたらく）"
         : "下の本からの垂直抗力（本にはたらく）";
+    case "reaction":
     default:
       if (force.pairType === "gravity-earth") {
         return "本が地球を引く力（地球にはたらく）";

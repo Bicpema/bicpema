@@ -61,8 +61,8 @@ export function elCreate(p: p5) {
   state.graph2 = p.createElement("div");
   state.graphCanvas1 = p.createElement("canvas");
   state.graphCanvas2 = p.createElement("canvas");
-  state.graphCanvas1!.parent(state.graph1!);
-  state.graphCanvas2!.parent(state.graph2!);
+  state.graphCanvas1.parent(state.graph1);
+  state.graphCanvas2.parent(state.graph2);
 }
 
 /**

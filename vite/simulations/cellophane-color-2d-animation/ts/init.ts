@@ -27,7 +27,7 @@ export function elCreate(p: p5) {
   state.cellophaneAddButton = p.select("#cellophaneAddButton")!;
   state.cellophaneRemoveButton = p.select("#cellophaneRemoveButton")!;
   state.opdInput = p.select("#opdInput")!;
-  state.opdInput!.changed(() => normalizeValue(state.opdInput!, OPD_RANGE));
+  state.opdInput.changed(() => normalizeValue(state.opdInput!, OPD_RANGE));
 }
 
 /**
@@ -130,8 +130,8 @@ export function createSliderandRadio(p: p5) {
     TAPE_WIDTH_SLIDER_MAX,
     TAPE_WIDTH_SLIDER_DEFAULT
   ); //テープの幅を決定するslider
-  state.slider!.position(50, 100);
-  state.lastSlider = state.slider!.value();
+  state.slider.position(50, 100);
+  state.lastSlider = state.slider.value();
   state.lineradio = p.createRadio();
   state.lineradio.option("補助線あり");
   state.lineradio.option("補助線なし");
