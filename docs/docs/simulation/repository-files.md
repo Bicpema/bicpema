@@ -113,4 +113,4 @@ GitHub Release を自動作成し、正式リリース時はデプロイワー�
 
 ### `.github/dependabot.yml`
 
-npm と GitHub Actions の依存関係を週次で自動更新する Dependabot の設定です。
+npm・GitHub Actions・pip・git submodule（Hugoテーマ）の依存関係を週次で自動更新する Dependabot の設定です。

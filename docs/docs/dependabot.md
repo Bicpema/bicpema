@@ -52,6 +52,17 @@ updates:
       labels:
           - "依存関係"
           - "pip"
+
+    # Hugoテーマ（git submodule）の依存関係
+    - package-ecosystem: "gitsubmodule"
+      directory: "/"
+      schedule:
+          interval: "weekly"
+      open-pull-requests-limit: 50
+      cooldown:
+          default-days: 7
+      labels:
+          - "依存関係"
 ```
 
 | 項目                             | 設定値 |
@@ -59,6 +70,7 @@ updates:
 | npm 依存関係の更新頻度           | 毎週   |
 | GitHub Actions の更新頻度        | 毎週   |
 | pip 依存関係の更新頻度           | 毎週   |
+| git submodule の更新頻度         | 毎週   |
 | 公開から更新PR作成までの待機期間 | 7日    |
 
 ## 自動更新の対象
@@ -83,6 +95,10 @@ updates:
 ### GitHub Actions
 
 `.github/workflows/` と `.github/actions/` で使用しているアクション（例: `actions/checkout`, `peaceiris/actions-hugo`）が対象です。
+
+### git submodule
+
+`.gitmodules` に定義されているHugoテーマ（`themes/hugo-theme-tailwind`）が対象です。テーマの追跡ブランチの最新コミットへ更新するPRが作成されます。Hugo本体のバージョン（`.hugo-version`）は対象外です。
 
 ## Dependabot PR の対応手順
 

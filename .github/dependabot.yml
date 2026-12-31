@@ -43,3 +43,14 @@ updates:
     labels:
       - "依存関係"
       - "pip"
+
+  # Hugoテーマ（git submodule）の依存関係
+  - package-ecosystem: "gitsubmodule"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 50
+    cooldown:
+      default-days: 7
+    labels:
+      - "依存関係"
