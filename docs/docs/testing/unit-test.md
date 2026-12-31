@@ -42,6 +42,8 @@ npm test
 
 `vite.config.js` の `test` キーの設定に従い、`test/**/*.{test,spec}.{js,mjs}` のパターンに一致するファイルが実行されます。
 
+実行を速くするために `isolate: false` を指定しており、同じworkerで実行されるテストファイルはモジュールを共有します。シミュレーションの `state` などの共有状態は、テストが使う値を `beforeEach` で初期化してください。実行順に依存しないかは、`npm test -- --sequence.shuffle --maxWorkers=1` で確認できます。
+
 ## テストファイルの配置
 
 テストファイルは `test/` ディレクトリ以下に配置します。シミュレーションのロジックをテストする場合は `test/simulations/<slug>/` 以下に置きます。

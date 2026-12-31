@@ -6,6 +6,7 @@ import {
   stopButtonFunction
 } from "../../../vite/simulations/doppler/ts/element-function.js";
 import { state } from "../../../vite/simulations/doppler/ts/state.js";
+import { SOUND_SPEED } from "../../../vite/simulations/doppler/ts/constants.js";
 
 /**
  * 指定した値以外の呼び出しを何もしない関数にしたp5のモック
@@ -22,7 +23,11 @@ function mockP(values) {
 
 const p = mockP({ width: 1000 });
 
-beforeEach(() => resetButtonAction());
+beforeEach(() => {
+  resetButtonAction();
+  // resetButtonActionは速度を戻さないため、他のテストファイルが変えた値を引き継がないようにする
+  state.speedValue = SOUND_SPEED;
+});
 
 describe("音波の発生", () => {
   it("再生中は0.1秒ごとに、その時点の音源の位置から音波を出す", () => {
