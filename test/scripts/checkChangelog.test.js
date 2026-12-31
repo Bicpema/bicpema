@@ -2,9 +2,9 @@ import { describe, it, expect } from "vitest";
 import { checkChangelog } from "../../scripts/_lib/checkChangelog.js";
 
 const url = "https://github.com/Bicpema/bicpema/releases/tag/";
-const page = (history) =>
+const page = (/** @type {string} */ history) =>
   `## Bicpema とは\n\n## 変更履歴\n\n${history}\n\n## 運営\n`;
-const entry = (tag, link = tag) =>
+const entry = (/** @type {string} */ tag, link = tag) =>
   `- 2026-01-01: ${tag} 公開（軽微な改善：[詳細](${url}${link})）`;
 
 describe("checkChangelog", () => {
