@@ -41,32 +41,32 @@ const sketch = (p: p5) => {
    */
   p.preload = () => {
     state.cmfTable = p.loadTable(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fdata%2Fcmf.csv?alt=media&token=df4cb716-5da8-4640-822e-5107acbdb916",
+      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/data%2Fcmf.csv?alt=media&token=9be657e3-6cdd-4cba-a207-418a46ee66a4",
       "csv",
       "header"
     ) as p5.Table; // 等色関数のデータ
     state.osTable = p.loadTable(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fdata%2Fos-pc2-new-6-18.csv?alt=media&token=0ba4f938-5669-456b-81dc-e4c62c66ce46",
+      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/data%2Fos-pc2-new-6-18.csv?alt=media&token=0ba4f938-5669-456b-81dc-e4c62c66ce46",
       "csv",
       "header"
     ) as p5.Table; // 偏光板を一枚通したときの波長毎の強度分布 PC-最新
     state.dTableOPP = p.loadTable(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fdata%2Fdata-d-100-film3.csv?alt=media&token=68edd450-dd93-4b8b-851f-28c1ffe14999.csv",
+      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/data%2Fdata-d-100-film3.csv?alt=media&token=68edd450-dd93-4b8b-851f-28c1ffe14999",
       "csv",
       "header"
     ) as p5.Table; //光路差の分散特性(380nmで100に規格化)
     state.dTable = p.loadTable(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fdata%2Fdata-d-100.csv?alt=media&token=eaf5a4d5-ab04-42fd-8245-eb4896a5eaf5",
+      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/data%2Fdata-d-100.csv?alt=media&token=eaf5a4d5-ab04-42fd-8245-eb4896a5eaf5",
       "csv",
       "header"
     ) as p5.Table;
     state.rTable = p.loadTable(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fdata%2Fr.csv?alt=media&token=203b2f68-a0c0-42c2-af5e-df5c240ea27d",
+      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/data%2Fr.csv?alt=media&token=203b2f68-a0c0-42c2-af5e-df5c240ea27d",
       "csv",
       "header"
     ) as p5.Table; //偏光板2枚目による強度補正分のdata
     state.img = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fwhite.png?alt=media&token=038ee120-ec5e-4440-8130-3b764f11d25e"
+      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/img%2Fwhite.png?alt=media&token=038ee120-ec5e-4440-8130-3b764f11d25e"
     );
     state.img2 = p.loadImage(HORSE_IMAGE_URL);
   };

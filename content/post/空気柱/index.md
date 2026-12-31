@@ -4,7 +4,7 @@ description: "空気柱の長さと共鳴振動数の関係を学ぶ教材。"
 author: "kenji"
 date: "2026-03-23"
 tags: ["物理", "波動", "高校", "共鳴", "空気柱"]
-image: "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fthumbnail%2Fair-column.png?alt=media&token=77743d3e-cedf-49e5-8bd1-200129ca3473"
+image: "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/thumbnail%2Fair-column.png?alt=media&token=77743d3e-cedf-49e5-8bd1-200129ca3473"
 categories: ["波動"]
 series: ["波動と音"]
 aliases: []

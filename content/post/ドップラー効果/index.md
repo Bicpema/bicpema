@@ -3,7 +3,7 @@ title: "ドップラー効果"
 description: "本教材は音源や観測者が運動するときに観測される音の振動数の変化(ドップラー効果)を視覚的に理解するためのシミュレーション教材です。"
 author: "kenji"
 date: "2025-12-02"
-image: "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fthumbnail%2Fdoppler.png?alt=media&token=6d82a62e-f987-4fcd-9bce-345ef694d8c4"
+image: "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/thumbnail%2Fdoppler.png?alt=media&token=6d82a62e-f987-4fcd-9bce-345ef694d8c4"
 tags: ["物理", "波動", "大学", "ドップラー効果"]
 categories: ["波動"]
 series: ["波動と音"]

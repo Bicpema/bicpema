@@ -4,7 +4,7 @@ description: "本教材は斜面上の重力を斜面方向成分と垂直方向
 author: "kenji"
 date: "2026-03-27"
 tags: ["物理", "力学", "高校", "力の分解", "ベクトル", "斜面"]
-image: "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fthumbnail%2Fslope-force-decomposition.png?alt=media&token=slope-force-decomposition-thumbnail"
+image: "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/thumbnail%2Fslope-force-decomposition.png?alt=media&token=25c0c770-3bda-44b2-87d0-24aeef0cd3d8"
 categories: ["力学"]
 series: ["力学入門"]
 aliases: []
