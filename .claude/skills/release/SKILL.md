@@ -38,7 +38,7 @@ argument-hint: "リリースするバージョン（例: v1.3.0、v1.3.0-Beta1�
 6. `git tag -l <タグ名>` で既存タグと重複しないことを確認します。
 7. タグ名、付与先コミット（`git rev-parse --short origin/main`）、デプロイの有無、差分の要約と注意事項を提示し、タグ作成・push の承認を得ます。
 8. 承認後、`git tag -a <タグ名> origin/main -m "<タグ名>"` と `git push origin <タグ名>` を実行します。
-9. `gh run list --workflow create-release-note.yml --limit 1` で実行を特定し、`gh run watch <run-id> --exit-status` で完了まで監視します。正式リリースの場合は続く `deploy.yml` も同様に監視します。
+9. `gh run list --workflow create-release-note.yml --limit 1` で実行を特定し、`gh run watch <run-id> --exit-status` で完了まで監視します。正式リリースの場合は続く `deploy.yml` も同様に監視します。タグのpushで実行される `e2e-test.yml` の結果も確認し、失敗していれば報告します（デプロイは止まりません）。
 10. `gh release view <タグ名> --json name,isPrerelease,url,body` で Release が作成され、プレリリース判定がタグ名と一致することを確認し、URL とリリースノートの要約を報告します。正式リリースでは <https://bicpema.com/> の反映確認をユーザーに依頼します。
 
 ## 失敗時の対応

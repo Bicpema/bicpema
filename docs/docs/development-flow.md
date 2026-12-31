@@ -133,7 +133,7 @@ Actions画面やPRのチェック一覧で何を検査しているかを判別�
 | `yamllint.yml`                   | YAMLのリントチェック（yamllint）                       | YAMLファイル変更時のPull Request、`main` へのプッシュ                         | yamllint によるYAMLファイルのリントチェック                 |
 | `typecheck.yml`                  | TypeScriptの型チェック（tsc）                          | Vite関連ファイル変更時のPull Request、`main` へのプッシュ                     | `npm run typecheck`                                         |
 | `unit-test.yml`                  | スクリプト・シミュレーションのユニットテスト（Vitest） | Pull Request（変更されたシミュレーションのみ）、`main` へのプッシュ           | `npm test`                                                  |
-| `e2e-test.yml`                   | シミュレーションのE2Eテスト（Playwright）              | Pull Request（変更されたシミュレーションのみ）、タグのプッシュ、デプロイ時    | `npm run test:e2e`                                          |
+| `e2e-test.yml`                   | シミュレーションのE2Eテスト（Playwright）              | Pull Request（変更されたシミュレーションのみ）、タグのプッシュ                | `npm run test:e2e`                                          |
 | `verify-runtime.yml`             | シミュレーションの起動チェック（Playwright）           | Vite関連ファイル変更時のPull Request、`main` へのプッシュ                     | Vite ビルド → `npm run verify:runtime`                      |
 | `actionlint.yml`                 | ワークフローの構文チェック（actionlint）               | ワークフロー変更時のPull Request、`main` へのプッシュ                         | actionlint によるワークフローの構文・式の検査               |
 | `zizmor.yml`                     | ワークフローのセキュリティチェック（zizmor）           | ワークフロー変更時のPull Request、`main` へのプッシュ                         | zizmor によるワークフローのセキュリティ検査                 |
@@ -150,7 +150,7 @@ Actions画面やPRのチェック一覧で何を検査しているかを判別�
 | 共通コード（`vite/` のうちシミュレーション以外・`test/_build/` 等）、設定ファイル（`package.json`・`vite.config.js` 等） | 全テスト                                                                                 |
 | 上記以外（記事・ドキュメントのみなど）                                                                                   | 実行しない（ジョブは成功扱い。Requiredなステータスチェックでマージできなくなるのを防ぐ） |
 
-全シミュレーションのE2Eテストは、タグ（`vX.X.X`）のpush時と、`deploy.yml` のデプロイ前（`e2e-test.yml` を呼び出し）に実行します。ユニットテストは `main` へのpush時とデプロイ前（`verify` ジョブ）に全体を実行します。
+全シミュレーションのE2Eテストは、タグ（`vX.X.X`）のpush時に実行します。デプロイのワークフロー（`deploy.yml`）では実行しないため、E2Eテストが失敗してもデプロイは止まりません。ユニットテストは `main` へのpush時とデプロイ前（`verify` ジョブ）に全体を実行します。
 
 ### Hugoのバージョン管理
 
