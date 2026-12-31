@@ -39,6 +39,9 @@ const sketch = (p: p5) => {
 
   /** ウィンドウサイズの変更に合わせてキャンバスとDOMの位置を再設定する。 */
   p.windowResized = () => {
+    // スマートフォンではsetup()より先に呼ばれることがある。
+    // そのとき作ったレイヤーはsetup()で削除できず例外になるため、何もしない
+    if (!state.waveLayer) return;
     canvasController.resizeCanvas(p);
     elementPositionInit(p);
   };
