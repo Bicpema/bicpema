@@ -19,7 +19,7 @@ import {
 function mockInput(value) {
   let current = value;
   return {
-    value: (/** @type {unknown} */ next) => {
+    value: (/** @type {string | number | undefined} */ next) => {
       if (next !== undefined) current = String(next);
       return current;
     }

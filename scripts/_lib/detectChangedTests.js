@@ -42,6 +42,7 @@ function getSimulationName(file) {
  *   - none: テストに関係する変更がない
  */
 export function classifyChangedFiles(files) {
+  /** @type {Set<string>} */
   const simulations = new Set();
   for (const file of files) {
     const name = getSimulationName(file);

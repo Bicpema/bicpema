@@ -43,8 +43,8 @@ export default defineConfig({
     // https://stackoverflow.com/questions/63373804/rollup-watch-include-directory/63548394
     {
       name: "watch-external",
-      async buildStart() {
-        const files = await globSync("vite/**/*");
+      buildStart() {
+        const files = globSync("vite/**/*");
         for (const file of files) {
           this.addWatchFile(file);
         }

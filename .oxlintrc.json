@@ -2,7 +2,9 @@
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   // eslint-config-airbnb-base (https://github.com/airbnb/javascript) に
   // できる限り追従する形でルールを選定している。
-  "plugins": ["import"],
+  "plugins": ["import", "typescript"],
+  // 型情報を使うルール（type-aware linting）を有効にする。実行にはoxlint-tsgolintが必要。
+  "options": { "typeAware": true },
   // TSDoc記法の検査（tsdoc/syntax）とドキュメントコメントの必須化（require-jsdoc）に使う。
   // typescript-eslintがTypeScript 7に未対応でESLintを導入できないため、
   // oxlintのJSプラグインとして読み込んでいる。eslint-plugin-jsdocは組み込みの
@@ -12,6 +14,13 @@
     { "name": "jsdoc-js", "specifier": "eslint-plugin-jsdoc" }
   ],
   "rules": {
+    // 型情報を使うルール。correctnessカテゴリの既定（warn）や対象外のままだと
+    // CIで違反を検出できないため、errorで指定する。
+    "typescript/await-thenable": "error",
+    "typescript/no-floating-promises": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/no-unnecessary-type-assertion": "error",
+    "typescript/switch-exhaustiveness-check": "error",
     // airbnbはargs: "after-used"だが、p5のインスタンスモードでは呼び出し側の形に合わせて
     // 未使用のpを受け取るだけの引数が多く、ノイズになるためargs: "none"に変更している。
     "no-unused-vars": ["error", { "args": "none" }],
@@ -224,7 +233,8 @@
     ],
     "no-useless-return": "error",
     "no-var": "error",
-    "no-void": "error",
+    // 完了を待たないPromiseを`void`で明示できるようにする（typescript/no-floating-promises）。
+    "no-void": ["error", { "allowAsStatement": true }],
     "no-with": "error",
     "object-shorthand": [
       "error",
@@ -321,6 +331,12 @@
           }
         ]
       }
+    },
+    {
+      // E2Eテストはcanvasの描画を記録するため、prototypeのメソッドを退避して
+      // applyで呼び出す。thisは呼び出し時に指定しており、誤検知になるため無効にする。
+      "files": ["test/e2e/**"],
+      "rules": { "typescript/unbound-method": "off" }
     },
     {
       "files": ["scripts/**"],

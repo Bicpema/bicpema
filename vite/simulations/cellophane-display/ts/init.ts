@@ -158,8 +158,8 @@ export function createSliderandRadio(p: p5) {
     TAPE_WIDTH_SLIDER_MAX,
     TAPE_WIDTH_SLIDER_DEFAULT
   ); // テープの幅を決定するslider
-  state.slider!.position(50, 100);
-  state.lastSlider = Number(state.slider!.value());
+  state.slider.position(50, 100);
+  state.lastSlider = Number(state.slider.value());
   const lineradio = p.createRadio() as RadioElement;
   lineradio.option("補助線あり");
   lineradio.option("補助線なし");
@@ -172,7 +172,7 @@ export function createSliderandRadio(p: p5) {
   optRadio.position(400, 100);
   optRadio.selected("セロハンテープ");
   state.optRadio = optRadio;
-  state.preValue = state.optRadio!.value();
+  state.preValue = state.optRadio.value();
 }
 
 /**

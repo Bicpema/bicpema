@@ -89,6 +89,7 @@ function listSourceFiles(dir) {
  */
 /** @param {string} simulationsDir */
 export function collectDuplicateEntries(simulationsDir) {
+  /** @type {Set<string>} */
   const entries = new Set();
   for (const slug of readdirSync(simulationsDir)) {
     const slugDir = join(simulationsDir, slug);

@@ -177,7 +177,7 @@ export function afterColorCalculate(p: p5) {
         }
       }
 
-      let c;
+      let c: number | undefined;
       if (state.polarizerSelect!.value() === "平行ニコル配置") {
         c = p.radians(-readValue(referenceAngle, ROTATE_ANGLE_RANGE));
       } else if (state.polarizerSelect!.value() === "直交ニコル配置") {
@@ -292,7 +292,7 @@ export function afterColorCalculate1(p: p5) {
         [0, math!.exp(math!.complex(0, -delta))]
       ];
       state.E_2 = math!.multiply(cello, state.E_1);
-      let c;
+      let c: number | undefined;
       if (state.polarizerSelect!.value() === "平行ニコル配置") {
         c = p.radians(-readValue(referenceAngle, ROTATE_ANGLE_RANGE));
       } else if (state.polarizerSelect!.value() === "直交ニコル配置") {
@@ -379,8 +379,8 @@ export function afterColorCalculates(p: p5, binaryString: string) {
   let bi = 0;
   let tape_sum = 0;
   let numStart = 0;
-  let firstCellophaneNum;
-  let referenceAngle;
+  let firstCellophaneNum: p5.Element | null | undefined;
+  let referenceAngle: p5.Element | null | undefined;
   let a;
   const bit = new Array(binaryString.length).fill(0); //配列の宣言-バイナリの要素を指定する配列
   for (let j = 0; j < binaryString.length; j++) {
@@ -506,7 +506,7 @@ export function afterColorCalculates(p: p5, binaryString: string) {
         }
       }
 
-      let c;
+      let c: number | undefined;
       if (state.polarizerSelect!.value() === "平行ニコル配置") {
         c = p.radians(-readValue(referenceAngle!, ROTATE_ANGLE_RANGE));
       } else if (state.polarizerSelect!.value() === "直交ニコル配置") {
