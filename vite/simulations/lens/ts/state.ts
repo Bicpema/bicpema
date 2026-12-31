@@ -1,6 +1,7 @@
 // state.jsは画像・UI要素・描画サイズの状態管理専用のファイルです。
 
 import type p5 from "p5";
+import type { computeLayout } from "./layout.js";
 
 /**
  * p.createSelect()が返すp5.Elementは、実際にはoption()メソッドを
@@ -30,6 +31,8 @@ export type SliderElement = Omit<p5.Element, "value"> & {
 };
 
 type State = {
+  /** キャンバスの大きさに応じた寸法 */
+  layout: ReturnType<typeof computeLayout>;
   headImg: p5.Image | null;
   convexLensImg: p5.Image | null;
   concaveLensImg: p5.Image | null;

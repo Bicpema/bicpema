@@ -10,12 +10,16 @@ import {
 } from "./constants.js";
 import { drawLens } from "@bicpema/lib/components/lens.js";
 import { state } from "./state.js";
+import { clampTextX } from "./layout.js";
 
 /**
  * 背景、焦点の位置を示す線、方眼を描画する。
  * @param p - p5インスタンス
  */
 export function gridDraw(p: p5) {
+  const { isCompact, textSize, gridHeight } = state.layout;
+  // モバイル幅では横軸の目盛りの数字が重ならないように、5cmごとに表示する
+  const labelStep = isCompact ? 25 : 5;
   //背景色
   p.background(0);
 
@@ -39,22 +43,24 @@ export function gridDraw(p: p5) {
   //水平方向の軸
   p.line(p.width / 10, p.height / 2, (9 * p.width) / 10, p.height / 2);
   //垂直方向の軸
-  p.line(p.width / 10, p.height / 4, p.width / 10, p.height / 2);
+  p.line(p.width / 10, p.height / 2 - gridHeight, p.width / 10, p.height / 2);
 
   //水平方向の方眼
   for (let i = 0; i <= 75; i++) {
     if (i % 5 === 0) {
       p.noStroke();
-      p.text(
-        WORKBENCH_LENGTH_CM - i / 5,
-        ((p.width / 2 - p.width / 10) * i) / 75 + p.width / 10,
-        p.height / 2 + p.width / 75
-      );
-      p.text(
-        i / 5,
-        ((p.width / 2 - p.width / 10) * i) / 75 + p.width / 2,
-        p.height / 2 + p.width / 75
-      );
+      if (i % labelStep === 0) {
+        p.text(
+          WORKBENCH_LENGTH_CM - i / 5,
+          ((p.width / 2 - p.width / 10) * i) / 75 + p.width / 10,
+          p.height / 2 + textSize
+        );
+        p.text(
+          i / 5,
+          ((p.width / 2 - p.width / 10) * i) / 75 + p.width / 2,
+          p.height / 2 + textSize
+        );
+      }
       p.stroke(...GRID_LINE_COLOR);
       p.strokeWeight(1);
     } else {
@@ -62,13 +68,13 @@ export function gridDraw(p: p5) {
     }
     p.line(
       ((p.width / 2 - p.width / 10) * i) / 75 + p.width / 10,
-      p.height / 4,
+      p.height / 2 - gridHeight,
       ((p.width / 2 - p.width / 10) * i) / 75 + p.width / 10,
       p.height / 2
     );
     p.line(
       ((p.width / 2 - p.width / 10) * i) / 75 + p.width / 2,
-      p.height / 4,
+      p.height / 2 - gridHeight,
       ((p.width / 2 - p.width / 10) * i) / 75 + p.width / 2,
       p.height / 2
     );
@@ -80,8 +86,9 @@ export function gridDraw(p: p5) {
       p.noStroke();
       p.text(
         i / 5,
-        p.width / 10 - p.width / 75,
-        p.height / 2 - ((p.height / 4) * i) / 20
+        // モバイル幅では物体の画像に隠れないように、画面の左端に寄せる
+        isCompact ? textSize / 2 : p.width / 10 - textSize,
+        p.height / 2 - (gridHeight * i) / 20
       );
       p.stroke(...GRID_LINE_COLOR);
       p.strokeWeight(1);
@@ -90,9 +97,9 @@ export function gridDraw(p: p5) {
     }
     p.line(
       p.width / 10,
-      p.height / 2 - ((p.height / 4) * i) / 20,
+      p.height / 2 - (gridHeight * i) / 20,
       (9 * p.width) / 10,
-      p.height / 2 - ((p.height / 4) * i) / 20
+      p.height / 2 - (gridHeight * i) / 20
     );
   }
   p.stroke(255, 255);
@@ -169,30 +176,37 @@ export function baseDraw(p: p5) {
  * @param img - 物体の画像（本関数では使用しない）
  */
 export function focusDraw(p: p5, img: p5.Image) {
+  const { textSize } = state.layout;
   p.tint(255, 255);
   p.fill(255, 255);
   p.noStroke();
   p.text(
     "focus",
     p.width / 2 - ((4 * p.width) / 10 - state.focusLengthSlider.value()),
-    p.height / 2 + p.width / 50 + (1.5 * p.width) / 75
+    p.height / 2 + 3 * textSize
   );
-  p.text(
+  const focalLengthLabel =
     "焦点距離:" +
-      p.str(
-        p
-          .map(
-            (4 * p.width) / 10 - state.focusLengthSlider.value(),
-            (4 * p.width) / 10,
-            0,
-            WORKBENCH_LENGTH_CM,
-            0
-          )
-          .toFixed(1)
-      ) +
-      " cm",
-    p.width / 2 - ((4 * p.width) / 10 - state.focusLengthSlider.value()),
-    (6 * p.height) / 10 + (1.5 * p.width) / 75
+    p.str(
+      p
+        .map(
+          (4 * p.width) / 10 - state.focusLengthSlider.value(),
+          (4 * p.width) / 10,
+          0,
+          WORKBENCH_LENGTH_CM,
+          0
+        )
+        .toFixed(1)
+    ) +
+    " cm";
+  p.text(
+    focalLengthLabel,
+    clampTextX(
+      p.width / 2 - ((4 * p.width) / 10 - state.focusLengthSlider.value()),
+      p.textWidth(focalLengthLabel),
+      p.width
+    ),
+    (6 * p.height) / 10 + 1.5 * textSize
   );
   p.stroke(255);
 }

@@ -15,6 +15,7 @@ import {
 import { drawLensObject } from "@bicpema/lib/components/lens-object.js";
 import { drawObserverHead } from "@bicpema/lib/components/observer-head.js";
 import { state } from "./state.js";
+import { clampTextX } from "./layout.js";
 
 /**
  * 物体と、レンズによってできる虚像を描画する。
@@ -48,17 +49,23 @@ export function objectAndVirtualImageDisplay(p: p5, img: p5.Image) {
   );
   p.noStroke();
   p.fill(255);
-  p.text(
+  const distanceLabel =
     "レンズからの距離:" +
-      p.str(
-        (
-          WORKBENCH_LENGTH_CM *
-          (1 - state.objectXSlider.value() / ((4 * p.width) / 10))
-        ).toFixed(1)
-      ) +
-      " cm",
-    state.objectXSlider.value() + p.width / 10,
-    (3 * p.height) / 4 + (1.5 * p.width) / 75
+    p.str(
+      (
+        WORKBENCH_LENGTH_CM *
+        (1 - state.objectXSlider.value() / ((4 * p.width) / 10))
+      ).toFixed(1)
+    ) +
+    " cm";
+  p.text(
+    distanceLabel,
+    clampTextX(
+      state.objectXSlider.value() + p.width / 10,
+      p.textWidth(distanceLabel),
+      p.width
+    ),
+    (3 * p.height) / 4 + 1.5 * state.layout.textSize
   );
   p.stroke(255);
   p.noFill();
