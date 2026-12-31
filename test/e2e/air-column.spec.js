@@ -18,11 +18,7 @@ function readCanvas(page) {
     );
 }
 
-test.beforeEach(async ({ page }, testInfo) => {
-  test.fixme(
-    testInfo.project.name !== "chromium",
-    "読み込み表示のまま止まることがある（#1242）"
-  );
+test.beforeEach(async ({ page }) => {
   await page.goto(PATH);
   await expect(page.locator("#loadingSpinner")).toBeHidden();
 });
