@@ -9,6 +9,7 @@ const COMMON_PATTERNS = [
   /^vite\//,
   /^test\/_build\//,
   /^test\/scripts\//,
+  /^test\/helpers\//,
   /^test\/e2e\//,
   /^scripts\//,
   /^vite\.config\.js$/,

@@ -20,6 +20,7 @@ describe("classifyChangedFiles", () => {
     "vite/css/common.css",
     "vite/_build/plugin.js",
     "test/e2e/helpers/util.js",
+    "test/helpers/p5-recorder.js",
     "package.json",
     "package-lock.json",
     "playwright.config.js",

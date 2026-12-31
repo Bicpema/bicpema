@@ -62,3 +62,32 @@ describe("反射波の表示", () => {
     expect(drewReflected()).toBe(true);
   });
 });
+
+describe("固定端と自由端の違い", () => {
+  /**
+   * 壁の位置に描いた合成波の端点の高さを返す。
+   * @param {"free" | "fixed"} mode - 反射の条件
+   */
+  function wallPoint(mode) {
+    Object.assign(s, { front: 900, t: 17, mode });
+    const point = vi.fn();
+    drawSimulation(
+      mockP({
+        width: 1000,
+        height: 500,
+        TWO_PI: Math.PI * 2,
+        color: () => null,
+        min: Math.min,
+        max: Math.max,
+        point,
+        drawingContext: { setLineDash: () => undefined }
+      })
+    );
+    return point.mock.calls[0][1];
+  }
+
+  it("固定端は変位が常に0、自由端は入射波の2倍になる", () => {
+    expect(wallPoint("fixed")).toBe(250);
+    expect(Math.abs(wallPoint("free") - 250)).toBeGreaterThan(1);
+  });
+});
