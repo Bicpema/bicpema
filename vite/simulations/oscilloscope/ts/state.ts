@@ -1,6 +1,7 @@
 export const state = {
   audioStarted: false,
   micError: false,
+  micDisconnected: false,
   paused: false,
   displayMode: "waveform",
   context: null as AudioContext | null,
