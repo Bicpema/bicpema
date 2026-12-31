@@ -1,7 +1,6 @@
 // state.jsはシミュレーション全体で共有する状態をまとめたファイルです。
 
 import type p5 from "p5";
-import type { Chart } from "chart.js";
 import type { Ray } from "./class.js";
 
 export const state: {
@@ -33,10 +32,6 @@ export const state: {
   playPauseButton: p5.Element | null;
   incidentColor: p5.Element | null;
   transmittedColor: p5.Element | null;
-
-  // グラフのインスタンス
-  graphChart: Chart | null;
-  cmfGraphChart: Chart | null;
 
   // 光線のインスタンス（R/G/B各色ごと）
   rRays: Ray[];
@@ -74,9 +69,6 @@ export const state: {
   playPauseButton: null,
   incidentColor: null,
   transmittedColor: null,
-
-  graphChart: null,
-  cmfGraphChart: null,
 
   rRays: [],
   gRays: [],

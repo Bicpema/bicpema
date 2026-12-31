@@ -1,6 +1,12 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { drawSimulation } from "../../../vite/simulations/specific-heat-and-heat-capacity/ts/logic.js";
 import { state } from "../../../vite/simulations/specific-heat-and-heat-capacity/ts/state.js";
+import { updateHeatGraph } from "../../../vite/simulations/specific-heat-and-heat-capacity/ts/graph.js";
+
+vi.mock(
+  "../../../vite/simulations/specific-heat-and-heat-capacity/ts/graph.js",
+  () => ({ updateHeatGraph: vi.fn() })
+);
 
 /**
  * 指定した値以外の呼び出しを何もしない関数にしたp5のモック
@@ -16,7 +22,7 @@ function mockP(values) {
 }
 
 /**
- * 物質Aのグラフ線が上がる高さ（温度変化）を描画内容から求める。
+ * 物質Aの温度変化を、グラフへ渡す値から求める。
  * @param {number} material - 物質の番号
  * @param {number} mass - 質量の番号
  */
@@ -26,31 +32,16 @@ function riseOfA(material, mass) {
   state.materialB = 0;
   state.massA = mass;
   state.massB = 0;
-  let color = "";
-  /** @type {number[]} */
-  const rises = [];
   drawSimulation(
     mockP({
       width: 1200,
       height: 800,
       drawingContext: {
-        createRadialGradient: () => ({ addColorStop: () => undefined }),
-        setLineDash: () => undefined
-      },
-      stroke: (/** @type {number[]} */ ...args) => {
-        color = args.join();
-      },
-      line: (
-        /** @type {number} */ _x1,
-        /** @type {number} */ y1,
-        /** @type {number} */ _x2,
-        /** @type {number} */ y2
-      ) => {
-        if (color === "255,0,0" && y1 !== y2) rises.push(y1 - y2);
+        createRadialGradient: () => ({ addColorStop: () => undefined })
       }
     })
   );
-  return rises[0];
+  return vi.mocked(updateHeatGraph).mock.lastCall?.[0] ?? Number.NaN;
 }
 
 describe("同じ熱量を加えたときの温度変化", () => {

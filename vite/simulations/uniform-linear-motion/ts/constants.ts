@@ -29,11 +29,7 @@ export const GRAPH_TOP_OFFSET = 125;
 /** グラフ切り替えボタンの、キャンバス下端からの上方向マージン (px) */
 export const GRAPH_BUTTON_TOP_OFFSET = 140;
 
-/** グラフタイトルのフォントサイズ (px) */
-export const CHART_TITLE_FONT_SIZE = 20;
-/** グラフの凡例・軸タイトルのフォントサイズ (px) */
-export const CHART_LABEL_FONT_SIZE = 16;
-/** 目盛りラベルのフォントサイズ (px)。Chart.jsの目盛りと、スケール表示の数値ラベルで共通利用 */
+/** 目盛りラベルのフォントサイズ (px)。スケール表示の数値ラベル用 */
 export const TICK_LABEL_FONT_SIZE = 14;
 /** 黄色い車のグラフ表示色 */
 export const YELLOW_CAR_COLOR = "rgb(200, 200, 50)";

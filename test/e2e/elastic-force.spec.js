@@ -4,14 +4,18 @@ const PATH = "/vite/simulations/elastic-force/";
 const CANVAS = "#defaultCanvas0";
 
 /**
- * キャンバスの描画内容を取得する。
+ * p5とグラフのキャンバスの描画内容を取得する。
  * 操作部品がキャンバスに重なる場合があるため、スクリーンショットではなく描画内容を直接読み取る。
  * @param {import("@playwright/test").Page} page
  */
 function canvasImage(page) {
   return page
-    .locator(CANVAS)
-    .evaluate((/** @type {HTMLCanvasElement} */ canvas) => canvas.toDataURL());
+    .locator(`${CANVAS}, #hookeGraph`)
+    .evaluateAll((canvases) =>
+      canvases
+        .map((canvas) => /** @type {HTMLCanvasElement} */ (canvas).toDataURL())
+        .join()
+    );
 }
 
 /**

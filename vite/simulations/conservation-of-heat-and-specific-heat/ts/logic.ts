@@ -3,11 +3,9 @@ import {
   computeEquilibriumTemperature,
   computeTemperatureAtTime
 } from "./physics.js";
+import { updateTemperatureGraph } from "./graph.js";
 import { getCheckedRadioValue } from "@bicpema/lib/utils/dom.js";
-import { CoordinateSystem } from "@bicpema/lib/components/coordinate-system.js";
-import { drawPolyline } from "@bicpema/lib/components/plot-area.js";
 import { drawCalorimeter } from "@bicpema/lib/components/calorimeter.js";
-import { drawDashedLine } from "@bicpema/lib/components/dashed-line.js";
 
 /** 冷却の緩和係数の係数 G（k_eff = G / C_hot） */
 const COOLING_RATE_CONSTANT = 1.8;
@@ -17,12 +15,6 @@ const HOT_COLOR: [number, number, number] = [255, 0, 0];
 const COLD_COLOR: [number, number, number] = [0, 0, 255];
 /** 見出しテキストのフォントサイズ */
 const HEADER_FONT_SIZE = 32;
-/** グラフの凡例・軸ラベルのフォントサイズ */
-const GRAPH_FONT_SIZE = 30;
-/** グラフ上の現在値ラベルのフォントサイズ */
-const LABEL_FONT_SIZE = 24;
-/** グラフ上の現在値ラベルの背景の高さ */
-const LABEL_HEIGHT = 28;
 /** 吊り下げ棒のY座標 */
 const HOOK_Y = 70;
 /** 吊り下げ棒の幅 */
@@ -261,182 +253,6 @@ function updateTemperature(p: p5) {
 }
 
 /**
- * 温度の時間変化のグラフ（軸・凡例・温度曲線・現在温度のラベル）を描画する。
- * @param p - p5インスタンス
- */
-function drawTemperatureGraph(p: p5) {
-  p.push();
-  p.scale(0.65);
-  p.translate(900, 200);
-
-  state.gx = 840;
-  state.gy = 84;
-  state.gw = 681;
-  state.gh = 582;
-
-  p.noStroke();
-  p.fill(185, 220, 255);
-  p.rect(784, 67, 762, 667);
-  p.fill(255);
-  p.rect(state.gx, state.gy, state.gw, state.gh);
-
-  // 凡例
-  p.fill(0);
-  p.stroke(...HOT_COLOR);
-  p.line(1360, 122, 1456, 122);
-  p.textSize(GRAPH_FONT_SIZE);
-  p.text("物質(高温)", 1208, 122);
-  p.stroke(...COLD_COLOR);
-  p.line(1360, 175, 1456, 175);
-  p.textSize(GRAPH_FONT_SIZE);
-  p.text("物質(低温)", 1208, 175);
-
-  // 軸ラベル
-  p.stroke(0);
-  p.fill(0);
-  p.textSize(GRAPH_FONT_SIZE);
-  p.text("接触してからの経過時間(Q))", 1160, 712);
-  p.textSize(GRAPH_FONT_SIZE);
-  p.text("温", 792, 109);
-  p.text("度", 792, 143);
-  p.text("(K)", 788, 177);
-
-  // 軸
-  p.stroke(0);
-  p.strokeWeight(2);
-  p.line(state.gx, state.gy, state.gx, state.gy + state.gh);
-  p.line(
-    state.gx,
-    state.gy + state.gh,
-    state.gx + state.gw,
-    state.gy + state.gh
-  );
-  p.fill(0);
-  p.triangle(832, 100, 840, 84, 848, 100);
-  p.triangle(1521, 666, 1500, 659, 1500, 673);
-
-  if (getContactState() === 1) {
-    p.push();
-    p.strokeWeight(10);
-    p.stroke(...HOT_COLOR, 120);
-    p.point(tx(p, 0), ty(p, state.Thot0));
-    p.stroke(...COLD_COLOR, 120);
-    p.point(tx(p, 0), ty(p, state.Tcold0));
-    p.pop();
-  }
-
-  if (getContactState() === 0) {
-    drawDashedLine(
-      p,
-      tx(p, 0),
-      ty(p, state.Teq),
-      tx(p, state.tMax),
-      ty(p, state.Teq),
-      p.color(0),
-      { weight: 2, dashLength: 8, gapLength: 6 }
-    );
-
-    p.noFill();
-    p.strokeWeight(3);
-
-    // 温度曲線（高温・低温）
-    const k_eff = COOLING_RATE_CONSTANT / state.C_hot;
-    /**
-     * 初期温度から平衡温度へ向かう温度変化の点列を作る。
-     * @param T0 - 初期温度
-     * @returns 時刻と温度の点列
-     */
-    const curve = (T0: number) =>
-      Array.from({ length: state.tMax + 1 }, (_, tt) => ({
-        x: tt,
-        y: computeTemperatureAtTime(state.Teq, T0, k_eff, tt)
-      }));
-    drawPolyline(p, graphCs(), curve(state.Thot0), p.color(...HOT_COLOR), 3);
-    drawPolyline(p, graphCs(), curve(state.Tcold0), p.color(...COLD_COLOR), 3);
-
-    // 現在温度点
-    const t_now = p.min(state.t, state.tMax);
-
-    // 物質A (高温)
-    p.stroke(...HOT_COLOR);
-    p.strokeWeight(8);
-    p.point(tx(p, t_now), ty(p, state.Thot));
-    p.push();
-    const labelA = p.nf(state.Thot, 1, 2) + " K";
-    p.textSize(LABEL_FONT_SIZE);
-    const twA = p.textWidth(labelA);
-    const thA = LABEL_HEIGHT;
-    let lx = tx(p, t_now) + 12;
-    let ly = ty(p, state.Thot) - 12;
-    lx = p.constrain(lx, state.gx + 6, state.gx + state.gw - twA - 6);
-    ly = p.constrain(ly, state.gy + thA + 6, state.gy + state.gh - 6);
-    p.noStroke();
-    p.fill(255, 220);
-    p.rect(lx - 6, ly - thA, twA + 12, thA, 6);
-    p.fill(180, 0, 0);
-    p.text(labelA, lx, ly - 6);
-    p.pop();
-
-    // 物質B (低温)
-    p.stroke(...COLD_COLOR);
-    p.strokeWeight(8);
-    p.point(tx(p, t_now), ty(p, state.Tcold));
-    p.push();
-    const labelB = p.nf(state.Tcold, 1, 2) + " K";
-    p.textSize(LABEL_FONT_SIZE);
-    const twB = p.textWidth(labelB);
-    const thB = LABEL_HEIGHT;
-    let lxb = tx(p, t_now) + 12;
-    let lyb = ty(p, state.Tcold) + 38;
-    lxb = p.constrain(lxb, state.gx + 6, state.gx + state.gw - twB - 6);
-    lyb = p.constrain(lyb, state.gy + thB + 6, state.gy + state.gh - 6);
-    p.noStroke();
-    p.fill(255, 220);
-    p.rect(lxb - 6, lyb - thB, twB + 12, thB, 6);
-    p.fill(0, 0, 180);
-    p.text(labelB, lxb, lyb - 6);
-    p.pop();
-  }
-
-  p.pop();
-}
-
-/**
- * グラフ枠（横: 経過時間 0〜tMax、縦: 温度 Tmin〜Tmax）の座標系を返す。
- * 物理座標の値（時間・温度）をそのままピクセルへ変換できるよう、原点を温度0の位置に置く。
- * @returns グラフ用の座標系
- */
-function graphCs(): CoordinateSystem {
-  const scaleY = state.gh / (state.Tmax - state.Tmin);
-  return new CoordinateSystem({
-    originX: state.gx,
-    originY: state.gy + state.gh + state.Tmin * scaleY,
-    scaleX: state.gw / state.tMax,
-    scaleY
-  });
-}
-
-/**
- * 時間をグラフ上のx座標に変換する。
- * @param p - p5インスタンス
- * @param t - 経過時間
- * @returns グラフ上のx座標
- */
-function tx(p: p5, t: number) {
-  return graphCs().toPxX(t);
-}
-
-/**
- * 温度をグラフ上のy座標に変換する。
- * @param p - p5インスタンス
- * @param T - 温度（K）
- * @returns グラフ上のy座標
- */
-function ty(p: p5, T: number) {
-  return graphCs().toPxY(T);
-}
-
-/**
  * 容器・球・説明文・グラフの描画と温度の更新を行う。
  * @param p - p5インスタンス
  */
@@ -445,5 +261,8 @@ export function drawSimulation(p: p5) {
   updateTemperature(p);
   // drawButton(p);
   showPara(p);
-  drawTemperatureGraph(p);
+  updateTemperatureGraph(
+    getContactState() === 0,
+    COOLING_RATE_CONSTANT / state.C_hot
+  );
 }

@@ -13,10 +13,6 @@ export const state = {
   Thot: 373,
   Tcold: 50,
   Teq: 0,
-  gx: 0,
-  gy: 0,
-  gw: 0,
-  gh: 0,
   tMax: 300,
   Tmin: 0,
   Tmax: 400

@@ -42,7 +42,7 @@ export function elementSelectInit(p: p5) {
  * @param p - p5インスタンス。
  */
 export function elementPositionInit(p: p5) {
-  const canvasEl = document.querySelector("#p5Canvas canvas");
+  const canvasEl = document.querySelector("#p5Canvas > canvas");
   if (!canvasEl) return;
 
   const rect = canvasEl.getBoundingClientRect();

@@ -10,7 +10,12 @@
     <bicpema-nav-bar></bicpema-nav-bar>
 
     <div class="w-full p-0 mt-[60px]" id="p5Container">
-      <div class="flex justify-center" id="p5Canvas"></div>
+      <div class="relative flex justify-center" id="p5Canvas">
+        <!-- グラフ（位置と大きさはts/graph.tsでcanvasに合わせます） -->
+        <div class="absolute" id="temperatureGraphPanel">
+          <canvas id="temperatureGraph"></canvas>
+        </div>
+      </div>
     </div>
 
     <!-- 上部設定パネル -->

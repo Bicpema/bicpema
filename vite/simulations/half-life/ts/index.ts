@@ -10,6 +10,7 @@ import {
   valueInit
 } from "./init.js";
 import { drawSimulation } from "./logic.js";
+import { layoutDecayGraph } from "./graph.js";
 import { ATOM_DIAGRAM_IMAGE_URL } from "@bicpema/lib/components/atom-diagram.js";
 
 /**
@@ -31,6 +32,7 @@ const sketch = (p: p5) => {
     elementSelectInit(p);
     elementPositionInit(p);
     valueInit(p);
+    layoutDecayGraph(p);
   };
 
   let isFirstDraw = true;
@@ -50,6 +52,7 @@ const sketch = (p: p5) => {
   p.windowResized = () => {
     canvasController.resizeCanvas(p);
     elementPositionInit(p);
+    layoutDecayGraph(p);
   };
 };
 

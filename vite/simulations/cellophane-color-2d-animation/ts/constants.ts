@@ -48,13 +48,6 @@ export const SRGB_GAMMA_SCALE = 1.055;
 /** sRGBガンマ補正: 閾値超過時のオフセット */
 export const SRGB_GAMMA_OFFSET = 0.055;
 
-/** グラフの凡例・軸タイトルの共通フォントサイズ */
-export const GRAPH_LABEL_FONT_SIZE = 16;
-/** グラフタイトルのフォントサイズ */
-export const GRAPH_TITLE_FONT_SIZE = 20;
-/** グラフの目盛りラベルのフォントサイズ */
-export const GRAPH_TICK_FONT_SIZE = 14;
-
 /** セロハンの組ごとの枚数の許容範囲 */
 export const SHEET_COUNT_RANGE: InputRange = {
   min: 1,

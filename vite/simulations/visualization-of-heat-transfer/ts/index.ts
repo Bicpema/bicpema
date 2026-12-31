@@ -3,11 +3,13 @@ import { hideLoadingSpinner } from "@bicpema/lib/ui/loading-spinner.js";
 import "../../../css/tailwind.css";
 import { initSimulation, windowResized } from "./init.js";
 import { drawSimulation } from "./logic.js";
+import { layoutTemperatureGraph } from "./graph.js";
 
 new p5((p) => {
   /** キャンバスを生成し、初期設定を行う。 */
   p.setup = () => {
     initSimulation(p);
+    layoutTemperatureGraph(p);
   };
 
   let isFirstDraw = true;
@@ -26,5 +28,6 @@ new p5((p) => {
   /** ウィンドウサイズの変更に合わせてキャンバスとDOMの位置を再設定する。 */
   p.windowResized = () => {
     windowResized(p);
+    layoutTemperatureGraph(p);
   };
 });

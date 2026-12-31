@@ -30,12 +30,6 @@ export const state: {
   clickedCount: boolean;
   /** 経過フレーム数（累積カウンタ） */
   count: number;
-  /** グラフの時間軸データ（秒） */
-  countData: number[];
-  /** 上のばねの変位データ（グラフ用） */
-  data1: number[];
-  /** 下のばねの変位データ（グラフ用） */
-  data2: number[];
   /** 上のばね */
   spring1: Spring | null;
   /** 下のばね */
@@ -48,10 +42,6 @@ export const state: {
   graphCanvas1: p5.Element | null;
   /** 下のばねのグラフcanvas要素 */
   graphCanvas2: p5.Element | null;
-  /** 上のばねのChart.jsインスタンス */
-  chart1: any;
-  /** 下のばねのChart.jsインスタンス */
-  chart2: any;
 } = {
   springImage: null,
   ballImage: null,
@@ -65,15 +55,10 @@ export const state: {
   amplitudeInput2: null,
   clickedCount: false,
   count: 0,
-  countData: [],
-  data1: [],
-  data2: [],
   spring1: null,
   spring2: null,
   graph1: null,
   graph2: null,
   graphCanvas1: null,
-  graphCanvas2: null,
-  chart1: null,
-  chart2: null
+  graphCanvas2: null
 };

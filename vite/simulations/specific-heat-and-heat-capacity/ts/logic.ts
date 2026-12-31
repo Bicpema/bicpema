@@ -1,6 +1,7 @@
 import { state } from "./state.js";
 import { SPECIFIC_HEAT, SPECIFIC_HEAT_LABELS, MASS_VALUES } from "./init.js";
 import { computeTemperatureChange } from "./physics.js";
+import { updateHeatGraph } from "./graph.js";
 import { drawGasBurner } from "@bicpema/lib/components/gas-burner.js";
 
 /**
@@ -31,10 +32,6 @@ const BALL_RADIUS_LARGE = 50;
 const BALL_RADIUS_SMALL = 30;
 /** グラフ線を計算する際に加える熱量 Q */
 const HEAT_APPLIED = 5000;
-/** 物質Aのグラフ線・凡例の色 */
-const MATERIAL_A_COLOR: [number, number, number] = [255, 0, 0];
-/** 物質Bのグラフ線・凡例の色 */
-const MATERIAL_B_COLOR: [number, number, number, number] = [0, 0, 255, 150];
 
 /**
  * シミュレーション全体を描画する。
@@ -49,10 +46,9 @@ export function drawSimulation(p: p5) {
   p.background(255);
 
   drawBurners(p, VH);
-  drawGraphBackground(p, VH);
   drawObjectLabels(p, VH);
   drawHooksAndBalls(p, VH);
-  drawGraphLines(p, VH);
+  updateGraph();
   drawSpecificHeatLabels(p, VH);
 
   p.pop();
@@ -81,21 +77,6 @@ function drawBurners(p: p5, VH: number) {
     state.burnerImg.width,
     state.burnerImg.height
   );
-}
-
-/**
- * グラフ領域の背景（青枠 + 白内側）を描画する。
- * @param p -
- * @param VH -
- */
-function drawGraphBackground(p: p5, VH: number) {
-  p.push();
-  p.noStroke();
-  p.fill(185, 220, 255);
-  p.rect((VW / 2) * 0.98, VH / 12, VW / 2.1, VW / 2.4);
-  p.fill(255);
-  p.rect((VW / 2) * 1.05, VH / 9.5, VW / 2.35, VW / 2.75);
-  p.pop();
 }
 
 /**
@@ -184,97 +165,21 @@ function drawMaterialBall(
 }
 
 /**
- * T-Qグラフの軸・グラフ線・凡例を描画する。
- * @param p -
- * @param VH -
+ * 各物質の温度変化を計算してグラフへ反映する。
  */
-function drawGraphLines(p: p5, VH: number) {
-  const ysize = VW / 2.75; // グラフ内側高さ（px）
-  const xsize = VW / 2.35; // グラフ内側幅（px）
-  const gx0 = (VW / 2) * 1.05; // グラフ内側左端x
-  const gy0 = VH / 9.5; // グラフ内側上端y
-  const axBottom = gy0 + ysize; // グラフ下端y（X軸位置）
-  const axRight = gx0 + xsize; // グラフ右端x
-
-  // --- Y軸 ---
-  p.push();
-  p.stroke(0);
-  p.strokeWeight(2);
-  p.fill(0);
-  p.line(gx0, gy0, gx0, axBottom);
-  p.noStroke();
-  p.triangle((VW / 2) * 1.04, VH / 8, gx0, gy0, (VW / 2) * 1.06, VH / 8);
-  p.pop();
-
-  // --- X軸 ---
-  p.push();
-  p.stroke(0);
-  p.strokeWeight(2);
-  p.fill(0);
-  p.line(axRight, axBottom, gx0, axBottom);
-  p.noStroke();
-  p.triangle(
-    axRight,
-    axBottom,
-    axRight * 0.986,
-    axBottom * 0.99,
-    axRight * 0.986,
-    axBottom * 1.01
+function updateGraph() {
+  // ΔT = Q / (m × c)
+  const [deltaA, deltaB] = [
+    [state.massA, state.materialA],
+    [state.massB, state.materialB]
+  ].map(([mass, material]) =>
+    computeTemperatureChange(
+      HEAT_APPLIED,
+      MASS_VALUES[mass],
+      SPECIFIC_HEAT[material]
+    )
   );
-  p.pop();
-
-  // --- 軸ラベル ---
-  p.push();
-  p.noStroke();
-  p.fill(0);
-  p.textSize(LABEL_FONT_SIZE);
-  p.textAlign(p.CENTER, p.CENTER);
-  p.text("加熱時間(加えた熱量(Q))", (VW / 2) * 1.42, VW / 2.55 + VH / 9.5);
-  p.text("温", (VW / 2) * 0.99, (VH / 9.5) * 1.3);
-  p.text("度", (VW / 2) * 0.99, (VH / 9.5) * 1.6);
-  p.text("(K)", (VW / 2) * 0.985, (VH / 9.5) * 1.91);
-  p.pop();
-
-  // ΔT = Q / (m × c)  →  lineOriginY から deltaY ピクセル上がる
-  const lineOriginY = gy0 + (ysize * 6) / 7;
-
-  // --- 物質A グラフ線（赤）---
-  const massA = MASS_VALUES[state.massA];
-  const cA = SPECIFIC_HEAT[state.materialA];
-  const deltaYA = computeTemperatureChange(HEAT_APPLIED, massA, cA);
-
-  p.push();
-  p.stroke(...MATERIAL_A_COLOR);
-  p.strokeWeight(1);
-  p.line(gx0, lineOriginY, axRight, lineOriginY - deltaYA);
-  // 凡例
-  const legAy = gy0 + (ysize * 0.5) / 7;
-  p.line((VW / 2) * 1.1, legAy, (VW / 2) * 1.2, legAy);
-  p.fill(...MATERIAL_A_COLOR);
-  p.noStroke();
-  p.textSize(LABEL_FONT_SIZE);
-  p.textAlign(p.LEFT, p.CENTER);
-  p.text("物質A", (VW / 2) * 1.21, gy0 + (ysize * 0.6) / 7);
-  p.pop();
-
-  // --- 物質B グラフ線（青）---
-  const massB = MASS_VALUES[state.massB];
-  const cB = SPECIFIC_HEAT[state.materialB];
-  const deltaYB = computeTemperatureChange(HEAT_APPLIED, massB, cB);
-
-  p.push();
-  p.stroke(...MATERIAL_B_COLOR);
-  p.strokeWeight(1);
-  p.line(gx0, lineOriginY, axRight, lineOriginY - deltaYB);
-  // 凡例
-  const legBy = gy0 + (ysize * 1.2) / 7;
-  p.line((VW / 2) * 1.1, legBy, (VW / 2) * 1.2, legBy);
-  p.fill(...MATERIAL_B_COLOR);
-  p.noStroke();
-  p.textSize(LABEL_FONT_SIZE);
-  p.textAlign(p.LEFT, p.CENTER);
-  p.text("物質B", (VW / 2) * 1.21, gy0 + (ysize * 1.35) / 7);
-  p.pop();
+  updateHeatGraph(deltaA, deltaB);
 }
 
 /**

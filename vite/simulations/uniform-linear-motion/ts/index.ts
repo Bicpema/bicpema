@@ -4,7 +4,8 @@ import "../../../css/tailwind.css";
 import { state } from "./state.js";
 import { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.js";
 import { elCreate, elSetting, imgInit, initValue } from "./init.js";
-import { drawScale, graphDraw } from "./logic.js";
+import { drawScale } from "./logic.js";
+import { updateGraph } from "./graph.js";
 import {
   CANVAS_WIDTH,
   CANVAS_HEIGHT,
@@ -79,7 +80,7 @@ const sketch = (p: p5) => {
       YELLOW_CAR.drawCar(p);
     }
 
-    graphDraw(p);
+    updateGraph();
   };
 
   /** ウィンドウサイズの変更に合わせてキャンバスとDOMの配置を再設定し、初期値を設定し直す。 */

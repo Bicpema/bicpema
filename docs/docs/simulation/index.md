@@ -155,8 +155,8 @@ const canvasController = new BicpemaCanvasController({
 | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 矢印                         | `drawArrow`を独自定義していた7件（`archimedes-principle` / `three-force-equilibrium` / `velocity-composition` / `force-composition` / `tate-yoko-wave` / `slope-force-decomposition` / `force-decomposition`）は、ラッパーを除去して共通の`drawArrow`を直接呼ぶ形に移行済み | `components/arrow.ts`                                                                     | 提供済み。`force-decomposition`・`slope-force-decomposition`・`force-composition`・`archimedes-principle`・`three-force-equilibrium`・`velocity-composition`・`tate-yoko-wave`は移行済み。線と三角形で手書きしていた`cart-work-ruler`（速度）・`train-acceleration`・`elastic-force`・`vertical-throw-down`・`first-law-of-thermodynamics`・`standing-wave`（x軸）も移行済み（[Issue #1045](https://github.com/Bicpema/bicpema/issues/1045)）                                                                                                                                         |
 | 矢印（用途別の派生）         | `drawArrowWithLabel`（`velocity-composition` / `force-composition`）、`drawForceArrow`（`cart-work-ruler` / `force-and-acceleration`）、`drawFlowArrow`（`magnetic-field-straight`）、`arrow`（`normal-force`）など                                                         | `components/arrow.ts`にラベル付きの描画を追加し、派生は共通の矢印を呼ぶ形にする           | `drawArrowWithLabel`を提供済み。`force-composition`は共通の関数を直接呼ぶ形に移行済み（`velocity-composition`のラベル付き矢印は背景付きの独自ラベルのため`drawVelocityArrow`として残している）。`cart-work-ruler`（`drawForceArrow`）も移行済み。残すもの: `force-and-acceleration`（線を矢印の頭の手前で止める・太さ5で、共通の矢印だと先端がはみ出して見た目が変わる）、`magnetic-field-straight`（WEBGLの円錐で描く3D矢印）、`normal-force`（斜面の角度に応じた頭だけの三角形）                                                                                                    |
-| グラフ（Chart.js）           | `ts/graph.ts`を持つ: `cellophane` / `cellophane-color-2` / `free-fall` / `train-acceleration` / `uniformly-accelerated-linear-motion` / `vertical-throw-down`。Chart.js利用は他にも`spring` / `uniform-linear-motion` / `cellophane-color-2d-animation`                     | `components/`配下にChart.jsのグラフを生成・更新する部品                                   | 移行済み（等加速度運動系4件は[Issue #856](https://github.com/Bicpema/bicpema/issues/856)で`ChartLine`へ移行）。`cellophane` / `cellophane-color-2` / `cellophane-color-2d-animation` / `spring` は[移行しない](#chartlineへ移行しないchartjs利用箇所)。`uniform-linear-motion`は`logic.ts`で毎回`destroy()`して作り直す構造のため、未移行（移行対象外の判断は未確定）                                                                                                                                                                                                                 |
-| グラフ（p5描画）             | p5で温度や弾性力のグラフを描く`elastic-force` / `conservation-of-heat-and-specific-heat` / `visualization-of-heat-transfer`                                                                                                                                                 | 上記Chart.js版と統合できるか、軸・目盛りの描画を別部品にするかを後続Issueで判断する       | 提供済み（`components/plot-area.ts`の`drawPlotArea`）。`elastic-force`は`drawPlotArea`、`conservation-of-heat-and-specific-heat` / `visualization-of-heat-transfer`は`CoordinateSystem`・`drawPolyline`へ移行済み（[Issue #859](https://github.com/Bicpema/bicpema/issues/859)）。残る固有の描画は`drawHookeGraph` / `drawTemperatureGraph`に改名済み（[Issue #1026](https://github.com/Bicpema/bicpema/issues/1026)）                                                                                                                                                                |
+| グラフ（Chart.js）           | Chart.jsを直接使うグラフが`cellophane` / `cellophane-color-2` / `cellophane-color-2d-animation` / `spring` / `uniform-linear-motion`にあった                                                                                                                                | `components/chart-line.ts`の`ChartLine`                                                   | 移行済み（[bicpema-lib#97](https://github.com/Bicpema/bicpema-lib/issues/97)）                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| グラフ（p5描画）             | p5で`elastic-force` / `half-life` / `specific-heat-and-heat-capacity` / `conservation-of-heat-and-specific-heat` / `visualization-of-heat-transfer`がグラフを描いていた                                                                                                     | `ChartLine`をp5のcanvasに重ねる                                                           | 移行済み（[bicpema-lib#97](https://github.com/Bicpema/bicpema-lib/issues/97)）。`components/plot-area.ts`は使わなくなったため削除                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | 情報パネル                   | 各シミュレーションが`drawInfoPanel`・`drawXYInfoPanel`・`drawSlopeInfoPanel`やDOMの`#infoPanel`を個別に実装していた（文字サイズが11〜39で混在）                                                                                                                             | `components/info-panel.ts`（p5版）と`@bicpema/lib/tailwind.css`の`.info-panel*`（DOM版）  | 提供済み。p5版7件・DOM版2件を移行済み                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | 座標軸・グリッド             | `drawGrid`・`drawAxes`（いずれも移行済み。独自定義は`check:duplicate-components`で検出）                                                                                                                                                                                    | `components/coordinate-system.ts`（座標変換）→ `components/grid.ts`・`components/axes.ts` | `CoordinateSystem`（原点・スケール・Y軸反転・原点基準のグリッド値）と、それを使う`drawGrid`（`grid.ts`）を提供済み。`wave-reflection`・`standing-wave`・`force-composition`・`oscilloscope`・`force-decomposition`の`drawGrid`も移行済み。`axes.ts`（`drawAxes`）も提供済みで、`force-decomposition`・`force-composition`・`half-life`・`tate-yoko-wave`は軸を移行済み                                                                                                                                                                                                                |
 | 点線                         | `drawDashed`: `force-decomposition` / `slope-force-decomposition`（同一実装）。同様の処理: `force-composition` / `lens` / `normal-force`                                                                                                                                    | `components/dashed-line.ts`                                                               | 提供済み。`force-decomposition`・`slope-force-decomposition`・`force-composition`・`lens`・`action-reaction`に加え、直線の破線を`drawingContext.setLineDash`で描いていた`vertical-throw-down`・`vertical-throw-up`・`free-fall`・`air-column`・`three-force-equilibrium`・`force-and-acceleration`・`elastic-force`・`conservation-of-heat-and-specific-heat`・`visualization-of-heat-transfer`も移行済み。残すもの: `normal-force`は一点鎖線（`[10, 5, 2, 5]`）で`drawDashedLine`の等間隔の点線では表現できない。`wave-reflection`は破線が曲線のため直線用の`drawDashedLine`の対象外 |
@@ -164,54 +164,18 @@ const canvasController = new BicpemaCanvasController({
 | ボタンのマークアップ         | 再生・リセットボタンのHTML（Tailwindクラス）が各`index.html`にコピーされている                                                                                                                                                                                              | `<bicpema-play-controls>`と共通クラス（`.btn-*`）                                         | 移行済み（[経緯](#再生リセットボタンのマークアップの共通化判断)）                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | 初期化・イベントハンドラー群 | `drawSimulation`（30件）、`elCreate`（29件）、`initValue`（27件）、`settingInit`（15件）、`onReset`（13件）、`onPlayPause`（11件）などが同名で各シミュレーションに存在する                                                                                                  | 中身はシミュレーション固有のため、共通化の対象外（ひな形の構成で揃っている）              | 対象外                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 
-#### p5版グラフの軸を`drawAxes`へ統合する判断
-
-[Issue #870](https://github.com/Bicpema/bicpema/issues/870)で、`conservation-of-heat-and-specific-heat` / `visualization-of-heat-transfer`のL字軸・三角形の矢印を`drawAxes`で置き換えられるかを調べた結果です。結論は**見送り（`axes.ts`は変更しない）**です。
-
-| 観点               | 調査結果                                                                                                                                                                                                                 |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| L字の配置          | `drawAxes`の原点（グラフ左下）と`extent`で表せるため、問題ありません                                                                                                                                                     |
-| 矢印の頭の大きさ   | 両軸で違います。`conservation-of-heat-and-specific-heat`はY軸が長さ16・半幅8、X軸が長さ21・半幅7、`visualization-of-heat-transfer`はY軸が長さ7・半幅3、X軸が長さ9・半幅3です。`drawAxes`は両軸で同じ`headSize`を使います |
-| 頭の輪郭と線の太さ | `conservation-of-heat-and-specific-heat`は線幅2の黒い輪郭付きの三角形で、`drawArrow`の輪郭なしの頭より約1px大きくなります。`visualization-of-heat-transfer`は線幅1です                                                   |
-| 凡例などの描画     | 軸を移行しても、背景・凡例・目盛り・データ線を描く`drawTemperatureGraph`は残ります                                                                                                                                       |
-
-見た目を保つには軸別の頭サイズ・輪郭のオプションが必要で、軸だけのために`drawAxes`のオプションを増やす効果は小さいと判断しました。軸を統合する場合は`drawPlotArea`で背景・グリッド・軸をまとめて置き換え、その際に見た目の差（約1pxの頭の大きさなど）を許容して統合する方針とします。
-
 #### 再生・リセットボタンのマークアップの共通化判断
 
 [Issue #848](https://github.com/Bicpema/bicpema/issues/848)では、配置・個数・ID・色・ラベルの差異が大きいため「共通化しない」と判断していました。`@bicpema/lib` v0.4.0で`<bicpema-play-controls>`と汎用ボタンの共通クラスが追加されたため、[Issue #1070](https://github.com/Bicpema/bicpema/issues/1070)でこの判断を改め、ID・色・ラベル・配置をタグに揃えて移行しました。使い方は[共通UIコンポーネント](#共通uiコンポーネント)を参照してください。
 
-#### グラフ描画の共通コンポーネント化の設計（推奨案）
+#### グラフ描画の設計
 
-[Issue #847](https://github.com/Bicpema/bicpema/issues/847) で `graph.ts` / `drawGraph`（当時の関数名）の差分を調査した結果と、推奨する設計です。実装は後続Issueで行います。
+グラフはすべて`ChartLine`（Chart.js）で描画します（[bicpema-lib#97](https://github.com/Bicpema/bicpema-lib/issues/97)）。[Issue #847](https://github.com/Bicpema/bicpema/issues/847)ではChart.js版とp5版を統合しない設計にしていましたが、見た目と実装を揃えるために方針を変更しました。
 
-**調査結果**
-
-- Chart.js版は、`getCanvasElement` → `createLazyImporter`（遅延読み込み）→ `new Chart(ctx, { type: "scatter" | "line", ... })` の骨格が共通です。差分は主に次の4点です。
-    - 描画方式: `free-fall` / `uniformly-accelerated-linear-motion` / `train-acceleration` / `cellophane-color-2` は更新のたびに `destroy()` して作り直す方式、`vertical-throw-down` は `Chart` を使い回して `data` と `scales.*.max` だけを更新する方式（`update("none")`）です。
-    - 軸: `free-fall` は左右2軸（`y` と `y1`）、`vertical-throw-down` は v-t / y-t の2つのcanvas、他は1軸です。
-    - 軸の最大値: 実データの最大値に倍率（1.05〜1.2）や余白（0.5秒）を掛けるルールが、シミュレーションごとに少しずつ異なります。
-    - 固定の見た目: 凡例・タイトル・フォントサイズ・`animation: false`・`maintainAspectRatio: false` はほぼ同じです。
-- 参考に `cellophane` は `line` 型で2つのグラフ、`spring` は `line` 型でばね1・ばね2の2つのグラフ（`logic.ts` 内に定義）を持ち、`graph.ts` の構造とは異なります。
-- p5版の `drawGraph` のうち `cellophane-color-2` / `cellophane-color-2d-animation` は、実際にはp5ではなくChart.js（スペクトル）の描画です。p5で描いているのは `elastic-force`（直線 F = kx、固定レンジ±50）と、`conservation-of-heat-and-specific-heat` / `visualization-of-heat-transfer`（温度の時間変化）の3件のみです。
-- p5版は背景矩形・グリッド・軸・目盛り・凡例・データ線を直接ピクセル座標で書いており、座標変換（`p.map` や `pxPerCm`）と軸・グリッドの描画がグラフごとに重複しています。これは `CoordinateSystem`・`drawGrid`・`drawAxes` で置き換えられる範囲です。
-
-**採用する設計**
-
-1. Chart.js版とp5版は統合しません。描画エンジン・更新方法・サイズ指定が異なり、1つのインターフェースにするとオプションが肥大化するためです。
-1. Chart.js版は `components/chart-line.ts`（仮称）に切り出します。
-    - 形: 状態を持つためクラス（`ChartLine`）とします。コンストラクターで canvas の ID・`type`・軸設定（軸ID・タイトル・色・初期の最大値）・データセット設定（ラベル・色・データ配列の参照）を受け取ります。
-    - メソッド: `setData` 相当は不要で、データ配列を参照渡しにして `update()` で `data` の再設定と `scales.*.max` の自動調整（実データの最大値 × 倍率）を行います。`draw(p)` は何もしません（Chart.js自身が描画するため）。`reset()` でデータを空に戻し、`dispose()` で `destroy()` します。
-    - `update()` は `chart.update("none")` を使い、`destroy()` → 再生成はしません（`vertical-throw-down` の方式に揃え、毎フレームの生成物を避ける[パフォーマンス方針](#パフォーマンス方針)に合わせます）。
-    - 遅延読み込みは `createLazyImporter` を内部で使い、失敗後に再試行しないフラグも部品側で持ちます。
-    - `SimComponent` に載せます。ただし Chart.js は p5 の描画ループの外で描くため、`draw(p)` は空とし、`ComponentGroup` へ入れるかは任意です（一時停止中の `update()` 抑制を一括管理したいときに入れます）。
-    - 2軸（`free-fall`）は軸設定を複数渡せる形で対応し、v-t / y-t のように複数canvasが必要な場合は、`ChartLine` を2つ生成して扱います。
-1. p5版は、まず `CoordinateSystem`・`drawGrid`・`drawAxes`（提供済み）への移行を優先します。グラフ特有の部分だけを `components/plot-area.ts`（仮称）として関数で切り出します。
-    - 範囲: 背景矩形、目盛りの値ラベル、軸ラベル、凡例、折れ線（`drawPolyline` 相当）。
-    - 形: 状態を持たない関数（`drawPlotArea(p, cs, style)` など）とし、`SimComponent` には載せません。データ点の配列を受け取って線を引くだけで、毎フレームの更新は呼び出し側のシミュレーションが行います。
-1. 軸・目盛りは別部品として扱います（上記のとおり `axes.ts` / `grid.ts` を再利用）。Chart.js版は軸をChart.js自身が描くため、軸の共通化はp5版のみが対象です。
-
-**移行順の推奨**: 等加速度運動系（`free-fall` / `uniformly-accelerated-linear-motion` / `vertical-throw-down` / `train-acceleration`）→ `cellophane-color-2` など → p5版（`elastic-force` → 温度グラフ2件）の順に、各部品のPRで1件以上を移行します。
+- 色・フォント・線の太さ・グリッドは`ChartLine`の既定値（Chart.jsの標準）を使います。
+- p5で描いていた軸の矢印などの独自装飾は再現しません。
+- 文字の大きさはCSSピクセルで固定のため、canvasの拡大・縮小には追従しません。
+- p5で`drawGraph`などのグラフ描画を新しく実装しないでください。
 
 #### 情報パネルの使い方
 
@@ -252,51 +216,6 @@ drawInfoPanel(
 );
 ```
 
-#### drawPlotArea の使い方
-
-`components/plot-area.ts` は、p5版グラフの共通部分を状態を持たない関数として提供します（[Issue #858](https://github.com/Bicpema/bicpema/issues/858)）。`SimComponent` には載せず、データの更新は呼び出し側が毎フレーム行います。
-
-- `drawPlotArea(p, cs, style)`: 背景矩形 → グリッド → 折れ線 → 軸線 → 目盛りの値ラベル → 軸タイトル・グラフタイトル → 凡例の順に重ねて描画します。座標変換は `CoordinateSystem`、グリッドは `drawGrid` を使います。
-- `drawPolyline(p, cs, points, color, weight)`: 物理座標の点列を折れ線で描画します。`drawPlotArea` の `series` を使わず単体でも呼べます。
-- `style.bounds` 以外はすべて省略可能です。`gridStepX` / `gridStepY` / `axisLine` / `ticks` / `labels` / `legend` は、指定したものだけ描画します。
-- 矢印付きの軸が必要な場合は、`drawPlotArea` の後に `drawAxes` を呼びます。
-- 描画状態は `push()` / `pop()` で閉じており、呼び出し側へ残しません。
-
-```ts
-import { CoordinateSystem } from "@bicpema/lib/components/coordinate-system.js";
-import { drawPlotArea } from "@bicpema/lib/components/plot-area.js";
-
-// 枠の中心を原点にして x: ±50 cm, y: ±50 N を枠いっぱいに対応させる
-const bounds = { left: 60, top: 40, right: 380, bottom: 280 };
-const cs = new CoordinateSystem({
-    originX: 220,
-    originY: 160,
-    scaleX: 160 / 50,
-    scaleY: 120 / 50
-});
-
-drawPlotArea(p, cs, {
-    bounds,
-    gridStepX: 10,
-    gridStepY: 10,
-    series: [
-        {
-            points: [
-                { x: -50, y: -50 },
-                { x: 50, y: 50 }
-            ],
-            color: p.color(30, 100, 220),
-            weight: 2.5,
-            label: "F = kx"
-        }
-    ],
-    axisLine: {},
-    ticks: { stepX: 10, stepY: 10 },
-    labels: { xTitle: "x (cm)", yTitle: "F (N)", title: "フックの法則" },
-    legend: {}
-});
-```
-
 #### ChartLineの使い方
 
 `components/chart-line.ts` の `ChartLine` は、Chart.jsの折れ線・散布図を扱う `SimComponent` です（[Issue #855](https://github.com/Bicpema/bicpema/issues/855)）。
@@ -307,7 +226,12 @@ drawPlotArea(p, cs, {
 - Chart.jsは `createLazyImporter` で遅延読み込みします。初回の `update()` で読み込みを始め、完了後にチャートを生成します。読み込みに失敗した場合は再試行せず、ログのみ出力します。
 - `reset()` はデータ配列を空にして軸の最大値を初期値へ戻し、`dispose()` はチャートを `destroy()` します。`draw(p)` は何もしません（Chart.js自身が描画するため）。
 - v-t / y-t のように複数の canvas が必要な場合は、`ChartLine` を canvas ごとに生成します。
-- 見た目は任意で調整できます。データセットは `pointRadius`・`borderDash`・`fillColor`・`tension`、軸は `titleFontSize`・`tickFontSize`・`hideGrid`（右側の第2軸でグリッド線を描画しない）、全体は `titleFontSize`・`legendFontSize` を指定します。
+- 軸の `max` を省略すると、Chart.jsがデータから範囲を決めます（負の値を含むデータ向け）。
+- `label` / `color` / `fillColor` / `data`（配列の差し替え）と軸の `title` は、書き換えると次の `update()` で反映されます。グラフのタイトルは `setTitle()` で変更します。
+- 目盛りは `tickStep`（間隔）・`tickValues`（位置）・`tickFormat`（表記）・`hideTicks`（非表示）で指定します。
+- データセットは `pointRadius`・`borderWidth`・`borderDash`・`fillColor`・`tension`・`showLine`・`hideInLegend`・`pointLabel`（点の横の文字列）を指定できます。
+- 暗い背景では `textColor` と `gridColor` を指定します。
+- Chart.jsは番号の小さいデータセットを手前に描くため、現在の点は先頭に置きます。
 - 軸の最大値を `maxRatio` で表せない場合（上限の固定、初期条件に応じた値など）は、シミュレーション側で軸設定の `max` を更新したうえで `setAxisMax()` を呼び、`update()` を呼びます。データ配列は参照渡しのため、リセット時は `data.length = 0` のように同じ配列を空にしてください。
 
 ```ts
@@ -333,24 +257,13 @@ const vtGraph = new ChartLine({
 vtGraph.update();
 ```
 
-#### ChartLineへ移行しないChart.js利用箇所
+#### p5のcanvasにグラフを重ねる
 
-[Issue #857](https://github.com/Bicpema/bicpema/issues/857) で、`ChartLine` に載せられるか未確認だった line型・スペクトル型のChart.js利用箇所を調査しました。結論として、現在の `ChartLine` では**いずれも移行しません**。理由は次のとおりです。
+p5で描くシミュレーションの中にグラフを置く場合は、グラフ用のHTML要素を `position: absolute` で用意し、`@bicpema/lib/canvas/canvas-overlay.js` の `placeOnCanvas()` でp5のcanvas上の矩形（仮想座標）に合わせます。`setup` と `windowResized` で呼び出してください。実装例は `elastic-force` の `ts/graph.ts` です。
 
-| 対象                                               | 移行可否   | 理由                                                                                                                                                                                                                                                                                                                                                                                 |
-| -------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `cellophane`（`graph.ts`・line型の2グラフ）        | 移行しない | カテゴリ軸（`labels` に波長配列を渡し、`data` は `number[]`）で、`ChartLine` が前提とする `{x, y}` の点列・線形軸と異なります。さらに、セロハン枚数の変更で2本目のデータセットのラベル・塗り色・線色・データ参照を差し替えます。`fill`・`lineTension`、`min: 0` のみで `max` 自動の軸も、`ChartLine` の設定項目にありません。`update()` も `"none"` ではなく通常の `update()` です。 |
-| `spring`（`logic.ts` の2グラフ）                   | 移行しない | カテゴリ軸（`labels` に時刻配列）で、軸の `min` / `max` を指定しない自動スケールです。`ChartLine` は軸ごとに `max` が必須で `min` の既定が0のため、負の値（変位）を含むこのグラフでは範囲が合いません。`maintainAspectRatio` も既定のままで、見た目が変わります。                                                                                                                    |
-| `cellophane-color-2`（スペクトル）                 | 移行しない | `fill: "start"` による塗りつぶし、`pointRadius: 0`、RGB値から動的に決まるデータセットの色、軸の固定範囲（波長・強度0〜1）、`Chart.defaults.color` の変更（暗い背景向けの文字色）が必要です。いずれも `ChartLine` が未対応で、データセットの色も生成時に固定されます。また、現状は更新のたびに `destroy()` して作り直しており、色の変化に追従する方式です。                           |
-| `cellophane-color-2d-animation`（スペクトル、3種） | 移行しない | `cellophane-color-2` と同じ理由に加え、1つのcanvasに対してモード別に設定の異なるグラフを3種類作り直しており、`ChartLine` の1インスタンス=1設定の構造に合いません。                                                                                                                                                                                                                   |
-
-これらの共通点は、(1) カテゴリ軸・`labels` 方式のデータ、(2) 塗りつぶし・点の大きさ・動的な色といったデータセット単位の描画オプション、(3) 軸の固定範囲や自動スケール、(4) テーマ（文字色）の変更です。今後 `ChartLine` を拡張して移行する場合は、次の追加が前提になります。
-
-- `datasets` に `fill` / `pointRadius` / `tension` と、更新時に差し替えられる `label` / `color` を追加する
-- 軸の `min` / `max` を省略可能にして自動スケールに対応する
-- `{x, y}` の点列に統一し、`labels` 方式のデータは呼び出し側で変換する
-
-ただし、これらを加えると `ChartLine` のオプションが肥大化し、等加速度運動系の簡潔さが損なわれます。移行の費用に見合う利点（重複削減はスペクトル2件・ばね1件程度）が小さいため、現時点では各シミュレーション内の実装を維持します。
+- グラフの要素は、p5のcanvasと同じ `offsetParent` を持つ位置に置きます。
+- canvasを要素指定で選ぶ場合は、グラフのcanvasを拾わないように `#p5Canvas > canvas` を使います。
+- Chart.jsのcanvasは背景が透明なため、p5で描くパネルと重ならない位置に配置します。
 
 #### 重複定義の検査
 

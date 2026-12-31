@@ -5,6 +5,7 @@ import { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.j
 import { state } from "./state.js";
 import { settingInit, elCreate, initValue } from "./init.js";
 import { drawSimulation } from "./logic.js";
+import { layoutHeatGraph } from "./graph.js";
 import { GAS_BURNER_IMAGE_URL } from "@bicpema/lib/components/gas-burner.js";
 
 /**
@@ -24,6 +25,7 @@ const sketch = (p: p5) => {
     settingInit(p, canvasController);
     elCreate(p);
     initValue(p);
+    layoutHeatGraph(p);
   };
 
   let isFirstDraw = true;
@@ -41,6 +43,7 @@ const sketch = (p: p5) => {
   /** ウィンドウサイズの変更に合わせてキャンバスを再設定する。 */
   p.windowResized = () => {
     canvasController.resizeCanvas(p);
+    layoutHeatGraph(p);
   };
 };
 

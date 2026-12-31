@@ -3,7 +3,12 @@
 /**
  * フックの法則の直線（F = kx）と、その式ラベルの色
  */
-export const HOOKE_LINE_COLOR: [number, number, number] = [70, 130, 200];
+export const HOOKE_LINE_COLOR = "rgb(70, 130, 200)";
+
+/**
+ * グラフの現在の点と、その座標ラベルの色
+ */
+export const CURRENT_POINT_COLOR = "rgb(220, 40, 40)";
 
 /**
  * 弾性力ラベル・矢印の色
