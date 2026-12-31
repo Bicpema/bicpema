@@ -37,6 +37,7 @@ Bicpema のシミュレーションはブラウザで動作するため、イン
 
 ## 変更履歴
 
+- 2026-12-31: v1.4.1 公開（オシロスコープのマイク入力の改善、画像やデータの保存先の整理など：[詳細](https://github.com/Bicpema/bicpema/releases/tag/v1.4.1)）
 - 2026-12-30: v1.4.0 公開（操作ボタンや入力欄のデザイン統一、入力値まわりの不具合修正など：[詳細](https://github.com/Bicpema/bicpema/releases/tag/v1.4.0)）
 - 2026-11-10: v1.3.1 公開（依存関係の更新、セキュリティ対応など：[詳細](https://github.com/Bicpema/bicpema/releases/tag/v1.3.1)）
 - 2026-11-10: v1.3.0 公開（作用反作用のシミュレーション追加、電車の加速と減速の作り直し、情報パネルやグラフの見た目改善、定在波の不具合修正など：[詳細](https://github.com/Bicpema/bicpema/releases/tag/v1.3.0)）
