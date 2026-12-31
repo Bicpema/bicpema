@@ -18,6 +18,36 @@ function readCanvas(page) {
     );
 }
 
+// page.clockのrequestAnimationFrameは16msごとに呼ばれる。
+// 進める時間を16msの倍数にそろえ、毎回同じフレーム数だけ描画させる
+const FRAME_MS = 16;
+
+/**
+ * 時計を止めた状態でページを開き直す。以降の描画はclock.runForで進めた分だけ行われる。
+ * @param {import("@playwright/test").Page} page - Playwrightのページ
+ */
+async function openWithPausedClock(page) {
+  await page.clock.install({ time: 0 });
+  await page.reload();
+  await expect(page.locator("#loadingSpinner")).toBeHidden();
+  await page.clock.pauseAt(FRAME_MS * 10_000);
+}
+
+/**
+ * リセットしてから一定のフレーム数だけ再生し、停止したときの描画内容を取得する。
+ * 時刻を進めた状態で比べると、振動数の違いも位置に現れる。
+ * @param {import("@playwright/test").Page} page - Playwrightのページ
+ * @returns {Promise<string>} data URL
+ */
+async function runFromReset(page) {
+  await page.locator("#resetButton").click();
+  await page.locator("#startButton").click();
+  await page.clock.runFor(FRAME_MS * 44);
+  await page.locator("#stopButton").click();
+  await page.clock.runFor(FRAME_MS * 12);
+  return readCanvas(page);
+}
+
 test.beforeEach(async ({ page }) => {
   await page.goto(PATH);
   await expect(page.locator("#loadingSpinner")).toBeHidden();
@@ -63,6 +93,16 @@ test("キャンバスのリサイズが正常に行われる", async ({ page }) 
   }).toPass();
 });
 
+test("設定を変えずにリセットすると同じ描画になる", async ({ page }) => {
+  await openWithPausedClock(page);
+  const initial = await readCanvas(page);
+  const first = await runFromReset(page);
+
+  // 再生が進んでいない描画どうしを比べていないことを確かめる
+  expect(first === initial).toBe(false);
+  expect((await runFromReset(page)) === first).toBe(true);
+});
+
 for (const { id, value } of [
   { id: "konstantButton1", value: "10" },
   { id: "combiButton1", value: "2" },
@@ -71,17 +111,8 @@ for (const { id, value } of [
   { id: "konstantButton2", value: "10" }
 ]) {
   test(`${id}を変更してリセットすると描画が変わる`, async ({ page }) => {
-    const canvas = page.locator(CANVAS);
-    // 時刻を進めた状態で比べると、振動数の違いも位置に現れる
-    const run = async () => {
-      await page.locator("#resetButton").click();
-      await page.locator("#startButton").click();
-      await page.waitForTimeout(700);
-      await page.locator("#stopButton").click();
-      await page.waitForTimeout(200);
-      return canvas.screenshot();
-    };
-    const before = await run();
+    await openWithPausedClock(page);
+    const before = await runFromReset(page);
 
     await page.locator(".js-settings-modal-open").click();
     const input = page.locator(`#${id}`);
@@ -91,9 +122,9 @@ for (const { id, value } of [
       await input.fill(value);
     }
     await page.locator(".js-modal-close").first().click();
-    const after = await run();
+    const after = await runFromReset(page);
 
-    expect(after.equals(before)).toBe(false);
+    expect(after === before).toBe(false);
   });
 }
 
