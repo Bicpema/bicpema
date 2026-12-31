@@ -154,3 +154,11 @@ test("組み合わせは定義された値だけを選べる", async ({ page }) 
     "3: 直列"
   ]);
 });
+
+test("canvasの説明が状態に合わせて更新される", async ({ page }) => {
+  const description = page.locator("#defaultCanvas0_Description");
+  await expect(description).toContainText("停止しています。");
+
+  await page.locator("#startButton").click();
+  await expect(description).toContainText("おもりは振動中です。");
+});
