@@ -1,8 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { CANVAS, CANVAS_DESCRIPTION } from "./helpers/canvas.js";
 
 const PATH = "/vite/simulations/spring/";
-// p5.jsが生成するメインキャンバスのid（グラフ用のChart.jsキャンバスと区別するため使用する）
-const CANVAS = "#defaultCanvas0";
 
 /**
  * キャンバスの描画内容を取得する。重なっているボタンの表示変化を含めないため、
@@ -173,7 +172,7 @@ test("組み合わせは定義された値だけを選べる", async ({ page }) 
 });
 
 test("canvasの説明が状態に合わせて更新される", async ({ page }) => {
-  const description = page.locator("#defaultCanvas0_Description");
+  const description = page.locator(CANVAS_DESCRIPTION);
   await expect(description).toContainText("停止しています。");
 
   await page.locator("#startButton").click();

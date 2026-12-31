@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { CANVAS } from "./helpers/canvas.js";
 
 const PATH = "/vite/simulations/3d-strata-csv/";
-const CANVAS = "#defaultCanvas0";
 // 末尾の空行は読み込み時に無視される
 const CSV = `地点名,y方向,x方向,堆積物の上端の深さ,堆積物の下端の深さ,岩相の種類
 地点A,35.6586,139.7454,0,5,砂岩層

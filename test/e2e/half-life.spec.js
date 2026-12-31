@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { CANVAS } from "./helpers/canvas.js";
 
 const PATH = "/vite/simulations/half-life/";
-const CANVAS = "#defaultCanvas0";
 const MODAL = "#simulationSettingModal";
 
 /**
@@ -93,7 +93,7 @@ test("原子の数を下限・上限まで操作すると、それ以上は変�
     page.evaluate((buttonId) => {
       for (let i = 0; i < 40; i++) document.getElementById(buttonId)?.click();
     }, id);
-  const canvas = page.locator("#defaultCanvas0");
+  const canvas = page.locator(CANVAS);
   const draw = async () => {
     await page.waitForTimeout(300);
     return canvas.evaluate((element) =>

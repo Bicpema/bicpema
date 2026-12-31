@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { CANVAS } from "./helpers/canvas.js";
 
 const PATH = "/vite/simulations/refraction/";
-const CANVAS = "#defaultCanvas0";
 
 /**
  * キャンバスの描画内容を取得する。

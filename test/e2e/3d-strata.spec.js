@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { CANVAS } from "./helpers/canvas.js";
 
 const PATH = "/vite/simulations/3d-strata/";
-const CANVAS = "#defaultCanvas0";
 const PLACE_HEADERS = "#firstPlaceName, #secondPlaceName, #thirdPlaceName";
 
 // 3D描画が常に動き続けて操作の完了が遅れるため、描画面積を抑えて待ち時間を延ばす

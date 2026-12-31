@@ -1,9 +1,7 @@
 import { test, expect } from "@playwright/test";
-import { stableCanvasImage } from "./helpers/canvas.js";
+import { CANVAS, stableCanvasImage } from "./helpers/canvas.js";
 
 const PATH = "/vite/simulations/heat-engine/";
-// p5.jsが生成するメインキャンバスのid
-const CANVAS = "#defaultCanvas0";
 
 /**
  * キャンバスの描画内容を取得する。重なっているDOM要素の影響を受けないようにする。

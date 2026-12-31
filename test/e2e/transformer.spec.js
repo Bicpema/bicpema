@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { CANVAS } from "./helpers/canvas.js";
 
 const PATH = "/vite/simulations/transformer/";
-const CANVAS = "#defaultCanvas0";
 
 /**
  * キャンバスに重なるDOM要素を隠して、描画内容だけを撮影する。
@@ -102,7 +102,7 @@ test("巻数は上限・下限を超えて変化しない", async ({ page }) => 
   const draw = async () => {
     await page.waitForTimeout(300);
     return page
-      .locator("#defaultCanvas0")
+      .locator(CANVAS)
       .evaluate((element) =>
         /** @type {HTMLCanvasElement} */ (element).toDataURL()
       );
@@ -128,7 +128,7 @@ test("巻数は上限・下限を超えて変化しない", async ({ page }) => 
 test("再生速度を切り替えても再生が続く", async ({ page }) => {
   const readCanvas = () =>
     page
-      .locator("#defaultCanvas0")
+      .locator(CANVAS)
       .evaluate((element) =>
         /** @type {HTMLCanvasElement} */ (element).toDataURL()
       );

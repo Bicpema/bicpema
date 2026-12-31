@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { CANVAS } from "./helpers/canvas.js";
 
 const PATH = "/vite/simulations/magnetic-field-straight/";
-const CANVAS = "#defaultCanvas0";
 
 /**
  * キャンバスに重なるDOM要素を隠して、描画内容だけを撮影する。
@@ -85,7 +85,7 @@ test("リセットで電流と表示が初期状態に戻る", async ({ page }) 
 test("電流スライダーの最小値と最大値で、表示が変わる", async ({ page }) => {
   const readCanvas = () =>
     page
-      .locator("#defaultCanvas0")
+      .locator(CANVAS)
       .evaluate((element) =>
         /** @type {HTMLCanvasElement} */ (element).toDataURL()
       );

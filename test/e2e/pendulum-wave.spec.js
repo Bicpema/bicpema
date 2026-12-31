@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { CANVAS } from "./helpers/canvas.js";
 
 const PATH = "/vite/simulations/pendulum-wave/";
-const CANVAS = "#defaultCanvas0";
 // 振り子の長さデータは外部（Dropbox）から取得するため、テストでは固定のCSVに差し替える
 const DATA_URL = "**/pendulumData.csv*";
 // 列の並びは実データに合わせ、長さは4列目に置く（100本分）

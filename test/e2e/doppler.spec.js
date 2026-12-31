@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { CANVAS } from "./helpers/canvas.js";
 import {
   countDraws,
   expectDrawRunning,
@@ -6,8 +7,6 @@ import {
 } from "./helpers/draw-count.js";
 
 const PATH = "/vite/simulations/doppler/";
-// p5.jsが生成するメインキャンバスのid
-const CANVAS = "#defaultCanvas0";
 
 /**
  * キャンバスの描画内容を取得する。重なっているボタンの表示変化を含めないため、
