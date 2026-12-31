@@ -1,3 +1,4 @@
+import { iconLabelHtml } from "@bicpema/lib/ui/button-icon.js";
 // element-function.ts は仮想DOMメソッド管理専用のファイルです。
 
 import { state } from "./state.js";
@@ -8,9 +9,12 @@ const updatePlayPauseButton = () => {
   const button = document.getElementById("playPauseButton");
   if (!button) return;
   if (state.isPlaying) {
-    button.textContent = "⏸ 一時停止";
+    button.innerHTML = iconLabelHtml("pause-fill", "一時停止");
   } else {
-    button.textContent = state.stepCount === 0 ? "▶ 開始" : "▶ 再開";
+    button.innerHTML =
+      state.stepCount === 0
+        ? iconLabelHtml("play-fill", "開始")
+        : iconLabelHtml("play-fill", "再開");
   }
 };
 

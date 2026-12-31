@@ -1,3 +1,4 @@
+import { iconLabelHtml } from "@bicpema/lib/ui/button-icon.js";
 import type p5 from "p5";
 import { state } from "./state.js";
 import { TURNS_MIN, TURNS_MAX, TURNS_STEP } from "./constants.js";
@@ -77,7 +78,9 @@ export function elCreate(p: p5) {
     /** 再生・一時停止を切り替え、ボタンの表示を更新する。 */
     onToggle: () => {
       state.isRunning = !state.isRunning;
-      playPauseButton.textContent = state.isRunning ? "⏸ 一時停止" : "▶ 再開";
+      playPauseButton.innerHTML = state.isRunning
+        ? iconLabelHtml("pause-fill", "一時停止")
+        : iconLabelHtml("play-fill", "再開");
     },
     /** 状態を初期値に戻し、ラジオボタンとボタンの表示をリセットする。 */
     onReset: () => {
@@ -89,7 +92,7 @@ export function elCreate(p: p5) {
       state.phase = true;
       if (phaseSameRadio) phaseSameRadio.checked = true;
       if (speedSlowRadio) speedSlowRadio.checked = true;
-      playPauseButton.textContent = "▶ 開始";
+      playPauseButton.innerHTML = iconLabelHtml("play-fill", "開始");
     }
   });
 

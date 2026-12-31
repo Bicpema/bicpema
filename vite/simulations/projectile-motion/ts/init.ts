@@ -1,5 +1,6 @@
 // init.jsは初期処理専用のファイルです。
 
+import { FONT_FAMILIES } from "@bicpema/lib/tokens/design-tokens.js";
 import { state } from "./state.js";
 import { GRAVITY_ACCELERATION } from "@bicpema/lib/physics/constants.js";
 import { normalizeValue, type InputRange } from "./input.js";
@@ -74,6 +75,7 @@ export function createCanvas(p: p5) {
     state.usableHeight * CANVAS_HEIGHT_RATIO
   );
   canvas.parent(p5Canvas!);
+  p.textFont(FONT_FAMILIES.body);
 }
 
 /**

@@ -1,3 +1,4 @@
+import { iconLabelHtml } from "@bicpema/lib/ui/button-icon.js";
 import { state } from "./state.js";
 import { bindToggleControls } from "@bicpema/lib/ui/play-controls.js";
 
@@ -61,9 +62,9 @@ function toggleMove(moveBtn: HTMLElement | null | undefined) {
   state.running = !state.running;
   if (!moveBtn) return;
   if (!state.running) {
-    moveBtn.textContent = "▶ 開始";
+    moveBtn.innerHTML = iconLabelHtml("play-fill", "開始");
   } else {
-    moveBtn.textContent = "⏸ 一時停止";
+    moveBtn.innerHTML = iconLabelHtml("pause-fill", "一時停止");
   }
 }
 
@@ -89,5 +90,5 @@ function resetSim(moveBtn: HTMLElement | null | undefined) {
   state.front = 0;
   state.running = false;
   if (!moveBtn) return;
-  moveBtn.textContent = "▶ 開始";
+  moveBtn.innerHTML = iconLabelHtml("play-fill", "開始");
 }

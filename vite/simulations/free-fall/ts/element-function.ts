@@ -1,3 +1,4 @@
+import { iconLabelHtml } from "@bicpema/lib/ui/button-icon.js";
 import { state } from "./state.js";
 import {
   MIN_HEIGHT_INPUT,
@@ -83,7 +84,7 @@ export function onReset() {
   );
   if (!state.ball) return;
   state.ball.reset(newHeight, newDragCoefficient);
-  state.playPauseButton.html("▶ 開始");
+  state.playPauseButton.html(iconLabelHtml("play-fill", "開始"));
 }
 
 /**
@@ -94,13 +95,13 @@ export function onPlayPause() {
   if (!ball) return;
   if (ball.isMoving) {
     ball.stop();
-    state.playPauseButton.html("▶ 再開");
+    state.playPauseButton.html(iconLabelHtml("play-fill", "再開"));
   } else {
     if (ball.height <= GROUND_LEVEL_HEIGHT) {
       return;
     }
     ball.start();
-    state.playPauseButton.html("⏸ 一時停止");
+    state.playPauseButton.html(iconLabelHtml("pause-fill", "一時停止"));
   }
 }
 
@@ -117,7 +118,9 @@ export function onToggleGraph() {
     state.graph?.updateGraph();
   }
   state.graphToggleButton.html(
-    state.graphVisible ? "📊 グラフを非表示" : "📊 グラフを表示"
+    state.graphVisible
+      ? iconLabelHtml("bar-chart-fill", "グラフを非表示")
+      : iconLabelHtml("bar-chart-fill", "グラフを表示")
   );
 }
 

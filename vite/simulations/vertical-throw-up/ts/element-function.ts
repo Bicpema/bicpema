@@ -1,3 +1,4 @@
+import { iconLabelHtml } from "@bicpema/lib/ui/button-icon.js";
 import { state } from "./state.js";
 import { MIN_INITIAL_VELOCITY, MAX_INITIAL_VELOCITY } from "./constants.js";
 
@@ -24,7 +25,7 @@ export function onVelocityChange() {
 export function onReset() {
   const newVelocity = parseFloat(String(state.velocityInput!.value()));
   state.ball!.reset(newVelocity);
-  state.playPauseButton!.html("▶ 開始");
+  state.playPauseButton!.html(iconLabelHtml("play-fill", "開始"));
 }
 
 /**
@@ -33,13 +34,13 @@ export function onReset() {
 export function onPlayPause() {
   if (state.ball!.isMoving) {
     state.ball!.stop();
-    state.playPauseButton!.html("▶ 再開");
+    state.playPauseButton!.html(iconLabelHtml("play-fill", "再開"));
   } else {
     if (state.ball!.height <= 0 && state.ball!.time > 0) {
       state.ball!.reset(parseFloat(String(state.velocityInput!.value())));
     }
     state.ball!.start();
-    state.playPauseButton!.html("⏸ 一時停止");
+    state.playPauseButton!.html(iconLabelHtml("pause-fill", "一時停止"));
   }
 }
 

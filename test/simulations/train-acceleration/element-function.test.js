@@ -13,7 +13,7 @@ vi.mock("../../../vite/simulations/train-acceleration/ts/graph.js", () => ({
 const s = /** @type {any} */ (state);
 
 const elements = {
-  playPauseButton: { textContent: "" },
+  playPauseButton: { innerHTML: "" },
   accelerationValue: { textContent: "" },
   accelerationInput: { value: "" }
 };
@@ -36,7 +36,7 @@ describe("onPlayPause", () => {
     s.stepCount = 10;
     onPlayPause();
     expect(state.isPlaying).toBe(false);
-    expect(elements.playPauseButton.textContent).toBe("▶ 再開");
+    expect(elements.playPauseButton.innerHTML).toContain("再開");
   });
 });
 

@@ -31,21 +31,21 @@ test("開始で定在波が振動し、一時停止で止まり、リセット�
 }) => {
   const button = page.locator("#playPauseButton");
   const initial = await readCanvas(page);
-  await expect(button).toHaveText("▶ 開始");
+  await expect(button).toHaveText("開始");
 
   await button.click();
-  await expect(button).toHaveText("⏸ 一時停止");
+  await expect(button).toHaveText("一時停止");
   await expect.poll(() => readCanvas(page)).not.toBe(initial);
 
   await button.click();
-  await expect(button).toHaveText("▶ 再開");
+  await expect(button).toHaveText("再開");
   await page.waitForTimeout(100);
   const stopped = await readCanvas(page);
   await page.waitForTimeout(300);
   expect(await readCanvas(page)).toBe(stopped);
 
   await page.locator("#resetButton").click();
-  await expect(button).toHaveText("▶ 開始");
+  await expect(button).toHaveText("開始");
   await expect.poll(() => readCanvas(page)).toBe(initial);
 });
 

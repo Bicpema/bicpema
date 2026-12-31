@@ -1,5 +1,6 @@
 // graph.jsはChart.jsを使ったグラフの初期化・更新を行うファイルです。
 
+import { applyChartFont } from "@bicpema/lib/utils/font.js";
 import type { ChartDataset } from "chart.js";
 import { state } from "./state.js";
 import { createLazyImporter } from "@bicpema/lib/utils/lazy-import.js";
@@ -35,6 +36,8 @@ export async function initGraph() {
   const ctx = (
     document.getElementById("graphChart") as HTMLCanvasElement
   ).getContext("2d");
+
+  applyChartFont(Chart);
 
   state.graphChart = new Chart(ctx!, {
     type: "line",
@@ -121,6 +124,8 @@ export async function initCmfGraph() {
   const ctx = (
     document.getElementById("cmfGraphChart") as HTMLCanvasElement
   ).getContext("2d");
+
+  applyChartFont(Chart);
 
   state.cmfGraphChart = new Chart(ctx!, {
     type: "line",

@@ -1,3 +1,4 @@
+import { iconLabelHtml } from "@bicpema/lib/ui/button-icon.js";
 import { state } from "./state.js";
 import { CAR } from "./car.js";
 import {
@@ -28,7 +29,7 @@ export function imgInit() {
  */
 function onReset(p: p5) {
   state.isPlaying = true;
-  state.playButton!.html("⏸ 一時停止");
+  state.playButton!.html(iconLabelHtml("pause-fill", "一時停止"));
   initValue(p);
 }
 
@@ -54,7 +55,7 @@ export function elCreate(p: p5) {
   });
   state.playButton = toggleButton;
   // 読み込み直後から再生するため、タグの初期表示を差し替える
-  state.playButton?.html("⏸ 一時停止");
+  state.playButton?.html(iconLabelHtml("pause-fill", "一時停止"));
 
   p.select("#yellowCarSpeedInput")!.changed(() => initValue(p));
   p.select("#redCarSpeedInput")!.changed(() => initValue(p));

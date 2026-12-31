@@ -72,15 +72,15 @@ test("シミュレーションページが正常に表示される", async ({ pa
 
 test("再生中は台車が動き、一時停止で止まる", async ({ page }) => {
   const button = page.locator("#playPauseButton");
-  await expect(button).toHaveText("▶ 開始");
+  await expect(button).toHaveText("開始");
   const initial = await captureCanvas(page);
 
   await button.click();
-  await expect(button).toHaveText("⏸ 一時停止");
+  await expect(button).toHaveText("一時停止");
   await expectCanvasChanged(page, initial);
 
   await button.click();
-  await expect(button).toHaveText("▶ 再開");
+  await expect(button).toHaveText("再開");
   await expectCanvasStill(page);
 });
 
@@ -92,7 +92,7 @@ test("リセットで描画が初期状態に戻る", async ({ page }) => {
 
   await page.locator("#resetButton").click();
 
-  await expect(button).toHaveText("▶ 開始");
+  await expect(button).toHaveText("開始");
   await expectCanvasRestored(page, initial);
 });
 
@@ -100,10 +100,10 @@ test("台車が斜面の下端に着くと停止する", async ({ page }) => {
   const button = page.locator("#playPauseButton");
 
   await button.click();
-  await expect(button).toHaveText("⏸ 一時停止");
+  await expect(button).toHaveText("一時停止");
 
   // 20°の斜面（長さ1.1m）を下る時間は1秒未満
-  await expect(button).toHaveText("▶ 開始");
+  await expect(button).toHaveText("開始");
   await expectCanvasStill(page);
 });
 

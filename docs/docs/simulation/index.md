@@ -413,7 +413,7 @@ vtGraph.update();
     - `toggle`: `#resetButton`・`#playPauseButton`（`bindToggleControls`）
     - `start-stop`: `#resetButton`・`#startButton`・`#stopButton`（`bindStartStopControls`）
     - `reset`: `#resetButton`（`bindResetControl`）
-- 初期表示のラベルは「▶ 開始」です。読み込み直後から再生するシミュレーションは、`ts/init.ts` で「⏸ 一時停止」に差し替えます。切り替え後のラベルも「▶ 開始」「⏸ 一時停止」「▶ 再開」に揃えます
+- 初期表示のラベルは「▶ 開始」です。読み込み直後から再生するシミュレーションは、`ts/init.ts` で「⏸ 一時停止」に差し替えます。切り替え後のラベルも「▶ 開始」「⏸ 一時停止」「▶ 再開」に揃えます。▶・⏸・📊はSVGアイコンで表示するため、ラベルは `@bicpema/lib/ui/button-icon.js` の `iconLabelHtml()` で生成し、`innerHTML` または `p5.Element.html()` に渡します（例: `iconLabelHtml("pause-fill", "一時停止")`）
 - シミュレーション固有のボタンは、タグの中身に `btn-neutral btn-floating` を指定して並べます
 - `class` は配置クラスをすべて置き換えます。ボタン以外の要素と領域を分け合う場合など、重ねて表示しないときに指定します
 

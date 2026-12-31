@@ -1,3 +1,4 @@
+import { iconLabelHtml } from "@bicpema/lib/ui/button-icon.js";
 import { state } from "./state.js";
 import {
   MIN_INITIAL_VELOCITY_INPUT,
@@ -38,7 +39,7 @@ export function onReset() {
   );
   state.car!.reset(v0, a);
   state.graph!.reset();
-  state.playPauseButton!.html("▶ 開始");
+  state.playPauseButton!.html(iconLabelHtml("play-fill", "開始"));
 }
 
 /**
@@ -47,10 +48,10 @@ export function onReset() {
 export function onPlayPause() {
   if (state.car!.isMoving) {
     state.car!.stop();
-    state.playPauseButton!.html("▶ 再開");
+    state.playPauseButton!.html(iconLabelHtml("play-fill", "再開"));
   } else {
     state.car!.start();
-    state.playPauseButton!.html("⏸ 一時停止");
+    state.playPauseButton!.html(iconLabelHtml("pause-fill", "一時停止"));
   }
 }
 
@@ -67,6 +68,8 @@ export function onToggleGraph() {
     state.graph!.updateGraph();
   }
   state.graphToggleButton!.html(
-    state.graphVisible ? "📊 グラフを非表示" : "📊 グラフを表示"
+    state.graphVisible
+      ? iconLabelHtml("bar-chart-fill", "グラフを非表示")
+      : iconLabelHtml("bar-chart-fill", "グラフを表示")
   );
 }

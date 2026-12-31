@@ -1,5 +1,6 @@
 // logic.tsはシミュレーションの描画処理と物理更新専用のファイルです。
 
+import { applyChartFont } from "@bicpema/lib/utils/font.js";
 import p5 from "p5";
 import { state, FPS } from "./state.js";
 import { createLazyImporter } from "@bicpema/lib/utils/lazy-import.js";
@@ -37,6 +38,7 @@ export async function initCharts() {
   let Chart;
   try {
     Chart = await loadChart();
+    applyChartFont(Chart);
   } catch (error) {
     // 失敗をユーザーへ通知するUIがないため、原因調査用にログのみ出力する。
     // oxlint-disable-next-line no-console -- 上記コメントの理由により意図的な出力

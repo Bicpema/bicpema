@@ -1,3 +1,4 @@
+import { iconLabelHtml } from "@bicpema/lib/ui/button-icon.js";
 // init.ts は初期処理専用のファイルです。
 
 import type p5 from "p5";
@@ -68,7 +69,7 @@ export function elementSelectInit(p: p5): void {
   });
   state.playPauseButton = toggleButton;
   // 読み込み直後から再生するため、タグの初期表示を差し替える
-  state.playPauseButton?.html("⏸ 一時停止");
+  state.playPauseButton?.html(iconLabelHtml("pause-fill", "一時停止"));
 
   initModal({
     openSelectors: "#toggleModal",

@@ -1,5 +1,6 @@
 // graph.jsはグラフ描画専用のファイルです。
 
+import { applyChartFont } from "@bicpema/lib/utils/font.js";
 import type { ChartConfiguration, ChartOptions } from "chart.js";
 import { state } from "./state.js";
 import { createLazyImporter } from "@bicpema/lib/utils/lazy-import.js";
@@ -27,6 +28,7 @@ const loadChart = createLazyImporter(() =>
 let Chart: typeof import("chart.js").Chart | null = null;
 loadChart()
   .then((ChartCtor) => {
+    applyChartFont(ChartCtor);
     Chart = ChartCtor;
   })
   .catch((error) => {

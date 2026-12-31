@@ -1,3 +1,4 @@
+import { iconLabelHtml } from "@bicpema/lib/ui/button-icon.js";
 import { state } from "./state.js";
 import { WAVE_ORIGIN_X } from "./constants.js";
 import { bindToggleControls } from "@bicpema/lib/ui/play-controls.js";
@@ -24,9 +25,9 @@ export function elementSelectInit(p: p5) {
       state.running = !state.running;
       if (!moveBtn) return;
       if (!state.running) {
-        moveBtn.textContent = "▶ 開始";
+        moveBtn.innerHTML = iconLabelHtml("play-fill", "開始");
       } else {
-        moveBtn.textContent = "⏸ 一時停止";
+        moveBtn.innerHTML = iconLabelHtml("pause-fill", "一時停止");
       }
     },
     /** 時刻を0に戻して一時停止し、ボタンを開始表示に戻す。 */
@@ -35,7 +36,7 @@ export function elementSelectInit(p: p5) {
       state.t = 0;
       state.running = false;
       if (!moveBtn) return;
-      moveBtn.textContent = "▶ 開始";
+      moveBtn.innerHTML = iconLabelHtml("play-fill", "開始");
     }
   });
 }

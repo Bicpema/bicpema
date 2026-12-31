@@ -1,3 +1,4 @@
+import { iconLabelHtml } from "@bicpema/lib/ui/button-icon.js";
 import type p5 from "p5";
 import { initModal } from "@bicpema/lib/ui/modal.js";
 import { bindToggleControls } from "@bicpema/lib/ui/play-controls.js";
@@ -83,14 +84,18 @@ export function valueInit(p: p5) {
     /** シミュレーションの実行・一時停止を切り替え、ボタンの表示を更新する。 */
     onToggle: () => {
       state.isRunning = !state.isRunning;
-      state.toggleBtn.html(state.isRunning ? "⏸ 一時停止" : "▶ 開始");
+      state.toggleBtn.html(
+        state.isRunning
+          ? iconLabelHtml("pause-fill", "一時停止")
+          : iconLabelHtml("play-fill", "開始")
+      );
     },
     /** シミュレーションを一時停止して経過時間と原子を初期化し、ボタンを開始表示に戻す。 */
     onReset: () => {
       state.isRunning = false;
       state.currentTime = 0;
       initAtoms();
-      state.toggleBtn.html("▶ 開始");
+      state.toggleBtn.html(iconLabelHtml("play-fill", "開始"));
     }
   });
   state.toggleBtn = toggleButton;

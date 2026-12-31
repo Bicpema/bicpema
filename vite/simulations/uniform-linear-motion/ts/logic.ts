@@ -1,3 +1,4 @@
+import { applyChartFont } from "@bicpema/lib/utils/font.js";
 import { state } from "./state.js";
 import {
   PX_PER_DISTANCE_UNIT,
@@ -21,6 +22,7 @@ const loadChart = createLazyImporter(() =>
 let Chart: typeof import("chart.js").Chart | null = null;
 loadChart()
   .then((ChartCtor) => {
+    applyChartFont(ChartCtor);
     Chart = ChartCtor;
   })
   .catch((error) => {

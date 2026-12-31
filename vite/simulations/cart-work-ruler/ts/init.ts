@@ -1,3 +1,4 @@
+import { iconLabelHtml } from "@bicpema/lib/ui/button-icon.js";
 // init.jsは初期処理専用のファイルです。
 
 import { state } from "./state.js";
@@ -84,7 +85,7 @@ export function initValue(p: p5) {
   state.isRunning = false;
   state.criticalExceeded = false;
 
-  state.playPauseButton!.html("▶ 開始");
+  state.playPauseButton!.html(iconLabelHtml("play-fill", "開始"));
   state.playPauseButton!.removeAttribute("disabled");
 
   // 情報パネルの初期値を更新

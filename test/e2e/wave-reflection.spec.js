@@ -33,18 +33,18 @@ test("開始で波が進み、一時停止で止まり、リセットで初期�
   const initial = await readCanvas(page);
 
   await moveButton.click();
-  await expect(moveButton).toHaveText("⏸ 一時停止");
+  await expect(moveButton).toHaveText("一時停止");
   await expect.poll(() => readCanvas(page)).not.toBe(initial);
 
   await moveButton.click();
-  await expect(moveButton).toHaveText("▶ 開始");
+  await expect(moveButton).toHaveText("開始");
   await page.waitForTimeout(100);
   const stopped = await readCanvas(page);
   await page.waitForTimeout(300);
   expect(await readCanvas(page)).toBe(stopped);
 
   await page.locator("#resetButton").click();
-  await expect(moveButton).toHaveText("▶ 開始");
+  await expect(moveButton).toHaveText("開始");
   await expect.poll(() => readCanvas(page)).toBe(initial);
 });
 
@@ -86,5 +86,5 @@ test("再生中に固定端へ切り替えても再生が続く", async ({ page 
   const before = await readCanvas(page);
 
   await expect.poll(() => readCanvas(page)).not.toBe(before);
-  await expect(page.locator("#playPauseButton")).toHaveText("⏸ 一時停止");
+  await expect(page.locator("#playPauseButton")).toHaveText("一時停止");
 });

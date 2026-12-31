@@ -1,3 +1,4 @@
+import { iconLabelHtml } from "@bicpema/lib/ui/button-icon.js";
 // element-function.ts は仮想DOMのイベントハンドラーとポインター（マウス・タッチ）操作を管理するファイルです。
 
 import type p5 from "p5";
@@ -227,7 +228,11 @@ export function endDrag(): void {
 /** 再生・一時停止を切り替える。一時停止すると進行中のアニメーションは即時に完了する。 */
 export function onPlayPause(): void {
   state.isPlaying = !state.isPlaying;
-  state.playPauseButton?.html(state.isPlaying ? "⏸ 一時停止" : "▶ 再開");
+  state.playPauseButton?.html(
+    state.isPlaying
+      ? iconLabelHtml("pause-fill", "一時停止")
+      : iconLabelHtml("play-fill", "再開")
+  );
   if (!state.isPlaying) state.drop.offset = 0;
   state.dirty = true;
 }
