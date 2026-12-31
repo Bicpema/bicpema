@@ -1,7 +1,7 @@
 /** 仮想キャンバス幅 (px) */
 export const CANVAS_WIDTH = 1000;
-/** 仮想キャンバス高さ (px) */
-export const CANVAS_HEIGHT = (1000 * 9) / 16;
+/** 仮想キャンバス高さ (px)。2本の車線が収まる高さにして、下にグラフを置けるようにする */
+export const CANVAS_HEIGHT = 300;
 
 /** 車の速度の最小値 (cm/s) */
 export const MIN_CAR_SPEED = 1;
@@ -22,13 +22,6 @@ export const DEFAULT_SIMULATION_DURATION = 10;
 export const ROAD_AREA_HEIGHT = 50;
 /** 道路帯の描画高さ (px) */
 export const ROAD_HEIGHT = 25;
-/** レイアウト切り替えの基準となる画面幅の閾値 (px) */
-export const RESPONSIVE_BREAKPOINT = 992;
-/** グラフ表示エリアの、キャンバス下端からの上方向マージン (px) */
-export const GRAPH_TOP_OFFSET = 125;
-/** グラフ切り替えボタンの、キャンバス下端からの上方向マージン (px) */
-export const GRAPH_BUTTON_TOP_OFFSET = 140;
-
 /** 目盛りラベルのフォントサイズ (px)。スケール表示の数値ラベル用 */
 export const TICK_LABEL_FONT_SIZE = 14;
 /** 黄色い車のグラフ表示色 */

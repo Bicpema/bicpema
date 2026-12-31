@@ -24,7 +24,11 @@ import {
  * @param p - p5インスタンス
  */
 const sketch = (p: p5) => {
-  const canvasController = new BicpemaCanvasController();
+  // キャンバスの大きさは、elSettingで配置した#p5Canvasに合わせる
+  const canvasController = new BicpemaCanvasController({
+    fixedAspectRatio: false,
+    panelSelector: "#p5Canvas"
+  });
 
   /** 黄色と赤色の車の画像を読み込む。 */
   p.preload = () => {
@@ -34,9 +38,9 @@ const sketch = (p: p5) => {
 
   /** キャンバスを生成し、DOM要素・画像・初期値・描画設定を行う。 */
   p.setup = () => {
+    elSetting(p);
     canvasController.createCanvas(p);
     elCreate(p);
-    elSetting(p);
     imgInit();
     initValue(p);
     p.textSize(TICK_LABEL_FONT_SIZE);
@@ -85,8 +89,8 @@ const sketch = (p: p5) => {
 
   /** ウィンドウサイズの変更に合わせてキャンバスとDOMの配置を再設定し、初期値を設定し直す。 */
   p.windowResized = () => {
-    canvasController.resizeCanvas(p);
     elSetting(p);
+    canvasController.resizeCanvas(p);
     initValue(p);
   };
 };
