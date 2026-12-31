@@ -9,12 +9,17 @@
     <bicpema-nav-bar></bicpema-nav-bar>
 
     <div class="w-full p-0 mt-[60px]" id="p5Container">
+      <!-- 横のはみ出しを切り取らないと、画面を縮めた直後の古いcanvasに合わせて
+           モバイルブラウザーが表示領域を広げ、canvasが画面より大きくなる -->
       <div
-        class="relative flex justify-center max-sm:portrait:flex-col max-sm:portrait:items-center"
+        class="relative flex justify-center overflow-x-clip max-sm:portrait:flex-col max-sm:portrait:items-center"
         id="p5Canvas"
       >
-        <!-- グラフ（位置と大きさはts/graph.tsでcanvasに合わせます） -->
-        <div class="absolute" id="temperatureGraphPanel">
+        <!-- グラフ（位置と大きさはts/graph.tsでcanvasに合わせます。スマートフォンの縦向きではcanvasの下に配置します） -->
+        <div
+          class="absolute max-sm:portrait:relative max-sm:portrait:order-1 max-sm:portrait:h-[clamp(11rem,calc(100dvh-56.25vw-19rem),15rem)] max-sm:portrait:self-stretch max-sm:portrait:rounded max-sm:portrait:bg-white"
+          id="temperatureGraphPanel"
+        >
           <canvas id="temperatureGraph"></canvas>
         </div>
         <!-- 設定パネル（スマートフォンの縦向きではcanvasの下に配置します） -->

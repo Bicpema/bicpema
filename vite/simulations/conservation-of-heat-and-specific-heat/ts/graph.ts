@@ -12,6 +12,9 @@ import { computeTemperatureAtTime } from "./physics.js";
 /** グラフの表示領域（1600×800の仮想座標） */
 const PANEL = { x: 1090, y: 140, width: 500, height: 480 };
 
+/** グラフをcanvasの下に配置する画面の条件（index.htmlの `max-sm:portrait:` と同じ） */
+const STACKED_QUERY = "(width < 40rem) and (orientation: portrait)";
+
 const HOT = "rgb(255, 0, 0)";
 const COLD = "rgb(0, 0, 255)";
 
@@ -118,11 +121,18 @@ export function updateTemperatureGraph(contact: boolean, cooling: number) {
 
 /**
  * グラフの表示領域をcanvasに合わせる。
+ * スマートフォンの縦向きでは重ねると文字が読めない大きさになるため、CSSの配置に任せる。
  * @param p - p5インスタンス
  */
 export function layoutTemperatureGraph(p: p5) {
   const panel = document.getElementById("temperatureGraphPanel");
   if (!panel) return;
+  if (window.matchMedia(STACKED_QUERY).matches) {
+    for (const property of ["left", "top", "width", "height"]) {
+      panel.style.removeProperty(property);
+    }
+    return;
+  }
   // index.tsの描画と同じく、1600×800の領域をcanvasの中央に収める
   const scale = Math.min(p.width / 1600, p.height / 800);
   placeOnCanvas(
