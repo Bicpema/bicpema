@@ -2,15 +2,13 @@
 name: シミュレーションのE2Eテスト（Playwright）
 
 "on":
-  # PRでは変更されたシミュレーションのテストのみ実行する（全体のE2Eテストはタグ作成時・デプロイ時に実行する）
+  # PRでは変更されたシミュレーションのテストのみ実行する（全体のE2Eテストはタグ作成時に実行する）
   # Requiredなステータスチェックでマージできなくなることを避けるため、パスフィルターではなくジョブ内で実行範囲を判定する
   pull_request:
   push:
     tags:
       - "v*.*.*"
       - "v*.*.*-Beta*"
-  # deploy.ymlからデプロイ前に全体のE2Eテストを実行するために呼び出す
-  workflow_call:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -31,9 +29,9 @@ jobs:
       - name: Node.jsのセットアップと依存パッケージのインストール
         uses: ./.github/actions/setup-node-deps
         with:
-          cache: "false"  # タグ・デプロイでの実行時にキャッシュ汚染を避ける
+          cache: "false"  # タグでの実行時にキャッシュ汚染を避ける
 
-      # PR以外（タグ・デプロイ）は全テストを実行する
+      # PR以外（タグ）は全テストを実行する
       - name: 実行するテストの判定
         id: detect
         env:
