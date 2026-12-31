@@ -23,8 +23,10 @@ import { r_theta, mai_r_theta, jhons } from "./jones-matrix.js";
 
 // mathjsの動的importをモジュール読み込み時に開始する。p5のpreload()による
 // CSV/画像の取得と並行して読み込まれるため、setup()到達時には解決済みになる想定。
-const loadMath = createLazyImporter(() => import("mathjs"));
-let math: typeof import("mathjs") | null = null;
+const loadMath = createLazyImporter(
+  async () => (await import("./mathjs")).math
+);
+let math: typeof import("./mathjs").math | null = null;
 loadMath()
   .then((module) => {
     math = module;
