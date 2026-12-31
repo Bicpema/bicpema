@@ -594,14 +594,14 @@ export class FakeSelectElement extends FakeElement {
 /**
  * HTMLを解釈して、要素の子に加える。閉じタグの省略には対応しない。
  * @param {FakeElement} parent - 追加先の要素
- * @param {string} html - HTML
+ * @param {string} source - HTML
  */
-function parseInto(parent, html) {
+function parseInto(parent, source) {
   /** @type {any} */
   let current = parent;
-  const source = html.replace(/<!--[\s\S]*?-->|<!doctype[^>]*>/gi, "");
+  // コメントとDOCTYPEは、どのグループにも入らない一致として読み飛ばす
   const pattern =
-    /<\/([\w-]+)\s*>|<([\w-]+)((?:\s+[\w:@-]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>"']+))?)*)\s*(\/?)>/g;
+    /<!--[\s\S]*?-->|<![^>]*>|<\/([\w-]+)\s*>|<([\w-]+)((?:\s+[\w:@-]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>"']+))?)*)\s*(\/?)>/g;
   let position = 0;
   for (let match = pattern.exec(source); match; match = pattern.exec(source)) {
     const text = source.slice(position, match.index);
@@ -610,7 +610,7 @@ function parseInto(parent, html) {
     const [, closeTag, openTag, attributes, selfClosing] = match;
     if (closeTag) {
       current = current.parentNode ?? current;
-    } else {
+    } else if (openTag) {
       const tag = openTag.toLowerCase();
       const element = parent.ownerDocument.createElement(tag);
       for (const [, name, double, single, bare] of attributes.matchAll(
