@@ -1,3 +1,4 @@
+import type p5 from "p5";
 import { drawGrid } from "@bicpema/lib/components/grid.js";
 import { CoordinateSystem } from "@bicpema/lib/components/coordinate-system.js";
 import { SAMPLE_COUNT } from "./audio.js";

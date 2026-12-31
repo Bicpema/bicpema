@@ -1,3 +1,4 @@
+import type p5 from "p5";
 import type { CAR } from "./car.js";
 
 export const state: {

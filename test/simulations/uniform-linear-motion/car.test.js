@@ -1,6 +1,8 @@
 import { describe, it, expect } from "vitest";
 import { CAR } from "../../../vite/simulations/uniform-linear-motion/ts/car.js";
 
+/** @import p5 from "p5" */
+
 /**
  * テストでは画像を描画しないため、CARコンストラクタが要求する
  * p5.Image型を満たすダミー値として使用する。

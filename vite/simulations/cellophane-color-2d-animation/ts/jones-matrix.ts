@@ -1,5 +1,7 @@
 // jones-matrix.jsはジョーンズ行列の生成専用のファイルです。
 
+import type p5 from "p5";
+
 /**
  * 回転行列R(theta)を返す。
  * @param p - p5インスタンス

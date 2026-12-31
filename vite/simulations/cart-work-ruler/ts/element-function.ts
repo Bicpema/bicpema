@@ -1,3 +1,4 @@
+import type p5 from "p5";
 import { iconLabelHtml } from "@bicpema/lib/ui/button-icon.js";
 // element-function.jsは仮想DOMメソッド管理専用のファイルです。
 
