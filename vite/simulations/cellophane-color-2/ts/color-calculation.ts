@@ -1,5 +1,6 @@
 // color-calculation.jsは偏光板・セロハンを透過した光の色の計算専用のファイルです。
 
+import type p5 from "p5";
 import { readValue } from "./input.js";
 import { state } from "./state.js";
 import { computePhaseRetardation } from "./physics.js";

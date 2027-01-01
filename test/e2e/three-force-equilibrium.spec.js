@@ -9,6 +9,7 @@ test("おもりの重さの変更、リングと固定点のドラッグ、リ�
   const initial = await sim.stable();
   await sim.expectChange(() => sim.drag([265, 310], [325, 280]));
   await sim.expectChange(() => sim.drag([115, 90], [60, 120]));
+  await sim.expectChange(() => sim.touchDrag([325, 280], [265, 310]));
   await sim.openPanel();
   await sim.expectChange(() => page.locator("#weightInput").fill("40"));
   await expect(page.locator("#weightDisplay")).toHaveText("40");

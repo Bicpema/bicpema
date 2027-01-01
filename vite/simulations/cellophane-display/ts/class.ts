@@ -1,5 +1,6 @@
 // class.js はセロハンの組ごとの入力DOM要素を管理するCellophaneクラス管理専用のファイルです。
 
+import type p5 from "p5";
 import { normalizeValue, type InputRange } from "./input.js";
 import { SHEET_COUNT_RANGE, ROTATE_ANGLE_RANGE } from "./constants.js";
 

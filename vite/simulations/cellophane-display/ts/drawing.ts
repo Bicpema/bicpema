@@ -1,5 +1,6 @@
 // drawing.jsは偏光板とセロハンテープの図形描画専用のファイルです。
 
+import type p5 from "p5";
 import { state } from "./state.js";
 import { CELLOPHANE_THICKNESS, DEFAULT_GRAY } from "./constants.js";
 

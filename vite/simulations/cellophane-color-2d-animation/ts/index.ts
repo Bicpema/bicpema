@@ -15,7 +15,10 @@ import {
 } from "./init.js";
 import { beforeColorCalculate } from "./color-calculation.js";
 import { drawSimulation } from "./logic.js";
-import { cellophaneRemoveButtonFunction } from "./element-function.js";
+import {
+  cellophaneRemoveButtonFunction,
+  onKeyPressed
+} from "./element-function.js";
 import { FPS, CAMERA_DISTANCE } from "./constants.js";
 import { HORSE_IMAGE_URL } from "@bicpema/lib/components/horse.js";
 
@@ -120,17 +123,7 @@ const sketch = (p: p5) => {
 
   /** 上矢印キーが押されたとき、アニメーションの状態を初期化して最初から再生する。 */
   p.keyPressed = () => {
-    if (p.keyCode === p.UP_ARROW) {
-      state.Cluster1isDead = false;
-      state.BisDead = false;
-      state.CisDead = false;
-      state.Bcount = 0;
-      state.Bdraw = 0;
-      state.DrawisDead = false;
-      state.drawT = 0;
-      state.drawCount = 0;
-      state.changeisDead = false;
-    }
+    onKeyPressed(p);
   };
 };
 

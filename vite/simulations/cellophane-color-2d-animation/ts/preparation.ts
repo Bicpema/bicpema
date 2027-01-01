@@ -1,5 +1,6 @@
 // preparation.jsは色計算の前準備(配列・背景画像・テープ幅・組数の設定)専用のファイルです。
 
+import type p5 from "p5";
 import { readValue } from "./input.js";
 import { state } from "./state.js";
 import {

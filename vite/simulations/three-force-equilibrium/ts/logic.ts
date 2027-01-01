@@ -1,5 +1,6 @@
 // logic.js はシミュレーションの描画ロジックと物理計算を管理するファイルです。
 
+import type p5 from "p5";
 import { drawArrow } from "@bicpema/lib/components/arrow.js";
 import { drawAngleArc } from "@bicpema/lib/components/angle-arc.js";
 import {

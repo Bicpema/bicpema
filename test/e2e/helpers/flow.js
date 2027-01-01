@@ -1,5 +1,6 @@
 import { test as base, expect } from "@playwright/test";
 import { CANVAS, stableCanvasImage } from "./canvas.js";
+import { touchDrag } from "./touch.js";
 
 /**
  * ページで発生した例外のメッセージ
@@ -151,24 +152,45 @@ class SimulationFlow {
   }
 
   /**
+   * キャンバスの幅を1000とした位置を、ページ上の座標に変換する。
+   * @param {[number, number]} position - キャンバス上の位置
+   */
+  async toPagePoint([x, y]) {
+    const box = await this.page.locator(CANVAS).boundingBox();
+    if (!box) throw new Error("キャンバスが表示されていません");
+    const scale = box.width / 1000;
+    return { x: box.x + x * scale, y: box.y + y * scale };
+  }
+
+  /**
    * キャンバス上でドラッグする。座標は、キャンバスの幅を1000とした位置で指定する。
    * @param {[number, number]} from - 開始位置
    * @param {[number, number]} to - 終了位置
    */
   async drag(from, to) {
-    const box = await this.page.locator(CANVAS).boundingBox();
-    if (!box) throw new Error("キャンバスが表示されていません");
-    const scale = box.width / 1000;
+    const start = await this.toPagePoint(from);
+    const end = await this.toPagePoint(to);
     const { mouse } = this.page;
-    await mouse.move(box.x + from[0] * scale, box.y + from[1] * scale);
+    await mouse.move(start.x, start.y);
     await mouse.down();
-    await mouse.move(box.x + to[0] * scale, box.y + to[1] * scale, {
-      steps: 5
-    });
+    await mouse.move(end.x, end.y, { steps: 5 });
     // 描画のたびにマウスの位置を読むため、離す前に数フレーム待つ
     await this.page.waitForTimeout(200);
     await mouse.up();
     await mouse.move(0, 0);
+  }
+
+  /**
+   * キャンバス上で、1本の指でドラッグする。座標は、キャンバスの幅を1000とした位置で指定する。
+   * @param {[number, number]} from - 開始位置
+   * @param {[number, number]} to - 終了位置
+   */
+  async touchDrag(from, to) {
+    await touchDrag(
+      this.page,
+      await this.toPagePoint(from),
+      await this.toPagePoint(to)
+    );
   }
 
   /** 画面サイズを変えるとキャンバスの大きさが変わり、戻すと元の大きさに戻ることを確認する。 */

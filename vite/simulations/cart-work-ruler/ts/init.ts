@@ -1,3 +1,4 @@
+import type p5 from "p5";
 import { iconLabelHtml } from "@bicpema/lib/ui/button-icon.js";
 // init.jsは初期処理専用のファイルです。
 

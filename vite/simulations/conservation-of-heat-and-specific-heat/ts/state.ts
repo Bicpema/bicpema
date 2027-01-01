@@ -1,3 +1,4 @@
+import type p5 from "p5";
 import {
   SPECIFIC_HEAT_ALUMINUM,
   SPECIFIC_HEAT_COPPER,

@@ -3,6 +3,8 @@ import { SOUND } from "../../../vite/simulations/doppler/ts/class.js";
 import { state } from "../../../vite/simulations/doppler/ts/state.js";
 import { FPS } from "../../../vite/simulations/doppler/ts/constants.js";
 
+/** @import p5 from "p5" */
+
 const stubP = /** @type {p5} */ (
   /** @type {unknown} */ ({ noFill: () => {}, ellipse: () => {} })
 );

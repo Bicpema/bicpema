@@ -1,5 +1,6 @@
 // element-function.js は仮想DOMメソッド管理専用のファイルです。
 
+import type p5 from "p5";
 import { state } from "./state.js";
 import { Cellophane } from "./class.js";
 import { createLazyImporter } from "@bicpema/lib/utils/lazy-import.js";
@@ -52,5 +53,23 @@ export function cellophaneRemoveButtonFunction(p: p5) {
     state.cellophaneArr.pop();
     targetDiv.remove();
     state.colabNum! -= 1;
+  }
+}
+
+/**
+ * キー押下時の処理。上矢印キーで、アニメーションの状態を初期化して最初から再生する。
+ * @param p - p5インスタンス
+ */
+export function onKeyPressed(p: p5) {
+  if (p.key === "ArrowUp") {
+    state.Cluster1isDead = false;
+    state.BisDead = false;
+    state.CisDead = false;
+    state.Bcount = 0;
+    state.Bdraw = 0;
+    state.DrawisDead = false;
+    state.drawT = 0;
+    state.drawCount = 0;
+    state.changeisDead = false;
   }
 }

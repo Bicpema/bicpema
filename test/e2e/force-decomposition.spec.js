@@ -5,4 +5,5 @@ test("力の先端をドラッグして分力を変え、元に戻せる", async
 
   await sim.expectChange(() => sim.drag([650, 281], [600, 131]));
   await sim.expectChange(() => sim.drag([600, 131], [650, 281]));
+  await sim.expectChange(() => sim.touchDrag([650, 281], [600, 131]));
 });

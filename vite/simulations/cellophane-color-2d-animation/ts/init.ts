@@ -1,5 +1,6 @@
 // init.jsは初期処理専用のファイルです。
 
+import type p5 from "p5";
 import { normalizeValue } from "./input.js";
 import { initModal } from "@bicpema/lib/ui/modal.js";
 import { state } from "./state.js";

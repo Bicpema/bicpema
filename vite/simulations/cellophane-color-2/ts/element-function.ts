@@ -1,5 +1,6 @@
 // element-function.jsは仮想DOMメソッド管理専用のファイルです。
 
+import type p5 from "p5";
 import { state } from "./state.js";
 import { Cellophane } from "./class.js";
 import { createLazyImporter } from "@bicpema/lib/utils/lazy-import.js";
@@ -61,7 +62,7 @@ export function cellophaneRemoveButtonFunction(p: p5) {
  * @param p - p5インスタンス
  */
 export function onKeyPressed(p: p5) {
-  if (p.keyCode === p.UP_ARROW) {
+  if (p.key === "ArrowUp") {
     state.BisDead = false;
     state.CisDead = false;
     state.Bcount = 0;
