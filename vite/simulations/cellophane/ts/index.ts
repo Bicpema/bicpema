@@ -40,6 +40,8 @@ const sketch = (p: p5) => {
     ) as p5.Table;
   };
 
+  let isSetupDone = false;
+
   /** キャンバスを生成し、初期設定・CSVデータの反映・グラフの初期化を行う。 */
   p.setup = () => {
     canvasController.createCanvas(p);
@@ -50,6 +52,7 @@ const sketch = (p: p5) => {
     initGraph();
     initCmfGraph();
     uiInit();
+    isSetupDone = true;
   };
 
   let isFirstDraw = true;
@@ -73,6 +76,9 @@ const sketch = (p: p5) => {
 
   /** ウィンドウサイズの変更に合わせてキャンバスを再設定する。 */
   p.windowResized = () => {
+    // 読み込み中はsetup()より先に呼ばれることがある。
+    // キャンバスやDOM要素はsetup()がそのときの画面サイズで用意するため、何もしない
+    if (!isSetupDone) return;
     canvasController.resizeCanvas(p);
     setCamera(p);
   };

@@ -36,6 +36,8 @@ const sketch = (p: p5) => {
     state.RED_CAR_IMAGE = p.loadImage(RED_MODEL_CAR_IMAGE_URL);
   };
 
+  let isSetupDone = false;
+
   /** キャンバスを生成し、DOM要素・画像・初期値・描画設定を行う。 */
   p.setup = () => {
     elSetting(p);
@@ -47,6 +49,7 @@ const sketch = (p: p5) => {
     p.textAlign(p.CENTER);
     p.frameRate(FRAME_RATE);
     state.graphData = true;
+    isSetupDone = true;
   };
 
   let isFirstDraw = true;
@@ -89,6 +92,9 @@ const sketch = (p: p5) => {
 
   /** ウィンドウサイズの変更に合わせてキャンバスとDOMの配置を再設定し、初期値を設定し直す。 */
   p.windowResized = () => {
+    // 読み込み中はsetup()より先に呼ばれることがある。
+    // キャンバスやDOM要素はsetup()がそのときの画面サイズで用意するため、何もしない
+    if (!isSetupDone) return;
     elSetting(p);
     canvasController.resizeCanvas(p);
     initValue(p);

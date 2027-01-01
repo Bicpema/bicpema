@@ -41,12 +41,15 @@ const sketch = (p: p5) => {
     state.ledImg = p.loadImage(LED_IMAGE_URL);
   };
 
+  let isSetupDone = false;
+
   /** キャンバスを生成し、ボタンの作成と初期設定を行う。 */
   p.setup = () => {
     canvasController.createCanvas(p);
     buttonCreation(p);
     initSettings(p);
     buttonSettings(p);
+    isSetupDone = true;
   };
 
   let isFirstDraw = true;
@@ -81,6 +84,9 @@ const sketch = (p: p5) => {
 
   /** ウィンドウサイズの変更に合わせてキャンバスとボタンの配置を再設定する。 */
   p.windowResized = () => {
+    // 読み込み中はsetup()より先に呼ばれることがある。
+    // キャンバスやDOM要素はsetup()がそのときの画面サイズで用意するため、何もしない
+    if (!isSetupDone) return;
     canvasController.resizeCanvas(p);
     initSettings(p);
     buttonSettings(p);

@@ -39,6 +39,8 @@ const sketch = (p: p5) => {
   /** 子ウィンドウから呼び出され、3つ目の地点の選択を反映する。 */
   window.thirdPlaceSelectFunction = () => thirdPlaceSelectFunction(p);
 
+  let isSetupDone = false;
+
   /** キャンバスを生成し、DOM要素・初期値・テストデータ読み込みボタンを設定する。 */
   p.setup = () => {
     canvasController.createCanvas(p);
@@ -47,6 +49,7 @@ const sketch = (p: p5) => {
     initValue(p);
     loadTestDataButtonFunction(p);
     uiInit();
+    isSetupDone = true;
   };
 
   let isFirstDraw = true;
@@ -63,6 +66,9 @@ const sketch = (p: p5) => {
 
   /** ウィンドウサイズの変更に合わせてキャンバスとDOMの位置・初期値を再設定する。 */
   p.windowResized = () => {
+    // 読み込み中はsetup()より先に呼ばれることがある。
+    // キャンバスやDOM要素はsetup()がそのときの画面サイズで用意するため、何もしない
+    if (!isSetupDone) return;
     canvasController.resizeCanvas(p);
     elInit(p);
     initValue(p);

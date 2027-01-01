@@ -28,12 +28,15 @@ const sketch = (p: p5) => {
     state.ballImage = p.loadImage(METAL_BALL_IMAGE_URL);
   };
 
+  let isSetupDone = false;
+
   /** キャンバスとDOM要素を生成し、グラフの配置と初期値の設定を行う。 */
   p.setup = () => {
     canvasController.createCanvas(p);
     elCreate(p);
     layoutGraphs(p);
     initValue(p);
+    isSetupDone = true;
   };
 
   /** 毎フレームの描画を行う。 */
@@ -59,6 +62,9 @@ const sketch = (p: p5) => {
 
   /** ウィンドウサイズの変更に合わせてキャンバス・画像・グラフの配置を再設定する。 */
   p.windowResized = () => {
+    // 読み込み中はsetup()より先に呼ばれることがある。
+    // キャンバスやDOM要素はsetup()がそのときの画面サイズで用意するため、何もしない
+    if (!isSetupDone) return;
     canvasController.resizeCanvas(p);
     resizeImages(p);
     layoutGraphs(p);
