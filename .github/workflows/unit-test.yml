@@ -46,15 +46,15 @@ jobs:
           if [[ "${EVENT_NAME}" == "pull_request" ]]; then
             node scripts/detect-changed-tests.js "${BASE_SHA}" "${GITHUB_SHA}"
           else
-            echo "scope=all" >> "$GITHUB_OUTPUT"
+            node scripts/detect-changed-tests.js --all
           fi
 
       - name: スクリプト・シミュレーションのユニットテスト（全体）
-        if: steps.detect.outputs.scope == 'all'
+        if: steps.detect.outputs.unit-scope == 'all'
         run: npm test
 
       - name: スクリプト・シミュレーションのユニットテスト（変更されたシミュレーションのみ）
-        if: steps.detect.outputs.scope == 'simulations' && steps.detect.outputs.unit-targets != ''
+        if: steps.detect.outputs.unit-scope == 'simulations' && steps.detect.outputs.unit-targets != ''
         env:
           TARGETS: ${{ steps.detect.outputs.unit-targets }}
         run: |

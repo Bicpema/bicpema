@@ -15,10 +15,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  e2e-test:
+  detect:
     permissions:
       contents: read
     runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.detect.outputs.e2e-shards }}
     steps:
       - name: リポジトリのチェックアウト
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
@@ -26,11 +28,7 @@ jobs:
           fetch-depth: 0  # PRの変更ファイルを判定するため全履歴を取得する
           persist-credentials: false
 
-      - name: Node.jsのセットアップと依存パッケージのインストール
-        uses: ./.github/actions/setup-node-deps
-        with:
-          cache: "false"  # タグでの実行時にキャッシュ汚染を避ける
-
+      # 標準モジュールだけで動くため、依存パッケージはインストールせずランナーのNode.jsで実行する
       # PR以外（タグ）は全テストを実行する
       - name: 実行するテストの判定
         id: detect
@@ -41,29 +39,62 @@ jobs:
           if [[ "${EVENT_NAME}" == "pull_request" ]]; then
             node scripts/detect-changed-tests.js "${BASE_SHA}" "${GITHUB_SHA}"
           else
-            { echo "scope=all"; echo "run-e2e=true"; } >> "$GITHUB_OUTPUT"
+            node scripts/detect-changed-tests.js --all
           fi
 
+  # 描画の処理でCPUを使い切るため、ワーカー数ではなくジョブ数を増やして並列に実行する
+  e2e-test-shard:
+    needs: detect
+    if: needs.detect.outputs.shards != '[]'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false  # 1つが失敗しても、残りのテストの結果を確認できるようにする
+      matrix:
+        targets: ${{ fromJSON(needs.detect.outputs.shards) }}
+    name: e2e-test-shard (${{ strategy.job-index }})
+    steps:
+      - name: リポジトリのチェックアウト
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Node.jsのセットアップと依存パッケージのインストール
+        uses: ./.github/actions/setup-node-deps
+        with:
+          cache: "false"  # タグでの実行時にキャッシュ汚染を避ける
+
       - name: Playwrightブラウザーのインストール
-        if: steps.detect.outputs.run-e2e == 'true'
         run: npx playwright install --with-deps chromium
 
-      - name: シミュレーションのE2Eテスト（全体）
-        if: steps.detect.outputs.scope == 'all'
-        run: npm run test:e2e
-
-      - name: シミュレーションのE2Eテスト（変更されたシミュレーションのみ）
-        if: steps.detect.outputs.scope == 'simulations' && steps.detect.outputs.e2e-targets != ''
+      - name: シミュレーションのE2Eテスト
         env:
-          TARGETS: ${{ steps.detect.outputs.e2e-targets }}
+          TARGETS: ${{ matrix.targets }}
         run: |
           read -ra targets <<< "${TARGETS}"
           npm run test:e2e -- "${targets[@]}"
 
       - name: テストレポートのアップロード
-        if: ${{ !cancelled() && steps.detect.outputs.run-e2e == 'true' }}
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
-          name: playwright-report
+          name: playwright-report-${{ strategy.job-index }}
           path: playwright-report/
           retention-days: 7
+
+  # 分割数によらず1つのジョブ名で成否を確認できるようにする（Requiredなステータスチェックにはこのジョブを指定する）
+  e2e-test:
+    needs: [detect, e2e-test-shard]
+    if: ${{ !cancelled() }}
+    permissions: {}
+    runs-on: ubuntu-latest
+    steps:
+      - name: テスト結果の確認
+        env:
+          DETECT_RESULT: ${{ needs.detect.result }}
+          TEST_RESULT: ${{ needs.e2e-test-shard.result }}
+        run: |
+          echo "判定: ${DETECT_RESULT} / テスト: ${TEST_RESULT}"
+          # 実行するテストがない場合はskippedになる
+          [[ "${DETECT_RESULT}" == "success" && "${TEST_RESULT}" =~ ^(success|skipped)$ ]]
