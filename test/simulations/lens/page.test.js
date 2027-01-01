@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, expect, it } from "vitest";
+import { LETTER_F_IMAGE_URL } from "@bicpema/lib/components/lens-object.js";
 import {
   closeSimulation,
   expectDrawingToChange,
@@ -70,5 +71,26 @@ it.each(["凸レンズ", "凹レンズ", "半分の凸レンズ", "縞々のス�
       return page.settle();
     });
     expect(new Set(drawings).size).toBe(5);
+  }
+);
+
+it.each(["凸レンズ", "凹レンズ", "半分の凸レンズ", "縞々のスリットの凸レンズ"])(
+  "%sで、物体をレンズの位置まで動かしても、虚像を物体に重ねて描画する",
+  (lens) => {
+    nameSelects();
+    const [position] = page.document.querySelectorAll('input[type="range"]');
+    position.id = "position";
+    page.fill("#lens", lens);
+    page.fill("#position", Number(position.getAttribute("max")));
+    page.settle();
+
+    expect(page.texts()).toContain("レンズからの距離:0.0 cm");
+    // 点線が長くなりすぎると、描画の呼び出しが増えて画面が固まる
+    expect(page.calls.length).toBeLessThan(2000);
+    const [object, image] = page.calls
+      .filter(([name]) => name === "image")
+      .map(([, args]) => args)
+      .filter(([img]) => img.name === LETTER_F_IMAGE_URL);
+    expect(image[3] / object[3]).toBeCloseTo(1, 1);
   }
 );

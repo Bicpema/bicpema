@@ -14,6 +14,7 @@ import {
 import { drawLensObject } from "@bicpema/lib/components/lens-object.js";
 import { state } from "./state.js";
 import { dashedLine } from "./dashed-line.js";
+import { computeObjectDistance } from "./physics.js";
 import { clampTextX } from "./layout.js";
 
 /** スクリーンの像のぼけ量 */
@@ -25,7 +26,10 @@ let blurValue: number;
  * @param img - 物体の画像
  */
 export function screenDisplay(p: p5, img: p5.Image) {
-  const a = (4 * p.width) / 10 - state.objectXSlider.value();
+  const a = computeObjectDistance(
+    (4 * p.width) / 10,
+    state.objectXSlider.value()
+  );
   const b =
     (a * ((4 * p.width) / 10 - state.focusLengthSlider.value())) /
     (a - ((4 * p.width) / 10 - state.focusLengthSlider.value()));
