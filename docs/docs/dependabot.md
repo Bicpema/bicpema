@@ -18,6 +18,9 @@ updates:
       open-pull-requests-limit: 50
       cooldown:
           default-days: 7
+          # git依存では、待機期間中のタグを除いた最大のタグが使用中より古くても更新先に選ばれるため、対象外にする
+          exclude:
+              - "@bicpema/*"
       labels:
           - "依存関係"
           - "npm"
@@ -72,6 +75,8 @@ updates:
 | pip 依存関係の更新頻度           | 毎週   |
 | git submodule の更新頻度         | 毎週   |
 | 公開から更新PR作成までの待機期間 | 7日    |
+
+`@bicpema/lib` と `@bicpema/cli` は待機期間の対象外です。git依存の待機期間では使用中のタグも除外されることがあり、古いタグへ下げるPRが作成されるためです。
 
 ## 自動更新の対象
 
