@@ -211,9 +211,7 @@ const ELEMENT_EVENTS = {
   mouseReleased: "mouseup",
   mouseClicked: "click",
   mouseOver: "mouseover",
-  mouseOut: "mouseout",
-  touchStarted: "touchstart",
-  touchEnded: "touchend"
+  mouseOut: "mouseout"
 };
 for (const [method, type] of Object.entries(ELEMENT_EVENTS)) {
   /** @type {any} */ (MockElement.prototype)[method] = function listen(
@@ -412,7 +410,7 @@ function assertDrawable(name, args) {
 }
 
 /** 開いているページの後始末 */
-const MODULES = ["p5", "chart.js/auto", "modern-screenshot"];
+const MODULES = ["p5", "@bicpema/lib/utils/chart-js.js", "modern-screenshot"];
 
 /** ブラウザーなしで動かすシミュレーションのページ */
 export class SimulationPage {
@@ -421,6 +419,8 @@ export class SimulationPage {
   /** @type {any} */
   p = null;
   looping = true;
+  /** setupが完了すると解決するPromise */
+  ready = Promise.resolve();
   /** canvasの説明文 */
   description = "";
 
@@ -442,8 +442,7 @@ export class SimulationPage {
   start(sketch) {
     this.p = this.createP5();
     sketch(this.p);
-    this.p.preload?.();
-    this.p.setup?.();
+    this.ready = Promise.resolve(this.p.setup?.());
   }
 
   /**
@@ -513,11 +512,7 @@ export class SimulationPage {
       textWidth: (/** @type {unknown} */ text) => String(text).length * 10,
       textAscent: () => 10,
       textDescent: () => 3,
-      loadImage: (/** @type {string} */ url, /** @type {any} */ callback) => {
-        const image = new MockImage(url);
-        callback?.(image);
-        return image;
-      },
+      loadImage: async (/** @type {string} */ url) => new MockImage(url),
       loadFont: () => ({}),
       createCanvas: (
         /** @type {number} */ width,
@@ -933,7 +928,6 @@ export class SimulationPage {
 
 /** シミュレーションが必要に応じて定義する、p5のイベントの処理 */
 const HOOKS = new Set([
-  "preload",
   "setup",
   "draw",
   "windowResized",
@@ -946,10 +940,7 @@ const HOOKS = new Set([
   "doubleClicked",
   "keyPressed",
   "keyReleased",
-  "keyTyped",
-  "touchStarted",
-  "touchMoved",
-  "touchEnded"
+  "keyTyped"
 ]);
 
 /**
@@ -1017,7 +1008,7 @@ export async function openSimulation(
       }
     }
   }));
-  vi.doMock("chart.js/auto", () => ({ default: MockChart }));
+  vi.doMock("@bicpema/lib/utils/chart-js.js", () => ({ Chart: MockChart }));
   vi.doMock("modern-screenshot", () => ({
     domToCanvas: vi.fn(),
     domToPng: vi.fn(async () => "data:image/png;base64,")
@@ -1029,6 +1020,7 @@ export async function openSimulation(
     throw new Error(`エントリーポイントが見つかりません: ${name}/${file}`);
   }
   await import(/* @vite-ignore */ path);
+  await page.ready;
   return page;
 }
 

@@ -76,7 +76,7 @@ function getMaterialGradient(
   r: number,
   type: number
 ) {
-  const ctx = p.drawingContext;
+  const ctx = p.drawingContext as CanvasRenderingContext2D;
   const g = ctx.createRadialGradient(
     x - r * 0.3,
     y - r * 0.3,
@@ -110,6 +110,7 @@ function getMaterialGradient(
  * @param p - p5インスタンス
  */
 function ballDraw(p: p5) {
+  const ctx = p.drawingContext as CanvasRenderingContext2D;
   const contactState = getContactState();
   const checkcolorA = getMaterialA();
   const checkMassA = getMassA();
@@ -129,7 +130,7 @@ function ballDraw(p: p5) {
     const gradA = getMaterialGradient(p, 365, yA, rA, checkcolorA);
     p.push();
     p.noStroke();
-    p.drawingContext.fillStyle = gradA;
+    ctx.fillStyle = gradA;
     p.ellipse(365, yA, rA * 2, rA * 2);
     p.pop();
   } else {
@@ -144,7 +145,7 @@ function ballDraw(p: p5) {
     const gradA = getMaterialGradient(p, 448, yA, rA, checkcolorA);
     p.push();
     p.noStroke();
-    p.drawingContext.fillStyle = gradA;
+    ctx.fillStyle = gradA;
     p.ellipse(448, yA, rA * 2, rA * 2);
     p.pop();
   }

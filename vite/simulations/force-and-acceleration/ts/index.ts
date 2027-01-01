@@ -28,6 +28,7 @@ import {
   drawGround
 } from "@bicpema/lib/components/ground.js";
 import { drawDashedLine } from "@bicpema/lib/components/dashed-line.js";
+import { loadImageSafely } from "../../../utils/load-assets.js";
 
 /** キャンバスの論理幅 */
 const W = CANVAS_WIDTH;
@@ -43,16 +44,15 @@ const GROUND_Y = H - GROUND_HEIGHT;
 const sketch = (p: p5) => {
   const canvasController = new BicpemaCanvasController();
 
-  /** 地面と台車の画像を読み込む。 */
-  p.preload = () => {
-    state.groundImg = p.loadImage(GROUND_IMAGE_URL);
-    state.cartImg = p.loadImage(SIMPLE_TROLLEY_IMAGE_URL);
-  };
-
   let isSetupDone = false;
 
   /** キャンバスを生成して初期設定を行う。 */
-  p.setup = () => {
+  p.setup = async () => {
+    // 地面と台車の画像を読み込む
+    [state.groundImg, state.cartImg] = await Promise.all([
+      loadImageSafely(p, GROUND_IMAGE_URL),
+      loadImageSafely(p, SIMPLE_TROLLEY_IMAGE_URL)
+    ]);
     settingInit(p, canvasController);
     elementSelectInit(p);
     elementPositionInit(p);
@@ -132,7 +132,7 @@ const sketch = (p: p5) => {
 
   /** ウィンドウサイズの変更に合わせてキャンバスとDOMの位置を再設定する。 */
   p.windowResized = () => {
-    // 読み込み中はsetup()より先に呼ばれることがある。
+    // 読み込み中はsetup()の完了より先に呼ばれることがある。
     // キャンバスやDOM要素はsetup()がそのときの画面サイズで用意するため、何もしない
     if (!isSetupDone) return;
     canvasController.resizeCanvas(p);

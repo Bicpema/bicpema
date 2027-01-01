@@ -22,6 +22,7 @@ import {
 } from "./function.js";
 import { SIMPLE_TROLLEY_IMAGE_URL } from "@bicpema/lib/components/cart.js";
 import { GROUND_IMAGE_URL } from "@bicpema/lib/components/ground.js";
+import { loadImageSafely } from "../../../utils/load-assets.js";
 
 /**
  * シミュレーションのスケッチを定義する。
@@ -30,34 +31,20 @@ import { GROUND_IMAGE_URL } from "@bicpema/lib/components/ground.js";
 const sketch = (p: p5) => {
   const canvasController = new BicpemaCanvasController();
 
-  /** 台車・地面の画像を読み込む。 */
-  p.preload = () => {
-    state.cartImage = p.loadImage(
-      SIMPLE_TROLLEY_IMAGE_URL,
-      () => {},
-      (err: Event) => {
-        // 失敗をユーザーへ通知するUIがないため、原因調査用にログのみ出力する。
-        // oxlint-disable-next-line no-console -- 上記コメントの理由により意図的な出力
-        console.warn("cart image load failed", err);
-      }
-    );
-    state.groundImage = p.loadImage(
-      GROUND_IMAGE_URL,
-      () => {},
-      (err: Event) => {
-        // 失敗をユーザーへ通知するUIがないため、原因調査用にログのみ出力する。
-        // oxlint-disable-next-line no-console -- 上記コメントの理由により意図的な出力
-        console.warn("ground image load failed", err);
-      }
-    );
-  };
+  let isSetupDone = false;
 
   /** キャンバスを生成し、初期設定を行う。 */
-  p.setup = () => {
+  p.setup = async () => {
+    // 台車・地面の画像を読み込む
+    [state.cartImage, state.groundImage] = await Promise.all([
+      loadImageSafely(p, SIMPLE_TROLLEY_IMAGE_URL),
+      loadImageSafely(p, GROUND_IMAGE_URL)
+    ]);
     settingInit(p, canvasController);
     elementSelectInit(p);
     elementPositionInit(p);
     valueInit();
+    isSetupDone = true;
   };
 
   let isFirstDraw = true;
@@ -100,6 +87,9 @@ const sketch = (p: p5) => {
 
   /** ウィンドウサイズの変更に合わせてキャンバスとDOMの位置を再設定する。 */
   p.windowResized = () => {
+    // 読み込み中はsetup()の完了より先に呼ばれることがある。
+    // キャンバスやDOM要素はsetup()がそのときの画面サイズで用意するため、何もしない
+    if (!isSetupDone) return;
     canvasController.resizeCanvas(p);
     elementPositionInit(p);
   };

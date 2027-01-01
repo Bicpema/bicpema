@@ -13,7 +13,7 @@ const loadScreenshot = createLazyImporter(() => import("modern-screenshot"));
 
 /**
  * p.select()・p.createSelect()が返すp5.Elementは、実際にはoption()メソッドを
- * 持つが、`@types/p5`の型定義には含まれていないため、ここで補って扱う。
+ * 持つが、p5.jsの型定義には含まれていないため、ここで補って扱う。
  */
 type SelectElement = p5.Element & {
   /**
@@ -494,7 +494,8 @@ export function strataFileInputFunction(file: p5.File, p: p5) {
   if (file.type === "text") {
     // FileReader を使ってバイナリデータを読み込む
     const reader = new FileReader();
-    reader.readAsArrayBuffer(file.file); // ArrayBuffer で読み込む
+    // p5.jsの型定義では、file.fileの型がブラウザのFileではなくp5.File自身を指すため、キャストする
+    reader.readAsArrayBuffer(file.file as unknown as Blob); // ArrayBuffer で読み込む
 
     reader.addEventListener("load", () => {
       // UTF-8でデコード

@@ -43,6 +43,7 @@ describe("classifyChangedFiles", () => {
     "test/helpers/p5-recorder.js",
     "test/scripts/checkChangelog.test.js",
     "test/_build/resolveNavBackHref.test.js",
+    "test/utils/load-assets.test.js",
     "scripts/check-changelog.js",
     ".github/workflows/unit-test.yml"
   ])("単体テストだけに関係する変更（%s）は、E2Eテストを実行しない", (file) => {

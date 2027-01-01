@@ -279,14 +279,17 @@ p5で描くシミュレーションの中にグラフを置く場合は、グラ
 - 再生・停止ボタンは左下に配置する
 - 設定表示ボタンは右上に配置する
 - 重いファイル（画像等）は [Firebase Storage](https://console.firebase.google.com/project/bicpema/storage) にアップロードし、URL で参照する
+- 素材は `p.setup` を `async` にして `await` で読み込む（p5.js v2で `preload()` は廃止された）。画像は `vite/utils/load-assets.ts` の `loadImageSafely()`、CSVは `loadCsvTable()` を使い、複数ある場合は `Promise.all()` で並行して読み込む
+    - 読み込みを待つ間も `windowResized` は呼ばれるため、`setup` が完了するまで何もしないようにする。実装例は `lens` の `ts/index.ts` を参照
+- タッチ操作は `mousePressed` / `mouseDragged` / `mouseReleased` で扱う（p5.js v2で `touchStarted` などは廃止され、マウスと同じイベントで呼ばれる）
 - 既存シミュレーションのフォルダー名（URL）を変更する場合は、`firebase.json` に旧URLからのリダイレクトを必ず追加する（[掲載URLの維持とリダイレクト](../development-flow.md#掲載urlの維持とリダイレクト)）
-- フォントは個別に読み込まず、ブラウザ・OSのデフォルトフォントを使う（`loadFont()` / `textFont()` は呼ばない）。WEBGLモードの `p.text()` はp5.js 1.xでは読み込み済みフォントがないと描画されないため、`@bicpema/lib/components/webgl-text.js` の `drawWebglText()` を使う
+- フォントは個別に読み込まず、ブラウザ・OSのデフォルトフォントを使う（`loadFont()` / `textFont()` は呼ばない）。WEBGLモードの `p.text()` は読み込み済みフォントがないと描画されないため、`@bicpema/lib/components/webgl-text.js` の `drawWebglText()` を使う
 - `.ts` ファイルのドキュメントコメントは [TSDoc](https://tsdoc.org/) 記法で書く。`npm run lint` の `tsdoc/syntax` ルールで検査される
     - 型はTypeScriptの型注釈で表すため、`@param {number} x` のような `{型}` は書かず、`@param x - 説明` の形式にする
     - 戻り値は `@returns 説明` と書く（`{型}` は書かない）。`@type` / `@constructor` などJSDoc固有のタグは使わない
     - オブジェクト引数のプロパティは `@param params.t` とせず、親の `@param` の説明に ``- `t`: 説明`` の箇条書きで記載する
     - 省略可能な引数の既定値は `[fps=60]` とせず、説明に「（省略時: 60）」と記載する
-    - 本文中の `@` `<` `>` `{` `}` はTSDocの構文と解釈されるため、`` `@types/p5` `` のようにコードスパンで囲む
+    - 本文中の `@` `<` `>` `{` `}` はTSDocの構文と解釈されるため、`` `@bicpema/lib` `` のようにコードスパンで囲む
 - `.ts` ファイルでは、以下の宣言にドキュメントコメント（`/** */`）を必ず書く。`npm run lint` の `jsdoc-js/require-jsdoc` ルール（`eslint-plugin-jsdoc` の `require-jsdoc`）で検査される
     - 関数: 関数宣言（`function f() {}`）と、変数・プロパティに代入するアロー関数・関数式（`const sketch = (p: p5) => {}`、`p.setup = () => {}`、`{ onReset: () => {} }`、関数内のローカルな補助関数など）
     - メソッド: クラスのメソッド（`constructor`・getter・setter、クラスのプロパティに代入したアロー関数を含む）と、interface・型定義のメソッドシグネチャ（`option(value: string): unknown;`）
@@ -385,7 +388,7 @@ canvasに描いた内容は、p5の [`describe()`](https://p5js.org/reference/p5
 
 ### 毎フレームの生成物を避ける
 
-- 配列・オブジェクト・画像・`p.createGraphics()`によるオフスクリーンキャンバスなどは、可能な限り`preload()`/`setup()`で一度だけ生成し、`draw()`内での再生成は避けてください。
+- 配列・オブジェクト・画像・`p.createGraphics()`によるオフスクリーンキャンバスなどは、可能な限り`setup()`で一度だけ生成し、`draw()`内での再生成は避けてください。
 - リサイズなどキャンバスサイズに依存する生成物は、`windowResized`のタイミングでのみ再生成してください。
 
 ### 計測方法

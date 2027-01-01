@@ -8,6 +8,7 @@ import "../../../css/tailwind.css";
 import { FLAME_IMAGE_URL } from "@bicpema/lib/components/flame.js";
 import { ICE_IMAGE_URL } from "@bicpema/lib/components/ice.js";
 import { WEIGHT_IMAGE_URL } from "@bicpema/lib/components/weight.js";
+import { loadImageSafely } from "../../../utils/load-assets.js";
 
 const canvasController = new BicpemaCanvasController();
 
@@ -16,17 +17,19 @@ const canvasController = new BicpemaCanvasController();
  * @param p - p5インスタンス
  */
 const sketch = (p: p5) => {
-  /** 炎・おもり・氷の画像を読み込む。 */
-  p.preload = () => {
-    state.img_flame = p.loadImage(FLAME_IMAGE_URL);
-    state.img_weight = p.loadImage(WEIGHT_IMAGE_URL);
-    state.img_ice = p.loadImage(ICE_IMAGE_URL);
-  };
+  let isSetupDone = false;
 
   /** キャンバスを生成し、初期設定を行う。 */
-  p.setup = () => {
+  p.setup = async () => {
+    // 炎・おもり・氷の画像を読み込む
+    [state.img_flame, state.img_weight, state.img_ice] = await Promise.all([
+      loadImageSafely(p, FLAME_IMAGE_URL),
+      loadImageSafely(p, WEIGHT_IMAGE_URL),
+      loadImageSafely(p, ICE_IMAGE_URL)
+    ]);
     canvasController.createCanvas(p);
     elementPositionInit(p);
+    isSetupDone = true;
   };
 
   let isFirstDraw = true;
@@ -46,6 +49,9 @@ const sketch = (p: p5) => {
 
   /** ウィンドウサイズの変更に合わせてキャンバスとDOMの位置を再設定する。 */
   p.windowResized = () => {
+    // 読み込み中はsetup()の完了より先に呼ばれることがある。
+    // キャンバスやDOM要素はsetup()がそのときの画面サイズで用意するため、何もしない
+    if (!isSetupDone) return;
     canvasController.resizeCanvas(p);
     elementPositionInit(p);
   };

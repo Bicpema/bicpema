@@ -48,16 +48,6 @@ const sketch = (p: p5) => {
   const isOnCanvas = (event?: Event) =>
     event?.target === (p as unknown as { canvas: HTMLCanvasElement }).canvas;
 
-  /**
-   * 最初のタッチ位置を仮想座標で返す。
-   * @returns 仮想座標（タッチがなければ null）
-   */
-  const firstTouch = () => {
-    // @types/p5ではtouches[]の要素はobject型のため、ドキュメント通りx/yプロパティを持つ座標として扱う
-    const touch = p.touches[0] as { x: number; y: number } | undefined;
-    return touch ? toVirtual(touch.x, touch.y) : null;
-  };
-
   /** キャンバスを生成し、初期設定を行う。 */
   p.setup = () => {
     canvasController.createCanvas(p);
@@ -107,44 +97,6 @@ const sketch = (p: p5) => {
     endDrag();
     const v = toVirtual(p.mouseX, p.mouseY);
     updateHover(p, v.x, v.y);
-  };
-
-  /**
-   * タッチ開始位置でドラッグを開始する。
-   * @param event - ブラウザのイベント
-   * @returns キャンバス上ではブラウザ既定のタッチ動作を抑止するため `false`
-   */
-  p.touchStarted = (event?: Event) => {
-    if (!isOnCanvas(event)) return true;
-    const v = firstTouch();
-    if (v) {
-      startDrag(v.x, v.y);
-      moveDrag(v.x, v.y);
-    }
-    return false;
-  };
-
-  /**
-   * タッチ位置に合わせてドラッグ中の本を動かす。
-   * @param event - ブラウザのイベント
-   * @returns ドラッグ中はスクロールを抑止するため `false`
-   */
-  p.touchMoved = (event?: Event) => {
-    if (!isOnCanvas(event) && !state.drag) return true;
-    const v = firstTouch();
-    if (v && state.drag) moveDrag(v.x, v.y);
-    return false;
-  };
-
-  /**
-   * タッチ終了時にドロップを確定する。
-   * @param event - ブラウザのイベント
-   * @returns キャンバス上ではブラウザ既定の動作を抑止するため `false`
-   */
-  p.touchEnded = (event?: Event) => {
-    if (!isOnCanvas(event) && !state.drag) return true;
-    endDrag();
-    return false;
   };
 
   /** ウィンドウサイズの変更に合わせてキャンバスを再設定し、再描画を要求する。 */

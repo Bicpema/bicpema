@@ -12,6 +12,7 @@ import {
 } from "./logic.js";
 import { BUOYANT_CYLINDER_IMAGE_URL } from "@bicpema/lib/components/buoyant-cylinder.js";
 import { TANK_IMAGE_URL } from "@bicpema/lib/components/tank.js";
+import { loadImageSafely } from "../../../utils/load-assets.js";
 
 /**
  * シミュレーションのスケッチを定義する。
@@ -20,14 +21,15 @@ import { TANK_IMAGE_URL } from "@bicpema/lib/components/tank.js";
 const sketch = (p: p5) => {
   const canvasController = new BicpemaCanvasController();
 
-  /** 水槽と物体の画像を読み込む。 */
-  p.preload = () => {
-    state.tankImage = p.loadImage(TANK_IMAGE_URL);
-    state.cylinderImage = p.loadImage(BUOYANT_CYLINDER_IMAGE_URL);
-  };
+  let isSetupDone = false;
 
   /** キャンバスとDOM要素を生成し、フレームレートや設定モーダルなどの初期設定を行う。 */
-  p.setup = () => {
+  p.setup = async () => {
+    // 水槽と物体の画像を読み込む
+    [state.tankImage, state.cylinderImage] = await Promise.all([
+      loadImageSafely(p, TANK_IMAGE_URL),
+      loadImageSafely(p, BUOYANT_CYLINDER_IMAGE_URL)
+    ]);
     canvasController.createCanvas(p);
     elCreate(p);
     initValue(p);
@@ -39,6 +41,7 @@ const sketch = (p: p5) => {
       modalSelector: "#simulationSettingModal",
       closeSelectors: "#simulationSettingModal .js-modal-close"
     });
+    isSetupDone = true;
   };
 
   let isFirstDraw = true;
@@ -65,6 +68,9 @@ const sketch = (p: p5) => {
 
   /** ウィンドウサイズの変更に合わせてキャンバスサイズを再設定する。 */
   p.windowResized = () => {
+    // 読み込み中はsetup()の完了より先に呼ばれることがある。
+    // キャンバスやDOM要素はsetup()がそのときの画面サイズで用意するため、何もしない
+    if (!isSetupDone) return;
     canvasController.resizeCanvas(p);
   };
 };

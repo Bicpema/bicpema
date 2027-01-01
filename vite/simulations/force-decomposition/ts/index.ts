@@ -53,33 +53,6 @@ const sketch = (p: p5) => {
     handleRelease();
   };
 
-  /**
-   * タッチ開始時に、力の矢印の先端をつかんだかを判定する。
-   * @returns ブラウザの既定動作を抑制するため常に `false`
-   */
-  p.touchStarted = () => {
-    handlePress(p);
-    return false;
-  };
-
-  /**
-   * タッチ移動時に、力の大きさと向きを更新する。
-   * @returns ブラウザの既定動作を抑制するため常に `false`
-   */
-  p.touchMoved = () => {
-    handleDrag(p, MAX_FORCE);
-    return false;
-  };
-
-  /**
-   * タッチ終了時に、ドラッグ状態を解除する。
-   * @returns ブラウザの既定動作を抑制するため常に `false`
-   */
-  p.touchEnded = () => {
-    handleRelease();
-    return false;
-  };
-
   /** ウィンドウサイズの変更に合わせてキャンバスの大きさを再設定する。 */
   p.windowResized = () => {
     canvasController.resizeCanvas(p);

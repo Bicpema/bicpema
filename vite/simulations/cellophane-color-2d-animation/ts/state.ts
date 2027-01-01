@@ -166,7 +166,7 @@ export const state: {
   edgieSlider: p5.Element | undefined;
 
   // 補助線の作成を判定するbox
-  // optRadio同様、option()/selected()が@types/p5のElement型に無いためanyとしている。
+  // optRadio同様、option()/selected()がp5.jsのElement型に無いためanyとしている。
   lineradio: any;
 
   //HSV色空間での表示の為の変数
@@ -215,7 +215,7 @@ export const state: {
   speyBox: number[];
   //複数の光路差-分散特性を考慮するためのボタン
   // p.createRadio()が返すラジオボタン要素にはoption()/selected()等
-  // @types/p5のElement型には無いメソッドが実行時には生えているため、anyとしている。
+  // p5.jsのElement型には無いメソッドが実行時には生えているため、anyとしている。
   optRadio: any;
   currentValue: string | number | undefined;
   preValue: string | number | undefined;

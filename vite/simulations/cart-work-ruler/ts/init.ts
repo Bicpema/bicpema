@@ -71,7 +71,7 @@ export function elCreate(p: p5) {
 export function initValue(p: p5) {
   p.frameRate(FPS);
   p.textAlign(p.CENTER, p.CENTER);
-  // preload()でロード済みのため呼び出し時点でnullになりえない
+  // setup()の最初でロード済みのため呼び出し時点でnullになりえない
   p.textSize(16);
 
   // elCreate()で取得済みのため呼び出し時点でnullになりえない

@@ -339,7 +339,7 @@ function drawStrata(
     p.pop();
     p.fill(0);
     p.push();
-    // 元実装がp.translate()を引数なしで呼び出しており、@types/p5の型定義では
+    // 元実装がp.translate()を引数なしで呼び出しており、p5.jsの型定義では
     // 許容されないが、挙動を変えないためそのまま呼び出しを維持する。
     // @ts-expect-error 元実装の挙動を維持するため、意図的に引数なしで呼び出している
     p.translate();

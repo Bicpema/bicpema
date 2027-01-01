@@ -21,6 +21,7 @@ import { gridDraw, lensDraw, baseDraw, focusDraw } from "./bench.js";
 import { opticalPathDisplay } from "./optical-path.js";
 import { objectAndVirtualImageDisplay } from "./virtual-image.js";
 import { screenDisplay } from "./screen.js";
+import { loadImageSafely } from "../../../utils/load-assets.js";
 
 /**
  * シミュレーションのスケッチを定義する。
@@ -31,20 +32,26 @@ const sketch = (p: p5) => {
     fixedAspectRatio: false
   });
 
-  /** 頭部・凸レンズ・凹レンズ・ろうそく・F字・LEDの画像を読み込む。 */
-  p.preload = () => {
-    state.headImg = p.loadImage(OBSERVER_HEAD_IMAGE_URL);
-    state.convexLensImg = p.loadImage(CONVEX_LENS_IMAGE_URL);
-    state.concaveLensImg = p.loadImage(CONCAVE_LENS_IMAGE_URL);
-    state.candleImg = p.loadImage(CANDLE_IMAGE_URL);
-    state.fImg = p.loadImage(LETTER_F_IMAGE_URL);
-    state.ledImg = p.loadImage(LED_IMAGE_URL);
-  };
-
   let isSetupDone = false;
 
   /** キャンバスを生成し、ボタンの作成と初期設定を行う。 */
-  p.setup = () => {
+  p.setup = async () => {
+    // 頭部・凸レンズ・凹レンズ・ろうそく・F字・LEDの画像を読み込む
+    [
+      state.headImg,
+      state.convexLensImg,
+      state.concaveLensImg,
+      state.candleImg,
+      state.fImg,
+      state.ledImg
+    ] = await Promise.all([
+      loadImageSafely(p, OBSERVER_HEAD_IMAGE_URL),
+      loadImageSafely(p, CONVEX_LENS_IMAGE_URL),
+      loadImageSafely(p, CONCAVE_LENS_IMAGE_URL),
+      loadImageSafely(p, CANDLE_IMAGE_URL),
+      loadImageSafely(p, LETTER_F_IMAGE_URL),
+      loadImageSafely(p, LED_IMAGE_URL)
+    ]);
     canvasController.createCanvas(p);
     buttonCreation(p);
     initSettings(p);
@@ -84,7 +91,7 @@ const sketch = (p: p5) => {
 
   /** ウィンドウサイズの変更に合わせてキャンバスとボタンの配置を再設定する。 */
   p.windowResized = () => {
-    // 読み込み中はsetup()より先に呼ばれることがある。
+    // 読み込み中はsetup()の完了より先に呼ばれることがある。
     // キャンバスやDOM要素はsetup()がそのときの画面サイズで用意するため、何もしない
     if (!isSetupDone) return;
     canvasController.resizeCanvas(p);

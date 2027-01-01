@@ -7,6 +7,7 @@ import { elCreate, initValue, FPS } from "./init.js";
 import { CANVAS_VIRTUAL_WIDTH } from "./constants.js";
 import { BROWN_BALL_IMAGE_URL } from "@bicpema/lib/components/brown-ball.js";
 import { GROUND_IMAGE_URL } from "@bicpema/lib/components/ground.js";
+import { loadImageSafely } from "../../../utils/load-assets.js";
 
 /**
  * シミュレーションのスケッチを定義する。
@@ -15,17 +16,19 @@ import { GROUND_IMAGE_URL } from "@bicpema/lib/components/ground.js";
 const sketch = (p: p5) => {
   const canvasController = new BicpemaCanvasController();
 
-  /** 地面・ボールの画像を読み込む。 */
-  p.preload = () => {
-    state.groundImage = p.loadImage(GROUND_IMAGE_URL);
-    state.ballImage = p.loadImage(BROWN_BALL_IMAGE_URL);
-  };
+  let isSetupDone = false;
 
   /** キャンバスを生成し、DOM要素と初期値を設定する。 */
-  p.setup = () => {
+  p.setup = async () => {
+    // 地面・ボールの画像を読み込む
+    [state.groundImage, state.ballImage] = await Promise.all([
+      loadImageSafely(p, GROUND_IMAGE_URL),
+      loadImageSafely(p, BROWN_BALL_IMAGE_URL)
+    ]);
     canvasController.createCanvas(p);
     elCreate(p);
     initValue(p);
+    isSetupDone = true;
   };
 
   let isFirstDraw = true;
@@ -50,6 +53,9 @@ const sketch = (p: p5) => {
 
   /** ウィンドウサイズの変更に合わせてキャンバスの大きさを再設定する。 */
   p.windowResized = () => {
+    // 読み込み中はsetup()の完了より先に呼ばれることがある。
+    // キャンバスやDOM要素はsetup()がそのときの画面サイズで用意するため、何もしない
+    if (!isSetupDone) return;
     canvasController.resizeCanvas(p);
   };
 };

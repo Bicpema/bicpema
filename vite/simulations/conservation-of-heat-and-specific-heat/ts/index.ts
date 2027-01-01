@@ -12,6 +12,7 @@ import {
 import { drawSimulation } from "./logic.js";
 import { layoutTemperatureGraph } from "./graph.js";
 import { CALORIMETER_IMAGE_URL } from "@bicpema/lib/components/calorimeter.js";
+import { loadImageSafely } from "../../../utils/load-assets.js";
 
 /**
  * シミュレーションのスケッチを定義する。
@@ -20,15 +21,12 @@ import { CALORIMETER_IMAGE_URL } from "@bicpema/lib/components/calorimeter.js";
 const sketch = (p: p5) => {
   const canvasController = new BicpemaCanvasController();
 
-  /** 攪拌容器の画像を読み込む。 */
-  p.preload = () => {
-    state.boxImg = p.loadImage(CALORIMETER_IMAGE_URL);
-  };
-
   let isSetupDone = false;
 
   /** キャンバスを生成し、初期設定を行う。 */
-  p.setup = () => {
+  p.setup = async () => {
+    // 攪拌容器の画像を読み込む
+    state.boxImg = await loadImageSafely(p, CALORIMETER_IMAGE_URL);
     canvasController.createCanvas(p);
     settingInit(p);
     elementSelectInit(p);
@@ -60,7 +58,7 @@ const sketch = (p: p5) => {
 
   /** ウィンドウサイズの変更に合わせてキャンバスとDOMの位置を再設定する。 */
   p.windowResized = () => {
-    // 読み込み中はsetup()より先に呼ばれることがある。
+    // 読み込み中はsetup()の完了より先に呼ばれることがある。
     // キャンバスやDOM要素はsetup()がそのときの画面サイズで用意するため、何もしない
     if (!isSetupDone) return;
     canvasController.resizeCanvas(p);

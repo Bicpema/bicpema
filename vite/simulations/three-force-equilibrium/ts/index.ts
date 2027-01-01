@@ -52,45 +52,6 @@ const sketch = (p: p5) => {
     stopDrag();
   };
 
-  /**
-   * タッチ開始位置を仮想座標に変換してドラッグを開始する。
-   * @returns ブラウザ既定のタッチ動作を抑止するため常に `false`
-   */
-  p.touchStarted = () => {
-    if (p.touches.length > 0) {
-      // @types/p5ではtouches[]の要素はobject型のため、ドキュメント通りx/yプロパティを持つ座標として扱う
-      const touch = p.touches[0] as { x: number; y: number };
-      const vmx = (touch.x / p.width) * V_W;
-      const vmy = (touch.y / p.width) * V_W;
-      startDrag(vmx, vmy);
-    }
-    return false;
-  };
-
-  /**
-   * ドラッグ中であればタッチ位置に合わせてドラッグを更新する。
-   * @returns ブラウザ既定のタッチ動作を抑止するため常に `false`
-   */
-  p.touchMoved = () => {
-    if (p.touches.length > 0 && state.dragging) {
-      // @types/p5ではtouches[]の要素はobject型のため、ドキュメント通りx/yプロパティを持つ座標として扱う
-      const touch = p.touches[0] as { x: number; y: number };
-      const vmx = (touch.x / p.width) * V_W;
-      const vmy = (touch.y / p.width) * V_W;
-      updateDrag(vmx, vmy);
-    }
-    return false;
-  };
-
-  /**
-   * タッチ終了時にドラッグを終了する。
-   * @returns ブラウザ既定のタッチ動作を抑止するため常に `false`
-   */
-  p.touchEnded = () => {
-    stopDrag();
-    return false;
-  };
-
   /** ウィンドウサイズの変更に合わせてキャンバスサイズを再設定する。 */
   p.windowResized = () => {
     canvasController.resizeCanvas(p);

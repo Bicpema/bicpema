@@ -27,7 +27,7 @@ import {
 
 /**
  * p.createRadio()が返すp5.Elementは、実際にはoption()/selected()メソッドを
- * 持つが、`@types/p5`の型定義には含まれていないため、ここで補って扱う。
+ * 持つが、p5.jsの型定義には含まれていないため、ここで補って扱う。
  */
 type RadioElement = p5.Element & {
   /**

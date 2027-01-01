@@ -31,12 +31,11 @@
     "lint:yaml": "yamllint --strict ."
   },
   "devDependencies": {
-    "@bicpema/cli": "github:Bicpema/bicpema-cli#v0.2.1",
-    "@bicpema/lib": "github:Bicpema/bicpema-lib#v0.5.1",
+    "@bicpema/cli": "github:Bicpema/bicpema-cli#v0.3.0",
+    "@bicpema/lib": "github:Bicpema/bicpema-lib#v0.6.0",
     "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",
-    "@types/p5": "^1.7.7",
     "@vitest/coverage-v8": "^5.1.2",
     "bootstrap-icons": "^1.13.2",
     "cspell": "^10.7.0",
@@ -57,6 +56,6 @@
     "chart.js": "^4.6.4",
     "mathjs": "^15.3.0",
     "modern-screenshot": "^4.7.0",
-    "p5": "^1.11.13"
+    "p5": "^2.4.0"
   }
 }

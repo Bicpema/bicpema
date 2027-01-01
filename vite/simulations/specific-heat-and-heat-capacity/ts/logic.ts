@@ -147,7 +147,8 @@ function drawMaterialBall(
     ["rgb(230,230,240)", "rgb(120,120,150)"] // 水銀
   ];
   const [c0, c1] = gradColors[type] ?? gradColors[0];
-  const g = p.drawingContext.createRadialGradient(
+  const ctx = p.drawingContext as CanvasRenderingContext2D;
+  const g = ctx.createRadialGradient(
     x - r * 0.3,
     y - r * 0.3,
     r * 0.1,
@@ -160,7 +161,7 @@ function drawMaterialBall(
 
   p.push();
   p.noStroke();
-  p.drawingContext.fillStyle = g;
+  ctx.fillStyle = g;
   p.ellipse(x, y, r * 2, r * 2);
   p.pop();
 }

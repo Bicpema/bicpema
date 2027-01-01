@@ -5,6 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { getHtmlInputsRecursively } from "./vite/_build/getHtmlInputsRecursively.js";
 import { uiTagsPlugin } from "@bicpema/lib/vite-plugin";
 import { resolveNavBackHref } from "./vite/_build/resolveNavBackHref.js";
+import { skipP5TranslationFetchPlugin } from "./vite/_build/skipP5TranslationFetch.js";
 
 const root = resolve(import.meta.dirname, "vite");
 const outDir = resolve(import.meta.dirname, "static/vite");
@@ -12,6 +13,11 @@ const outDir = resolve(import.meta.dirname, "static/vite");
 export default defineConfig({
   root,
   base: "/vite",
+  define: {
+    // p5.jsが公式のminified版で使う定数。引数の検査などのエラー表示機能を除き、
+    // 描画のたびに検査が実行されるのを防ぐ
+    IS_MINIFIED: "true"
+  },
   resolve: {
     // @bicpema/libをローカルのソースに差し替えた場合に、lib側のnode_modulesが
     // 別モジュールとして解決され、chart.jsが二重にバンドルされるのを防ぐ
@@ -46,6 +52,7 @@ export default defineConfig({
   },
   plugins: [
     tailwindcss(),
+    skipP5TranslationFetchPlugin(),
     // index.htmlの<bicpema-*>タグを共通UIパーツのマークアップに展開する
     uiTagsPlugin({ resolveBackHref: resolveNavBackHref }),
     // vite-ignoreをしているファイルに差分があった際も再ビルドする

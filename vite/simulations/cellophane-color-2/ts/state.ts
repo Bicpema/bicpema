@@ -4,7 +4,7 @@ import type p5 from "p5";
 import type { Cellophane } from "./class.js";
 
 /**
- * `@types/p5`の型定義には createRadio() の戻り値に `option` / `selected`
+ * p5.jsの型定義には createRadio() の戻り値に `option` / `selected`
  * メソッドが含まれないため、実際に存在するこれらのメソッドを補った型。
  */
 export type RadioElement = p5.Element & {
@@ -13,7 +13,7 @@ export type RadioElement = p5.Element & {
 };
 
 export const state: {
-  // <preloadで読み込むデータ>
+  // <setupで読み込むデータ>
   /** 等色関数のデータテーブル */
   cmfTable: p5.Table | null;
   /** 偏光板を一枚通したときの波長毎の強度分布のデータテーブル */
@@ -197,7 +197,7 @@ export const state: {
   currentSlider: string | number;
   lastSlider: string | number;
 } = {
-  // <preloadで読み込むデータ>
+  // <setupで読み込むデータ>
   /** 等色関数のデータテーブル */
   cmfTable: null,
   /** 偏光板を一枚通したときの波長毎の強度分布のデータテーブル */

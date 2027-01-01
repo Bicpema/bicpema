@@ -89,41 +89,6 @@ const sketch = (p: p5) => {
     state.dragging = null;
   };
 
-  /**
-   * タッチした位置が矢印の先端付近であれば、その矢印のドラッグを開始する。
-   * @returns ブラウザの既定の動作を抑止するため `false`
-   */
-  p.touchStarted = () => {
-    if (p.touches.length === 0) return false;
-    // @types/p5ではtouches[]の要素はobject型のため、ドキュメント通りx/yプロパティを持つ座標として扱う
-    const touch = p.touches[0] as { x: number; y: number };
-    const { vx, vy } = getVirtualPos(touch.x, touch.y, p);
-    tryStartDrag(vx, vy);
-    return false;
-  };
-
-  /**
-   * ドラッグ中の矢印の先端をタッチ位置に合わせて移動する。
-   * @returns ブラウザの既定の動作を抑止するため `false`
-   */
-  p.touchMoved = () => {
-    if (p.touches.length === 0) return false;
-    // @types/p5ではtouches[]の要素はobject型のため、ドキュメント通りx/yプロパティを持つ座標として扱う
-    const touch = p.touches[0] as { x: number; y: number };
-    const { vx, vy } = getVirtualPos(touch.x, touch.y, p);
-    applyDrag(vx, vy);
-    return false;
-  };
-
-  /**
-   * タッチを離したときにドラッグを終了する。
-   * @returns ブラウザの既定の動作を抑止するため `false`
-   */
-  p.touchEnded = () => {
-    state.dragging = null;
-    return false;
-  };
-
   /** ウィンドウサイズの変更に合わせてキャンバスを再設定する。 */
   p.windowResized = () => {
     canvasController.resizeCanvas(p);
