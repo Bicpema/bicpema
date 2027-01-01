@@ -157,3 +157,39 @@ test("setupより先に画面サイズが変わっても表示される", async 
   await expect(page.locator("#loadingSpinner")).toBeHidden();
   await expect(page.locator(CANVAS)).toBeVisible();
 });
+
+test("画面サイズを変えても例外が発生せず、波のレイヤーの大きさがキャンバスに揃う", async ({
+  page
+}) => {
+  /** @type {string[]} */
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.stack ?? error.message));
+  const readSizes = () =>
+    page
+      .locator("canvas")
+      .evaluateAll((elements) =>
+        elements.map((element) => [
+          /** @type {HTMLCanvasElement} */ (element).width,
+          /** @type {HTMLCanvasElement} */ (element).height
+        ])
+      );
+  /**
+   * 画面サイズを変え、キャンバスとレイヤーの大きさが揃って変わるまで待つ。
+   * @param {number} width - 画面の幅
+   * @param {number} height - 画面の高さ
+   */
+  const resizeAndExpectSameSize = async (width, height) => {
+    const before = String((await readSizes())[0]);
+    await page.setViewportSize({ width, height });
+    await expect
+      .poll(async () => {
+        const [canvas, ...layers] = (await readSizes()).map(String);
+        return canvas !== before && layers.length === 1 && layers[0] === canvas;
+      })
+      .toBe(true);
+  };
+
+  await resizeAndExpectSameSize(600, 500);
+  await resizeAndExpectSameSize(500, 700);
+  expect(errors).toEqual([]);
+});

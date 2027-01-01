@@ -24,12 +24,16 @@ const INITIAL_M_N = 1;
 const INITIAL_PIPE_L = 400;
 
 /**
- * 波の描画用のグラフィックスレイヤーを作り直し、定在波を再描画する。
+ * 波の描画用のグラフィックスレイヤーをキャンバスの大きさに合わせ、定在波を再描画する。
  * @param p - p5インスタンス
  */
 export function elementPositionInit(p: p5) {
-  if (state.waveLayer) state.waveLayer.remove();
-  state.waveLayer = p.createGraphics(p.width, p.height);
+  if (state.waveLayer) {
+    // p5 v1のp5.Graphicsは、2Dではremove()が例外になるため、作り直さずに大きさだけを変える
+    state.waveLayer.resizeCanvas(p.width, p.height);
+  } else {
+    state.waveLayer = p.createGraphics(p.width, p.height);
+  }
   updateWaveLayer(p);
 }
 
