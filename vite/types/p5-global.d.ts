@@ -1,8 +1,4 @@
-import P5 = require("p5");
-
-declare global {
-  export import p5 = P5;
-}
+import type p5 from "p5";
 
 // @types/p5のdom.d.tsはchanged()/input()をp5.MediaElementにのみ宣言し、checked()はどのクラスにも
 // 宣言していないが、実際はp5.Elementの全インスタンス（p.select()の戻り値）で利用可能なメソッドのため、
@@ -34,6 +30,3 @@ declare module "p5" {
     checked(value: boolean): Element;
   }
 }
-
-// oxlint-disable-next-line unicorn/require-module-specifiers -- declare globalを含むこのファイルをモジュール化するためのTypeScriptの定番の書き方
-export {};

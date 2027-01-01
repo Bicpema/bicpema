@@ -1,3 +1,4 @@
+import type p5 from "p5";
 import { drawArrow } from "@bicpema/lib/components/arrow.js";
 import {
   drawInfoPanel as drawInfoPanelComponent,

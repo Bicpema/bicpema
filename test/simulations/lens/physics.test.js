@@ -2,8 +2,27 @@ import { describe, it, expect } from "vitest";
 import {
   computeConvexLensImageDistance,
   computeConcaveLensImageDistance,
-  computeMagnification
+  computeMagnification,
+  computeObjectDistance
 } from "../../../vite/simulations/lens/ts/physics.js";
+
+describe("computeObjectDistance", () => {
+  it("レンズと物体の位置の差を返す", () => {
+    expect(computeObjectDistance(512, 100)).toBe(412);
+  });
+
+  it("物体がレンズの位置にあっても、倍率が1に近い値に定まる", () => {
+    const a = computeObjectDistance(512, 512);
+
+    expect(a).toBeGreaterThan(0);
+    for (const b of [
+      computeConvexLensImageDistance(a, 256),
+      computeConcaveLensImageDistance(a, 256)
+    ]) {
+      expect(computeMagnification(b, a)).toBeCloseTo(1, 1);
+    }
+  });
+});
 
 describe("computeConvexLensImageDistance", () => {
   it("b = a*f / (f - a) の式に一致する", () => {

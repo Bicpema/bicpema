@@ -11,11 +11,12 @@ argument-hint: "対象のフォルダー名と、確認したい内容"
 - テストの対象と配置は[テスト方針](../../../docs/docs/testing/index.md)に従います。書き方は[ユニットテスト](../../../docs/docs/testing/unit-test.md)と [UIテスト](../../../docs/docs/testing/ui-test.md)を参照します。
 - テストのためのライブラリは追加せず、Vitest と Playwright を使います。
 
-| 確認する内容                                                           | 種別       | 配置                                        |
-| ---------------------------------------------------------------------- | ---------- | ------------------------------------------- |
-| 物理計算などの純粋な関数                                               | 単体テスト | `test/simulations/<フォルダー名>/*.test.js` |
-| `state` の読み書きで完結する状態遷移（クランプ、リセット、開始・停止） | 単体テスト | 同上                                        |
-| 描画、DOMの操作、画面のレイアウト                                      | E2Eテスト  | `test/e2e/<フォルダー名>.spec.js`           |
+| 確認する内容                                                           | 種別       | 配置                                           |
+| ---------------------------------------------------------------------- | ---------- | ---------------------------------------------- |
+| 物理計算などの純粋な関数                                               | 単体テスト | `test/simulations/<フォルダー名>/*.test.js`    |
+| `state` の読み書きで完結する状態遷移（クランプ、リセット、開始・停止） | 単体テスト | 同上                                           |
+| 描画とDOMの操作（p5とDOMをモックする）                                 | 単体テスト | `test/simulations/<フォルダー名>/page.test.js` |
+| 操作を最初から最後まで通した動作、画面のレイアウト                     | E2Eテスト  | `test/e2e/<フォルダー名>.spec.js`              |
 
 ## 手順
 
@@ -44,18 +45,19 @@ export function calculateVelocity(initial: number, angle: number): number {
 ### 3. 単体テストを書く
 
 - テストファイルは `.js` で書き、対象は `../../../vite/simulations/<フォルダー名>/ts/<ファイル名>.js` の形で import します。
-- `p5.Element` が必要な場合は、使うメソッドだけを持つモックを作ります（例: `test/simulations/free-fall/element-function.test.js`）。
+- 描画と画面の操作は、`test/helpers/simulation.js` の `openSimulation()` で `index.html` ごと動かして確認します（例: `test/simulations/free-fall/page.test.js`）。使い方は[ユニットテスト](../../../docs/docs/testing/unit-test.md#描画と画面操作のテスト)を参照します。
+- 関数を個別に確認するために `p5.Element` が必要な場合は、使うメソッドだけを持つモックを作ります（例: `test/simulations/free-fall/element-function.test.js`）。
 - 共有の `state` は `beforeEach` で初期化し、テストの順序に依存させません。
 - `@bicpema/lib` の部品のテストは書きません（bicpema-lib で管理します）。
 
 ### 4. E2Eテストを書く
 
-操作部品や画面の変化を確認する場合に書きます。
+1シミュレーションにつき1本の通しテストにします。設定の変更、開始、一時停止、再開、リセットを、最初から最後まで続けて操作します。入力値の補正などの個別の確認は、E2Eテストを増やさず単体テストに書きます。
 
-- `#loadingSpinner` が非表示になるまで待ってから操作します。
-- メインのキャンバスは `test/e2e/helpers/canvas.js` の `CANVAS` で指定します。
+- `test/e2e/helpers/flow.js` の `test` と `openSimulation()` を使います。
+- メインのキャンバスは、`test/e2e/helpers/canvas.js` の `CANVAS` で指定します。
 - ボタンや入力欄の id はシミュレーションごとに異なるため、`index.html` で確認します。
-- 描画の変化は、操作の前後のスクリーンショットの比較で確認します。
+- 画面幅ごとのレイアウトなど、ブラウザーでしか確認できない項目は通しテストに含めます。
 
 書き方の例は `test/e2e/free-fall.spec.js` を参照します。
 

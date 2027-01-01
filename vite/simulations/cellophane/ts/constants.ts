@@ -1,5 +1,7 @@
 // constants.js は本シミュレーション内で共有する定数を管理するファイルです。
 
+import type p5 from "p5";
+
 /**
  * WEBGLで毎フレーム900本(RAYS_PER_COLOR × RGB3色)のRayを描画するため、
  * 60fpsでは負荷が高くなりやすく30fpsに抑えている。

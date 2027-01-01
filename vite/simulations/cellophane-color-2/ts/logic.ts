@@ -1,5 +1,6 @@
 // logic.jsはシミュレーションの描画処理の入口専用のファイルです。
 
+import type p5 from "p5";
 import { readValue } from "./input.js";
 import { state } from "./state.js";
 import { drawSpectrumGraph } from "./graph.js";

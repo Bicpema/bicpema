@@ -1,3 +1,4 @@
+import type p5 from "p5";
 import { FONT_FAMILIES } from "@bicpema/lib/tokens/design-tokens.js";
 import { state } from "./state.js";
 import {
@@ -24,6 +25,9 @@ export function updateWaveLayer(p: p5) {
   const waveLayer = state.waveLayer;
   const startX = (CANVAS_WIDTH - state.pipeL) / 2;
   waveLayer.clear();
+  waveLayer.push();
+  // 仮想座標で描いた波が、キャンバスの幅に関わらずレイヤーに収まるようにする
+  waveLayer.scale(waveLayer.width / CANVAS_WIDTH);
   waveLayer.stroke(...WAVE_COLOR, 100);
   waveLayer.noFill();
   const freqConst = computeFreqConst(state.type, state.m_n, state.pipeL);
@@ -38,6 +42,18 @@ export function updateWaveLayer(p: p5) {
     }
     waveLayer.endShape();
   }
+  waveLayer.pop();
+}
+
+/**
+ * 波レイヤーを仮想キャンバスの幅いっぱいに描画する。
+ * @param p - p5インスタンス
+ */
+export function drawWaveLayer(p: p5) {
+  const { waveLayer } = state;
+  if (!waveLayer) return;
+  const height = (CANVAS_WIDTH * waveLayer.height) / waveLayer.width;
+  p.image(waveLayer, 0, 0, CANVAS_WIDTH, height);
 }
 
 /**

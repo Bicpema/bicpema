@@ -4,7 +4,8 @@ import type p5 from "p5";
 import {
   computeConvexLensImageDistance,
   computeConcaveLensImageDistance,
-  computeMagnification
+  computeMagnification,
+  computeObjectDistance
 } from "./physics.js";
 import {
   WORKBENCH_LENGTH_CM,
@@ -26,7 +27,10 @@ export function objectAndVirtualImageDisplay(p: p5, img: p5.Image) {
   const { headImg } = state;
   if (!headImg) return;
   //変数の設定
-  const a = (4 * p.width) / 10 - state.objectXSlider.value();
+  const a = computeObjectDistance(
+    (4 * p.width) / 10,
+    state.objectXSlider.value()
+  );
   let b;
   let m;
 

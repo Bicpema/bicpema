@@ -1,5 +1,6 @@
 // loop.ts は描画ループの停止と再開を管理するファイルです。
 
+import type p5 from "p5";
 import { state } from "./state.js";
 
 /**

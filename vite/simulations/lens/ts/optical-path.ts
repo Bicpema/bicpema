@@ -4,6 +4,7 @@ import type p5 from "p5";
 import { LENS_MOUNT_COLOR } from "./constants.js";
 import { state } from "./state.js";
 import { dashedLine } from "./dashed-line.js";
+import { computeObjectDistance } from "./physics.js";
 
 /**
  * レンズの種類と物体の位置に応じた光線を描画する。
@@ -14,7 +15,10 @@ export function opticalPathDisplay(p: p5, img: p5.Image) {
   const { headImg } = state;
   if (!headImg) return;
   //変数の設定
-  const a = (4 * p.width) / 10 - state.objectXSlider.value();
+  const a = computeObjectDistance(
+    (4 * p.width) / 10,
+    state.objectXSlider.value()
+  );
   let b;
   let m;
   let theta_1;

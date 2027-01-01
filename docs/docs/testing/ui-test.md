@@ -7,10 +7,14 @@ UIテストには [Playwright](https://playwright.dev/) を使用します。
 
 ## テスト対象
 
-- シミュレーションページが正常に表示されること
-- 再生・停止ボタンが機能すること
-- 設定パネル（スライダー・トグル等）が正しく動作すること
-- キャンバスのリサイズが正常に行われること
+1シミュレーションにつき1本の通しテストで、次の操作を最初から最後まで続けて行います。該当する操作がないシミュレーションでは、ある操作だけを通します。
+
+1. ページを開き、キャンバスが表示されること
+1. 設定パネルを開いて設定を変えると描画が変わり、パネルを閉じられること
+1. 開始、一時停止、再開、リセットの操作のとおりに描画が変わること
+1. 画面サイズを変えても表示されること
+
+入力値の補正や操作の細かい組み合わせは、[ユニットテスト](./unit-test.md#描画と画面操作のテスト)で検証します。画面幅ごとのレイアウトなど、ブラウザーでしか確認できない項目は通しテストに含めます。
 
 テスト設定は [playwright.config.js](../../../playwright.config.js)、テストコードは `test/e2e/` 配下に配置します。
 
@@ -62,35 +66,36 @@ npx playwright test --project=mobile
 
 ## テストの書き方
 
-シミュレーションのキャンバス要素は、[test/e2e/helpers/canvas.js](../../../test/e2e/helpers/canvas.js) の `CANVAS` で指定します。`CANVAS` は `#p5Canvas` の直下にある表示中のcanvasを指すため、グラフ描画用の別canvasと区別できます。p5.js が自動生成する連番のid（`#defaultCanvas0` など）は、p5.js v2でずれることがあるため使いません。
+[test/e2e/helpers/flow.js](../../../test/e2e/helpers/flow.js) の `test` と `openSimulation()` を使います。`test` は、操作中にページで例外が発生した場合にも失敗します。
 
-```js title="test/e2e/doppler.spec.js の例（抜粋）"
-import { test, expect } from "@playwright/test";
-import { CANVAS } from "./helpers/canvas.js";
+```js title="test/e2e/vertical-throw-up.spec.js の例"
+import { openSimulation, test } from "./helpers/flow.js";
 
-test.beforeEach(async ({ page }) => {
-    await page.goto("/vite/simulations/doppler/");
-    await expect(page.locator("#loadingSpinner")).toBeHidden();
-});
+test("初速度の設定から、開始・一時停止・再開・リセットまで操作できる", async ({
+    page
+}) => {
+    const sim = await openSimulation(page, "vertical-throw-up");
 
-test("シミュレーションページが正常に表示される", async ({ page }) => {
-    await expect(page.locator(CANVAS)).toBeVisible();
-});
+    await sim.openPanel();
+    await sim.expectChange(() => page.locator("#velocityInput").fill("50"));
+    await sim.closePanel();
 
-test("開始ボタンの操作でシミュレーションが動き出す", async ({ page }) => {
-    const canvas = page.locator(CANVAS);
+    await sim.expectPlayback({ labels: ["開始", "一時停止", "再開"] });
 
-    await page.locator("#startButton").click();
-    const before = await canvas.screenshot();
-    await page.waitForTimeout(300);
-    const after = await canvas.screenshot();
-
-    // ボタン操作前後でキャンバスの描画内容（スクリーンショット）が変化していることを確認する
-    expect(before.equals(after)).toBe(false);
+    await sim.expectResizable();
 });
 ```
 
-再生/一時停止をボタン1つでトグルするシミュレーション（例: `free-fall` の `#playPauseButton`）では、ボタンの表示テキストの変化（`▶ 開始` → `一時停止` → `再開`）で状態切り替えを検証できます。詳細は [test/e2e/free-fall.spec.js](../../../test/e2e/free-fall.spec.js)・[test/e2e/doppler.spec.js](../../../test/e2e/doppler.spec.js)・[test/e2e/spring.spec.js](../../../test/e2e/spring.spec.js) を参照してください。
+| 操作・確認                    | 内容                                                         |
+| ----------------------------- | ------------------------------------------------------------ |
+| `openPanel()`・`closePanel()` | 設定パネルを開閉する                                         |
+| `expectChange(operate)`       | 描画が止まっている状態で操作し、描画が変わることを確認する   |
+| `expectMoving()`              | 描画が動き続けていることを確認する                           |
+| `expectPlayback()`            | 開始、一時停止、再開、リセットを続けて操作する               |
+| `drag(from, to)`              | キャンバス上でドラッグする                                   |
+| `expectResizable()`           | 画面サイズを変えるとキャンバスの大きさが変わることを確認する |
+
+シミュレーションのキャンバス要素は、[test/e2e/helpers/canvas.js](../../../test/e2e/helpers/canvas.js) の `CANVAS` で指定します。`CANVAS` は `#p5Canvas` の直下にある表示中のcanvasを指すため、グラフ描画用の別canvasと区別できます。p5.js が自動生成する連番のid（`#defaultCanvas0` など）は、p5.js v2でずれることがあるため使いません。
 
 ## 画像比較テスト（レイアウト崩れの検出）
 
