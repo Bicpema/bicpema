@@ -4,7 +4,7 @@ import type p5 from "p5";
 import type { Cellophane } from "./class.js";
 
 export const state: {
-  // <preloadで読み込むデータ>
+  // <setupで読み込むデータ>
   /** 等色関数のデータテーブル */
   cmfTable: p5.Table | null;
   /** 偏光板を一枚通したときの波長毎の強度分布のデータテーブル */

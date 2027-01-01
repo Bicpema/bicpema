@@ -8,6 +8,7 @@ import { state } from "./state.js";
 import { setupSimulation, resizeSimulation } from "./init.js";
 import { drawSimulation } from "./logic.js";
 import { onKeyPressed } from "./element-function.js";
+import { loadImageSafely, loadCsvTable } from "../../../utils/load-assets.js";
 
 /** 等色関数のデータCSVのURL */
 const CMF_TABLE_URL =
@@ -40,24 +41,26 @@ const sketch = (p: p5) => {
   });
   let isFirstDraw = true;
 
-  /**
-   * 等色関数などの計算用CSVデータと貼り付け用の白画像を読み込む。
-   * p5.jsの型定義上、loadTable()の戻り値は`object`型となっているため、
-   * 実際の戻り値であるp5.Tableへ明示的にキャストする。
-   */
-  p.preload = () => {
-    state.cmfTable = p.loadTable(CMF_TABLE_URL, "csv", "header") as p5.Table; // 等色関数のデータ
-    state.osTable = p.loadTable(OS_TABLE_URL, "csv", "header") as p5.Table; // 偏光板を一枚通したときの波長毎の強度分布 PC-最新
-    state.dTableOPP = p.loadTable(D_TABLE_OPP_URL, "csv", "header") as p5.Table; //光路差の分散特性(380nmで100に規格化)
-    state.dTable = p.loadTable(D_TABLE_URL, "csv", "header") as p5.Table;
-    state.rTable = p.loadTable(R_TABLE_URL, "csv", "header") as p5.Table; //偏光板2枚目による強度補正分のdata
-    state.img = p.loadImage(WHITE_IMAGE_URL);
-  };
-
   let isSetupDone = false;
 
   /** キャンバスを生成し、初期設定を行う。 */
-  p.setup = () => {
+  p.setup = async () => {
+    // 等色関数などの計算用CSVデータと貼り付け用の白画像を読み込む
+    [
+      state.cmfTable,
+      state.osTable,
+      state.dTableOPP,
+      state.dTable,
+      state.rTable,
+      state.img
+    ] = await Promise.all([
+      loadCsvTable(p, CMF_TABLE_URL, "header"), // 等色関数のデータ
+      loadCsvTable(p, OS_TABLE_URL, "header"), // 偏光板を一枚通したときの波長毎の強度分布 PC-最新
+      loadCsvTable(p, D_TABLE_OPP_URL, "header"), //光路差の分散特性(380nmで100に規格化)
+      loadCsvTable(p, D_TABLE_URL, "header"),
+      loadCsvTable(p, R_TABLE_URL, "header"), //偏光板2枚目による強度補正分のdata
+      loadImageSafely(p, WHITE_IMAGE_URL)
+    ]);
     canvasController.createCanvas(p);
     setupSimulation(p);
     isSetupDone = true;
@@ -80,7 +83,7 @@ const sketch = (p: p5) => {
 
   /** ウィンドウサイズの変更に合わせてキャンバスとDOMの位置を再設定する。 */
   p.windowResized = () => {
-    // 読み込み中はsetup()より先に呼ばれることがある。
+    // 読み込み中はsetup()の完了より先に呼ばれることがある。
     // キャンバスやDOM要素はsetup()がそのときの画面サイズで用意するため、何もしない
     if (!isSetupDone) return;
     canvasController.resizeCanvas(p);

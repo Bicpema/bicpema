@@ -27,7 +27,6 @@ test("本の追加と削除、力の表示の切り替え、リセットを操�
   await button.click();
   await expect(button).toHaveText("一時停止");
 
-  // p5.js v1では、一度タッチするとmousePressedが呼ばれなくなるため、最後に操作する
   await page.locator("#resetButton").click();
   await sim.expectChange(() => sim.touchDrag([912, 185], [395, 250]));
 });

@@ -7,6 +7,7 @@ import { settingInit, elCreate, initValue } from "./init.js";
 import { drawSimulation } from "./logic.js";
 import { layoutHeatGraph } from "./graph.js";
 import { GAS_BURNER_IMAGE_URL } from "@bicpema/lib/components/gas-burner.js";
+import { loadImageSafely } from "../../../utils/load-assets.js";
 
 /**
  * シミュレーションのスケッチを定義する。
@@ -15,15 +16,12 @@ import { GAS_BURNER_IMAGE_URL } from "@bicpema/lib/components/gas-burner.js";
 const sketch = (p: p5) => {
   const canvasController = new BicpemaCanvasController();
 
-  /** ガスバーナーの画像を読み込む。 */
-  p.preload = () => {
-    state.burnerImg = p.loadImage(GAS_BURNER_IMAGE_URL);
-  };
-
   let isSetupDone = false;
 
   /** キャンバスを生成し、初期設定を行う。 */
-  p.setup = () => {
+  p.setup = async () => {
+    // ガスバーナーの画像を読み込む
+    state.burnerImg = await loadImageSafely(p, GAS_BURNER_IMAGE_URL);
     settingInit(p, canvasController);
     elCreate(p);
     initValue(p);
@@ -45,7 +43,7 @@ const sketch = (p: p5) => {
 
   /** ウィンドウサイズの変更に合わせてキャンバスを再設定する。 */
   p.windowResized = () => {
-    // 読み込み中はsetup()より先に呼ばれることがある。
+    // 読み込み中はsetup()の完了より先に呼ばれることがある。
     // キャンバスやDOM要素はsetup()がそのときの画面サイズで用意するため、何もしない
     if (!isSetupDone) return;
     canvasController.resizeCanvas(p);

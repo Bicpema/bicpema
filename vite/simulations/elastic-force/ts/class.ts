@@ -199,19 +199,17 @@ export class Spring {
     p.noFill();
 
     p.beginShape();
-    p.curveVertex(x1, y);
-    p.curveVertex(x1, y);
-    p.curveVertex(x1 + straightLen, y);
+    p.splineVertex(x1, y);
+    p.splineVertex(x1 + straightLen, y);
 
     for (let i = 0; i < halfCoils; i++) {
       const cx = x1 + straightLen + (i + 0.5) * segLen;
       const cy = y + (i % 2 === 0 ? -amplitude : amplitude);
-      p.curveVertex(cx, cy);
+      p.splineVertex(cx, cy);
     }
 
-    p.curveVertex(x2 - straightLen, y);
-    p.curveVertex(x2, y);
-    p.curveVertex(x2, y);
+    p.splineVertex(x2 - straightLen, y);
+    p.splineVertex(x2, y);
     p.endShape();
   }
 

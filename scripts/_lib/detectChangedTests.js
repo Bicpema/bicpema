@@ -25,6 +25,7 @@ const RULES = {
       ...SHARED_PATTERNS,
       /^test\/_build\//,
       /^test\/scripts\//,
+      /^test\/utils\//,
       /^test\/helpers\//,
       /^scripts\//,
       /^\.github\/workflows\/unit-test\.yml$/

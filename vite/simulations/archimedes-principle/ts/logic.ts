@@ -61,7 +61,7 @@ function drawLabeledArrow(
   label: string,
   lx: number,
   ly: number,
-  lAlignH: p5.HORIZ_ALIGN
+  lAlignH: Parameters<p5["textAlign"]>[0]
 ) {
   p.push();
   drawSharedArrow(p, x1, y1, x2, y2, p.color(col[0], col[1], col[2]), {

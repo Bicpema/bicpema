@@ -10,6 +10,7 @@ import {
   COIL2_IMAGE_URL
 } from "@bicpema/lib/components/coil.js";
 import { TRANSFORMER_CORE_IMAGE_URL } from "@bicpema/lib/components/transformer-core.js";
+import { loadImageSafely } from "../../../utils/load-assets.js";
 
 /** 仮想キャンバス幅。p.scale() でこの幅に合わせてスケーリングする。 */
 const V_W = 1000;
@@ -22,22 +23,23 @@ const sketch = (p: p5) => {
   // 16:9 固定比率でキャンバスサイズを計算（設定UIはモーダル表示のため高さは考慮不要）
   const canvasController = new BicpemaCanvasController();
 
-  /** 変圧器のコアとコイルの画像を読み込む。 */
-  p.preload = () => {
-    // 変圧器コア・コイル画像を事前ロード
-    state.img1 = p.loadImage(TRANSFORMER_CORE_IMAGE_URL);
-    state.img2 = p.loadImage(COIL1_IMAGE_URL);
-    state.img3 = p.loadImage(COIL2_IMAGE_URL);
-  };
+  let isSetupDone = false;
 
   /** キャンバスを生成し、初期設定を行う。 */
-  p.setup = () => {
+  p.setup = async () => {
+    // 変圧器のコアとコイルの画像を読み込む
+    [state.img1, state.img2, state.img3] = await Promise.all([
+      loadImageSafely(p, TRANSFORMER_CORE_IMAGE_URL),
+      loadImageSafely(p, COIL1_IMAGE_URL),
+      loadImageSafely(p, COIL2_IMAGE_URL)
+    ]);
     canvasController.createCanvas(p);
     p.angleMode(p.DEGREES); // 角度を度数法で扱う
     elCreate(p); // UIボタンのイベントリスナー登録
     initValue(); // stateの初期値設定
     p.frameRate(FPS); // フレームレート設定
     p.loop();
+    isSetupDone = true;
   };
 
   let isFirstDraw = true;
@@ -56,6 +58,9 @@ const sketch = (p: p5) => {
 
   /** ウィンドウサイズの変更に合わせてキャンバスを再設定する。 */
   p.windowResized = () => {
+    // 読み込み中はsetup()の完了より先に呼ばれることがある。
+    // キャンバスやDOM要素はsetup()がそのときの画面サイズで用意するため、何もしない
+    if (!isSetupDone) return;
     // ウィンドウリサイズ時にキャンバスを再計算
     canvasController.resizeCanvas(p);
   };

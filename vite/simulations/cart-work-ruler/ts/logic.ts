@@ -75,7 +75,7 @@ const CART_CONTACT_X = RULER_INIT_LEFT - CART_W;
  * @param p - p5インスタンス
  */
 function drawGroundArea(p: p5) {
-  // preload()でロード済みのため呼び出し時点でnullになりえない
+  // setup()の最初でロード済みのため呼び出し時点でnullになりえない
   drawGround(p, state.groundImage!, 0, GROUND_Y, V_W, V_H - GROUND_Y);
 }
 
@@ -85,7 +85,7 @@ function drawGroundArea(p: p5) {
  * @param cartLeftX - 台車の左端x座標（仮想座標）
  */
 function drawTrolley(p: p5, cartLeftX: number) {
-  // preload()でロード済みのため呼び出し時点でnullになりえない
+  // setup()の最初でロード済みのため呼び出し時点でnullになりえない
   drawCart(
     p,
     state.cartImage!,

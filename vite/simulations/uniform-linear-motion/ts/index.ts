@@ -18,6 +18,7 @@ import {
   RED_MODEL_CAR_IMAGE_URL,
   YELLOW_MODEL_CAR_IMAGE_URL
 } from "@bicpema/lib/components/car.js";
+import { loadImageSafely } from "../../../utils/load-assets.js";
 
 /**
  * シミュレーションのスケッチを定義する。
@@ -30,16 +31,15 @@ const sketch = (p: p5) => {
     panelSelector: "#p5Canvas"
   });
 
-  /** 黄色と赤色の車の画像を読み込む。 */
-  p.preload = () => {
-    state.YELLOW_CAR_IMG = p.loadImage(YELLOW_MODEL_CAR_IMAGE_URL);
-    state.RED_CAR_IMAGE = p.loadImage(RED_MODEL_CAR_IMAGE_URL);
-  };
-
   let isSetupDone = false;
 
   /** キャンバスを生成し、DOM要素・画像・初期値・描画設定を行う。 */
-  p.setup = () => {
+  p.setup = async () => {
+    // 黄色と赤色の車の画像を読み込む
+    [state.YELLOW_CAR_IMG, state.RED_CAR_IMAGE] = await Promise.all([
+      loadImageSafely(p, YELLOW_MODEL_CAR_IMAGE_URL),
+      loadImageSafely(p, RED_MODEL_CAR_IMAGE_URL)
+    ]);
     elSetting(p);
     canvasController.createCanvas(p);
     elCreate(p);
@@ -69,8 +69,9 @@ const sketch = (p: p5) => {
     p.rect(0, CANVAS_HEIGHT / 2 - ROAD_AREA_HEIGHT, CANVAS_WIDTH, ROAD_HEIGHT);
     p.rect(0, CANVAS_HEIGHT - ROAD_AREA_HEIGHT, CANVAS_WIDTH, ROAD_HEIGHT);
 
-    const SCALE_CHECK_BOX = p.select("#scaleCheckBox");
-    if (SCALE_CHECK_BOX && SCALE_CHECK_BOX.checked()) {
+    const scaleCheckBox = p.select("#scaleCheckBox")?.elt as
+      HTMLInputElement | undefined;
+    if (scaleCheckBox?.checked) {
       drawScale(p, 0, CANVAS_HEIGHT / 2, CANVAS_WIDTH, ROAD_AREA_HEIGHT);
       drawScale(p, 0, CANVAS_HEIGHT, CANVAS_WIDTH, ROAD_AREA_HEIGHT);
     }
@@ -92,7 +93,7 @@ const sketch = (p: p5) => {
 
   /** ウィンドウサイズの変更に合わせてキャンバスとDOMの配置を再設定し、初期値を設定し直す。 */
   p.windowResized = () => {
-    // 読み込み中はsetup()より先に呼ばれることがある。
+    // 読み込み中はsetup()の完了より先に呼ばれることがある。
     // キャンバスやDOM要素はsetup()がそのときの画面サイズで用意するため、何もしない
     if (!isSetupDone) return;
     elSetting(p);

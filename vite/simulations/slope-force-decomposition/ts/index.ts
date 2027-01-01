@@ -15,22 +15,16 @@ import { GROUND_IMAGE_URL } from "@bicpema/lib/components/ground.js";
 const sketch = (p: p5) => {
   const canvasController = new BicpemaCanvasController();
 
-  /** 地面の画像を読み込む（読み込みに失敗した場合は使用しない）。 */
-  p.preload = () => {
-    state.groundImg = p.loadImage(
-      GROUND_IMAGE_URL,
-      () => {},
-      () => {
-        state.groundImg = null;
-      }
-    );
-  };
+  let isSetupDone = false;
 
   /** キャンバスを生成し、DOM要素と初期値を設定する。 */
-  p.setup = () => {
+  p.setup = async () => {
+    // 地面の画像を読み込む（読み込みに失敗した場合は使用しない）
+    state.groundImg = await p.loadImage(GROUND_IMAGE_URL).catch(() => null);
     canvasController.createCanvas(p);
     elCreate(p);
     initValue(p);
+    isSetupDone = true;
   };
 
   let isFirstDraw = true;
@@ -48,6 +42,9 @@ const sketch = (p: p5) => {
 
   /** ウィンドウサイズの変更に合わせてキャンバスの大きさを再設定する。 */
   p.windowResized = () => {
+    // 読み込み中はsetup()の完了より先に呼ばれることがある。
+    // キャンバスやDOM要素はsetup()がそのときの画面サイズで用意するため、何もしない
+    if (!isSetupDone) return;
     canvasController.resizeCanvas(p);
   };
 };

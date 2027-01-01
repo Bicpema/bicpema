@@ -7,6 +7,7 @@ import { elCreate, initValue } from "./init.js";
 import { V_W, FPS } from "./constants.js";
 import { YELLOW_CAR_IMAGE_URL } from "@bicpema/lib/components/car.js";
 import { GROUND_IMAGE_URL } from "@bicpema/lib/components/ground.js";
+import { loadImageSafely } from "../../../utils/load-assets.js";
 
 /**
  * シミュレーションのスケッチを定義する。
@@ -15,17 +16,19 @@ import { GROUND_IMAGE_URL } from "@bicpema/lib/components/ground.js";
 const sketch = (p: p5) => {
   const canvasController = new BicpemaCanvasController();
 
-  /** 車・地面の画像を読み込む。 */
-  p.preload = () => {
-    state.carImage = p.loadImage(YELLOW_CAR_IMAGE_URL);
-    state.groundImage = p.loadImage(GROUND_IMAGE_URL);
-  };
+  let isSetupDone = false;
 
   /** キャンバスを生成し、初期設定を行う。 */
-  p.setup = () => {
+  p.setup = async () => {
+    // 車・地面の画像を読み込む
+    [state.carImage, state.groundImage] = await Promise.all([
+      loadImageSafely(p, YELLOW_CAR_IMAGE_URL),
+      loadImageSafely(p, GROUND_IMAGE_URL)
+    ]);
     canvasController.createCanvas(p);
     elCreate(p);
     initValue(p);
+    isSetupDone = true;
   };
 
   let isFirstDraw = true;
@@ -45,7 +48,9 @@ const sketch = (p: p5) => {
     p.scale(p.width / V_W);
 
     const vH = (V_W * p.height) / p.width;
-    const showMarkers = state.showMarkersCheckBox?.checked();
+    const showMarkersCheckBox = state.showMarkersCheckBox?.elt as
+      HTMLInputElement | undefined;
+    const showMarkers = showMarkersCheckBox?.checked;
 
     if (car) {
       car.display(p, vH, {
@@ -62,6 +67,9 @@ const sketch = (p: p5) => {
 
   /** ウィンドウサイズの変更に合わせてキャンバスを再設定する。 */
   p.windowResized = () => {
+    // 読み込み中はsetup()の完了より先に呼ばれることがある。
+    // キャンバスやDOM要素はsetup()がそのときの画面サイズで用意するため、何もしない
+    if (!isSetupDone) return;
     canvasController.resizeCanvas(p);
   };
 };

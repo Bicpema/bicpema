@@ -5,7 +5,7 @@ import type { computeLayout } from "./layout.js";
 
 /**
  * p.createSelect()が返すp5.Elementは、実際にはoption()メソッドを
- * 持つが、`@types/p5`の型定義には含まれていないため、ここで補って扱う。
+ * 持つが、p5.jsの型定義には含まれていないため、ここで補って扱う。
  */
 export type SelectElement = p5.Element & {
   /**
@@ -18,7 +18,7 @@ export type SelectElement = p5.Element & {
 };
 
 /**
- * p.createSlider()が返すp5.Elementの value() は `@types/p5` 上
+ * p.createSlider()が返すp5.Elementの value() は型定義上
  * `string | number` だが、スライダーの値は実際には常に number である。
  * 算術演算で使用するため、value() の戻り値を number に絞り込んで扱う。
  */

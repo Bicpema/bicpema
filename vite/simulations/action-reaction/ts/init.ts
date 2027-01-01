@@ -31,10 +31,16 @@ export function settingInit(p: p5): void {
  * @param p - p5インスタンス
  */
 export function imageInit(p: p5): void {
-  p.loadImage(BOOK_IMAGE_URL, (image) => {
-    state.bookImage = image;
-    state.dirty = true;
-  });
+  p.loadImage(BOOK_IMAGE_URL)
+    .then((image) => {
+      state.bookImage = image;
+      state.dirty = true;
+    })
+    .catch((error: unknown) => {
+      // 失敗をユーザーへ通知するUIがないため、原因調査用にログのみ出力する。
+      // oxlint-disable-next-line no-console -- 上記コメントの理由により意図的な出力
+      console.warn("画像の読み込みに失敗しました。", BOOK_IMAGE_URL, error);
+    });
 }
 
 /**

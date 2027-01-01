@@ -151,7 +151,7 @@ Actions画面やPRのチェック一覧で何を検査しているかを判別�
 | `test/simulations/<名前>/`                                                                          | 該当シミュレーションのみ | 実行しない                                                 |
 | `test/e2e/<名前>.spec.js`                                                                           | 実行しない               | 該当シミュレーションのみ                                   |
 | 共通コード（`vite/` のうちシミュレーション以外）、共通の設定（`package.json`・`vite.config.js` 等） | 全テスト                 | 全テスト                                                   |
-| `test/helpers/`・`test/_build/`・`test/scripts/`・`scripts/`                                        | 全テスト                 | 実行しない（ビルドや範囲の判定に使うスクリプトは全テスト） |
+| `test/helpers/`・`test/_build/`・`test/scripts/`・`test/utils/`・`scripts/`                         | 全テスト                 | 実行しない（ビルドや範囲の判定に使うスクリプトは全テスト） |
 | `test/e2e/helpers/`・`playwright.config.js`                                                         | 実行しない               | 全テスト                                                   |
 | 上記以外（記事・ドキュメントのみなど）                                                              | 実行しない               | 実行しない                                                 |
 

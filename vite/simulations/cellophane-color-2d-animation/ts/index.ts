@@ -21,6 +21,7 @@ import {
 } from "./element-function.js";
 import { FPS, CAMERA_DISTANCE } from "./constants.js";
 import { HORSE_IMAGE_URL } from "@bicpema/lib/components/horse.js";
+import { loadImageSafely, loadCsvTable } from "../../../utils/load-assets.js";
 
 // FPSはdraw()から毎フレーム呼び出されるprenormal()内からsetup()側へ移設し、
 // 一度だけ設定するようにしている。
@@ -37,47 +38,51 @@ const sketch = (p: p5) => {
   });
   let isFirstDraw = true;
 
-  /**
-   * 等色関数・偏光板の強度分布・光路差の分散特性などのCSVと画像を読み込む。
-   * p5.jsの型定義上、`loadTable()` の戻り値は `object` 型となっているため、
-   * 実際の戻り値である `p5.Table` へ明示的にキャストする。
-   */
-  p.preload = () => {
-    state.cmfTable = p.loadTable(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/data%2Fcmf.csv?alt=media&token=9be657e3-6cdd-4cba-a207-418a46ee66a4",
-      "csv",
-      "header"
-    ) as p5.Table; // 等色関数のデータ
-    state.osTable = p.loadTable(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/data%2Fos-pc2-new-6-18.csv?alt=media&token=0ba4f938-5669-456b-81dc-e4c62c66ce46",
-      "csv",
-      "header"
-    ) as p5.Table; // 偏光板を一枚通したときの波長毎の強度分布 PC-最新
-    state.dTableOPP = p.loadTable(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/data%2Fdata-d-100-film3.csv?alt=media&token=68edd450-dd93-4b8b-851f-28c1ffe14999",
-      "csv",
-      "header"
-    ) as p5.Table; //光路差の分散特性(380nmで100に規格化)
-    state.dTable = p.loadTable(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/data%2Fdata-d-100.csv?alt=media&token=eaf5a4d5-ab04-42fd-8245-eb4896a5eaf5",
-      "csv",
-      "header"
-    ) as p5.Table;
-    state.rTable = p.loadTable(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/data%2Fr.csv?alt=media&token=203b2f68-a0c0-42c2-af5e-df5c240ea27d",
-      "csv",
-      "header"
-    ) as p5.Table; //偏光板2枚目による強度補正分のdata
-    state.img = p.loadImage(
-      "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/img%2Fwhite.png?alt=media&token=038ee120-ec5e-4440-8130-3b764f11d25e"
-    );
-    state.img2 = p.loadImage(HORSE_IMAGE_URL);
-  };
-
   let isSetupDone = false;
 
   /** キャンバスを生成し、初期設定・カメラ設定・UIの生成と色計算の初期化を行う。 */
-  p.setup = () => {
+  p.setup = async () => {
+    // 等色関数・偏光板の強度分布・光路差の分散特性などのCSVと画像を読み込む
+    [
+      state.cmfTable,
+      state.osTable,
+      state.dTableOPP,
+      state.dTable,
+      state.rTable,
+      state.img,
+      state.img2
+    ] = await Promise.all([
+      loadCsvTable(
+        p,
+        "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/data%2Fcmf.csv?alt=media&token=9be657e3-6cdd-4cba-a207-418a46ee66a4",
+        "header"
+      ), // 等色関数のデータ
+      loadCsvTable(
+        p,
+        "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/data%2Fos-pc2-new-6-18.csv?alt=media&token=0ba4f938-5669-456b-81dc-e4c62c66ce46",
+        "header"
+      ), // 偏光板を一枚通したときの波長毎の強度分布 PC-最新
+      loadCsvTable(
+        p,
+        "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/data%2Fdata-d-100-film3.csv?alt=media&token=68edd450-dd93-4b8b-851f-28c1ffe14999",
+        "header"
+      ), //光路差の分散特性(380nmで100に規格化)
+      loadCsvTable(
+        p,
+        "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/data%2Fdata-d-100.csv?alt=media&token=eaf5a4d5-ab04-42fd-8245-eb4896a5eaf5",
+        "header"
+      ),
+      loadCsvTable(
+        p,
+        "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/data%2Fr.csv?alt=media&token=203b2f68-a0c0-42c2-af5e-df5c240ea27d",
+        "header"
+      ), //偏光板2枚目による強度補正分のdata
+      loadImageSafely(
+        p,
+        "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/img%2Fwhite.png?alt=media&token=038ee120-ec5e-4440-8130-3b764f11d25e"
+      ),
+      loadImageSafely(p, HORSE_IMAGE_URL)
+    ]);
     canvasController.createCanvas(p);
     elCreate(p);
     elInit(p);
@@ -107,7 +112,7 @@ const sketch = (p: p5) => {
 
   /** ウィンドウサイズの変更に合わせてキャンバスとDOMを再設定し、セロハンを削除して色計算をやり直す。 */
   p.windowResized = () => {
-    // 読み込み中はsetup()より先に呼ばれることがある。
+    // 読み込み中はsetup()の完了より先に呼ばれることがある。
     // キャンバスやDOM要素はsetup()がそのときの画面サイズで用意するため、何もしない
     if (!isSetupDone) return;
     canvasController.resizeCanvas(p);

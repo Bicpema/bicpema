@@ -8,6 +8,7 @@ import { state } from "./state.js";
 import { initValue, elCreate } from "./init.js";
 import { drawSimulation } from "./logic.js";
 import { FLAME_IMAGE_URL } from "@bicpema/lib/components/flame.js";
+import { loadImageSafely } from "../../../utils/load-assets.js";
 
 /**
  * シミュレーションのスケッチを定義する。
@@ -16,16 +17,16 @@ import { FLAME_IMAGE_URL } from "@bicpema/lib/components/flame.js";
 const sketch = (p: p5) => {
   const canvasController = new BicpemaCanvasController();
 
-  /** 炎の画像を読み込む。 */
-  p.preload = () => {
-    state.img_flame = p.loadImage(FLAME_IMAGE_URL);
-  };
+  let isSetupDone = false;
 
   /** キャンバスを生成し、初期設定を行う。 */
-  p.setup = () => {
+  p.setup = async () => {
+    // 炎の画像を読み込む
+    state.img_flame = await loadImageSafely(p, FLAME_IMAGE_URL);
     canvasController.createCanvas(p);
     elCreate(p);
     initValue(p);
+    isSetupDone = true;
   };
 
   let isFirstDraw = true;
@@ -42,6 +43,9 @@ const sketch = (p: p5) => {
 
   /** ウィンドウサイズの変更に合わせてキャンバスを再設定し、値を初期化し直す。 */
   p.windowResized = () => {
+    // 読み込み中はsetup()の完了より先に呼ばれることがある。
+    // キャンバスやDOM要素はsetup()がそのときの画面サイズで用意するため、何もしない
+    if (!isSetupDone) return;
     canvasController.resizeCanvas(p);
     initValue(p);
   };

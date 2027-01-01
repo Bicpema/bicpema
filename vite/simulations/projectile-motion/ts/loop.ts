@@ -14,5 +14,5 @@ export function syncLoop(p: p5) {
     return;
   }
   p.noLoop();
-  p.redraw();
+  void p.redraw();
 }

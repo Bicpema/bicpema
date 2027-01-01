@@ -9,6 +9,7 @@ import { settingInit, elementSelectInit, valueInit } from "./init.js";
 import { drawSimulation } from "./logic.js";
 import { RED_BUTTON_IMAGE_URL } from "@bicpema/lib/components/red-button.js";
 import { WAVE_MACHINE_STAND_IMAGE_URL } from "@bicpema/lib/components/wave-machine-stand.js";
+import { loadImageSafely } from "../../../utils/load-assets.js";
 
 /**
  * シミュレーションのスケッチを定義する。
@@ -19,18 +20,20 @@ const sketch = (p: p5) => {
     fixedAspectRatio: false
   });
 
-  /** ストッパーとボタンの画像を読み込む。 */
-  p.preload = () => {
-    state.stopper = p.loadImage(WAVE_MACHINE_STAND_IMAGE_URL);
-    state.button = p.loadImage(RED_BUTTON_IMAGE_URL);
-  };
+  let isSetupDone = false;
 
   /** キャンバスを生成し、初期設定を行う。 */
-  p.setup = () => {
+  p.setup = async () => {
+    // ストッパーとボタンの画像を読み込む
+    [state.stopper, state.button] = await Promise.all([
+      loadImageSafely(p, WAVE_MACHINE_STAND_IMAGE_URL),
+      loadImageSafely(p, RED_BUTTON_IMAGE_URL)
+    ]);
     canvasController.createCanvas(p);
     settingInit(p);
     elementSelectInit(p);
     valueInit(p);
+    isSetupDone = true;
   };
 
   let isFirstDraw = true;
@@ -47,6 +50,9 @@ const sketch = (p: p5) => {
 
   /** ウィンドウサイズの変更に合わせてキャンバスと初期値を再設定する。 */
   p.windowResized = () => {
+    // 読み込み中はsetup()の完了より先に呼ばれることがある。
+    // キャンバスやDOM要素はsetup()がそのときの画面サイズで用意するため、何もしない
+    if (!isSetupDone) return;
     canvasController.resizeCanvas(p);
     valueInit(p);
   };

@@ -111,9 +111,9 @@ function dashedLine(
 ) {
   p.stroke(0);
   p.strokeWeight(w);
-  p.drawingContext.setLineDash([10, 5, 2, 5]);
+  (p.drawingContext as CanvasRenderingContext2D).setLineDash([10, 5, 2, 5]);
   p.line(aX, aY, bX, bY);
-  p.drawingContext.setLineDash([]);
+  (p.drawingContext as CanvasRenderingContext2D).setLineDash([]);
   p.strokeWeight(5);
 }
 
