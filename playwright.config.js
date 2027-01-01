@@ -14,6 +14,8 @@ export default defineConfig({
   // 画像比較テストはplaywright.visual.config.jsで実行する
   testIgnore: "visual/**",
   fullyParallel: true,
+  // 1本の通しテストで操作を最初から最後まで続けるため、既定の30秒から延ばす
+  timeout: 90_000,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   reporter: "html",

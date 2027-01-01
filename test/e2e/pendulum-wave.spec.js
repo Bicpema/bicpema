@@ -1,7 +1,7 @@
-import { test, expect } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { CANVAS } from "./helpers/canvas.js";
+import { openSimulation, test } from "./helpers/flow.js";
 
-const PATH = "/vite/simulations/pendulum-wave/";
-const CANVAS = "#defaultCanvas0";
 // 振り子の長さデータは外部（Dropbox）から取得するため、テストでは固定のCSVに差し替える
 const DATA_URL = "**/pendulumData.csv*";
 // 列の並びは実データに合わせ、長さは4列目に置く（100本分）
@@ -28,7 +28,9 @@ function readPendulums(page) {
   });
 }
 
-test.beforeEach(async ({ page }) => {
+test("長さの表を読み込み、操作しなくても振り子が動き続ける", async ({
+  page
+}) => {
   await page.route(DATA_URL, (route) =>
     route.fulfill({
       contentType: "text/csv",
@@ -36,18 +38,10 @@ test.beforeEach(async ({ page }) => {
       body: CSV
     })
   );
-  await page.goto(PATH);
-  await expect(page.locator("#loadingSpinner")).toBeHidden();
-});
+  await openSimulation(page, "pendulum-wave");
 
-test("シミュレーションページが正常に表示される", async ({ page }) => {
-  await expect(page.locator(CANVAS)).toBeVisible();
-});
-
-test("操作しなくても振り子が動き続ける", async ({ page }) => {
   const first = await readPendulums(page);
   await expect.poll(() => readPendulums(page)).not.toBe(first);
-
   const second = await readPendulums(page);
   await expect.poll(() => readPendulums(page)).not.toBe(second);
 });

@@ -87,3 +87,12 @@ it("canvasの説明を、状態に合わせて更新する", () => {
   page.run(2);
   expect(page.description).toContain("おもりは振動中です。");
 });
+
+it("ばねの組み合わせは、定義された値だけを選べる", () => {
+  const options = page.document.querySelectorAll("#combiButton1 option");
+  expect(options.map((option) => option.textContent.trim())).toEqual([
+    "1: 単独",
+    "2: 並列",
+    "3: 直列"
+  ]);
+});
