@@ -4,10 +4,33 @@ import { openSimulation, test } from "./helpers/flow.js";
 
 const PATH = "/vite/simulations/air-column/";
 
-// 画面サイズを変えたときに、p5.Graphicsのremove()で例外が発生する
-test.use({
-  knownError: "Cannot read properties of undefined (reading 'indexOf')"
-});
+/**
+ * 画面サイズを変え、波のレイヤーの大きさがキャンバスに揃うまで待つ。
+ * @param {import("@playwright/test").Page} page - ページ
+ * @param {number} width - 画面の幅
+ * @param {number} height - 画面の高さ
+ */
+async function resizeAndExpectSameSize(page, width, height) {
+  const readSizes = () =>
+    page
+      .locator("canvas")
+      .evaluateAll((elements) =>
+        elements.map((element) =>
+          [
+            /** @type {HTMLCanvasElement} */ (element).width,
+            /** @type {HTMLCanvasElement} */ (element).height
+          ].join()
+        )
+      );
+  const [before] = await readSizes();
+  await page.setViewportSize({ width, height });
+  await expect
+    .poll(async () => {
+      const [canvas, ...layers] = await readSizes();
+      return canvas !== before && layers.length === 1 && layers[0] === canvas;
+    })
+    .toBe(true);
+}
 
 /**
  * loadを保留してp5のsetupを遅らせ、その間に画面サイズを変えて開く。
@@ -64,4 +87,6 @@ test("管の種類・倍振動数・長さの設定から、開始・一時停�
   await sim.expectPlayback({ labels: ["開始", "一時停止", "再開"] });
 
   await sim.expectResizable();
+  await resizeAndExpectSameSize(page, 600, 500);
+  await resizeAndExpectSameSize(page, 500, 700);
 });

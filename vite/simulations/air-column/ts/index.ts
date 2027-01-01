@@ -4,7 +4,12 @@ import "../../../css/tailwind.css";
 import { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.js";
 import { state } from "./state.js";
 import { elementPositionInit, setupControls } from "./init.js";
-import { drawWave, drawUIContext, drawFormula } from "./logic.js";
+import {
+  drawWave,
+  drawWaveLayer,
+  drawUIContext,
+  drawFormula
+} from "./logic.js";
 
 const canvasController = new BicpemaCanvasController();
 
@@ -31,7 +36,7 @@ const sketch = (p: p5) => {
 
     p.scale(p.width / 1000);
     p.background(255);
-    if (state.waveLayer) p.image(state.waveLayer, 0, 0);
+    drawWaveLayer(p);
     drawUIContext(p);
     drawWave(p);
     drawFormula(p);
@@ -40,7 +45,7 @@ const sketch = (p: p5) => {
   /** ウィンドウサイズの変更に合わせてキャンバスとDOMの位置を再設定する。 */
   p.windowResized = () => {
     // スマートフォンではsetup()より先に呼ばれることがある。
-    // そのとき作ったレイヤーはsetup()で削除できず例外になるため、何もしない
+    // キャンバスとレイヤーはsetup()で用意するため、それまでは何もしない
     if (!state.waveLayer) return;
     canvasController.resizeCanvas(p);
     elementPositionInit(p);
