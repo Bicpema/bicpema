@@ -30,6 +30,8 @@ import { drawSimulation } from "./logic.js";
 const sketch = (p: p5) => {
   let isFirstDraw = true;
 
+  let isSetupDone = false;
+
   /** キャンバスを生成し、初期設定を行う。 */
   p.setup = () => {
     createCanvas(p);
@@ -42,6 +44,7 @@ const sketch = (p: p5) => {
     materialSet(p);
     buttonSettings(p);
     buttonEvents(p, { onStartClick, onStopClick, resetButtonAction });
+    isSetupDone = true;
   };
 
   /** 毎フレームの描画を行う。 */
@@ -56,6 +59,9 @@ const sketch = (p: p5) => {
 
   /** ウィンドウサイズの変更に合わせてキャンバスとボタンの配置を再設定する。 */
   p.windowResized = () => {
+    // 読み込み中はsetup()より先に呼ばれることがある。
+    // キャンバスやDOM要素はsetup()がそのときの画面サイズで用意するため、何もしない
+    if (!isSetupDone) return;
     resizeCanvas(p);
     updateLayout(p);
     buttonSettings(p);

@@ -74,6 +74,8 @@ const sketch = (p: p5) => {
     state.img2 = p.loadImage(HORSE_IMAGE_URL);
   };
 
+  let isSetupDone = false;
+
   /** キャンバスを生成し、初期設定・カメラ設定・UIの生成と色計算の初期化を行う。 */
   p.setup = () => {
     canvasController.createCanvas(p);
@@ -90,6 +92,7 @@ const sketch = (p: p5) => {
       // oxlint-disable-next-line no-console -- 上記コメントの理由により意図的な出力
       console.error("色計算の初期化に失敗しました。", error);
     });
+    isSetupDone = true;
   };
 
   /** 毎フレームの描画を行う。 */
@@ -104,6 +107,9 @@ const sketch = (p: p5) => {
 
   /** ウィンドウサイズの変更に合わせてキャンバスとDOMを再設定し、セロハンを削除して色計算をやり直す。 */
   p.windowResized = () => {
+    // 読み込み中はsetup()より先に呼ばれることがある。
+    // キャンバスやDOM要素はsetup()がそのときの画面サイズで用意するため、何もしない
+    if (!isSetupDone) return;
     canvasController.resizeCanvas(p);
     elInit(p);
     // cellophaneRemoveButtonFunctionは呼ぶたびにstate.colabNum(組数)を1減らす。

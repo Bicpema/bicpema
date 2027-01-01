@@ -28,6 +28,8 @@ import { bindStartStopControls } from "@bicpema/lib/ui/play-controls.js";
 const sketch = (p: p5) => {
   let isFirstDraw = true;
 
+  let isSetupDone = false;
+
   /** キャンバスとDOM要素を生成し、状態の初期化と開始・一時停止・リセットボタンの設定を行う。 */
   p.setup = () => {
     createCanvas(p);
@@ -61,6 +63,7 @@ const sketch = (p: p5) => {
     // 停止中はフォントの読み込みが終わっても描き直されないため、明示的に描き直す
     onFontsLoaded(() => syncLoop(p));
     syncLoop(p);
+    isSetupDone = true;
   };
 
   /** 毎フレームの描画を行う。 */
@@ -75,6 +78,9 @@ const sketch = (p: p5) => {
 
   /** ウィンドウサイズの変更に合わせてキャンバス・レイアウト・DOMの位置を再設定する。 */
   p.windowResized = () => {
+    // 読み込み中はsetup()より先に呼ばれることがある。
+    // キャンバスやDOM要素はsetup()がそのときの画面サイズで用意するため、何もしない
+    if (!isSetupDone) return;
     updateUsableHeight(p);
     p.resizeCanvas(p.windowWidth, state.usableHeight * CANVAS_HEIGHT_RATIO);
     updateLayout(p);
