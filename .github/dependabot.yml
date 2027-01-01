@@ -9,6 +9,9 @@ updates:
     open-pull-requests-limit: 50
     cooldown:
       default-days: 7
+      # git依存では、待機期間中のタグを除いた最大のタグが使用中より古くても更新先に選ばれるため、対象外にする
+      exclude:
+        - "@bicpema/*"
     labels:
       - "依存関係"
       - "npm"
