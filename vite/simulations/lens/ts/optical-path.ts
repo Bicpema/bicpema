@@ -213,10 +213,9 @@ export function opticalPathDisplay(p: p5, img: p5.Image) {
 
   //半分の凸レンズの場合
   if (state.lensSelect.value() === "半分の凸レンズ") {
-    if (a > state.focusLengthSlider.value()) {
-      b =
-        (a * ((4 * p.width) / 10 - state.focusLengthSlider.value())) /
-        (a - ((4 * p.width) / 10 - state.focusLengthSlider.value()));
+    const focalLength = (4 * p.width) / 10 - state.focusLengthSlider.value();
+    if (a > focalLength) {
+      b = (a * focalLength) / (a - focalLength);
       m = b / a;
       theta_1 = p.atan((img.height * m + img.height) / b);
       theta_2 = p.atan(img.height / a);
@@ -268,12 +267,10 @@ export function opticalPathDisplay(p: p5, img: p5.Image) {
         );
       }
     }
-    if (a <= state.focusLengthSlider.value()) {
-      b =
-        (a * state.focusLengthSlider.value()) /
-        (state.focusLengthSlider.value() - a);
+    if (a <= focalLength) {
+      b = (a * focalLength) / (focalLength - a);
       m = b / a;
-      theta_1 = p.atan(img.height / state.focusLengthSlider.value());
+      theta_1 = p.atan(img.height / focalLength);
       theta_2 = p.atan(img.height / a);
       dashedLine(
         p,
