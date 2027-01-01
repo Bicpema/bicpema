@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterAll } from "vitest";
 import {
   updateWaveLayer,
   drawWave,
+  drawWaveLayer,
   drawUIContext,
   drawFormula
 } from "../../../vite/simulations/air-column/ts/logic.js";
@@ -75,10 +76,47 @@ describe("定常波の形", () => {
     expect(Math.min(...ys)).toBeCloseTo(160);
   });
 
+  it.each([360, 600, 1000, 1600])(
+    "幅%iのレイヤーでも、最長の管の波が端まで収まり、管と同じ位置に表示する",
+    (width) => {
+      state.pipeL = 600;
+      const layer = recorderP5({ width, height: (width * 9) / 16 });
+      state.waveLayer = layer;
+      const p = recorderP5();
+
+      updateWaveLayer(p);
+      drawWaveLayer(p);
+
+      const [[layerScale]] = layer.argsOf("scale");
+      const xs = layer
+        .argsOf("vertex")
+        .map((/** @type {number[]} */ v) => v[0] * layerScale);
+      expect(Math.max(...xs)).toBeLessThanOrEqual(width);
+
+      const [[, x, y, w, h]] = p.argsOf("image");
+      expect([x, y]).toEqual([0, 0]);
+      expect(h).toBeCloseTo(562.5);
+      expect((Math.min(...xs) * w) / width).toBeCloseTo(200);
+      expect((Math.max(...xs) * w) / width).toBeCloseTo(800);
+    }
+  );
+
+  it("描き直すたびに拡大率を元に戻す", () => {
+    const layer = recorderP5();
+    state.waveLayer = layer;
+
+    updateWaveLayer(recorderP5());
+
+    const names = layer.calls.map((/** @type {[string, any[]]} */ c) => c[0]);
+    expect(names.indexOf("push")).toBeLessThan(names.indexOf("scale"));
+    expect(names.at(-1)).toBe("pop");
+  });
+
   it("レイヤーがなければ何もしない", () => {
     const p = recorderP5();
 
     updateWaveLayer(p);
+    drawWaveLayer(p);
 
     expect(p.calls).toEqual([]);
   });
