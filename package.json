@@ -31,7 +31,7 @@
     "lint:yaml": "yamllint --strict ."
   },
   "devDependencies": {
-    "@bicpema/cli": "github:Bicpema/bicpema-cli#bfe2287e04b280da356a6ae984fcf14310bfef88",
+    "@bicpema/cli": "github:Bicpema/bicpema-cli#v0.3.0",
     "@bicpema/lib": "github:Bicpema/bicpema-lib#v0.6.0",
     "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.5",
