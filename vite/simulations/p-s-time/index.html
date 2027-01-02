@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <title>P-S時間</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  </head>
+
+  <body
+    class="h-full overflow-hidden bg-neutral-900 p-0"
+    oncontextmenu="return false;"
+  >
+    <bicpema-nav-bar></bicpema-nav-bar>
+
+    <div
+      class="relative mt-[60px] h-[calc(100vh-60px)] w-full overflow-hidden p-0"
+      id="p5Container"
+    >
+      <div class="flex h-full w-full justify-center" id="p5Canvas"></div>
+
+      <!-- 設定パネル。min・maxは ts/constants.ts の INPUT_RANGES と揃える -->
+      <bicpema-settings-modal id="settingsModal" variant="dark">
+        <div class="mb-3">
+          <label for="distanceAInput" class="form-label"
+            >観測点Aの震源距離 (km)</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            id="distanceAInput"
+            min="10"
+            max="200"
+            value="50"
+            step="10"
+          />
+        </div>
+        <div class="mb-3">
+          <label for="distanceBInput" class="form-label"
+            >観測点Bの震源距離 (km)</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            id="distanceBInput"
+            min="10"
+            max="200"
+            value="100"
+            step="10"
+          />
+        </div>
+        <div class="mb-3">
+          <label for="distanceCInput" class="form-label"
+            >観測点Cの震源距離 (km)</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            id="distanceCInput"
+            min="10"
+            max="200"
+            value="150"
+            step="10"
+          />
+        </div>
+        <div class="mb-3">
+          <label for="pSpeedInput" class="form-label"
+            >P波の速さ (km/s)（5〜8）</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            id="pSpeedInput"
+            min="5"
+            max="8"
+            value="7"
+            step="0.1"
+          />
+        </div>
+        <div class="mb-3">
+          <label for="sSpeedInput" class="form-label"
+            >S波の速さ (km/s)（2〜4.5）</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            id="sSpeedInput"
+            min="2"
+            max="4.5"
+            value="3.5"
+            step="0.1"
+          />
+        </div>
+        <div class="mb-3">
+          <label for="playbackRateSelect" class="form-label">再生速度</label>
+          <select class="form-control" id="playbackRateSelect">
+            <option value="0.5">0.5倍</option>
+            <option value="1">1倍（実際の速さ）</option>
+            <option value="2">2倍</option>
+            <option value="5" selected>5倍</option>
+            <option value="10">10倍</option>
+          </select>
+        </div>
+      </bicpema-settings-modal>
+
+      <!-- 左下コントロール。横長で低い画面では、波形に重ならないようにcanvasの左の余白へ縦に並べる -->
+      <bicpema-play-controls
+        class="absolute bottom-bicpema-xl left-bicpema-xl z-[1000] flex flex-wrap gap-2.5 max-[576px]:bottom-2.5 max-[576px]:left-2.5 max-[576px]:gap-2 [@media(min-aspect-ratio:2/1)_and_(max-height:500px)]:left-1.5 [@media(min-aspect-ratio:2/1)_and_(max-height:500px)]:w-[116px] [@media(min-aspect-ratio:2/1)_and_(max-height:500px)]:flex-col [@media(min-aspect-ratio:2/1)_and_(max-height:500px)]:[&>button]:px-1.5 [@media(min-aspect-ratio:2/1)_and_(max-height:500px)]:[&>button]:text-xs"
+      >
+        <button
+          type="button"
+          id="graphToggleButton"
+          class="btn-neutral btn-floating"
+        >
+          グラフを表示
+        </button>
+      </bicpema-play-controls>
+
+      <!-- グラフ。地震計の波形と見比べられるように、断面の上に重ねる。
+           縦向きの画面ではcanvasの下が空くため、そこに置く -->
+      <div
+        id="graph"
+        class="absolute top-2.5 left-1/2 z-[999] h-[42%] w-[60%] max-w-[700px] -translate-x-1/2 rounded-lg border border-neutral-300 bg-white p-2.5 shadow-[0_4px_12px_rgba(0,0,0,0.3)] portrait:top-[calc(56.25vw+10px)] portrait:h-[250px] portrait:w-[95%] [@media(min-aspect-ratio:2/1)_and_(max-height:500px)]:h-[80%]"
+        style="display: none"
+      >
+        <canvas id="graphCanvas"></canvas>
+      </div>
+
+      <!-- 右上コントロール -->
+      <bicpema-settings-button id="toggleModal"></bicpema-settings-button>
+    </div>
+
+    <!-- ローディングスピナー（p5.jsの初回draw()実行時にts/index.tsで非表示にします） -->
+    <bicpema-loading-spinner></bicpema-loading-spinner>
+
+    <script type="module" src="./ts/index.ts"></script>
+  </body>
+</html>
