@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <title>棒磁石の磁場</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  </head>
+
+  <body
+    class="h-full overflow-hidden bg-neutral-900 p-0"
+    oncontextmenu="return false;"
+  >
+    <bicpema-nav-bar></bicpema-nav-bar>
+
+    <div
+      class="relative mt-[60px] h-[calc(100vh-60px)] w-full overflow-hidden p-0"
+      id="p5Container"
+    >
+      <div
+        class="flex h-full w-full touch-none justify-center"
+        id="p5Canvas"
+      ></div>
+
+      <!-- 左下: リセットと、選択中の棒磁石の操作 -->
+      <bicpema-play-controls mode="reset">
+        <button
+          type="button"
+          id="addMagnetButton"
+          class="btn-primary btn-floating"
+        >
+          磁石を追加
+        </button>
+        <button
+          type="button"
+          id="flipMagnetButton"
+          class="btn-primary btn-floating"
+        >
+          極を反転
+        </button>
+        <button
+          type="button"
+          id="removeMagnetButton"
+          class="btn-danger btn-floating"
+        >
+          磁石を削除
+        </button>
+      </bicpema-play-controls>
+
+      <!-- 右上: 設定ボタン -->
+      <bicpema-settings-button id="toggleModal"></bicpema-settings-button>
+
+      <!-- 設定モーダル（設定を変えながら磁力線を見られるよう、端に寄せる） -->
+      <bicpema-settings-modal
+        id="settingsModal"
+        variant="dark"
+        panel-class="absolute top-[70px] right-2.5 w-[280px] p-5 max-[576px]:top-auto max-[576px]:bottom-2.5 max-[576px]:w-[280px] max-[576px]:p-5"
+      >
+        <p class="mb-2 text-sm font-bold">選択中の棒磁石</p>
+        <div class="mb-3">
+          <label for="angleInput" class="form-label"
+            >N極の向き: <span id="angleDisplay">0</span>°</label
+          >
+          <input
+            type="range"
+            class="form-range"
+            id="angleInput"
+            min="0"
+            max="359"
+            step="1"
+            value="0"
+          />
+        </div>
+        <div class="mb-3">
+          <label for="strengthInput" class="form-label"
+            >磁力の強さ（相対値）: <span id="strengthDisplay">3</span></label
+          >
+          <input
+            type="range"
+            class="form-range"
+            id="strengthInput"
+            min="1"
+            max="5"
+            step="1"
+            value="3"
+          />
+        </div>
+        <p class="mb-2 text-sm font-bold">表示</p>
+        <div class="mb-3 flex items-center gap-2">
+          <input
+            class="form-check"
+            type="checkbox"
+            id="showFieldLinesCheckBox"
+            checked
+          />
+          <label class="text-sm" for="showFieldLinesCheckBox">磁力線</label>
+        </div>
+      </bicpema-settings-modal>
+    </div>
+
+    <!-- ローディングスピナー（p5.jsの初回draw()実行時にts/index.tsで非表示にします） -->
+    <bicpema-loading-spinner></bicpema-loading-spinner>
+
+    <script type="module" src="./ts/index.ts"></script>
+  </body>
+</html>
