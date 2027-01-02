@@ -15,6 +15,7 @@ tags:
         "直列回路",
         "並列回路"
     ]
+image: "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/thumbnail%2Fwater-flow-model.png?alt=media&token=99ac3a97-c722-4735-8ad9-8ae9a0305694"
 categories: ["電磁気"]
 series: ["電磁気学基礎"]
 aliases: []
