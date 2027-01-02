@@ -106,6 +106,10 @@
 | 熱機関・熱効率   | heat engine / thermal efficiency | `heat-engine`、`thermalEfficiency`       |
 | 電流・電圧       | current / voltage                | `current`、`voltage`                     |
 | 磁場             | magnetic field                   | `magnetic-field-straight`                |
+| 磁力線           | magnetic field line              | `fieldLines`                             |
+| 棒磁石           | bar magnet                       | `magnetic-field-bar-magnet`              |
+| 磁極             | magnetic pole                    | `Pole`                                   |
+| 方位磁針         | compass                          | `compass`                                |
 | 変圧器           | transformer                      | `transformer`                            |
 | 一次・二次コイル | primary / secondary coil         | `primaryTurns`、`secondaryTurns`         |
 | 半減期           | half-life                        | `half-life`                              |
