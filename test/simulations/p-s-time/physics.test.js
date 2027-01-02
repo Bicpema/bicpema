@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   calculateArrivalTime,
+  calculateDistance,
   calculateDuration,
   calculatePDisplacement,
   calculatePsTime,
@@ -10,6 +11,15 @@ import {
 import { INPUT_RANGES } from "../../../vite/simulations/p-s-time/ts/constants.js";
 
 const speeds = { pSpeed: 8, sSpeed: 4 };
+
+describe("calculateDistance", () => {
+  it("水平方向の距離と深さの差から、直線距離を求める", () => {
+    const hypocenter = { x: 20, depth: 30 };
+    expect(calculateDistance(hypocenter, { x: 60, depth: 0 })).toBeCloseTo(50);
+    expect(calculateDistance(hypocenter, { x: 20, depth: 0 })).toBe(30);
+    expect(calculateDistance(hypocenter, hypocenter)).toBe(0);
+  });
+});
 
 describe("calculateArrivalTime", () => {
   it.each([
@@ -43,7 +53,7 @@ describe("calculatePsTime", () => {
   it("入力できる範囲では、必ずS波が遅れて到着する", () => {
     expect(INPUT_RANGES.sSpeed.max).toBeLessThan(INPUT_RANGES.pSpeed.min);
     expect(
-      calculatePsTime(INPUT_RANGES.distance.min, {
+      calculatePsTime(10, {
         pSpeed: INPUT_RANGES.pSpeed.min,
         sSpeed: INPUT_RANGES.sSpeed.max
       })

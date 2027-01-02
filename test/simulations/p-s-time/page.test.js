@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, it } from "vitest";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import {
   closeSimulation,
   expectDrawingToChange,
@@ -26,6 +26,21 @@ const playToEnd = () => {
   page.run(2000);
 };
 
+/**
+ * 断面図の中の位置を、canvasの幅を1000とした座標に変換する。
+ * @param {number} x - 水平方向の距離 (km)
+ * @param {number} depth - 深さ (km)
+ * @returns {[number, number]}
+ */
+const at = (x, depth) => [30 + x * 3.5, 78 + depth * 3.5];
+
+/** 開いた直後の、各観測点の位置 */
+const INITIAL = { A: at(60, 0), B: at(115.4, 0), C: at(167, 0) };
+
+/** 波形の横に表示している震源距離 */
+const shownDistances = () =>
+  page.texts().filter((text) => /^[\d.]+ km$/.test(text) && text !== "50 km");
+
 beforeEach(async () => {
   page = await openSimulation("p-s-time");
   page.settle();
@@ -51,10 +66,6 @@ it("開始で動き、一時停止で止まり、リセットで戻る", () => {
 });
 
 it.each([
-  ["#distanceAInput", "300", "200"],
-  ["#distanceBInput", "0", "10"],
-  ["#distanceCInput", "", "10"],
-  ["#distanceCInput", "120", "120"],
   ["#pSpeedInput", "3", "5"],
   ["#pSpeedInput", "20", "8"],
   ["#sSpeedInput", "7", "4.5"],
@@ -65,13 +76,12 @@ it.each([
 
 it("入力途中の範囲外の値は、入力欄を書き換えず反映もしない", () => {
   const before = page.settle();
-  page.type("#distanceAInput", "1");
-  expect(page.get("#distanceAInput").value).toBe("1");
+  page.type("#pSpeedInput", "1");
+  expect(page.get("#pSpeedInput").value).toBe("1");
   expect(page.settle() === before).toBe(true);
 });
 
 it.each([
-  ["#distanceAInput", "80"],
   ["#pSpeedInput", "5"],
   ["#sSpeedInput", "2"]
 ])("一時停止中に%sを変えると描画が変わる", (selector, value) => {
@@ -92,9 +102,11 @@ it("再生速度を変えると、時間の進み方が変わる", () => {
 });
 
 it("到着するまで時刻を表示せず、到着後に到着時刻とP-S時間を表示する", () => {
-  page.fill("#distanceAInput", "70");
-  page.fill("#distanceBInput", "140");
-  page.fill("#distanceCInput", "35");
+  // 震源（x=20、深さ30）の真横で、震源距離を70・140・35 kmにする
+  page.drag(INITIAL.A, at(90, 30));
+  page.drag(INITIAL.B, at(160, 30));
+  page.drag(INITIAL.C, at(55, 30));
+  expect(shownDistances()).toEqual(["70.0 km", "140.0 km", "35.0 km"]);
   expect(page.texts().filter((text) => text === "−")).toHaveLength(9);
   playToEnd();
   const texts = page.texts();
@@ -102,6 +114,35 @@ it("到着するまで時刻を表示せず、到着後に到着時刻とP-S時�
   // P波7 km/s・S波3.5 km/sなので、140 kmでは20秒と40秒に到着する
   expect(texts).toContain("40.0");
   expect(texts.filter((text) => text === "20.0").length).toBeGreaterThan(1);
+});
+
+it("P波、S波の順に、震源に近い観測点から到着を表示する", () => {
+  const arrivals = () =>
+    page
+      .texts()
+      .filter((text) => /^[PS]波到着$/.test(text))
+      .slice(0, 3);
+  page.fill("#playbackRateSelect", "1");
+  page.click("#playPauseButton");
+  page.run(60 * 5);
+  expect(page.texts()).toContain("まだ揺れていない");
+  // 50 kmの観測点Aには、P波が約7.1秒、S波が約14.3秒で到着する
+  page.run(60 * 5);
+  expect(arrivals()[0]).toBe("P波到着");
+  expect(page.texts()).toContain("P波: 進む向きに平行に振動");
+  page.run(60 * 5);
+  expect(arrivals().slice(0, 2)).toEqual(["S波到着", "P波到着"]);
+  expect(page.texts()).toContain("S波: 進む向きに垂直に振動");
+});
+
+it("波面が、波の速さに応じた半径の円で広がる", () => {
+  page.fill("#playbackRateSelect", "1");
+  page.click("#playPauseButton");
+  page.run(600);
+  const [p, s] = page.argsOf("circle");
+  const time = 10;
+  expect(p[2]).toBeCloseTo(7 * time * 3.5 * 2, 0);
+  expect(s[2]).toBeCloseTo(3.5 * time * 3.5 * 2, 0);
 });
 
 it("最後まで再生すると止まり、開始を押すと最初から再生する", () => {
@@ -115,15 +156,47 @@ it("最後まで再生すると止まり、開始を押すと最初から再生�
   expect(shownTime()).toBeLessThan(1);
 });
 
-it("同じ震源距離の観測点は、名前の位置をずらして表示する", () => {
-  for (const name of ["A", "B", "C"]) {
-    page.fill(`#distance${name}Input`, "100");
-  }
-  const labels = page
-    .argsOf("text")
-    .filter(([text]) => ["A", "B", "C"].includes(text));
-  expect(labels).toHaveLength(3);
-  expect(new Set(labels.map(([, , y]) => y)).size).toBe(3);
+it("ドラッグした観測点を選択し、付近の粒子を拡大する", () => {
+  expect(page.texts()).toContain("観測点A付近の粒子（拡大）");
+  page.drag(INITIAL.B, at(100, 20));
+  expect(page.texts()).toContain("観測点B付近の粒子（拡大）");
+});
+
+it("再生中も観測点を動かせる", () => {
+  page.click("#playPauseButton");
+  page.run(30);
+  page.drag(INITIAL.A, at(90, 30));
+  expect(shownDistances()[0]).toBe("70.0 km");
+  expect(page.looping).toBe(true);
+});
+
+it("断面図の外へ動かすと、範囲の端で止まる", () => {
+  page.drag(INITIAL.A, [999, 550]);
+  // 右端・深さ50 km: √(180² + 20²)
+  expect(shownDistances()[0]).toBe("181.1 km");
+});
+
+it("観測点のない場所をドラッグしても、何も変わらない", () => {
+  const before = page.settle();
+  page.drag(at(90, 40), at(150, 20));
+  expect(page.settle() === before).toBe(true);
+});
+
+it("震源と同じ位置に置いても描画できる", () => {
+  page.drag(INITIAL.A, at(20, 30));
+  expect(shownDistances()[0]).toBe("0.0 km");
+  playToEnd();
+  expect(page.looping).toBe(false);
+});
+
+it("観測点の上では、カーソルが手の形になる", () => {
+  const scale = page.p.width / 1000;
+  const cursor = vi.fn();
+  page.p.cursor = cursor;
+  page.moveMouse(INITIAL.A[0] * scale, INITIAL.A[1] * scale);
+  page.moveMouse(5, 5);
+  expect(cursor).toHaveBeenCalledTimes(2);
+  expect(cursor.mock.calls[0][0]).not.toEqual(cursor.mock.calls[1][0]);
 });
 
 it("グラフに、設定した震源距離とP-S時間を表示する", async () => {
@@ -131,9 +204,9 @@ it("グラフに、設定した震源距離とP-S時間を表示する", async (
   expect(page.isVisible("#graph")).toBe(true);
   expect(page.text("#graphToggleButton")).toBe("グラフを非表示");
   const chart = await page.chart("graphCanvas");
-  page.fill("#distanceAInput", "70");
+  page.drag(INITIAL.A, at(90, 30));
   const [stations, line] = chart.data.datasets;
-  expect(stations.data[0].x).toBe(70);
+  expect(stations.data[0].x).toBeCloseTo(70);
   expect(stations.data[0].y).toBeCloseTo(10);
   // 直線は原点を通り、観測点と同じ傾きになる
   expect(line.data[0]).toEqual({ x: 0, y: 0 });

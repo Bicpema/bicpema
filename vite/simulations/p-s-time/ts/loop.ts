@@ -5,6 +5,7 @@ import { MAX_FRAME_TIME } from "./constants.js";
 import { updatePlayButton } from "./element-function.js";
 import { calculateDuration } from "./physics.js";
 import { state } from "./state.js";
+import { getDistances } from "./station.js";
 
 /**
  * 再生中は描画ループを動かし、停止中はループを止めて1回だけ描き直す。
@@ -26,7 +27,7 @@ export function syncLoop(p: p5) {
  */
 export function advanceTime(frameTime: number) {
   if (!state.isPlaying) return;
-  const duration = calculateDuration(state.distances, state.sSpeed);
+  const duration = calculateDuration(getDistances(), state.sSpeed);
   state.time += Math.min(frameTime, MAX_FRAME_TIME) * state.playbackRate;
   if (state.time >= duration) {
     state.time = duration;

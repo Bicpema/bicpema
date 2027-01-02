@@ -3,7 +3,7 @@
 import type p5 from "p5";
 import { initModal } from "@bicpema/lib/ui/modal.js";
 import { bindToggleControls } from "@bicpema/lib/ui/play-controls.js";
-import { FPS, INPUT_RANGES, STATION_NAMES } from "./constants.js";
+import { FPS, INPUT_RANGES } from "./constants.js";
 import {
   onNumberChange,
   onNumberInput,
@@ -54,7 +54,7 @@ function bindNumberInput(
  * 設定値の変更を、グラフと画面に反映する。
  * @param p - p5インスタンス
  */
-function refresh(p: p5) {
+export function refresh(p: p5) {
   state.graph?.update();
   syncLoop(p);
 }
@@ -80,16 +80,6 @@ export function elementSelectInit(p: p5) {
   });
   state.playPauseButton = toggleButton;
 
-  for (const [index, name] of STATION_NAMES.entries()) {
-    bindNumberInput(
-      p,
-      `#distance${name}Input`,
-      INPUT_RANGES.distance,
-      (value) => {
-        state.distances[index] = value;
-      }
-    );
-  }
   bindNumberInput(p, "#pSpeedInput", INPUT_RANGES.pSpeed, (value) => {
     state.pSpeed = value;
   });

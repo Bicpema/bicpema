@@ -5,8 +5,6 @@ export const FPS = 60;
 
 /** 入力欄の範囲。S波の速さの上限をP波の速さの下限より小さくし、S波が必ず遅くなるようにする */
 export const INPUT_RANGES = {
-  /** 震源距離 (km) */
-  distance: { min: 10, max: 200 },
   /** P波の速さ (km/s) */
   pSpeed: { min: 5, max: 8 },
   /** S波の速さ (km/s) */
@@ -15,6 +13,13 @@ export const INPUT_RANGES = {
 
 /** 観測点の名前 */
 export const STATION_NAMES = ["A", "B", "C"] as const;
+
+/** 断面図に表示する範囲 (km) */
+export const SECTION_SIZE = { width: 200, depth: 50 } as const;
+/** 震源の位置 (km) */
+export const HYPOCENTER = { x: 20, depth: 30 } as const;
+/** 観測点を地表に合わせる深さ (km)。これより浅い位置に動かすと地表に置く */
+export const SURFACE_SNAP_DEPTH = 4;
 
 /** 波の振動数 (Hz)。粒子の疎密と波形を見分けられる値にしている */
 export const WAVE_FREQUENCY = 0.3;
@@ -49,3 +54,7 @@ export const PS_TEXT_COLOR = [130, 80, 0] as const;
 export const TEXT_COLOR = 30;
 /** 軸・補助線の色 */
 export const AXIS_COLOR = 130;
+/** 地中の色 */
+export const GROUND_COLOR = [243, 236, 224] as const;
+/** 空の色 */
+export const SKY_COLOR = [228, 241, 250] as const;

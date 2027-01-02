@@ -18,6 +18,24 @@ export interface WaveSpeeds {
   sSpeed: number;
 }
 
+/** 断面図の中の位置 (km) */
+export interface Position {
+  /** 断面図の左端からの水平方向の距離 */
+  x: number;
+  /** 地表からの深さ */
+  depth: number;
+}
+
+/**
+ * 震源から観測点までの直線距離（震源距離）を計算する。
+ * @param hypocenter - 震源の位置
+ * @param station - 観測点の位置
+ * @returns 震源距離 (km)
+ */
+export function calculateDistance(hypocenter: Position, station: Position) {
+  return Math.hypot(station.x - hypocenter.x, station.depth - hypocenter.depth);
+}
+
 /**
  * 波が観測点に到着する時刻を計算する。
  * @param distance - 震源距離 (km)

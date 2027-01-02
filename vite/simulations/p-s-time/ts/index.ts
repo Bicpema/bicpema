@@ -6,10 +6,13 @@ import { BicpemaCanvasController } from "@bicpema/lib/canvas/canvas-controller.j
 import { hideLoadingSpinner } from "@bicpema/lib/ui/loading-spinner.js";
 import { onFontsLoaded } from "@bicpema/lib/utils/font.js";
 import { CANVAS_VIRTUAL_WIDTH } from "./constants.js";
-import { elementSelectInit, settingInit } from "./init.js";
+import { updatePlayButton } from "./element-function.js";
+import { elementSelectInit, refresh, settingInit } from "./init.js";
 import { drawSimulation } from "./logic.js";
 import { advanceTime, syncLoop } from "./loop.js";
+import { HIT_RADIUS, toPosition } from "./section.js";
 import { state } from "./state.js";
+import { dragStation, endDrag, findStation, startDrag } from "./station.js";
 
 /**
  * シミュレーションのスケッチを定義する。
@@ -42,6 +45,42 @@ const sketch = (p: p5) => {
       isFirstDraw = false;
       hideLoadingSpinner();
     }
+  };
+
+  /** マウスの位置を、断面図の中の位置 (km) に変換する。 */
+  const getMousePosition = () => {
+    const scale = p.width / CANVAS_VIRTUAL_WIDTH;
+    return toPosition(p.mouseX / scale, p.mouseY / scale);
+  };
+
+  /**
+   * 押した位置に観測点があれば、選択してドラッグを始める。
+   * @param event - マウスのイベント
+   */
+  p.mousePressed = (event?: MouseEvent) => {
+    // 設定パネルやグラフの上で押した場合は、下にある観測点を動かさない
+    const target = event?.target;
+    if (!(target instanceof HTMLElement) || target.tagName !== "CANVAS") return;
+    if (target.id === "graphCanvas") return;
+    if (startDrag(getMousePosition(), HIT_RADIUS)) syncLoop(p);
+  };
+
+  /** ドラッグ中の観測点を、マウスの位置に動かす。 */
+  p.mouseDragged = () => {
+    if (!dragStation(getMousePosition())) return;
+    updatePlayButton();
+    refresh(p);
+  };
+
+  /** ドラッグを終える。 */
+  p.mouseReleased = () => {
+    endDrag();
+  };
+
+  /** 観測点の上では、カーソルを手の形にする。 */
+  p.mouseMoved = () => {
+    const isOnStation = findStation(getMousePosition(), HIT_RADIUS) !== null;
+    p.cursor(isOnStation ? p.HAND : p.ARROW);
   };
 
   /** ウィンドウサイズの変更に合わせてキャンバスの大きさを再設定する。 */

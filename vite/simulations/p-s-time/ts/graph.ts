@@ -5,9 +5,10 @@ import {
   type ChartLineAxis,
   type ChartPoint
 } from "@bicpema/lib/components/chart-line.js";
-import { INPUT_RANGES, STATION_NAMES } from "./constants.js";
+import { SECTION_SIZE, STATION_NAMES } from "./constants.js";
 import { calculatePsTime } from "./physics.js";
 import { state } from "./state.js";
+import { getDistances } from "./station.js";
 
 /** 縦軸の最大値を切り上げる単位 (秒) */
 const PS_TIME_AXIS_STEP = 5;
@@ -36,7 +37,7 @@ export class PsTimeGraph {
         id: "x",
         direction: "x",
         title: "震源距離 (km)",
-        max: INPUT_RANGES.distance.max
+        max: SECTION_SIZE.width
       },
       this.psTimeAxis
     ],
@@ -67,10 +68,10 @@ export class PsTimeGraph {
   /** 現在の設定値をグラフに反映する。非表示の間は何もしない。 */
   update() {
     if (!state.graphVisible) return;
-    const maxDistance = INPUT_RANGES.distance.max;
+    const maxDistance = SECTION_SIZE.width;
     const maxPsTime = calculatePsTime(maxDistance, state);
     this.stationData.length = 0;
-    for (const distance of state.distances) {
+    for (const distance of getDistances()) {
       this.stationData.push({
         x: distance,
         y: calculatePsTime(distance, state)

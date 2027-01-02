@@ -16,52 +16,13 @@
       class="relative mt-[60px] h-[calc(100vh-60px)] w-full overflow-hidden p-0"
       id="p5Container"
     >
-      <div class="flex h-full w-full justify-center" id="p5Canvas"></div>
+      <div
+        class="flex h-full w-full touch-none justify-center"
+        id="p5Canvas"
+      ></div>
 
       <!-- 設定パネル。min・maxは ts/constants.ts の INPUT_RANGES と揃える -->
       <bicpema-settings-modal id="settingsModal" variant="dark">
-        <div class="mb-3">
-          <label for="distanceAInput" class="form-label"
-            >観測点Aの震源距離 (km)</label
-          >
-          <input
-            type="number"
-            class="form-control"
-            id="distanceAInput"
-            min="10"
-            max="200"
-            value="50"
-            step="10"
-          />
-        </div>
-        <div class="mb-3">
-          <label for="distanceBInput" class="form-label"
-            >観測点Bの震源距離 (km)</label
-          >
-          <input
-            type="number"
-            class="form-control"
-            id="distanceBInput"
-            min="10"
-            max="200"
-            value="100"
-            step="10"
-          />
-        </div>
-        <div class="mb-3">
-          <label for="distanceCInput" class="form-label"
-            >観測点Cの震源距離 (km)</label
-          >
-          <input
-            type="number"
-            class="form-control"
-            id="distanceCInput"
-            min="10"
-            max="200"
-            value="150"
-            step="10"
-          />
-        </div>
         <div class="mb-3">
           <label for="pSpeedInput" class="form-label"
             >P波の速さ (km/s)（5〜8）</label
@@ -115,11 +76,11 @@
         </button>
       </bicpema-play-controls>
 
-      <!-- グラフ。地震計の波形と見比べられるように、断面の上に重ねる。
+      <!-- グラフ。観測点を動かしながら見られるように、断面図を避けて波形の上に重ねる。
            縦向きの画面ではcanvasの下が空くため、そこに置く -->
       <div
         id="graph"
-        class="absolute top-2.5 left-1/2 z-[999] h-[42%] w-[60%] max-w-[700px] -translate-x-1/2 rounded-lg border border-neutral-300 bg-white p-2.5 shadow-[0_4px_12px_rgba(0,0,0,0.3)] portrait:top-[calc(56.25vw+10px)] portrait:h-[250px] portrait:w-[95%] [@media(min-aspect-ratio:2/1)_and_(max-height:500px)]:h-[80%]"
+        class="absolute top-[46%] left-1/2 z-[999] h-[41%] w-[60%] max-w-[700px] -translate-x-1/2 rounded-lg border border-neutral-300 bg-white p-2.5 shadow-[0_4px_12px_rgba(0,0,0,0.3)] portrait:top-[calc(56.25vw+10px)] portrait:h-[250px] portrait:w-[95%] [@media(min-aspect-ratio:2/1)_and_(max-height:500px)]:top-2.5 [@media(min-aspect-ratio:2/1)_and_(max-height:500px)]:h-[80%]"
         style="display: none"
       >
         <canvas id="graphCanvas"></canvas>

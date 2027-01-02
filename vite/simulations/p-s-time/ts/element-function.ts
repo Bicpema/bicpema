@@ -3,6 +3,7 @@
 import { iconLabelHtml } from "@bicpema/lib/ui/button-icon.js";
 import { calculateDuration } from "./physics.js";
 import { state } from "./state.js";
+import { getDistances } from "./station.js";
 
 /** 入力できる値の範囲 */
 interface InputRange {
@@ -25,7 +26,7 @@ export function clampToRange(value: number, { min, max }: InputRange) {
 
 /** 再生が終わりの時刻まで進んでいるかを返す。 */
 function isFinished() {
-  return state.time >= calculateDuration(state.distances, state.sSpeed);
+  return state.time >= calculateDuration(getDistances(), state.sSpeed);
 }
 
 /** 再生状態に合わせて、開始/一時停止ボタンの表示を更新する。 */
