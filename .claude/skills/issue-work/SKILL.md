@@ -22,7 +22,7 @@ Issue単位の作業を、[AGENTS.md](../../../AGENTS.md) の「ブランチ運�
 3. `git fetch origin` して `origin/main` を最新化する。
 4. Issue内容から種別（`feature` / `fix` / `chore` 等。[コミットメッセージ](../../../AGENTS.md#コミットメッセージ)のtypeと対応）と内容を表す日本語スラッグ（体言止め）を決め、[AGENTS.mdのブランチ命名規則](../../../AGENTS.md#ブランチ運用方針)に従いブランチ名を `<type>/<日本語スラッグ>` の形式で決定する。ブランチ名にIssue番号は含めない。
 5. `git worktree add .claude/worktrees/issue<Issue番号> -b <ブランチ名> origin/main` でworktreeとブランチを作成する。作成先はリポジトリルート直下の `.claude/worktrees/` 配下（`.gitignore` によりgit管理対象外）に限定する。
-6. 以降の実装作業は、作成したworktreeディレクトリ内で実施する。変更範囲に応じて以下へ委譲する。
+6. 以降の実装作業は、作成したworktreeディレクトリ内で実施する。既存のシミュレーションの見た目を変える場合は、実装を始める前に、PRに載せる変更前の画面を[pr-create](../pr-create/SKILL.md#スクリーンショットの撮影と添付)の手順で撮影しておく。変更範囲に応じて以下へ委譲する。
     - シミュレーションの新規実装: [p5js-simulation](../p5js-simulation/SKILL.md) スキル
     - テストの生成・整備: [p5js-simulation-testing](../p5js-simulation-testing/SKILL.md) スキル
     - コードレビュー・簡素化: `code-review` / `simplify` スキル
@@ -34,7 +34,7 @@ Issue単位の作業を、[AGENTS.md](../../../AGENTS.md) の「ブランチ運�
     - シミュレーション全般: `npm run build` / `npm run check:template-compliance`
     - 記事: `npm run check:article-links`
 8. 変更をコミットし、worktree内から `origin` にpushする。
-9. [pr-create](../pr-create/SKILL.md) スキルに従ってPRを作成する。
+9. [pr-create](../pr-create/SKILL.md) スキルに従ってPRを作成する。シミュレーションを追加・修正した場合は、スクリーンショットも添付する。
 10. ユーザーに完了を報告し、後始末（worktree・ブランチ削除）を実施してよいか確認する。承認後、リポジトリルートに戻り以下を実施する。PRのレビュー対応で作業を続ける場合は削除せず、マージ後に削除する（リモートブランチはマージ後に削除する）。
     - `git worktree remove .claude/worktrees/issue<Issue番号>`
     - `git branch -d <ブランチ名>`（push済みでマージ待ちのブランチを誤って破棄しないよう、強制削除の `-D` は使用しない）

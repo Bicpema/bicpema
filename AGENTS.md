@@ -140,6 +140,9 @@ IssueとPull Requestは、以下の項目をすべて設定します。作成時
     - 関連Issue、参考ページ（`Closes #<Issue番号>` の形式でIssueを紐付けます）
     - `gh pr create` などCLIでPRを作成する場合、テンプレートは本文に自動反映されません。`gh api repos/Bicpema/.github/contents/.github/pull_request_template.md -H "Accept: application/vnd.github.raw" > <一時ファイル>` でテンプレートを取得してから各項目を記入してください。
     - 本リポジトリにはPRテンプレートの記入漏れを検知するCIは存在しないため、レビュー時に目視で確認してください。
+1. シミュレーションの新規作成・メンテナンスのPRには、画面のスクリーンショットを貼り付けます。対象は `vite/simulations/` の変更や `@bicpema/lib` の更新などで、シミュレーションを追加または修正するPRです。
+    - 新規作成では完成した画面、メンテナンスでは変更前と変更後の画面を載せます。見た目が変わらない修正では、変更後の画面だけで構いません。
+    - 画像はリポジトリにコミットせず、`gh pr create` / `gh pr edit` の `--attach` で添付します。撮影と添付の手順は [pr-create](.claude/skills/pr-create/SKILL.md) スキルの「スクリーンショットの撮影と添付」を参照してください。
 1. PRタイトルは[コミットメッセージ](#コミットメッセージ)と同様の `<type>: <変更内容の要約>` 形式にしてください。
 1. 関連Issueと情報を紐付けるため、PRにも以下のフィールドを設定してください。
     - Labels・Milestoneは関連Issueと同じ値を設定します。他Issue対応時の値を誤って引き継がないよう、設定前に必ず `gh issue view <Issue番号> --json labels,milestone` で対象Issueの現在の値を取得し、その値のみを設定してください（例: `gh pr edit <PR番号> --add-label "<名前>" --milestone "<名前>"`）。Issueに未設定の項目がある場合は、先に[メタデータ](#issueとpull-requestのメタデータ)の表に従ってIssueに設定します。
