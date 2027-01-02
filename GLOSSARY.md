@@ -105,6 +105,10 @@
 | 熱力学第一法則   | first law of thermodynamics      | `first-law-of-thermodynamics`            |
 | 熱機関・熱効率   | heat engine / thermal efficiency | `heat-engine`、`thermalEfficiency`       |
 | 電流・電圧       | current / voltage                | `current`、`voltage`                     |
+| 電気抵抗         | resistance                       | `resistance`                             |
+| 合成抵抗         | total resistance                 | `totalResistance`                        |
+| 直列・並列       | series / parallel                | `series`、`parallel`                     |
+| 水流モデル       | water flow model                 | `water-flow-model`                       |
 | 磁場             | magnetic field                   | `magnetic-field-straight`                |
 | 変圧器           | transformer                      | `transformer`                            |
 | 一次・二次コイル | primary / secondary coil         | `primaryTurns`、`secondaryTurns`         |
