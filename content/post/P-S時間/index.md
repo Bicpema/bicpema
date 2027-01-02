@@ -4,7 +4,7 @@ description: "地震のP波（縦波）とS波（横波）が伝わる様子を�
 author: "kenji"
 date: "2027-01-02"
 tags: ["物理", "地学", "高校", "P-S時間", "地震", "縦波", "横波"]
-image: "thumbnail.png"
+image: "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/thumbnail%2Fp-s-time.png?alt=media&token=f9088fc4-3a5a-4293-b137-b93250c70068"
 categories: ["地学"]
 series: ["地学入門"]
 aliases: []
