@@ -4,6 +4,7 @@ description: "水面に広がる2つの波が重なるようすを観察し、�
 author: "kenji"
 date: "2027-01-02"
 tags: ["物理", "波動", "高校", "重ね合わせの原理", "干渉", "正弦波"]
+image: "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/thumbnail%2Fwave-superposition.png?alt=media&token=6a77944d-ceee-4084-b1d2-6d7ead8c40a7"
 categories: ["波動"]
 series: ["波動と音"]
 aliases: []
