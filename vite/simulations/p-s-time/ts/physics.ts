@@ -102,6 +102,29 @@ export function calculatePDisplacement(
   );
 }
 
+/** P波のひずみを求めるときの、2点間の距離 (km) */
+const STRAIN_STEP = 0.1;
+
+/**
+ * P波による粒子の間隔の変化（ひずみ）を計算する。
+ * @param distance - 震源距離 (km)
+ * @param time - 地震発生からの時間 (秒)
+ * @param pSpeed - P波の速さ (km/s)
+ * @returns 距離1 kmあたりの変位の変化。負なら密、正なら疎
+ */
+export function calculatePStrain(
+  distance: number,
+  time: number,
+  pSpeed: number
+) {
+  const half = STRAIN_STEP / 2;
+  return (
+    (calculatePDisplacement(distance + half, time, pSpeed) -
+      calculatePDisplacement(distance - half, time, pSpeed)) /
+    STRAIN_STEP
+  );
+}
+
 /**
  * S波による変位を計算する。
  * @param distance - 震源距離 (km)

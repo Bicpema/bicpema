@@ -4,6 +4,7 @@ import {
   calculateDistance,
   calculateDuration,
   calculatePDisplacement,
+  calculatePStrain,
   calculatePsTime,
   calculateSDisplacement,
   calculateSeismogram
@@ -79,6 +80,18 @@ describe("変位", () => {
 
   it("時間が経つと揺れが小さくなる", () => {
     expect(Math.abs(calculateSDisplacement(0, 100.5, 4))).toBeLessThan(0.01);
+  });
+});
+
+describe("calculatePStrain", () => {
+  it("波の到着前は、粒子の間隔が変わらない", () => {
+    expect(calculatePStrain(80, 5, 8)).toBe(0);
+  });
+
+  it("波の先端では密になり、半周期後ろでは疎になる", () => {
+    // 振動数0.3 Hz・速さ8 km/sなので、半波長は約13.3 km
+    expect(calculatePStrain(79, 10, 8)).toBeLessThan(0);
+    expect(calculatePStrain(79 - 13.3, 10, 8)).toBeGreaterThan(0);
   });
 });
 

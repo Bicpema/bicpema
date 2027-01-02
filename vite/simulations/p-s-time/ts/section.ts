@@ -1,7 +1,6 @@
-// section.ts は地下の断面図と、観測点付近の粒子の動きを描画するファイルです。
+// section.ts は地下の断面図を描画するファイルです。
 
 import type p5 from "p5";
-import { drawArrow } from "@bicpema/lib/components/arrow.js";
 import { drawDashedLine } from "@bicpema/lib/components/dashed-line.js";
 import {
   AXIS_COLOR,
@@ -31,7 +30,7 @@ const SKY_TOP = 37;
 /** 地表のy座標 */
 const SURFACE_Y = 78;
 /** 1 kmあたりの長さ (px)。縦と横で同じにして、距離を正しく比べられるようにする */
-const PIXELS_PER_KM = 3.5;
+const PIXELS_PER_KM = 3;
 /** 断面図の右端のx座標 */
 const SECTION_RIGHT = SECTION_LEFT + SECTION_SIZE.width * PIXELS_PER_KM;
 /** 断面図の下端のy座標 */
@@ -39,7 +38,11 @@ const SECTION_BOTTOM = SURFACE_Y + SECTION_SIZE.depth * PIXELS_PER_KM;
 /** 波面の内側を塗る色の不透明度 */
 const WAVE_AREA_ALPHA = 38;
 /** 波面に名前を表示する、半径の下限 (px) */
-const WAVE_LABEL_MIN_RADIUS = 45;
+const WAVE_LABEL_MIN_RADIUS = 110;
+/** P波の波面の名前の、震源からの深さ (px)。観測点を置くことの多い地表付近を避ける */
+const P_LABEL_OFFSET = 50;
+/** S波の波面の名前の、震源からの深さ (px)。P波の名前と重ならない高さにする */
+const S_LABEL_OFFSET = 30;
 /** 縮尺を示す線の長さ (km) */
 const SCALE_BAR_LENGTH = 50;
 
@@ -47,27 +50,6 @@ const SCALE_BAR_LENGTH = 50;
 const STATION_DIAMETER = 24;
 /** 観測点をつかめる距離 (km)。指でも押せるように、円より大きくする */
 export const HIT_RADIUS = 26 / PIXELS_PER_KM;
-
-/** 拡大図の左端のx座標 */
-const DETAIL_LEFT = 752;
-/** 拡大図の右端のx座標 */
-const DETAIL_RIGHT = 982;
-/** 拡大図の見出しのy座標。右上の設定ボタンを避ける */
-const DETAIL_TITLE_Y = 108;
-/** 拡大図の中心のy座標 */
-const DETAIL_CENTER_Y = 181;
-/** 拡大図の高さの半分 */
-const DETAIL_HALF_HEIGHT = 48;
-/** 拡大図の粒子の間隔 */
-const PARTICLE_SPACING = 14;
-/** 拡大図の中心から左右に並べる粒子の列の数 */
-const PARTICLE_COLUMNS = 7;
-/** 拡大図の中心から上下に並べる粒子の行の数 */
-const PARTICLE_ROWS = 2;
-/** 粒子の直径 */
-const PARTICLE_SIZE = 4;
-/** 拡大図の1 kmあたりの長さ (px) */
-const DETAIL_PIXELS_PER_KM = 8;
 
 /** 揺れの状態 */
 type ShakeStatus = "none" | "P" | "S";
@@ -78,13 +60,6 @@ const STATUS_COLORS: Record<ShakeStatus, readonly [number, number, number]> = {
   P: P_COLOR,
   S: S_COLOR
 };
-
-/** 揺れの状態ごとの、拡大図の説明 */
-const STATUS_TEXTS = {
-  none: "まだ揺れていない",
-  P: "P波: 進む向きに平行に振動",
-  S: "S波: 進む向きに垂直に振動"
-} as const;
 
 /**
  * 断面図の中の位置を、canvasの座標に変換する。
@@ -129,12 +104,14 @@ function getShakeStatus(distance: number): ShakeStatus {
  * @param speed - 波の速さ (km/s)
  * @param color - 波の色
  * @param name - 波の名前
+ * @param labelOffset - 震源の高さから名前までの、縦方向の長さ (px)
  */
 function drawWaveFront(
   p: p5,
   speed: number,
   color: readonly [number, number, number],
-  name: string
+  name: string,
+  labelOffset: number
 ) {
   const radius = speed * state.time * PIXELS_PER_KM;
   if (radius === 0) return;
@@ -144,11 +121,17 @@ function drawWaveFront(
   p.fill(...color, WAVE_AREA_ALPHA);
   p.circle(center.x, center.y, radius * 2);
   if (radius >= WAVE_LABEL_MIN_RADIUS) {
-    drawLabel(p, name, center.x + radius - 6, center.y, {
-      size: 15,
-      color,
-      align: p.RIGHT
-    });
+    drawLabel(
+      p,
+      name,
+      center.x + Math.sqrt(radius ** 2 - labelOffset ** 2) - 8,
+      center.y + labelOffset,
+      {
+        size: 15,
+        color,
+        align: p.RIGHT
+      }
+    );
   }
 }
 
@@ -222,8 +205,8 @@ export function drawSection(p: p5) {
   context.beginPath();
   context.rect(SECTION_LEFT, SURFACE_Y, width, SECTION_BOTTOM - SURFACE_Y);
   context.clip();
-  drawWaveFront(p, state.pSpeed, P_COLOR, "P波");
-  drawWaveFront(p, state.sSpeed, S_COLOR, "S波");
+  drawWaveFront(p, state.pSpeed, P_COLOR, "P波（縦波）", P_LABEL_OFFSET);
+  drawWaveFront(p, state.sSpeed, S_COLOR, "S波（横波）", S_LABEL_OFFSET);
   p.pop();
 
   p.stroke(TEXT_COLOR);
@@ -256,85 +239,4 @@ export function drawSection(p: p5) {
   drawLabel(p, "震源", source.x, source.y + 20, { align: p.CENTER });
 
   drawStations(p);
-}
-
-/**
- * 選択した観測点付近の粒子の動きを拡大して描画する。
- * 波の進む向きを右にそろえ、P波は横、S波は縦の振動として見せる。
- * @param p - p5インスタンス
- */
-export function drawDetail(p: p5) {
-  const distance = getDistances()[state.selectedIndex];
-  const centerX = (DETAIL_LEFT + DETAIL_RIGHT) / 2;
-  const status = getShakeStatus(distance);
-  drawLabel(
-    p,
-    `観測点${STATION_NAMES[state.selectedIndex]}付近の粒子（拡大）`,
-    centerX,
-    DETAIL_TITLE_Y,
-    { size: 15, align: p.CENTER }
-  );
-  p.stroke(AXIS_COLOR);
-  p.strokeWeight(1);
-  p.fill(255);
-  p.rect(
-    DETAIL_LEFT,
-    DETAIL_CENTER_Y - DETAIL_HALF_HEIGHT - 10,
-    DETAIL_RIGHT - DETAIL_LEFT,
-    DETAIL_HALF_HEIGHT * 2 + 14
-  );
-
-  const arrowY = DETAIL_CENTER_Y - DETAIL_HALF_HEIGHT + 2;
-  drawLabel(p, "波の進む向き", centerX - 20, arrowY, {
-    size: 12,
-    align: p.CENTER
-  });
-  drawArrow(
-    p,
-    centerX + 24,
-    arrowY,
-    centerX + 64,
-    arrowY,
-    p.color(TEXT_COLOR),
-    { weight: 2, headSize: 7 }
-  );
-
-  p.noStroke();
-  for (let column = -PARTICLE_COLUMNS; column <= PARTICLE_COLUMNS; column++) {
-    const offset = column * PARTICLE_SPACING;
-    // 震源に近い観測点では、左側の粒子の距離が負にならないようにする
-    const particleDistance = Math.max(
-      distance + offset / DETAIL_PIXELS_PER_KM,
-      0
-    );
-    const dx = calculatePDisplacement(
-      particleDistance,
-      state.time,
-      state.pSpeed
-    );
-    const dy = calculateSDisplacement(
-      particleDistance,
-      state.time,
-      state.sSpeed
-    );
-    for (let row = -PARTICLE_ROWS; row <= PARTICLE_ROWS; row++) {
-      const isStation = column === 0 && row === 0;
-      p.fill(
-        ...(isStation ? STATUS_COLORS[status] : ([150, 150, 150] as const))
-      );
-      // canvasのy軸は下向きのため、符号を反転する
-      p.circle(
-        centerX + offset + dx,
-        DETAIL_CENTER_Y + 8 + row * PARTICLE_SPACING - dy,
-        isStation ? PARTICLE_SIZE * 2.5 : PARTICLE_SIZE
-      );
-    }
-  }
-  drawLabel(
-    p,
-    STATUS_TEXTS[status],
-    centerX,
-    DETAIL_CENTER_Y + DETAIL_HALF_HEIGHT + 18,
-    { size: 14, color: STATUS_COLORS[status], align: p.CENTER }
-  );
 }

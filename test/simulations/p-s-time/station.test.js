@@ -33,7 +33,7 @@ describe("clampPosition", () => {
     ],
     [
       { x: 250, depth: 80 },
-      { x: 200, depth: 50 }
+      { x: 200, depth: 60 }
     ],
     [
       { x: 100, depth: -10 },

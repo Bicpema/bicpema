@@ -10,6 +10,7 @@ import {
   STATION_NAMES,
   TEXT_COLOR
 } from "./constants.js";
+import { drawDetail } from "./detail.js";
 import { drawLabel } from "./label.js";
 import {
   calculateArrivalTime,
@@ -17,7 +18,7 @@ import {
   calculatePsTime,
   calculateSeismogram
 } from "./physics.js";
-import { drawDetail, drawSection } from "./section.js";
+import { drawSection } from "./section.js";
 import { state } from "./state.js";
 import { getDistances } from "./station.js";
 

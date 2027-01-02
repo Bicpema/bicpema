@@ -6,7 +6,7 @@ test("観測点の移動と波の速さの設定から、再生・リセット�
 }) => {
   const sim = await openSimulation(page, "p-s-time");
 
-  await sim.expectChange(() => sim.drag([240, 78], [300, 180]));
+  await sim.expectChange(() => sim.drag([210, 78], [300, 180]));
   await sim.expectChange(() => sim.touchDrag([300, 180], [350, 130]));
 
   await sim.openPanel();

@@ -15,7 +15,7 @@ export const INPUT_RANGES = {
 export const STATION_NAMES = ["A", "B", "C"] as const;
 
 /** 断面図に表示する範囲 (km) */
-export const SECTION_SIZE = { width: 200, depth: 50 } as const;
+export const SECTION_SIZE = { width: 200, depth: 60 } as const;
 /** 震源の位置 (km) */
 export const HYPOCENTER = { x: 20, depth: 30 } as const;
 /** 観測点を地表に合わせる深さ (km)。これより浅い位置に動かすと地表に置く */
@@ -28,7 +28,7 @@ export const P_AMPLITUDE = 7;
 /** S波の振幅 (px)。P波より大きく揺れることを表す */
 export const S_AMPLITUDE = 14;
 /** P波の揺れが小さくなる速さを表す時定数 (秒) */
-export const P_DECAY_TIME = 12;
+export const P_DECAY_TIME = 20;
 /** S波の揺れが小さくなる速さを表す時定数 (秒) */
 export const S_DECAY_TIME = 8;
 
