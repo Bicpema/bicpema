@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <title>電気の水流モデル</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  </head>
+
+  <body
+    class="h-full overflow-hidden bg-neutral-900 p-0"
+    oncontextmenu="return false;"
+  >
+    <bicpema-nav-bar></bicpema-nav-bar>
+
+    <div
+      class="relative mt-[60px] h-[calc(100vh-60px)] w-full overflow-hidden p-0"
+      id="p5Container"
+    >
+      <div
+        class="flex h-full w-full touch-none justify-center"
+        id="p5Canvas"
+      ></div>
+
+      <!-- 文字と回路図のレイヤー（ts/logic.tsで水流モデルのcanvasに重ねます） -->
+      <canvas class="pointer-events-none absolute" id="labelCanvas"></canvas>
+
+      <!-- I-Vグラフ（位置と大きさはts/graph.tsでcanvasに合わせます） -->
+      <div class="absolute" id="ivGraphPanel">
+        <canvas id="ivGraph"></canvas>
+      </div>
+
+      <!-- 設定モーダル -->
+      <bicpema-settings-modal id="settingsModal" variant="dark">
+        <div class="mb-4">
+          <span class="form-label">回路の種類</span>
+          <div class="flex flex-wrap items-center gap-4">
+            <div class="flex items-center gap-1">
+              <input
+                class="form-check"
+                type="radio"
+                name="circuitType"
+                id="circuitSingle"
+                value="single"
+                checked
+              />
+              <label class="text-sm" for="circuitSingle">抵抗1つ</label>
+            </div>
+            <div class="flex items-center gap-1">
+              <input
+                class="form-check"
+                type="radio"
+                name="circuitType"
+                id="circuitSeries"
+                value="series"
+              />
+              <label class="text-sm" for="circuitSeries">直列</label>
+            </div>
+            <div class="flex items-center gap-1">
+              <input
+                class="form-check"
+                type="radio"
+                name="circuitType"
+                id="circuitParallel"
+                value="parallel"
+              />
+              <label class="text-sm" for="circuitParallel">並列</label>
+            </div>
+          </div>
+        </div>
+        <div class="mb-4">
+          <label for="voltageInput" class="form-label"
+            >電源の電圧 V：<span id="voltageDisplay">6</span> V</label
+          >
+          <input
+            type="range"
+            class="form-range"
+            id="voltageInput"
+            min="0"
+            max="12"
+            value="6"
+            step="1"
+          />
+        </div>
+        <div class="mb-4">
+          <label for="resistance1Input" class="form-label"
+            >抵抗 R1：<span id="resistance1Display">20</span> Ω</label
+          >
+          <input
+            type="range"
+            class="form-range"
+            id="resistance1Input"
+            min="10"
+            max="50"
+            value="20"
+            step="5"
+          />
+        </div>
+        <div class="mb-4 hidden" id="resistance2Row">
+          <label for="resistance2Input" class="form-label"
+            >抵抗 R2：<span id="resistance2Display">30</span> Ω</label
+          >
+          <input
+            type="range"
+            class="form-range"
+            id="resistance2Input"
+            min="10"
+            max="50"
+            value="30"
+            step="5"
+          />
+        </div>
+      </bicpema-settings-modal>
+
+      <!-- 左下: 開始/一時停止・リセット -->
+      <bicpema-play-controls></bicpema-play-controls>
+
+      <!-- 右上: 設定ボタン -->
+      <bicpema-settings-button id="toggleModal"></bicpema-settings-button>
+    </div>
+
+    <!-- ローディングスピナー（p5.jsの初回draw()実行時にts/index.tsで非表示にします） -->
+    <bicpema-loading-spinner></bicpema-loading-spinner>
+
+    <script type="module" src="./ts/index.ts"></script>
+  </body>
+</html>
