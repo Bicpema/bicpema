@@ -4,6 +4,7 @@ description: "棒磁石を自由に配置し、まわりの磁場を磁力線と
 author: "kenji"
 date: "2027-01-02"
 tags: ["物理", "電磁気", "高校", "磁場", "磁力線", "棒磁石"]
+image: "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/thumbnail%2Fmagnetic-field-bar-magnet.png?alt=media&token=268311f1-93b8-4e75-9107-3f8a86a0dbe4"
 categories: ["電磁気"]
 series: ["電磁気学基礎"]
 aliases: []
