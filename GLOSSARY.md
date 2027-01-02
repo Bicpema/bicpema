@@ -74,6 +74,8 @@
 | 波長               | wavelength                                 | `wavelength`                         |
 | 振動数・周波数     | frequency                                  | `frequency`                          |
 | 定在波             | standing wave                              | `standing-wave`                      |
+| 重ね合わせの原理   | principle of superposition                 | `wave-superposition`                 |
+| 波源               | wave source                                | `source`                             |
 | 縦波・横波         | longitudinal / transverse                  | `tate-yoko-wave`（既存のフォルダー） |
 | 反射               | reflection                                 | `wave-reflection`                    |
 | 自由端・固定端     | free end / fixed end                       | `freeEnd`、`fixedEnd`                |
