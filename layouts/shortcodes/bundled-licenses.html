@@ -6,7 +6,7 @@
 */}}
 {{- $path := "static/vite/third-party-licenses.md" -}}
 {{- if fileExists $path -}}
-  {{- $supplements := site.Data.third_party_license_supplements -}}
+  {{- $supplements := hugo.Data.third_party_license_supplements -}}
   {{- range after 1 (split (readFile $path) "\n## ") -}}
     {{- $lines := split . "\n" -}}
     {{- $title := trim (index $lines 0) " " -}}
