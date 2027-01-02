@@ -4,6 +4,7 @@ description: "電流の向きが変わらない直流と、周期的に変わる
 author: "kenji"
 date: "2027-01-02"
 tags: ["物理", "電磁気", "高校", "直流", "交流", "周波数", "実効値"]
+image: "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/thumbnail%2Fdirect-and-alternating-current.png?alt=media&token=5ad6aec4-0768-4d54-b124-581df7643ac8"
 categories: ["電磁気"]
 series: ["電磁気学基礎"]
 aliases: []
