@@ -9,6 +9,7 @@ import { state } from "./state.js";
  * @param p - p5インスタンス
  */
 export function syncLoop(p: p5): void {
+  state.areLabelsStale = true;
   if (state.isRunning) {
     p.loop();
     return;

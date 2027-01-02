@@ -11,6 +11,7 @@ import {
 } from "./element-function.js";
 import { layoutIvGraph } from "./graph.js";
 import { computeLayout } from "./layout.js";
+import { prepareProjection } from "./logic.js";
 import { syncLoop } from "./loop.js";
 import { state } from "./state.js";
 
@@ -62,4 +63,5 @@ export function elementSelectInit(p: p5): void {
 export function elementPositionInit(p: p5): void {
   state.layout = computeLayout(p.width, p.height);
   layoutIvGraph(p);
+  prepareProjection(p);
 }

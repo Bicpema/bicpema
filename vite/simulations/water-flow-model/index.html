@@ -16,7 +16,13 @@
       class="relative mt-[60px] h-[calc(100vh-60px)] w-full overflow-hidden p-0"
       id="p5Container"
     >
-      <div class="flex h-full w-full justify-center" id="p5Canvas"></div>
+      <div
+        class="flex h-full w-full touch-none justify-center"
+        id="p5Canvas"
+      ></div>
+
+      <!-- 文字と回路図のレイヤー（ts/logic.tsで水流モデルのcanvasに重ねます） -->
+      <canvas class="pointer-events-none absolute" id="labelCanvas"></canvas>
 
       <!-- I-Vグラフ（位置と大きさはts/graph.tsでcanvasに合わせます） -->
       <div class="absolute" id="ivGraphPanel">

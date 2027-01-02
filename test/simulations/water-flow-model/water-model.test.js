@@ -29,14 +29,16 @@ function build(type, voltage = 6) {
  * @param {number} flowedArea - 流れた水の面積
  */
 function collectDrops(stream, flowedArea) {
-  /** @type {{ x: number, y: number, width: number }[]} */
+  /** @type {{ x: number, y: number, z: number, width: number }[]} */
   const drops = [];
-  forEachDrop(stream, flowedArea, (x, y, width) => drops.push({ x, y, width }));
+  forEachDrop(stream, flowedArea, (x, y, z, width) =>
+    drops.push({ x, y, z, width })
+  );
   return drops;
 }
 
-/** @param {{ startY: number, endY: number }} slope - 坂 */
-const drop = ({ startY, endY }) => endY - startY;
+/** @param {{ from: { y: number }, to: { y: number } }} slope - 坂 */
+const drop = ({ from, to }) => to.y - from.y;
 
 describe("computeChannelWidth", () => {
   it("抵抗が2倍になると幅が半分になり、ほかの水路より細い", () => {
@@ -54,11 +56,11 @@ describe("buildWaterModel", () => {
 
   it("直列では、各抵抗の電圧の分だけ2段に分かれて下がる", () => {
     const { slopes, topY } = build("series");
-    expect(slopes[0].startY).toBe(topY);
+    expect(slopes[0].from.y).toBe(topY);
     expect(drop(slopes[0])).toBeCloseTo(2.4 * HEIGHT_PER_VOLT);
-    expect(slopes[1].startY).toBe(slopes[0].endY);
+    expect(slopes[1].from.y).toBe(slopes[0].to.y);
     expect(drop(slopes[1])).toBeCloseTo(3.6 * HEIGHT_PER_VOLT);
-    expect(slopes[1].endY).toBeCloseTo(BASE_Y);
+    expect(slopes[1].to.y).toBeCloseTo(BASE_Y);
   });
 
   it("並列では、どちらの坂も電源の電圧と同じ高低差になる", () => {
@@ -76,9 +78,10 @@ describe("buildWaterModel", () => {
 
   it.each(TYPES)("それぞれの流れの水路は途切れずにつながる（%s）", (type) => {
     for (const { channels } of build(type).streams) {
-      channels.slice(1).forEach(({ x1, y1 }, i) => {
-        expect(x1).toBe(channels[i].x2);
-        expect(y1).toBeCloseTo(channels[i].y2);
+      channels.slice(1).forEach(({ from }, i) => {
+        const { to } = channels[i];
+        expect([from.x, from.z]).toEqual([to.x, to.z]);
+        expect(from.y).toBeCloseTo(to.y);
       });
     }
   });
@@ -89,10 +92,21 @@ describe("buildWaterModel", () => {
     const [merge] = total.channels;
     for (const { channels } of branches) {
       const last = channels[channels.length - 1];
-      expect([channels[0].x1, channels[0].y1]).toEqual([split.x2, split.y2]);
-      expect([last.x2, last.y2]).toEqual([merge.x1, merge.y1]);
+      expect(channels[0].from).toEqual(split.to);
+      expect(last.to).toEqual(merge.from);
     }
   });
+});
+
+it.each(TYPES)("抵抗とポンプ以外では、水面の高さが変わらない（%s）", (type) => {
+  const { streams, slopes } = build(type);
+  const inclined = streams
+    .flatMap(({ channels }) => channels)
+    .filter(({ from, to }) => Math.abs(from.y - to.y) > 1e-9);
+  const isLift = (/** @type {any} */ { from, to }) =>
+    from.x === to.x && from.z === to.z && to.y < from.y;
+  expect(inclined.filter(isLift)).toHaveLength(1);
+  expect(inclined.filter((channel) => !isLift(channel))).toEqual(slopes);
 });
 
 describe("computeFlowedArea", () => {
@@ -115,8 +129,8 @@ describe("forEachDrop", () => {
   const stream = {
     current: 1,
     channels: [
-      { x1: 0, y1: 0, x2: 100, y2: 0, width: 40, closed: false },
-      { x1: 100, y1: 0, x2: 500, y2: 0, width: 10, closed: false }
+      { from: { x: 0, y: 0, z: 0 }, to: { x: 100, y: 0, z: 0 }, width: 40 },
+      { from: { x: 100, y: 0, z: 0 }, to: { x: 500, y: 0, z: 0 }, width: 10 }
     ]
   };
 
@@ -136,16 +150,31 @@ describe("forEachDrop", () => {
 
   it("粒は水路の幅からはみ出さない", () => {
     for (const area of [0, 150, 12345]) {
-      for (const { y, width } of collectDrops(stream, area)) {
-        expect(Math.abs(y)).toBeLessThan(width / 2);
+      for (const { y, z, width } of collectDrops(stream, area)) {
+        expect(y).toBe(0);
+        expect(Math.abs(z)).toBeLessThan(width / 2);
       }
     }
+  });
+
+  it("くみ上げる水では、粒が左右に散らばって上る", () => {
+    /** @type {Stream} */
+    const lift = {
+      current: 1,
+      channels: [
+        { from: { x: 5, y: 100, z: 7 }, to: { x: 5, y: 0, z: 7 }, width: 40 }
+      ]
+    };
+    const drops = collectDrops(lift, 0);
+    expect(drops[1].y).toBeLessThan(drops[0].y);
+    expect(new Set(drops.map(({ x }) => x)).size).toBeGreaterThan(1);
+    for (const { z } of drops) expect(z).toBe(7);
   });
 
   it("粒1つ分流れると、粒は上流からの順番を1つ進めて同じ粒が続く", () => {
     const before = collectDrops(stream, 0);
     const after = collectDrops(stream, DROP_AREA);
     expect(after[1].x).toBeCloseTo(before[1].x);
-    expect(after[1].y).toBeCloseTo(before[0].y);
+    expect(after[1].z).toBeCloseTo(before[0].z);
   });
 });

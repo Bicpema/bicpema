@@ -82,17 +82,17 @@ it("抵抗R2の設定は、抵抗が2つの回路でだけ表示する", () => {
 it.each([
   [
     "#circuitSingle",
-    ["V1 = 6.0 V", "I1 = 0.30 A", "合成抵抗 20.0 Ω"],
+    ["V1 = 6.0 V", "R1 = 20 Ω", "0.30 A", "合成抵抗 20.0 Ω"],
     "I = 0.30 A"
   ],
   [
     "#circuitSeries",
-    ["V1 = 2.4 V", "V2 = 3.6 V", "I2 = 0.12 A", "合成抵抗 50.0 Ω"],
+    ["V1 = 2.4 V", "V2 = 3.6 V", "R2 = 30 Ω", "0.12 A", "合成抵抗 50.0 Ω"],
     "I = 0.12 A"
   ],
   [
     "#circuitParallel",
-    ["V1 = 6.0 V", "V2 = 6.0 V", "I2 = 0.20 A", "合成抵抗 12.0 Ω"],
+    ["V1 = 6.0 V", "V2 = 6.0 V", "0.30 A", "0.20 A", "合成抵抗 12.0 Ω"],
     "I = 0.50 A"
   ]
 ])("%sの電流・電圧・抵抗を表示する", (selector, labels, total) => {
@@ -103,9 +103,33 @@ it.each([
 
 it("電圧が0Vなら、開始しても水は流れない", () => {
   page.type("#voltageInput", "0");
-  const before = page.settle();
   page.click("#playPauseButton");
+  const before = page.run(2);
   expect(page.run(10)).toBe(before);
+});
+
+it("文字と回路図は、水が流れている間は描き直さない", () => {
+  expect(page.texts().length).toBeGreaterThan(0);
+  page.click("#playPauseButton");
+  page.run(2);
+  expect(page.texts()).toEqual([]);
+  page.type("#voltageInput", "12");
+  page.run(1);
+  expect(page.texts()).toContain("V = 12 V");
+});
+
+it("水流モデルをドラッグすると向きが変わり、リセットで戻る", () => {
+  const initial = page.settle();
+  page.drag([300, 200], [400, 250]);
+  expect(page.drawing() === initial).toBe(false);
+  page.click("#resetButton");
+  expect(page.settle()).toBe(initial);
+});
+
+it("水流モデルの外をドラッグしても、向きは変わらない", () => {
+  const initial = page.settle();
+  page.drag([800, 200], [700, 250]);
+  expect(page.settle()).toBe(initial);
 });
 
 it("I-Vグラフが、回路全体の電圧と電流を示す", async () => {

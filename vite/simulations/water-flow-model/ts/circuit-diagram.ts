@@ -29,9 +29,9 @@ const LINE_HEIGHT = 21;
 
 /**
  * 電源と、電源につながる左側の導線を描画する。長い極板が正極。
- * @param p - p5インスタンス
+ * @param p - 描画先
  */
-function drawBattery(p: p5): void {
+function drawBattery(p: p5.Graphics): void {
   const top = MIDDLE - PLATE_GAP / 2;
   const bottom = MIDDLE + PLATE_GAP / 2;
   p.line(LEFT, TOP, LEFT, top);
@@ -44,12 +44,17 @@ function drawBattery(p: p5): void {
 
 /**
  * 抵抗の記号を描画する。
- * @param p - p5インスタンス
+ * @param p - 描画先
  * @param x - 中心のX座標
  * @param y - 中心のY座標
  * @param vertical - 縦向きならtrue
  */
-function drawResistor(p: p5, x: number, y: number, vertical: boolean): void {
+function drawResistor(
+  p: p5.Graphics,
+  x: number,
+  y: number,
+  vertical: boolean
+): void {
   const { length, thickness } = RESISTOR;
   const width = vertical ? thickness : length;
   const height = vertical ? length : thickness;
@@ -58,12 +63,12 @@ function drawResistor(p: p5, x: number, y: number, vertical: boolean): void {
 
 /**
  * 抵抗の番号と、抵抗値・電圧・電流を縦に並べて描画する。
- * @param p - p5インスタンス
+ * @param p - 描画先
  * @param index - 抵抗の番号（0から）
  * @param x - 左端のX座標
  * @param y - 1行目の中心のY座標
  */
-function drawValues(p: p5, index: number, x: number, y: number): void {
+function drawValues(p: p5.Graphics, index: number, x: number, y: number): void {
   const { resistance, voltage, current } = state.circuit.resistors[index];
   p.fill(...RESISTANCE_COLOR);
   p.text(`R${index + 1}: ${resistance} Ω`, x, y);
@@ -75,9 +80,9 @@ function drawValues(p: p5, index: number, x: number, y: number): void {
 
 /**
  * 電気回路図を描画する。
- * @param p - p5インスタンス
+ * @param p - 描画先
  */
-export function drawCircuitDiagram(p: p5): void {
+export function drawCircuitDiagram(p: p5.Graphics): void {
   const { circuitType, circuit, voltage } = state;
   const isParallel = circuitType === "parallel";
   const resistorX = circuitType === "series" ? [115, 245] : [180];

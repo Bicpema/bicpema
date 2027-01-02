@@ -19,8 +19,12 @@ export const CURRENT_COLOR = [0, 80, 190] as const;
 export const RESISTANCE_COLOR = [0, 110, 60] as const;
 /** 水の色 */
 export const WATER_COLOR = [90, 175, 240] as const;
-/** 水路の壁の色 */
-export const WALL_COLOR = [110, 110, 110] as const;
+/** 水路の色 */
+export const TROUGH_COLOR = [185, 195, 210] as const;
+/** 抵抗を表す細い水路の色。抵抗値の文字と同じ系統の色にする */
+export const RESISTOR_COLOR = [60, 160, 105] as const;
+/** ポンプの色 */
+export const PUMP_COLOR = [200, 70, 60] as const;
 /** 文字と回路の線の色 */
 export const TEXT_COLOR = [40, 40, 40] as const;
 

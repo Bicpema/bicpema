@@ -7,6 +7,7 @@ import {
 } from "./constants.js";
 import { computeLayout } from "./layout.js";
 import { solveCircuit, type CircuitType } from "./physics.js";
+import { INITIAL_VIEW } from "./view.js";
 import { buildWaterModel } from "./water-model.js";
 
 /** 設定の初期値 */
@@ -45,6 +46,10 @@ export const state = {
   isRunning: false,
   /** 流れごとの、これまでに流れた水の面積 */
   flowedAreas: [0, 0, 0],
+  /** 水流モデルを見る向き */
+  view: INITIAL_VIEW,
+  /** 文字と回路図を描き直す必要があるか */
+  areLabelsStale: true,
   /** 画面の配置 */
   layout: computeLayout(1000, 562.5)
 };
@@ -54,11 +59,12 @@ export function refreshModel(): void {
   Object.assign(state, createModel(state));
 }
 
-/** 設定と水の流れを初期状態に戻す。 */
+/** 設定・水の流れ・見る向きを初期状態に戻す。 */
 export function resetState(): void {
   Object.assign(state, INITIAL_SETTINGS, {
     isRunning: false,
-    flowedAreas: [0, 0, 0]
+    flowedAreas: [0, 0, 0],
+    view: INITIAL_VIEW
   });
   refreshModel();
 }
