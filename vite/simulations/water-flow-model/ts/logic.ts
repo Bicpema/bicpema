@@ -12,6 +12,12 @@ import { drawWaterSolid } from "./water-solid.js";
 /** 平行投影で描画する奥行きの範囲 */
 const DEPTH_RANGE = 4000;
 
+/** 立体を描くcanvasのピクセル密度。輪郭はアンチエイリアスで滑らかになる */
+const SOLID_PIXEL_DENSITY = 1;
+
+/** 文字と回路図のレイヤーの、ピクセル密度の上限 */
+const MAX_PIXEL_DENSITY = 2;
+
 /** 文字と回路図を描く2Dのレイヤー */
 let labelLayer: p5.Graphics | null = null;
 
@@ -21,6 +27,10 @@ let labelLayer: p5.Graphics | null = null;
  * @param p - p5インスタンス
  */
 export function prepareProjection(p: p5): void {
+  // 立体は画素数を抑えて描く。GPUのない端末でも操作が遅れないようにするため
+  const labelDensity = Math.min(p.displayDensity(), MAX_PIXEL_DENSITY);
+  p.pixelDensity(SOLID_PIXEL_DENSITY);
+
   const element = document.getElementById("labelCanvas") as HTMLCanvasElement;
   if (labelLayer) {
     labelLayer.resizeCanvas(p.width, p.height);
@@ -30,6 +40,7 @@ export function prepareProjection(p: p5): void {
     // p5がcanvasをbodyの直下へ移すため、位置の基準になる元の親に戻す
     container?.append(element);
   }
+  labelLayer.pixelDensity(labelDensity);
   labelLayer.textFont(FONT_FAMILIES.body);
   element.style.display = "block";
   placeOnCanvas(
