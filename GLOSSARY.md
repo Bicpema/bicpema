@@ -90,6 +90,9 @@
 | 焦点距離           | focal length                               | `focalLength`                        |
 | 実像・虚像         | real / virtual image                       | `realImage`、`virtualImage`          |
 | 偏光板             | polarizing plate                           | `polarizer`                          |
+| P波・S波           | P wave / S wave                            | `pSpeed`、`sSpeed`                   |
+| P-S時間            | P-S time                                   | `p-s-time`、`psTime`                 |
+| 震源距離・観測点   | hypocentral distance / station             | `distance`、`station`                |
 
 ### 熱・電磁気・原子
 
