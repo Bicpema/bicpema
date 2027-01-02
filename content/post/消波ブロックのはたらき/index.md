@@ -4,6 +4,7 @@ description: "海岸に消波ブロックが置かれている理由を、ブロ
 author: "kenji"
 date: "2027-01-02"
 tags: ["物理", "波動", "高校", "波の反射", "波のエネルギー", "消波ブロック"]
+image: "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/thumbnail%2Fwave-dissipating-block.png?alt=media&token=357400f4-23f3-44b8-bbb0-1fc46b7046a3"
 categories: ["波動"]
 series: ["波動と音"]
 aliases: []
