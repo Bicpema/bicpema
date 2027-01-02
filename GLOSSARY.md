@@ -76,6 +76,8 @@
 | 定在波             | standing wave                              | `standing-wave`                      |
 | 縦波・横波         | longitudinal / transverse                  | `tate-yoko-wave`（既存のフォルダー） |
 | 反射               | reflection                                 | `wave-reflection`                    |
+| 消波ブロック       | wave-dissipating block                     | `wave-dissipating-block`             |
+| 護岸               | seawall                                    | `wall`                               |
 | 自由端・固定端     | free end / fixed end                       | `freeEnd`、`fixedEnd`                |
 | ドップラー効果     | Doppler effect                             | `doppler`                            |
 | 音速               | speed of sound                             | `soundSpeed`                         |

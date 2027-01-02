@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <title>消波ブロックのはたらき</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  </head>
+
+  <body
+    class="h-full overflow-hidden bg-neutral-900 p-0"
+    oncontextmenu="return false;"
+  >
+    <bicpema-nav-bar></bicpema-nav-bar>
+
+    <!-- 横長の画面では断面図の右、縦長の画面では断面図の下に、数値とグラフを並べます -->
+    <div
+      class="relative mt-[60px] flex h-[calc(100vh-60px)] w-full overflow-hidden bg-white p-0 portrait:flex-col"
+      id="p5Container"
+    >
+      <!-- 余白は、再生操作ボタン（横長）と設定ボタン（縦長）を置く場所です -->
+      <div
+        class="min-h-0 min-w-0 flex-1 overflow-hidden landscape:mb-[70px] portrait:mt-[60px]"
+        id="p5Canvas"
+      ></div>
+
+      <div
+        class="flex min-h-0 flex-col gap-1 px-2 landscape:w-[34%] landscape:max-w-[460px] landscape:min-w-[240px] landscape:pt-[66px] landscape:pb-2 portrait:h-[45%] portrait:pb-[72px]"
+        id="resultPanel"
+      >
+        <table class="w-full text-sm leading-tight text-neutral-900">
+          <thead>
+            <tr class="border-b border-neutral-300">
+              <th class="text-left font-normal" scope="col">消波ブロック</th>
+              <th class="text-right" scope="col">なし</th>
+              <th class="text-right" scope="col">あり</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th class="text-left font-normal" scope="row">
+                反射波の振幅 (m)
+              </th>
+              <td class="text-right" id="openAmplitude"></td>
+              <td class="text-right" id="blockAmplitude"></td>
+            </tr>
+            <tr>
+              <th class="text-left font-normal" scope="row">
+                入射波に対する比
+              </th>
+              <td class="text-right" id="openRatio"></td>
+              <td class="text-right" id="blockRatio"></td>
+            </tr>
+            <tr>
+              <th class="text-left font-normal" scope="row">
+                失われたエネルギー
+              </th>
+              <td class="text-right" id="openLoss"></td>
+              <td class="text-right" id="blockLoss"></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="relative min-h-0 flex-1" id="energyGraphPanel">
+          <canvas id="energyGraph"></canvas>
+        </div>
+        <p
+          class="text-xs text-neutral-600 landscape:absolute landscape:bottom-7 landscape:left-[250px]"
+          id="modelNote"
+        >
+          ※簡略化したモデルによる計算です。
+        </p>
+      </div>
+
+      <!-- 設定モーダル -->
+      <bicpema-settings-modal id="settingsModal" variant="dark">
+        <div class="mb-3">
+          <label for="amplitudeInput" class="form-label"
+            >沖から来る波の振幅:
+            <span id="amplitudeDisplay" class="font-bold">0.6 m</span></label
+          >
+          <input
+            type="range"
+            class="form-range"
+            id="amplitudeInput"
+            min="0.2"
+            max="1"
+            value="0.6"
+            step="0.1"
+          />
+        </div>
+        <div class="mb-3">
+          <label for="wavelengthInput" class="form-label"
+            >波長:
+            <span id="wavelengthDisplay" class="font-bold">40 m</span></label
+          >
+          <input
+            type="range"
+            class="form-range"
+            id="wavelengthInput"
+            min="20"
+            max="60"
+            value="40"
+            step="5"
+          />
+        </div>
+        <div class="mb-3">
+          <label for="blockWidthInput" class="form-label"
+            >ブロックを置く区間の幅:
+            <span id="blockWidthDisplay" class="font-bold">10 m</span></label
+          >
+          <input
+            type="range"
+            class="form-range"
+            id="blockWidthInput"
+            min="4"
+            max="20"
+            value="10"
+            step="1"
+          />
+        </div>
+      </bicpema-settings-modal>
+
+      <!-- 左下コントロール -->
+      <bicpema-play-controls></bicpema-play-controls>
+
+      <!-- 右上コントロール -->
+      <bicpema-settings-button id="toggleModal"></bicpema-settings-button>
+    </div>
+
+    <!-- ローディングスピナー（p5.jsの初回draw()実行時にts/index.tsで非表示にします） -->
+    <bicpema-loading-spinner></bicpema-loading-spinner>
+
+    <script type="module" src="./ts/index.ts"></script>
+  </body>
+</html>
